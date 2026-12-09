@@ -15,11 +15,11 @@
   <style>
     .ny-section {
       padding: 5.5rem 0;
-      border-bottom: 1px solid rgba(199, 208, 223, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ny-section-alt {
-      background: linear-gradient(180deg, rgba(11, 18, 36, 0.58) 0%, rgba(6, 10, 21, 0.42) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(10, 10, 10, 0.6) 100%);
     }
 
     .ny-grid-3 {
@@ -37,8 +37,8 @@
     .ny-pillar-num {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: var(--gold-champagne);
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
       margin-bottom: 0.8rem;
       display: block;
     }
@@ -48,14 +48,14 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
       padding: 2.25rem 0;
-      border-bottom: 1px solid rgba(199, 208, 223, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .ny-stat-item {
       padding: 1.25rem 1.4rem;
       border-radius: 12px;
-      background: rgba(11, 18, 36, 0.65);
-      border: 1px solid rgba(199, 208, 223, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .ny-stat-value {
@@ -89,14 +89,6 @@
       margin-bottom: 0.4rem;
     }
 
-    .ny-ask-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.5rem;
-    }
-
     .ny-final-cta {
       padding: 5.5rem 0;
       text-align: center;
@@ -107,9 +99,9 @@
       margin: 0 auto;
       padding: 3.5rem 2.5rem;
       border-radius: 22px;
-      background: linear-gradient(155deg, rgba(16, 26, 52, 0.9) 0%, rgba(6, 10, 22, 0.94) 100%);
-      border: 1px solid rgba(223, 194, 134, 0.34);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(10, 10, 10, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
     }
 
     @media (max-width: 960px) {
@@ -127,13 +119,12 @@
 </head>
 <body class="ny-home-page">
 
-  <!-- Open-Access New Year 2027 Navigation -->
+  <!-- Strict Monochromatic Navigation -->
   <header class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
           <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -143,7 +134,7 @@
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
             <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
-            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
           </ul>
         </nav>
       </div>
@@ -151,7 +142,7 @@
         <div class="nav-auth-slot">
           <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your Journey</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -161,66 +152,154 @@
 
   <main>
     <!-- ================================================================
-         HERO SECTION — NEW YEAR 2027 EDITION
+         HERO SECTION — MONOCHROMATIC SEMICIRCULAR FROSTED-GLASS ICON ORBIT
          ================================================================ -->
-    <section class="ny-hero">
-      <div class="ny-hero-backdrop" aria-hidden="true"></div>
+    <section class="mono-hero" aria-label="UNLOST Hero">
       <div class="container">
-        <div class="ny-hero-grid">
-          <!-- Left: Brand, Exact Headline, Subheading & Primary CTAs -->
-          <div>
-            <div class="ny-hero-brand">
-              <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img ny-hero-logo-img">
-              <span class="ny-hero-divider" aria-hidden="true"></span>
-              <span class="ny-hero-edition">New Year 2027 Edition</span>
+        <div class="mono-hero-inner">
+          <!-- Semicircular Frosted-Glass 7-Icon Orbit Surrounding Central UNLOST Identity -->
+          <div class="orbit-stage" id="unlost-hero-orbit">
+            <div class="orbit-guide-outer" aria-hidden="true"></div>
+            <div class="orbit-guide-inner" aria-hidden="true"></div>
+
+            <div class="orbit-arc-rotator">
+              <div class="orbit-parallax-layer">
+                <!-- 1. AI (172 deg) -->
+                <div class="orbit-badge-slot" data-edge="left" style="--orbit-x: 8.4%; --orbit-y: 83%; --float-dur: 4.8s; --float-delay: 0s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=AI" class="orbit-glass-badge" aria-label="Explore AI Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="2.75"></circle>
+                        <circle cx="12" cy="3.5" r="1.4"></circle>
+                        <circle cx="19.5" cy="8.5" r="1.4"></circle>
+                        <circle cx="19.5" cy="15.5" r="1.4"></circle>
+                        <circle cx="12" cy="20.5" r="1.4"></circle>
+                        <circle cx="4.5" cy="15.5" r="1.4"></circle>
+                        <circle cx="4.5" cy="8.5" r="1.4"></circle>
+                        <line x1="12" y1="9.25" x2="12" y2="4.9"></line>
+                        <line x1="14.4" y1="10.6" x2="18.2" y2="9.1"></line>
+                        <line x1="14.4" y1="13.4" x2="18.2" y2="14.9"></line>
+                        <line x1="12" y1="14.75" x2="12" y2="19.1"></line>
+                        <line x1="9.6" y1="13.4" x2="5.8" y2="14.9"></line>
+                        <line x1="9.6" y1="10.6" x2="5.8" y2="9.1"></line>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">AI</span>
+                  </div>
+                </div>
+
+                <!-- 2. Coding (144.7 deg) -->
+                <div class="orbit-badge-slot" style="--orbit-x: 15.7%; --orbit-y: 48.3%; --float-dur: 5.5s; --float-delay: -1.1s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Software" class="orbit-glass-badge" aria-label="Explore Coding Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="8 7 3 12 8 17"></polyline>
+                        <polyline points="16 7 21 12 16 17"></polyline>
+                        <line x1="14" y1="5" x2="10" y2="19"></line>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Coding</span>
+                  </div>
+                </div>
+
+                <!-- 3. Physics (117.3 deg) -->
+                <div class="orbit-badge-slot" style="--orbit-x: 30.7%; --orbit-y: 23.8%; --float-dur: 5.1s; --float-delay: -2.2s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Physics" class="orbit-glass-badge" aria-label="Explore Physics Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="2.1"></circle>
+                        <ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(32 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="9.2" ry="3.7" transform="rotate(-32 12 12)"></ellipse>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Physics</span>
+                  </div>
+                </div>
+
+                <!-- 4. Mathematics (90 deg — Apex) -->
+                <div class="orbit-badge-slot" style="--orbit-x: 50%; --orbit-y: 15%; --float-dur: 5.8s; --float-delay: -0.6s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Data" class="orbit-glass-badge" aria-label="Explore Mathematics Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 5.5V4H6l6.2 8L6 20h12v-1.5"></path>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Mathematics</span>
+                  </div>
+                </div>
+
+                <!-- 5. Electronics (62.7 deg) -->
+                <div class="orbit-badge-slot" style="--orbit-x: 69.3%; --orbit-y: 23.8%; --float-dur: 5.3s; --float-delay: -1.7s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Electronics" class="orbit-glass-badge" aria-label="Explore Electronics Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+                        <rect x="10.2" y="10.2" width="3.6" height="3.6" rx="0.5"></rect>
+                        <path d="M9.5 2.5v2.5M14.5 2.5v2.5M9.5 19v2.5M14.5 19v2.5M2.5 9.5H5M2.5 14.5H5M19 9.5h2.5M19 14.5h2.5"></path>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Electronics</span>
+                  </div>
+                </div>
+
+                <!-- 6. Science (35.3 deg) -->
+                <div class="orbit-badge-slot" style="--orbit-x: 84.3%; --orbit-y: 48.3%; --float-dur: 4.9s; --float-delay: -2.8s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Science" class="orbit-glass-badge" aria-label="Explore Science Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 3h6"></path>
+                        <path d="M10 3v5.4L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 8.4V3"></path>
+                        <path d="M7.5 15.2h9"></path>
+                        <circle cx="10.5" cy="17.8" r="0.8" fill="currentColor" stroke="none"></circle>
+                        <circle cx="14" cy="17.3" r="0.8" fill="currentColor" stroke="none"></circle>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Science</span>
+                  </div>
+                </div>
+
+                <!-- 7. Creativity (8 deg) -->
+                <div class="orbit-badge-slot" data-edge="right" style="--orbit-x: 91.6%; --orbit-y: 83%; --float-dur: 5.6s; --float-delay: -1.4s;">
+                  <div class="orbit-float-wrap">
+                    <a href="./career-explorer.html?q=Design" class="orbit-glass-badge" aria-label="Explore Creativity & Design Careers">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                        <path d="M2 2l7.586 7.586"></path>
+                        <circle cx="11" cy="11" r="1.8"></circle>
+                      </svg>
+                    </a>
+                    <span class="orbit-tooltip" role="tooltip">Creativity</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h1 class="ny-hero-title">
-              NEW YEAR.<br>
-              <span class="ny-gold-accent">NEW POSSIBILITIES.</span><br>
-              A NEW DIRECTION.
-            </h1>
-
-            <p class="ny-hero-subtitle">
-              2027 is another opportunity to understand yourself, discover your potential, and take control of your future.
-            </p>
-
-            <div class="ny-hero-actions">
-              <a href="./survey.html" class="btn btn-ny-cta btn-lg">EXPLORE YOUR FUTURE</a>
-              <a href="./career-explorer.html" class="btn btn-outline btn-lg">DISCOVER YOUR CAREER</a>
-            </div>
-
-            <div class="ny-open-note">
-              <span><strong>Open Browsing:</strong> Explore careers, colleges &amp; scholarships freely. Optional account saves your dashboard, shortlists &amp; reports across devices.</span>
+            <!-- Central UNLOST Brand Identity -->
+            <div class="orbit-center-identity">
+              <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img orbit-center-logo">
+              <p class="orbit-center-motto">Not lost. Just finding my way.</p>
             </div>
           </div>
 
-          <!-- Right: Animated 2027 Visual & Live Countdown -->
-          <div class="ny-year-showcase" data-ny2027-countdown>
-            <div class="ny-year-eyebrow">A FRESH CHAPTER FOR STUDENTS</div>
-            <div class="ny-year-numeral" aria-label="2027">2027</div>
-            <div class="ny-year-rule" aria-hidden="true"></div>
-            <div class="ny-countdown-label" data-cd-label>COUNTDOWN TO NEW YEAR 2027</div>
-            <div class="ny-countdown-grid" role="timer" aria-live="off">
-              <div class="ny-cd-unit">
-                <span class="ny-cd-value" data-cd-days>00</span>
-                <span class="ny-cd-name">Days</span>
-              </div>
-              <div class="ny-cd-unit">
-                <span class="ny-cd-value" data-cd-hours>00</span>
-                <span class="ny-cd-name">Hours</span>
-              </div>
-              <div class="ny-cd-unit">
-                <span class="ny-cd-value" data-cd-mins>00</span>
-                <span class="ny-cd-name">Mins</span>
-              </div>
-              <div class="ny-cd-unit">
-                <span class="ny-cd-value" data-cd-secs>00</span>
-                <span class="ny-cd-name">Secs</span>
-              </div>
+          <!-- Editorial Headline, Value Proposition & Monochromatic Actions -->
+          <div class="mono-hero-copy">
+            <h1 class="mono-hero-title">
+              Find Your Direction.<br>
+              <span class="mono-hero-title-muted">Build With Clarity.</span>
+            </h1>
+
+            <p class="mono-hero-subtitle">
+              Discover realistic career pathways across AI, engineering, science, mathematics, and design—backed by structured roadmaps, colleges, entrance exams, and scholarships.
+            </p>
+
+            <div class="mono-hero-actions">
+              <a href="./survey.html" class="btn btn-ny-cta btn-lg">Explore Your Future</a>
+              <a href="./career-explorer.html" class="btn btn-outline btn-lg">Discover Your Career</a>
             </div>
-            <p class="ny-year-caption">
-              Step into 2027 with calm clarity—map your strengths, compare real degrees, shortlist verified colleges, and plan scholarships on your own terms.
+
+            <p class="mono-hero-footnote">
+              <strong>Open Access:</strong> Explore careers, roadmaps, colleges &amp; scholarships freely. Optional free account syncs your dashboard, shortlists, and reports across devices.
             </p>
           </div>
         </div>
@@ -238,16 +317,16 @@
             <div class="ny-stat-label">No sign-up or password required to explore any tool.</div>
           </div>
           <div class="ny-stat-item">
-            <div class="ny-stat-value">6 Dimensions</div>
-            <div class="ny-stat-label">Career DNA assessment with downloadable 6-page PDF report.</div>
+            <div class="ny-stat-value">8-Step DNA</div>
+            <div class="ny-stat-label">Guided Career Discovery with downloadable personalised PDF report.</div>
           </div>
           <div class="ny-stat-item">
             <div class="ny-stat-value">Verified Paths</div>
             <div class="ny-stat-label">Colleges, entrance exams, roadmaps &amp; non-ITR scholarships.</div>
           </div>
           <div class="ny-stat-item">
-            <div class="ny-stat-value">Local Privacy</div>
-            <div class="ny-stat-label">Saved careers, goals &amp; progress stay in your own browser.</div>
+            <div class="ny-stat-value">Private Sync</div>
+            <div class="ny-stat-label">Browse locally or sync your shortlists securely with your account.</div>
           </div>
         </div>
       </div>
@@ -261,7 +340,7 @@
         <div class="section-header reveal-on-scroll" style="margin-bottom: 2.75rem;">
           <span class="section-eyebrow">BUILT FOR REAL STUDENT DECISIONS</span>
           <h2 class="section-title" style="font-size: clamp(1.85rem, 3.4vw, 2.75rem); margin-bottom: 0.7rem;">
-            Wherever You Stand Entering 2027, You Can Start Clearly.
+            Wherever You Stand Today, You Can Start Clearly.
           </h2>
           <p class="section-subtitle" style="max-width: 680px;">
             UNLOST replaces noise, coaching pressure, and guesswork with calm, factual career architecture.
@@ -273,7 +352,7 @@
             <span class="ny-pillar-num">01 · UNDECIDED EXPLORER</span>
             <h3 class="card-title" style="font-size: 1.2rem; margin-bottom: 0.65rem;">"I don't know which career fits me yet."</h3>
             <p class="card-desc" style="font-size: 0.92rem; line-height: 1.65; margin-bottom: 1.35rem;">
-              Start with our 6-dimension Career DNA Assessment and Aptitude Discovery Quiz to translate your natural interests and problem-solving style into realistic career pathways.
+              Start with our guided Career Discovery Assessment and Aptitude Quiz to translate your natural interests and problem-solving style into realistic career pathways.
             </p>
             <a href="./survey.html" class="btn btn-outline btn-sm">Take Career Assessment →</a>
           </article>
@@ -311,7 +390,7 @@
               Understand How You Think Before Choosing a Degree.
             </h2>
             <p class="section-subtitle" style="margin-bottom: 1.6rem;">
-              Answer structured questions across six dimensions—Analytical Systems, Creative Design, Scientific Inquiry, People &amp; Leadership, Commerce &amp; Strategy, and Practical Execution—and download a personalized 6-page PDF career dossier instantly.
+              Answer structured questions across six dimensions—Analytical Systems, Creative Design, Scientific Inquiry, People &amp; Leadership, Commerce &amp; Strategy, and Practical Execution—and download a personalized career dossier instantly.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
               <a href="./survey.html" class="btn btn-primary">Start Career DNA Assessment</a>
@@ -321,30 +400,30 @@
 
           <div class="charcoal-card" style="padding: 2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.35rem;">
-              <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold-champagne);">SAMPLE DNA PROFILE</span>
-              <span class="tag tag-silver" style="font-size: 0.7rem;">PDF Report Included</span>
+              <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--text-muted);">SAMPLE DNA PROFILE</span>
+              <span class="mono" style="font-size: 0.72rem; color: #e5e5e5;">PDF Report Included</span>
             </div>
 
             <div class="ny-dim-row">
-              <div class="ny-dim-head"><span style="color:#ffffff;">Analytical &amp; Systems Thinking</span><span class="mono" style="color:var(--gold-light);">92%</span></div>
+              <div class="ny-dim-head"><span style="color:#ffffff;">Analytical &amp; Systems Thinking</span><span class="mono" style="color:#ffffff;">92%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div>
             </div>
             <div class="ny-dim-row">
-              <div class="ny-dim-head"><span style="color:#ffffff;">Scientific &amp; Research Curiosity</span><span class="mono" style="color:var(--silver-metallic);">84%</span></div>
+              <div class="ny-dim-head"><span style="color:#ffffff;">Scientific &amp; Research Curiosity</span><span class="mono" style="color:#d4d4d4;">84%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width: 84%;"></div></div>
             </div>
             <div class="ny-dim-row">
-              <div class="ny-dim-head"><span style="color:#ffffff;">Creative Design &amp; Expression</span><span class="mono" style="color:var(--silver-metallic);">76%</span></div>
+              <div class="ny-dim-head"><span style="color:#ffffff;">Creative Design &amp; Expression</span><span class="mono" style="color:#d4d4d4;">76%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width: 76%;"></div></div>
             </div>
             <div class="ny-dim-row" style="margin-bottom: 1.4rem;">
-              <div class="ny-dim-head"><span style="color:#ffffff;">Strategic &amp; Quantitative Planning</span><span class="mono" style="color:var(--silver-metallic);">81%</span></div>
+              <div class="ny-dim-head"><span style="color:#ffffff;">Strategic &amp; Quantitative Planning</span><span class="mono" style="color:#d4d4d4;">81%</span></div>
               <div class="progress-track"><div class="progress-fill" style="width: 81%;"></div></div>
             </div>
 
             <div style="padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
               <span style="font-size: 0.82rem; color: var(--text-muted);">Indicative guidance—never a rigid lock-in.</span>
-              <a href="./survey.html" style="font-size: 0.84rem; color: var(--gold-light); font-weight: 600;">Generate Yours →</a>
+              <a href="./survey.html" style="font-size: 0.84rem; color: #ffffff; font-weight: 600;">Generate Yours →</a>
             </div>
           </div>
         </div>
@@ -362,7 +441,7 @@
             Every Resource You Need—Open Immediately.
           </h2>
           <p class="section-subtitle" style="max-width: 680px;">
-            Explore verified careers, step-by-step roadmaps, colleges, entrance exams, scholarships, practical skills, and your personal 2027 student workspace.
+            Explore verified careers, step-by-step roadmaps, colleges, entrance exams, scholarships, practical skills, and your personal student workspace.
           </p>
         </div>
 
@@ -383,7 +462,7 @@
               <span class="ny-pillar-num">ROADMAPS</span>
               <h3 class="card-title" style="font-size: 1.18rem; margin-bottom: 0.55rem;">Educational Roadmaps</h3>
               <p class="card-desc" style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                Interactive milestone checklists tailored to Class 10, Class 12, Undergraduates, and specific career tracks—check off milestones locally.
+                Interactive milestone checklists tailored to Class 10, Class 12, Undergraduates, and specific career tracks—check off milestones at your pace.
               </p>
             </div>
             <a href="./roadmaps.html" class="btn btn-outline btn-sm">View Roadmaps →</a>
@@ -430,7 +509,7 @@
               <span class="ny-pillar-num">PERSONAL WORKSPACE</span>
               <h3 class="card-title" style="font-size: 1.18rem; margin-bottom: 0.55rem;">Student Dashboard &amp; PDF Reports</h3>
               <p class="card-desc" style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                Track your shortlisted careers, weekly learning goals, saved items, student profile, and downloadable 6-page PDF career reports with zero sign-in friction.
+                Track your shortlisted careers, weekly learning goals, saved items, student profile, and downloadable career reports privately.
               </p>
             </div>
             <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
@@ -443,72 +522,20 @@
     </section>
 
     <!-- ================================================================
-         ASK UNLOST AI PREVIEW
-         ================================================================ -->
-    <section class="ny-section ny-section-alt">
-      <div class="container">
-        <div class="section-header reveal-on-scroll" style="margin-bottom: 2.5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.25rem;">
-          <div>
-            <span class="section-eyebrow">ASK UNLOST AI</span>
-            <h2 class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.55rem); margin-bottom: 0.5rem;">
-              Have a Specific Question About 2027?
-            </h2>
-            <p class="section-subtitle" style="max-width: 620px;">
-              Select any real student dilemma below to get structured, honest guidance immediately.
-            </p>
-          </div>
-          <a href="./ask-unlost.html" class="btn btn-outline">Open Ask UNLOST AI →</a>
-        </div>
-
-        <div class="ny-grid-3 reveal-on-scroll">
-          <a href="./ask-unlost.html?q=I%20scored%2072%25%20in%20Class%2012%20PCM%20and%20love%20AI.%20Should%20I%20choose%20B.Tech%20CS%20or%20B.Sc%20CS%20%26%20AI%3F" class="charcoal-card ny-ask-card">
-            <div>
-              <span class="mono" style="font-size: 0.7rem; color: var(--gold-champagne); letter-spacing: 0.14em;">DEGREE COMPARISON</span>
-              <h3 class="card-title" style="font-size: 1.05rem; margin-top: 0.6rem; line-height: 1.48;">
-                "I scored 72% in Class 12 PCM and love AI. Should I choose B.Tech CS or B.Sc CS &amp; AI?"
-              </h3>
-            </div>
-            <span style="font-size: 0.84rem; color: var(--gold-light); font-weight: 600;">Get Structured Answer →</span>
-          </a>
-
-          <a href="./ask-unlost.html?q=My%20family%20does%20not%20file%20ITR.%20Which%20scholarships%20can%20I%20apply%20for%20using%20alternative%20income%20proof%3F" class="charcoal-card ny-ask-card">
-            <div>
-              <span class="mono" style="font-size: 0.7rem; color: var(--gold-champagne); letter-spacing: 0.14em;">NON-ITR SCHOLARSHIPS</span>
-              <h3 class="card-title" style="font-size: 1.05rem; margin-top: 0.6rem; line-height: 1.48;">
-                "My family does not file ITR. Which scholarships accept alternative income proof?"
-              </h3>
-            </div>
-            <span style="font-size: 0.84rem; color: var(--gold-light); font-weight: 600;">Get Structured Answer →</span>
-          </a>
-
-          <a href="./ask-unlost.html?q=Build%20a%20realistic%2090-day%20career%20discovery%20and%20skill%20plan%20for%202027." class="charcoal-card ny-ask-card">
-            <div>
-              <span class="mono" style="font-size: 0.7rem; color: var(--gold-champagne); letter-spacing: 0.14em;">90-DAY EXECUTION</span>
-              <h3 class="card-title" style="font-size: 1.05rem; margin-top: 0.6rem; line-height: 1.48;">
-                "Build a realistic 90-day career discovery and skill plan for 2027."
-              </h3>
-            </div>
-            <span style="font-size: 0.84rem; color: var(--gold-light); font-weight: 600;">Get Structured Answer →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         FINAL 2027 CALL TO ACTION
+         FINAL CALL TO ACTION
          ================================================================ -->
     <section class="ny-final-cta">
       <div class="container">
         <div class="ny-final-box reveal-on-scroll">
-          <span class="section-eyebrow">START 2027 WITH DIRECTION</span>
+          <span class="section-eyebrow">START WITH DIRECTION</span>
           <h2 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin-bottom: 1rem;">
             Your Future Begins With One Honest Step.
           </h2>
           <p class="section-subtitle" style="max-width: 580px; margin: 0 auto 2rem;">
-            Explore all careers, colleges, and scholarships freely, or create a free UNLOST account to save your Career DNA reports and personal 2027 dashboard across devices.
+            Explore all careers, colleges, and scholarships freely, or create a free UNLOST account to save your Career DNA reports and personal dashboard across devices.
           </p>
           <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-            <a href="./dashboard.html" class="btn btn-ny-cta btn-lg">Start Your 2027 Journey</a>
+            <a href="./dashboard.html" class="btn btn-ny-cta btn-lg">Start Your Journey</a>
             <a href="./register.html" class="btn btn-outline btn-lg">Create Free Account</a>
           </div>
         </div>
@@ -516,17 +543,15 @@
     </section>
   </main>
 
-  <!-- Premium New Year 2027 Footer -->
+  <!-- Minimalist Monochrome Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo">
             <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-            <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
-          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
           <p class="ny-footer-local">Public career discovery with optional free student accounts to save Career DNA reports, shortlists, and progress privately across devices.</p>
         </div>
 
@@ -547,7 +572,6 @@
           <ul class="ny-footer-links">
             <li><a href="./colleges.html">Colleges</a></li>
             <li><a href="./scholarships.html">Scholarships</a></li>
-            <li><a href="./ask-unlost.html">Ask UNLOST AI</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="./aptitude-test.html">Aptitude Test</a></li>
             <li><a href="./guidance.html">8-Step Guidance</a></li>

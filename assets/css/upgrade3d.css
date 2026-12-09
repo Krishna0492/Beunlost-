@@ -2,16 +2,16 @@
    UNLOST — 3D Glass UI, Semicircular Orbital Hero, Exam/Career Detail
    Architecture, Comparison Tools & 8-Step Assessment Wizard Styles
    Palette: Midnight Black, Charcoal, Pure White, Metallic Silver,
-            Subtle Champagne Gold (#dfc286) — Zero orange/neon clutter
+            Subtle Champagne Gold (#d4d4d4) — Zero orange/neon clutter
    ===================================================================== */
 
 :root {
-  --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(192, 197, 206, 0.04) 48%, rgba(10, 12, 18, 0.55) 100%);
-  --glass-rim: rgba(229, 231, 235, 0.24);
+  --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(10, 12, 18, 0.55) 100%);
+  --glass-rim: rgba(255, 255, 255, 0.24);
   --glass-rim-strong: rgba(255, 255, 255, 0.42);
   --glass-shadow: 0 18px 38px -16px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  --gold-champagne: #dfc286;
-  --gold-light: #efe0bc;
+  --gold-champagne: #d4d4d4;
+  --gold-light: #f0f0f0;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -91,7 +91,7 @@
 .exam-jump-bar a:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(192, 197, 206, 0.25);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 /* ── Structured Spec Grid & Lists ── */
@@ -199,13 +199,13 @@
 
 .syllabus-tab:hover {
   color: #ffffff;
-  border-color: rgba(192, 197, 206, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .syllabus-tab.active {
   background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  border-color: rgba(223, 194, 134, 0.52);
+  border-color: rgba(255, 255, 255, 0.52);
 }
 
 .syllabus-panel {
@@ -235,7 +235,7 @@
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 20%),
     rgba(255, 255, 255, 0.085),
-    rgba(223, 194, 134, 0.03) 38%,
+    rgba(255, 255, 255, 0.03) 38%,
     transparent 70%
   );
   transition: opacity 0.25s ease;
@@ -248,7 +248,7 @@
 }
 
 .card-3d-tilt:hover {
-  border-color: rgba(229, 231, 235, 0.26);
+  border-color: rgba(255, 255, 255, 0.26);
   box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
@@ -310,12 +310,12 @@
   width: 680px;
   height: 340px;
   transform: translateX(-50%);
-  border-top: 1px solid rgba(192, 197, 206, 0.22);
-  border-left: 1px solid rgba(192, 197, 206, 0.14);
-  border-right: 1px solid rgba(192, 197, 206, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: none;
   border-radius: 340px 340px 0 0;
-  background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.05) 0%, rgba(223, 194, 134, 0.025) 38%, transparent 72%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.025) 38%, transparent 72%);
   pointer-events: none;
 }
 
@@ -326,9 +326,9 @@
   width: 490px;
   height: 245px;
   transform: translateX(-50%);
-  border-top: 1px dashed rgba(223, 194, 134, 0.20);
-  border-left: 1px dashed rgba(192, 197, 206, 0.11);
-  border-right: 1px dashed rgba(192, 197, 206, 0.11);
+  border-top: 1px dashed rgba(255, 255, 255, 0.20);
+  border-left: 1px dashed rgba(255, 255, 255, 0.11);
+  border-right: 1px dashed rgba(255, 255, 255, 0.11);
   border-bottom: none;
   border-radius: 245px 245px 0 0;
   pointer-events: none;
@@ -375,13 +375,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(192, 197, 206, 0.05) 45%, rgba(8, 10, 16, 0.62) 100%);
-  border: 1px solid rgba(229, 231, 235, 0.30);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(8, 10, 16, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
   box-shadow:
     0 16px 34px -10px rgba(0, 0, 0, 0.85),
     0 0 18px rgba(255, 255, 255, 0.06),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(223, 194, 134, 0.18);
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #f9fafb;
@@ -401,10 +401,10 @@
 .orbital-node:hover .orbital-glass-orb,
 .orbital-node:focus-visible .orbital-glass-orb {
   transform: perspective(600px) translateY(-6px) scale(1.1) rotateX(0deg) rotateY(0deg);
-  border-color: rgba(223, 194, 134, 0.72);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow:
     0 22px 42px -10px rgba(0, 0, 0, 0.92),
-    0 0 24px rgba(223, 194, 134, 0.18),
+    0 0 24px rgba(255, 255, 255, 0.18),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.58);
 }
 
@@ -427,7 +427,7 @@
 .orbital-node:focus-visible .orbital-label {
   opacity: 1;
   color: #ffffff;
-  border-color: rgba(223, 194, 134, 0.5);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 @keyframes orbitalFloat {
@@ -448,7 +448,7 @@
   z-index: 90;
   width: min(94vw, 760px);
   background: rgba(12, 14, 20, 0.94);
-  border: 1px solid rgba(223, 194, 134, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   border-radius: var(--radius-lg);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(16px);
@@ -518,7 +518,7 @@
   max-height: 88vh;
   overflow: auto;
   background: #0d0f15;
-  border: 1px solid rgba(229, 231, 235, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92);
@@ -604,7 +604,7 @@
 
 .wizard-step-btn.is-active {
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(223, 194, 134, 0.65);
+  border-color: rgba(255, 255, 255, 0.65);
 }
 
 .wizard-step-btn.is-active .ws-num {
@@ -616,7 +616,7 @@
 }
 
 .wizard-step-btn.is-complete {
-  border-color: rgba(229, 231, 235, 0.34);
+  border-color: rgba(255, 255, 255, 0.34);
   background: rgba(255, 255, 255, 0.045);
 }
 
@@ -639,7 +639,7 @@
 
 .wizard-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #c0c5ce 0%, #dfc286 100%);
+  background: linear-gradient(90deg, #c0c5ce 0%, #d4d4d4 100%);
   border-radius: 999px;
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -666,13 +666,13 @@
 }
 
 .comfort-btn:hover {
-  border-color: rgba(192, 197, 206, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
   color: #ffffff;
 }
 
 .comfort-btn.is-selected {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(223, 194, 134, 0.7);
+  border-color: rgba(255, 255, 255, 0.7);
   color: #ffffff;
 }
 
@@ -695,13 +695,13 @@
 }
 
 .scenario-option:hover {
-  border-color: rgba(192, 197, 206, 0.4);
+  border-color: rgba(255, 255, 255, 0.4);
   background: rgba(255, 255, 255, 0.045);
 }
 
 .scenario-option.is-selected {
-  border-color: rgba(223, 194, 134, 0.75);
-  background: rgba(223, 194, 134, 0.08);
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
 }
 
@@ -709,7 +709,7 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  border: 1px solid rgba(192, 197, 206, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -747,7 +747,7 @@
 
 .subject-toggle.is-selected {
   background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(223, 194, 134, 0.65);
+  border-color: rgba(255, 255, 255, 0.65);
   color: #ffffff;
 }
 
@@ -767,7 +767,7 @@
 }
 
 .pdf-unlock-card {
-  border-color: rgba(223, 194, 134, 0.55);
+  border-color: rgba(255, 255, 255, 0.55);
   box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
 }
 

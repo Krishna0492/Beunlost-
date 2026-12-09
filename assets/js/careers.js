@@ -705,7 +705,7 @@ window.UnlostCareers = {
                 <li><strong style="color:#ffffff;">${this.esc(r.type)}:</strong> ${this.esc(r.title)}</li>
               `).join('')}
             </ul>
-            <a href="./ask-unlost.html?q=${encodeURIComponent(askPrompt)}" class="btn btn-outline btn-sm" style="margin-top:1rem; width:100%; justify-content:center;">Ask UNLOST AI About This Path →</a>
+            <a href="./roadmaps.html" class="btn btn-outline btn-sm" style="margin-top:1rem; width:100%; justify-content:center;">Explore Educational Roadmaps →</a>
           </section>
 
           <!-- Related Careers -->

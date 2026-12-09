@@ -1,7 +1,6 @@
 /**
- * UNLOST — New Year 2027 Atmosphere & Live Countdown Engine
- * Renders subtle, lightweight midnight fireworks, drifting champagne-gold dust,
- * and faint silver sparkles on a non-obstructive background canvas.
+ * UNLOST — Monochromatic Atmosphere, Auto-Keyed Logo Transparency
+ * & Semicircular Frosted-Glass Hero Orbit Physics (rAF Scroll Parallax + Sway)
  * Fully respects prefers-reduced-motion and pauses when tab is hidden.
  */
 
@@ -10,6 +9,11 @@
     typeof window !== 'undefined' &&
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const isCoarsePointer =
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
   function initCountdown() {
     const containers = document.querySelectorAll('[data-ny2027-countdown]');
@@ -55,6 +59,9 @@
     window.setInterval(update, 1000);
   }
 
+  /**
+   * Minimalist Monochrome Dust Canvas (Pure White & Neutral Grey Only)
+   */
   function initCanvasAtmosphere() {
     if (prefersReducedMotion) return;
 
@@ -85,89 +92,42 @@
     window.addEventListener('resize', resize, { passive: true });
 
     const isMobile = width < 768;
-
-    // 1. Subtle falling champagne-gold dust & floating silver sparkles
-    const particleCount = isMobile ? 28 : 54;
+    const particleCount = isMobile ? 20 : 38;
     const dust = Array.from({ length: particleCount }, (_, i) => {
-      const isGold = i % 2 === 0;
+      const isBright = i % 3 === 0;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        r: isGold ? 0.9 + Math.random() * 1.4 : 0.7 + Math.random() * 1.1,
-        vy: isGold ? 0.14 + Math.random() * 0.28 : -(0.06 + Math.random() * 0.14),
-        vx: (Math.random() - 0.5) * 0.16,
-        alpha: 0.18 + Math.random() * 0.45,
+        r: isBright ? 0.9 + Math.random() * 1.1 : 0.65 + Math.random() * 0.9,
+        vy: -(0.05 + Math.random() * 0.14),
+        vx: (Math.random() - 0.5) * 0.12,
+        alpha: 0.12 + Math.random() * 0.28,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.014,
-        color: isGold ? '223, 194, 134' : '212, 222, 238'
+        speed: 0.007 + Math.random() * 0.012,
+        shade: isBright ? '255, 255, 255' : '185, 185, 185'
       };
     });
 
-    // 2. Classy, sparse champagne-gold & metallic-silver firework bursts
-    const bursts = [];
-    const palettes = [
-      ['246, 231, 193', '223, 194, 134', '186, 152, 86'],
-      ['255, 255, 255', '205, 216, 232', '223, 194, 134'],
-      ['235, 214, 166', '210, 220, 236', '255, 255, 255']
-    ];
-
-    function spawnFirework(x, y) {
-      const palette = palettes[Math.floor(Math.random() * palettes.length)];
-      const sparkCount = isMobile ? 22 : 34;
-      const sparks = [];
-      for (let i = 0; i < sparkCount; i++) {
-        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.15;
-        const speed = 0.65 + Math.random() * 1.75;
-        sparks.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          decay: 0.009 + Math.random() * 0.009,
-          size: 1.0 + Math.random() * 1.3,
-          color: palette[i % palette.length]
-        });
-      }
-      bursts.push({ sparks, haloLife: 1, x, y });
-    }
-
-    // Launch one understated opening burst on the homepage or dashboard upper sky
-    const isHome = document.body.classList.contains('ny-home-page');
-    const isDashboard = document.body.classList.contains('dashboard-page');
-    if (isHome || isDashboard) {
-      setTimeout(() => {
-        spawnFirework(width * (isHome ? 0.74 : 0.78), height * (isHome ? 0.24 : 0.18));
-      }, 450);
-    }
-
-    window.UnlostAtmosphere = {
-      pulse() {
-        if (paused) return;
-        spawnFirework(width * 0.72, height * 0.2);
-      }
-    };
-
-    let lastBurstAt = performance.now();
-    let burstInterval = isHome ? 3400 : 5400;
     let rafId = null;
     let paused = false;
 
-    function tick(now) {
+    window.UnlostAtmosphere = {
+      pulse() {
+        // Monochrome calm atmosphere — no colorful bursts
+      }
+    };
+
+    function tick() {
       if (paused) return;
       ctx.clearRect(0, 0, width, height);
 
-      // Draw gentle drifting particles & sparkles
       for (let i = 0; i < dust.length; i++) {
         const p = dust[i];
         p.x += p.vx;
         p.y += p.vy;
         p.phase += p.speed;
 
-        if (p.y > height + 10) {
-          p.y = -10;
-          p.x = Math.random() * width;
-        } else if (p.y < -10) {
+        if (p.y < -10) {
           p.y = height + 10;
           p.x = Math.random() * width;
         }
@@ -177,63 +137,8 @@
         const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color}, ${(p.alpha * twinkle).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${p.shade}, ${(p.alpha * twinkle).toFixed(3)})`;
         ctx.fill();
-      }
-
-      // Periodically trigger sparse, refined sky fireworks
-      if (now - lastBurstAt > burstInterval) {
-        lastBurstAt = now;
-        burstInterval = (isHome ? 3200 : 5400) + Math.random() * 2400;
-        const fx = width * (0.14 + Math.random() * 0.72);
-        const fy = height * (0.12 + Math.random() * 0.34);
-        spawnFirework(fx, fy);
-      }
-
-      // Render active firework bursts
-      for (let b = bursts.length - 1; b >= 0; b--) {
-        const burst = bursts[b];
-        if (burst.haloLife > 0) {
-          burst.haloLife -= 0.03;
-          const grad = ctx.createRadialGradient(burst.x, burst.y, 0, burst.x, burst.y, 48);
-          grad.addColorStop(0, `rgba(246, 231, 193, ${(0.16 * Math.max(0, burst.haloLife)).toFixed(3)})`);
-          grad.addColorStop(1, 'rgba(246, 231, 193, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(burst.x, burst.y, 48, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        let alive = false;
-        for (let s = 0; s < burst.sparks.length; s++) {
-          const sp = burst.sparks[s];
-          if (sp.life <= 0) continue;
-          alive = true;
-          const prevX = sp.x;
-          const prevY = sp.y;
-          sp.vx *= 0.986;
-          sp.vy = sp.vy * 0.986 + 0.016;
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.life -= sp.decay;
-
-          const opacity = Math.max(0, sp.life * 0.75);
-          ctx.strokeStyle = `rgba(${sp.color}, ${(opacity * 0.55).toFixed(3)})`;
-          ctx.lineWidth = sp.size * 0.85;
-          ctx.beginPath();
-          ctx.moveTo(prevX, prevY);
-          ctx.lineTo(sp.x, sp.y);
-          ctx.stroke();
-
-          ctx.fillStyle = `rgba(${sp.color}, ${opacity.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (!alive && burst.haloLife <= 0) {
-          bursts.splice(b, 1);
-        }
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -245,7 +150,6 @@
         if (rafId) window.cancelAnimationFrame(rafId);
       } else {
         paused = false;
-        lastBurstAt = performance.now();
         rafId = window.requestAnimationFrame(tick);
       }
     });
@@ -253,6 +157,103 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
+  /**
+   * Semicircular Frosted-Glass Hero Orbit Physics:
+   * - Smooth requestAnimationFrame scroll parallax shifting orbit depth
+   * - Subtle desktop pointer parallax on the orbital layer
+   * - Touch-friendly tap tooltip interaction on mobile
+   */
+  function initHeroOrbitPhysics() {
+    const stage = document.getElementById('unlost-hero-orbit');
+    if (!stage) return;
+
+    const parallaxLayer = stage.querySelector('.orbit-parallax-layer');
+    const slots = Array.from(stage.querySelectorAll('.orbit-badge-slot'));
+
+    // Mobile / touch tap interaction: first tap reveals tooltip cleanly, second tap follows link
+    if (isCoarsePointer && slots.length) {
+      slots.forEach((slot) => {
+        const link = slot.querySelector('.orbit-glass-badge');
+        if (!link) return;
+        link.addEventListener('click', (e) => {
+          if (!slot.classList.contains('is-active')) {
+            e.preventDefault();
+            slots.forEach((s) => s.classList.remove('is-active'));
+            slot.classList.add('is-active');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!stage.contains(e.target)) {
+          slots.forEach((s) => s.classList.remove('is-active'));
+        }
+      });
+    }
+
+    if (prefersReducedMotion) return;
+
+    // Smooth rAF scroll parallax
+    let targetParallax = 0;
+    let currentParallax = 0;
+    let scrollRafId = null;
+
+    function animateScrollParallax() {
+      const delta = targetParallax - currentParallax;
+      if (Math.abs(delta) < 0.08) {
+        currentParallax = targetParallax;
+        stage.style.setProperty('--orbit-parallax-y', `${currentParallax.toFixed(2)}px`);
+        scrollRafId = null;
+        return;
+      }
+      currentParallax += delta * 0.14;
+      stage.style.setProperty('--orbit-parallax-y', `${currentParallax.toFixed(2)}px`);
+      scrollRafId = window.requestAnimationFrame(animateScrollParallax);
+    }
+
+    function onScroll() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const clamped = Math.min(Math.max(y, 0), 600);
+      targetParallax = clamped * 0.11;
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(animateScrollParallax);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Subtle pointer parallax on desktop fine pointers
+    if (!isCoarsePointer && parallaxLayer) {
+      let ptrRaf = null;
+      const heroSection = stage.closest('.mono-hero') || stage;
+
+      heroSection.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = heroSection.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        if (ptrRaf) window.cancelAnimationFrame(ptrRaf);
+        ptrRaf = window.requestAnimationFrame(() => {
+          parallaxLayer.style.setProperty('--orbit-ptr-x', `${(nx * -10).toFixed(2)}px`);
+          parallaxLayer.style.setProperty('--orbit-ptr-y', `${(ny * -7).toFixed(2)}px`);
+        });
+      });
+
+      heroSection.addEventListener('pointerleave', () => {
+        if (ptrRaf) window.cancelAnimationFrame(ptrRaf);
+        parallaxLayer.style.setProperty('--orbit-ptr-x', '0px');
+        parallaxLayer.style.setProperty('--orbit-ptr-y', '0px');
+      });
+    }
+  }
+
+  /**
+   * Auto-Key White Background of Unlost Wordmark PNG to True Alpha Transparency
+   * Ensures crisp white wordmark in dark mode (and black in light mode) with zero box artifact.
+   */
   function initUnlostLogoTransparency() {
     const logos = Array.from(document.querySelectorAll('img.unlost-logo-img'));
     if (!logos.length) return;
@@ -350,6 +351,7 @@
 
   function bootAtmosphere() {
     initUnlostLogoTransparency();
+    initHeroOrbitPhysics();
     initCountdown();
     initCanvasAtmosphere();
   }
