@@ -24,23 +24,46 @@ window.UnlostApp = {
   },
 
   initScrollAnimations() {
+    const elements = Array.from(document.querySelectorAll('.reveal-on-scroll, .scroll-reveal'));
+    if (!elements.length) return;
+
+    const reveal = (el) => {
+      el.classList.add('is-revealed', 'revealed');
+    };
+
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal-on-scroll, .scroll-reveal').forEach(el => {
-        el.classList.add('is-revealed', 'revealed');
-      });
+      elements.forEach(reveal);
       return;
     }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          entry.target.classList.add('revealed');
+          reveal(entry.target);
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -16px 0px' });
 
-    document.querySelectorAll('.reveal-on-scroll, .scroll-reveal').forEach(el => observer.observe(el));
+    const viewportH = window.innerHeight || 800;
+    elements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < viewportH * 1.05 && rect.bottom > -40) {
+        reveal(el);
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    // Failsafe: ensure no element stays stuck unrevealed on fast mobile scrolls
+    window.setTimeout(() => {
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < (window.innerHeight || 800) * 1.2) {
+          reveal(el);
+        }
+      });
+    }, 900);
   },
 
   initMobileNav() {

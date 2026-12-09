@@ -132,16 +132,24 @@
       bursts.push({ sparks, haloLife: 1, x, y });
     }
 
-    // Launch one understated opening burst on the homepage upper sky
+    // Launch one understated opening burst on the homepage or dashboard upper sky
     const isHome = document.body.classList.contains('ny-home-page');
-    if (isHome) {
+    const isDashboard = document.body.classList.contains('dashboard-page');
+    if (isHome || isDashboard) {
       setTimeout(() => {
-        spawnFirework(width * 0.74, height * 0.24);
-      }, 650);
+        spawnFirework(width * (isHome ? 0.74 : 0.78), height * (isHome ? 0.24 : 0.18));
+      }, 450);
     }
 
+    window.UnlostAtmosphere = {
+      pulse() {
+        if (paused) return;
+        spawnFirework(width * 0.72, height * 0.2);
+      }
+    };
+
     let lastBurstAt = performance.now();
-    let burstInterval = isHome ? 3400 : 6200;
+    let burstInterval = isHome ? 3400 : 5400;
     let rafId = null;
     let paused = false;
 
@@ -176,7 +184,7 @@
       // Periodically trigger sparse, refined sky fireworks
       if (now - lastBurstAt > burstInterval) {
         lastBurstAt = now;
-        burstInterval = (isHome ? 3200 : 5800) + Math.random() * 2600;
+        burstInterval = (isHome ? 3200 : 5400) + Math.random() * 2400;
         const fx = width * (0.14 + Math.random() * 0.72);
         const fy = height * (0.12 + Math.random() * 0.34);
         spawnFirework(fx, fy);
@@ -245,8 +253,14 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootAtmosphere() {
     initCountdown();
     initCanvasAtmosphere();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAtmosphere);
+  } else {
+    bootAtmosphere();
+  }
 })();

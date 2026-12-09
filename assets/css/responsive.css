@@ -40,13 +40,15 @@
 
   .dashboard-main {
     margin-left: 0;
+    width: 100%;
+    max-width: 100%;
   }
 
   .sidebar-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    z-index: 35;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 45;
     display: none;
   }
 
@@ -55,11 +57,11 @@
   }
 
   .dashboard-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .grid-col-12, .grid-col-8, .grid-col-7, .grid-col-6, .grid-col-5, .grid-col-4 {
-    grid-column: span 1 !important;
+    grid-column: 1 / -1 !important;
   }
 
   .footer-grid {

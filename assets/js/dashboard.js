@@ -77,6 +77,38 @@ window.UnlostDashboard = {
 
     this.renderHeader();
     this.renderCards();
+    this.triggerEntranceAnimations();
+  },
+
+  triggerEntranceAnimations() {
+    const workspaceEl = document.getElementById('dashboard-workspace-content');
+    if (!workspaceEl || workspaceEl.hidden) return;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const targets = workspaceEl.querySelectorAll('[data-dash-animate]');
+    targets.forEach((el, idx) => {
+      el.classList.remove('dash-enter-anim');
+      if (reducedMotion) return;
+      const delayMs = Math.min(idx * 55, 550);
+      el.style.setProperty('--dash-delay', `${delayMs}ms`);
+      // Force reflow so re-entering dashboard always plays cleanly
+      void el.offsetWidth;
+      el.classList.add('dash-enter-anim');
+
+      const cleanupDelay = delayMs + 650;
+      window.setTimeout(() => {
+        el.classList.remove('dash-enter-anim');
+        el.style.removeProperty('--dash-delay');
+      }, cleanupDelay);
+    });
+
+    if (!reducedMotion && window.UnlostAtmosphere && typeof window.UnlostAtmosphere.pulse === 'function') {
+      window.UnlostAtmosphere.pulse();
+    }
   },
 
   esc(value) {
@@ -182,8 +214,8 @@ window.UnlostDashboard = {
     const percent = Math.round((completed / total) * 100);
 
     container.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div style="min-width:0;">
           <h4 style="color:#fff; font-size:1rem; font-weight:600;">${this.esc(activeRoadmap.title)}</h4>
           <span style="color:var(--text-muted); font-size:0.8rem;">Current: ${this.esc(activeRoadmap.milestones[completed < total ? completed : total - 1].title)}</span>
         </div>
@@ -375,8 +407,8 @@ window.UnlostDashboard = {
           </li>
         `).join('')}
       </ul>
-      <div style="margin-top: 1rem; display:flex; gap:0.5rem;">
-        <input type="text" id="new-goal-input" placeholder="Add a target milestone..." class="form-input" style="padding:0.4rem 0.75rem; font-size:0.85rem;">
+      <div class="goal-add-row">
+        <input type="text" id="new-goal-input" placeholder="Add a target milestone..." class="form-input" style="padding:0.45rem 0.75rem; font-size:0.85rem;">
         <button id="add-goal-btn" type="button" class="btn btn-primary btn-sm">Add</button>
       </div>
     `;
@@ -589,20 +621,28 @@ window.UnlostDashboard = {
       });
     }
 
-    // Sidebar Mobile Toggle
+    // Sidebar Mobile Toggle & Close
     const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarClose = document.getElementById('sidebar-close');
     const sidebar = document.querySelector('.dashboard-sidebar');
     const backdrop = document.querySelector('.sidebar-backdrop');
+    const closeSidebar = () => {
+      if (sidebar) sidebar.classList.remove('open');
+      if (backdrop) backdrop.classList.remove('active');
+    };
     if (sidebarToggle && sidebar && backdrop) {
       sidebarToggle.addEventListener('click', () => {
         sidebar.classList.toggle('open');
         backdrop.classList.toggle('active');
       });
-      backdrop.addEventListener('click', () => {
-        sidebar.classList.remove('open');
-        backdrop.classList.remove('active');
-      });
+      backdrop.addEventListener('click', closeSidebar);
     }
+    if (sidebarClose) {
+      sidebarClose.addEventListener('click', closeSidebar);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSidebar();
+    });
 
     // PDF Report Generator Download Triggers (uses real completed assessment or saved cloud report)
     const triggerReportDownload = () => {
@@ -647,8 +687,14 @@ window.UnlostDashboard = {
   }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.classList.contains('dashboard-page')) {
+function bootUnlostDashboard() {
+  if (document.body && document.body.classList.contains('dashboard-page')) {
     void window.UnlostDashboard.init();
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootUnlostDashboard);
+} else {
+  bootUnlostDashboard();
+}
