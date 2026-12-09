@@ -24,16 +24,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: '24'
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm install
+        run: npm ci
 
       - name: Verify TypeScript & Lint
         run: npm run lint
@@ -43,17 +43,19 @@ jobs:
         env:
           VITE_BASE: '/Beunlost-/'
           GITHUB_PAGES: 'true'
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: "${{ secrets.VITE_SUPABASE_URL }}"
+          VITE_SUPABASE_ANON_KEY: "${{ secrets.VITE_SUPABASE_ANON_KEY }}"
+
       - name: Verify Production Assets
         run: |
           test -f dist/index.html || (echo "Error: dist/index.html missing" && exit 1)
           test -f dist/login.html || (echo "Error: dist/login.html missing" && exit 1)
+          test -f dist/register.html || (echo "Error: dist/register.html missing" && exit 1)
           test -f dist/dashboard.html || (echo "Error: dist/dashboard.html missing" && exit 1)
           echo "Production build verified successfully!"
 
       - name: Upload GitHub Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: './dist'
 
@@ -67,4 +69,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
