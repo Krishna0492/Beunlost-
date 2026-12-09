@@ -7,10 +7,10 @@
   <meta name="description" content="Terms of service and guidance platform usage terms.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
+  <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="module" src="/src/firebase-init.ts"></script>
 </head>
 <body>
 
@@ -18,21 +18,27 @@
   <header class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="./index.html" class="unlost-logo">
-          <span class="un">UN</span><span class="lost">LOST</span>
+        <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
+          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <span class="unlost-logo-year">2027</span>
         </a>
-        <nav>
+        <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
+            <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
+            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
       <div class="nav-actions">
-        <a href="./login.html" class="btn btn-ghost btn-sm">Login</a>
-        <a href="./register.html" class="btn btn-primary btn-sm">Get Started</a>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -40,9 +46,9 @@
   <main style="padding: 4.5rem 0 6rem;">
     <div class="container-narrow">
       <div class="section-header">
-        <span class="section-eyebrow">Terms & Agreement</span>
-        <h1 class="section-title">TERMS OF SERVICE.</h1>
-        <p class="section-subtitle">Last updated: November 2026</p>
+        <span class="section-eyebrow">Terms &amp; Agreement</span>
+        <h1 class="section-title">TERMS OF USE.</h1>
+        <p class="section-subtitle">Last updated: New Year 2027 Edition</p>
       </div>
 
       <div class="charcoal-card" style="line-height:1.7; font-size:0.95rem; color:var(--text-muted); display:flex; flex-direction:column; gap:1.5rem;">
@@ -66,15 +72,67 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom">
-        <div>© 2026 UNLOST. Not lost. Just finding my way.</div>
-        <div><a href="./index.html" style="color:var(--silver-metallic); text-decoration:underline;">Back to Homepage</a></div>
+      <div class="ny-footer-grid">
+        <div>
+          <a href="./index.html" class="unlost-logo">
+            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <span class="unlost-logo-year">2027</span>
+          </a>
+          <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
+          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
+          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Explore</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./career-explorer.html">Explore Careers</a></li>
+            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
+            <li><a href="./entrance-exams.html">Entrance Exams</a></li>
+            <li><a href="./skill-development.html">Skills Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Resources</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./colleges.html">Colleges</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./ask-unlost.html">Ask UNLOST AI</a></li>
+            <li><a href="./dashboard.html">Student Workspace</a></li>
+            <li><a href="./aptitude-test.html">Aptitude Test</a></li>
+            <li><a href="./guidance.html">8-Step Guidance</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./about.html">About UNLOST</a></li>
+            <li><a href="./contact.html">Contact Support</a></li>
+            <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
+            <li><a href="https://instagram.com/beunlost.in" target="_blank" rel="noopener noreferrer">@beunlost.in</a></li>
+            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ny-footer-bottom">
+        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Use</a>
+          <a href="./settings.html">Local Data Settings</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script src="./assets/js/data.js"></script>
-  <script src="./assets/js/auth.js"></script>
   <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/newyear2027.js"></script>
 </body>
 </html>

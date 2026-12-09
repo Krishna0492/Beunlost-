@@ -7,12 +7,9 @@ import {
   toggleSavedItem,
   analyzeSurveyAndRecommend,
   generateStudyTimetable,
-  generateOtpCode,
-  validateEmail,
-  validateRegistrationInput,
-  calculateVerificationCooldown,
-  isValidStatusTransition,
-  isAuthorizedAdmin,
+  calculateNewYear2027Countdown,
+  calculateProfileCompletionPercent,
+  generateAskUnlostGuidance,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -136,59 +133,56 @@ test('generateStudyTimetable adapts schedule to student hours and weekly targets
   assert.ok(timetable.mockTestCadence.includes('mock test'));
 });
 
-test('validateEmail and generateOtpCode perform rigorous checks', () => {
-  assert.equal(validateEmail('student@unlost.in'), true);
-  assert.equal(validateEmail('invalid-email'), false);
-  assert.equal(validateEmail(''), false);
+test('calculateNewYear2027Countdown returns accurate remaining time and post-2027 celebration state', () => {
+  const target = Date.UTC(2027, 0, 1, 0, 0, 0);
+  // 2 days, 3 hours, 4 minutes, 5 seconds before Jan 1, 2027
+  const before = target - ((2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000);
+  const resBefore = calculateNewYear2027Countdown(before, target);
+  assert.equal(resBefore.isArrived, false);
+  assert.equal(resBefore.days, 2);
+  assert.equal(resBefore.hours, 3);
+  assert.equal(resBefore.minutes, 4);
+  assert.equal(resBefore.seconds, 5);
 
-  const otp = generateOtpCode();
-  assert.equal(otp.length, 6);
-  assert.match(otp, /^\d{6}$/);
+  const resAfter = calculateNewYear2027Countdown(target + 5000, target);
+  assert.equal(resAfter.isArrived, true);
+  assert.equal(resAfter.days, 0);
+  assert.ok(resAfter.label.includes('2027'));
 });
 
-test('validateRegistrationInput enforces name, email and password strength', () => {
-  assert.equal(validateRegistrationInput('', 'test@unlost.in', 'pass123').valid, false);
-  assert.equal(validateRegistrationInput('A', 'test@unlost.in', 'pass123').valid, false);
-  assert.equal(validateRegistrationInput('Aarav', 'invalid-email', 'pass123').valid, false);
-  assert.equal(validateRegistrationInput('Aarav', 'aarav@unlost.in', '123').valid, false);
-  assert.equal(validateRegistrationInput('Aarav', 'aarav@unlost.in', 'securePassword123').valid, true);
+test('calculateProfileCompletionPercent computes accurate completion ratios', () => {
+  assert.equal(calculateProfileCompletionPercent(null), 0);
+  assert.equal(calculateProfileCompletionPercent({ fullName: 'Aarav', educationLevel: 'Class 12', state: 'Maharashtra' }), 33);
+  assert.equal(
+    calculateProfileCompletionPercent({
+      fullName: 'Aarav',
+      educationLevel: 'Class 12',
+      state: 'Maharashtra',
+      city: 'Pune',
+      board: 'CBSE',
+      stream: 'PCM',
+      familyIncomeRange: '₹2.5 Lakh – ₹5 Lakh',
+      educationBudget: '₹1 Lakh – ₹3 Lakh / year',
+      needsScholarship: 'Yes',
+    }),
+    100
+  );
 });
 
-test('calculateVerificationCooldown calculates elapsed time accurately', () => {
-  const now = 100000;
-  // First time (no previous sent)
-  assert.equal(calculateVerificationCooldown(null, now).canSend, true);
-  // Just sent 10s ago
-  const res10s = calculateVerificationCooldown(now - 10000, now);
-  assert.equal(res10s.canSend, false);
-  assert.equal(res10s.remainingSec, 50);
-  // Sent 65s ago (cooldown expired)
-  const res65s = calculateVerificationCooldown(now - 65000, now);
-  assert.equal(res65s.canSend, true);
-  assert.equal(res65s.remainingSec, 0);
+test('generateAskUnlostGuidance produces tailored non-ITR scholarship and degree comparison guidance', () => {
+  const scholarshipRes = generateAskUnlostGuidance('How can I apply for scholarships without ITR?', {
+    educationLevel: 'After Class 12',
+    stream: 'Science (PCM)',
+  });
+  assert.equal(scholarshipRes.topic, 'Scholarships & Financial Aid');
+  assert.ok(scholarshipRes.summary.includes('Tehsildar'));
+  assert.ok(scholarshipRes.summary.includes('After Class 12'));
+  assert.ok(scholarshipRes.actionSteps.length >= 3);
+
+  const degreeRes = generateAskUnlostGuidance('Should I choose B.Tech CS or B.Sc CS & AI with 75% marks?');
+  assert.equal(degreeRes.topic, 'Degrees, Marks & Computing Pathways');
+  assert.ok(degreeRes.recommendedLinks.some((l) => l.href === './career-explorer.html'));
 });
 
-test('isValidStatusTransition verifies email before active status and allows deletion request', () => {
-  // Pending to active requires verified email
-  assert.equal(isValidStatusTransition('pending_verification', 'active', false), false);
-  assert.equal(isValidStatusTransition('pending_verification', 'active', true), true);
-  // Deletion request is always allowed
-  assert.equal(isValidStatusTransition('active', 'deletion_requested', true), true);
-  assert.equal(isValidStatusTransition('pending_verification', 'deletion_requested', false), true);
-  // Same status is allowed
-  assert.equal(isValidStatusTransition('active', 'active', true), true);
-});
-
-test('isAuthorizedAdmin rejects unverified users and non-admin emails', () => {
-  assert.equal(isAuthorizedAdmin(null), false);
-  // Unverified admin email -> rejected
-  assert.equal(isAuthorizedAdmin({ email: 'k7286113@gmail.com', emailVerified: false }), false);
-  // Verified student email -> rejected
-  assert.equal(isAuthorizedAdmin({ email: 'student@gmail.com', emailVerified: true }), false);
-  // Verified primary admin email -> accepted
-  assert.equal(isAuthorizedAdmin({ email: 'k7286113@gmail.com', emailVerified: true }), true);
-  // Verified user with custom claim -> accepted
-  assert.equal(isAuthorizedAdmin({ email: 'customadmin@unlost.in', emailVerified: true, hasAdminClaim: true }), true);
-});
 
 

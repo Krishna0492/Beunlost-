@@ -489,72 +489,176 @@ export function generateStudyTimetable(data: {
   };
 }
 
-/**
- * Generates a 6-digit verification OTP
- */
-export function generateOtpCode(): string {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+export interface NewYearCountdownState {
+  isArrived: boolean;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  label: string;
 }
 
 /**
- * Validates student email format
+ * Computes time remaining until January 1, 2027 (or celebration state once reached)
  */
-export function validateEmail(email: string): boolean {
-  if (!email || typeof email !== 'string') return false;
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email.trim());
-}
-
-/**
- * Validates student registration inputs
- */
-export function validateRegistrationInput(name: string, email: string, pass: string): { valid: boolean; error?: string } {
-  if (!name || name.trim().length < 2) {
-    return { valid: false, error: 'Please enter your full name (at least 2 characters).' };
+export function calculateNewYear2027Countdown(
+  nowMs: number,
+  targetMs: number = Date.UTC(2027, 0, 1, 0, 0, 0)
+): NewYearCountdownState {
+  const diff = targetMs - nowMs;
+  if (diff <= 0) {
+    return {
+      isArrived: true,
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      label: 'WELCOME TO 2027 — YOUR NEW CHAPTER BEGINS',
+    };
   }
-  if (!validateEmail(email)) {
-    return { valid: false, error: 'Please enter a valid student email address.' };
-  }
-  if (!pass || pass.length < 6) {
-    return { valid: false, error: 'Password must be at least 6 characters long.' };
-  }
-  return { valid: true };
+
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return {
+    isArrived: false,
+    days,
+    hours,
+    minutes,
+    seconds,
+    label: 'COUNTDOWN TO NEW YEAR 2027',
+  };
 }
 
 /**
- * Computes remaining cooldown seconds for verification email dispatch
+ * Calculates local student profile completion percentage across 9 core fields
  */
-export function calculateVerificationCooldown(lastSentMs: number | null, nowMs: number, cooldownSec = 60): { canSend: boolean; remainingSec: number } {
-  if (!lastSentMs) return { canSend: true, remainingSec: 0 };
-  const elapsedSec = (nowMs - lastSentMs) / 1000;
-  if (elapsedSec >= cooldownSec) {
-    return { canSend: true, remainingSec: 0 };
-  }
-  return { canSend: false, remainingSec: Math.ceil(cooldownSec - elapsedSec) };
+export function calculateProfileCompletionPercent(profile: Record<string, unknown> | null | undefined): number {
+  if (!profile) return 0;
+  const fields = [
+    profile.fullName,
+    profile.educationLevel,
+    profile.state,
+    profile.city,
+    profile.board || profile.graduationDegree,
+    profile.stream || profile.preferredDegree,
+    profile.familyIncomeRange,
+    profile.educationBudget,
+    profile.needsScholarship,
+  ];
+  const filled = fields.filter((v) => v !== null && v !== undefined && String(v).trim().length > 0).length;
+  return Math.round((filled / fields.length) * 100);
+}
+
+export interface AskUnlostResponse {
+  topic: string;
+  headline: string;
+  summary: string;
+  actionSteps: string[];
+  recommendedLinks: { label: string; href: string }[];
+  disclaimer: string;
 }
 
 /**
- * Validates student account status transitions conforming to Firestore security rules
+ * Builds structured, honest student guidance for Ask UNLOST AI queries
  */
-export function isValidStatusTransition(currentStatus: string, nextStatus: string, isEmailVerified: boolean): boolean {
-  if (currentStatus === nextStatus) return true;
-  if (nextStatus === 'deletion_requested') return true;
-  if (currentStatus === 'pending_verification' && nextStatus === 'active') {
-    return isEmailVerified;
+export function generateAskUnlostGuidance(
+  query: string,
+  profile?: { educationLevel?: string; stream?: string; class12Marks?: string; itrStatus?: string }
+): AskUnlostResponse {
+  const q = (query || '').toLowerCase().trim();
+  const contextBits = [
+    profile?.educationLevel ? `Stage: ${profile.educationLevel}` : '',
+    profile?.stream ? `Stream: ${profile.stream}` : '',
+    profile?.class12Marks ? `Class 12: ${profile.class12Marks}` : '',
+  ].filter(Boolean);
+  const contextLine = contextBits.length ? ` Tailored to your local profile (${contextBits.join(' · ')}).` : '';
+
+  if (q.includes('scholarship') || q.includes('itr') || q.includes('fee') || q.includes('budget') || q.includes('income')) {
+    return {
+      topic: 'Scholarships & Financial Aid',
+      headline: 'Verified Scholarship & Non-ITR Aid Strategy',
+      summary:
+        'A missing Income Tax Return (ITR) does not disqualify you from major Indian government and foundation scholarships. Most schemes accept a Tehsildar / Revenue Office Income Certificate or a notarized family income affidavit alongside bank statements.' +
+        contextLine,
+      actionSteps: [
+        'Apply for an official State Revenue / Tehsildar Income Certificate through your state e-District portal early.',
+        'Register on the National Scholarship Portal (scholarships.gov.in) and check Central Sector Scheme, Post-Matric, and State Merit scholarships.',
+        'Explore private foundation aid (Reliance Foundation, FFE, HDFC Parivartan, Tata Trusts) which explicitly support non-ITR households.',
+        'Compare total 4-year tuition + hostel cost across public central/state universities before committing to high-fee private options.',
+      ],
+      recommendedLinks: [
+        { label: 'Explore Scholarships Directory', href: './scholarships.html' },
+        { label: 'Browse Affordable Colleges', href: './colleges.html' },
+      ],
+      disclaimer: 'Verify latest eligibility criteria and active application deadlines on official scholarship portals before submitting documents.',
+    };
   }
-  return false;
+
+  if (q.includes('b.sc') || q.includes('bsc') || q.includes('b.tech') || q.includes('btech') || q.includes('ai') || q.includes('computer') || q.includes('marks')) {
+    return {
+      topic: 'Degrees, Marks & Computing Pathways',
+      headline: 'Comparing B.Tech CS vs. B.Sc CS & AI (and Flexible Entry Paths)',
+      summary:
+        'A single board percentage never permanently locks you out of technology or AI. Both B.Tech Computer Science and 3/4-year B.Sc (Hons) Computer Science & AI can lead to strong engineering, research, and postgraduate opportunities when paired with real projects.' +
+        contextLine,
+      actionSteps: [
+        'Compare curriculum depth: look for Data Structures, Algorithms, Linear Algebra, Probability, Databases, and Operating Systems.',
+        'Evaluate CUET UG, state CETs, and IIT Madras BS in Data Science & Applications alongside JEE Main so you keep multiple verified options open.',
+        'Build 2–3 real, deployed coding or ML projects on GitHub during your first two years—employers value verifiable proof of work.',
+        'If choosing a 3-year B.Sc, check NEP 4-year Honours availability or plan for MCA / M.Sc / M.Tech via GATE or NIMCET.',
+      ],
+      recommendedLinks: [
+        { label: 'Software & AI Career Profiles', href: './career-explorer.html' },
+        { label: 'Entrance Exams Guide', href: './entrance-exams.html' },
+        { label: 'Skills Hub Roadmaps', href: './skill-development.html' },
+      ],
+      disclaimer: 'Admissions cutoffs and degree structures vary by university; confirm latest eligibility directly on institutional portals.',
+    };
+  }
+
+  if (q.includes('roadmap') || q.includes('90 days') || q.includes('schedule') || q.includes('plan') || q.includes('exam')) {
+    return {
+      topic: 'Roadmaps & Execution Plan',
+      headline: 'Structured 90-Day Direction & Execution Blueprint',
+      summary:
+        'Clarity grows from small, consistent execution rather than trying to map out the next decade overnight. Focus your next 90 days on validating your interest, building core fundamentals, and shortlisting realistic institutions.' +
+        contextLine,
+      actionSteps: [
+        'Days 1–30: Complete the Career DNA Assessment and shortlist 2–3 realistic careers plus their required entrance exams.',
+        'Days 31–60: Commit 60–90 minutes daily to one foundational subject and one practical skill track from the Skills Hub.',
+        'Days 61–90: Shortlist 5–8 colleges across aspirational, realistic, and safe tiers, and prepare your scholarship documentation.',
+        'Review your weekly checklist every Sunday in your UNLOST Progress Workspace.',
+      ],
+      recommendedLinks: [
+        { label: 'Open Stage & Career Roadmaps', href: './roadmaps.html' },
+        { label: 'Take Career DNA Assessment', href: './survey.html' },
+        { label: 'Track Weekly Progress', href: './progress.html' },
+      ],
+      disclaimer: 'Use this 90-day framework as an adaptable guide tailored to your school/college calendar and exam dates.',
+    };
+  }
+
+  return {
+    topic: 'Career Clarity & Discovery',
+    headline: 'Finding Your Practical Next Step in 2027',
+    summary:
+      'You do not need to feel certain about your entire future today. Start by pairing honest self-reflection (what problems you enjoy solving) with factual degree, college, and skill pathways that keep strong options open.' +
+      contextLine,
+    actionSteps: [
+      'Complete the 6-dimension Career DNA Assessment to uncover indicative career matches without any login barrier.',
+      'Explore 3 career profiles in depth—read both their daily work and real challenges before deciding.',
+      'Review realistic college, exam, and scholarship pathways that fit your academic stage and family budget.',
+      'Save your shortlisted careers and colleges locally so you can return and refine your plan anytime.',
+    ],
+    recommendedLinks: [
+      { label: 'Start Career DNA Assessment', href: './survey.html' },
+      { label: 'Explore Career Library', href: './career-explorer.html' },
+      { label: 'View 8-Step Guidance Framework', href: './guidance.html' },
+    ],
+    disclaimer: 'UNLOST provides structured educational guidance to support thoughtful student decisions, not guaranteed outcomes.',
+  };
 }
-
-/**
- * Verifies if user has legitimate administrator privileges
- * Requires verified email and matching authorized email or admin claim
- */
-export function isAuthorizedAdmin(user: { email?: string | null; emailVerified?: boolean; hasAdminClaim?: boolean } | null): boolean {
-  if (!user || !user.emailVerified) return false;
-  const primaryAdminEmail = 'k7286113@gmail.com';
-  if (user.email && user.email.toLowerCase() === primaryAdminEmail) return true;
-  if (user.hasAdminClaim === true) return true;
-  return false;
-}
-
-

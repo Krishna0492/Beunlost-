@@ -1,16 +1,24 @@
 /**
  * UNLOST — Student Profile & Settings Controller
+ * Persists academic & financial preferences locally in browser storage.
  */
 
 window.UnlostProfile = {
   initProfilePage() {
-    if (window.UnlostAuth) {
-      const user = window.UnlostAuth.requireAuth();
-      if (!user) return;
-    }
     const profile = window.UnlostApp.getStudentProfile();
     this.populateProfileForm(profile);
     this.setupProfileListeners();
+  },
+
+  updateConditionalVisibility(level) {
+    const class12Wrap = document.getElementById('prof-class12-wrap');
+    const gradWrap = document.getElementById('prof-grad-wrap');
+    if (!class12Wrap || !gradWrap) return;
+
+    const isGrad = level === 'Undergraduate' || level === 'After Graduation';
+    const has12 = level === 'After Class 12' || isGrad || !level;
+    class12Wrap.style.display = has12 ? 'grid' : 'none';
+    gradWrap.style.display = isGrad ? 'block' : 'none';
   },
 
   populateProfileForm(p) {
@@ -21,103 +29,142 @@ window.UnlostProfile = {
 
     setVal('prof-name', p.fullName);
     setVal('prof-email', p.email);
-    setVal('prof-level', p.educationLevel);
-    setVal('prof-class', p.currentClass);
-    setVal('prof-country', p.country);
+    setVal('prof-city', p.city);
     setVal('prof-state', p.state);
-    setVal('prof-stream', p.stream);
-    setVal('prof-subjects', p.subjects);
+    setVal('prof-level', p.educationLevel);
     setVal('prof-board', p.board);
-    setVal('prof-style', p.learningStyle);
-    setVal('prof-hours', p.weeklyGoalHours);
+    setVal('prof-stream', p.stream);
+    setVal('prof-marks-10', p.class10Marks);
+    setVal('prof-marks-12', p.class12Marks);
+    setVal('prof-grad-marks', [p.graduationDegree, p.graduationMarks].filter(Boolean).join(' — '));
+    setVal('prof-subjects', p.subjects);
+    setVal('prof-preferred-degree', p.preferredDegree);
+    setVal('prof-preferred-location', p.preferredLocation);
+    setVal('prof-income', p.familyIncomeRange);
+    setVal('prof-itr', p.itrStatus || 'ITR Available');
+    setVal('prof-budget', p.educationBudget);
+    setVal('prof-scholarship', p.needsScholarship || 'Yes — Helpful');
+    setVal('prof-hostel', p.needsHostel || 'Open to Either');
+    setVal('prof-hours', p.weeklyGoalHours || 12);
 
-    // Profile header tags
+    this.updateConditionalVisibility(p.educationLevel || '');
+
     const nameDisplay = document.getElementById('display-profile-name');
-    if (nameDisplay) nameDisplay.textContent = p.fullName || 'Student';
+    if (nameDisplay) nameDisplay.textContent = p.fullName || 'Student Profile';
+
+    const initialsEl = document.getElementById('profile-avatar-initials');
+    if (initialsEl) {
+      if (p.fullName && p.fullName.trim()) {
+        initialsEl.textContent = p.fullName.trim().split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase();
+      } else {
+        initialsEl.textContent = 'UN';
+      }
+    }
 
     const streamDisplay = document.getElementById('display-profile-stream');
-    if (streamDisplay) streamDisplay.textContent = `${p.educationLevel} • ${p.stream}`;
+    if (streamDisplay) {
+      const parts = [p.educationLevel, p.stream, p.city ? `${p.city}${p.state ? ', ' + p.state : ''}` : p.state].filter(Boolean);
+      streamDisplay.textContent = parts.length ? parts.join(' • ') : 'Saved locally in your browser — no login required.';
+    }
+
+    const pct = window.UnlostApp.getProfileCompletion(p);
+    const badge = document.getElementById('profile-completion-badge');
+    if (badge) badge.textContent = `Profile: ${pct}% Complete`;
   },
 
   setupProfileListeners() {
+    const levelSelect = document.getElementById('prof-level');
+    if (levelSelect) {
+      levelSelect.addEventListener('change', (e) => {
+        this.updateConditionalVisibility(e.target.value);
+      });
+    }
+
     const form = document.getElementById('profile-edit-form');
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const p = window.UnlostApp.getStudentProfile();
-        p.fullName = document.getElementById('prof-name').value;
-        p.educationLevel = document.getElementById('prof-level').value;
-        p.currentClass = document.getElementById('prof-class').value;
-        p.state = document.getElementById('prof-state').value;
-        p.stream = document.getElementById('prof-stream').value;
-        p.subjects = document.getElementById('prof-subjects').value;
-        p.board = document.getElementById('prof-board').value;
-        p.learningStyle = document.getElementById('prof-style').value;
-        p.weeklyGoalHours = Number(document.getElementById('prof-hours').value) || 10;
+        const gradCombined = (document.getElementById('prof-grad-marks')?.value || '').trim();
+        const [gradDeg, gradMark] = gradCombined.includes('—')
+          ? gradCombined.split('—').map(s => s.trim())
+          : [gradCombined, ''];
 
-        window.UnlostApp.saveStudentProfile(p);
-        window.UnlostApp.showToast('Student profile updated successfully');
-        this.populateProfileForm(p);
+        const updated = {
+          ...p,
+          fullName: (document.getElementById('prof-name')?.value || '').trim(),
+          email: (document.getElementById('prof-email')?.value || '').trim(),
+          city: (document.getElementById('prof-city')?.value || '').trim(),
+          state: (document.getElementById('prof-state')?.value || '').trim(),
+          educationLevel: document.getElementById('prof-level')?.value || '',
+          currentClass: document.getElementById('prof-level')?.value || '',
+          board: (document.getElementById('prof-board')?.value || '').trim(),
+          stream: (document.getElementById('prof-stream')?.value || '').trim(),
+          class10Marks: (document.getElementById('prof-marks-10')?.value || '').trim(),
+          class12Marks: (document.getElementById('prof-marks-12')?.value || '').trim(),
+          graduationDegree: gradDeg,
+          graduationMarks: gradMark,
+          subjects: (document.getElementById('prof-subjects')?.value || '').trim(),
+          preferredDegree: (document.getElementById('prof-preferred-degree')?.value || '').trim(),
+          preferredLocation: (document.getElementById('prof-preferred-location')?.value || '').trim(),
+          familyIncomeRange: document.getElementById('prof-income')?.value || '',
+          itrStatus: document.getElementById('prof-itr')?.value || '',
+          educationBudget: document.getElementById('prof-budget')?.value || '',
+          needsScholarship: document.getElementById('prof-scholarship')?.value || '',
+          needsHostel: document.getElementById('prof-hostel')?.value || '',
+          weeklyGoalHours: Number(document.getElementById('prof-hours')?.value) || 12,
+          onboarded: true,
+          updatedAt: new Date().toISOString()
+        };
+
+        window.UnlostApp.saveStudentProfile(updated);
+        this.populateProfileForm(updated);
+        window.UnlostApp.showToast('Student profile saved locally in this browser');
       });
     }
   },
 
   initSettingsPage() {
-    if (window.UnlostAuth) {
-      const user = window.UnlostAuth.requireAuth();
-      if (!user) return;
-    }
     const exportBtn = document.getElementById('export-data-btn');
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
         const fullData = {
           profile: window.UnlostApp.getStudentProfile(),
           bookmarks: window.UnlostApp.getBookmarks(),
+          scholarshipStatuses: window.UnlostApp.getScholarshipStatuses(),
           milestones: JSON.parse(localStorage.getItem('unlost_completed_milestones') || '[]'),
           skills: JSON.parse(localStorage.getItem('unlost_completed_skills') || '[]'),
           goals: JSON.parse(localStorage.getItem('unlost_weekly_goals') || '[]'),
+          surveyResult: JSON.parse(localStorage.getItem('unlost_survey_result') || 'null'),
           exportedAt: new Date().toISOString()
         };
         const blob = new Blob([JSON.stringify(fullData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `UNLOST-Student-Data-${Date.now()}.json`;
+        a.download = `UNLOST-2027-Student-Data-${Date.now()}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        window.UnlostApp.showToast('Student data exported');
+        window.UnlostApp.showToast('Local student workspace exported as JSON');
       });
     }
 
     const clearBtn = document.getElementById('clear-data-btn');
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
-        if (confirm('Are you sure you want to reset your local student workspace?')) {
-          localStorage.removeItem('unlost_student_bookmarks');
-          localStorage.removeItem('unlost_completed_milestones');
-          localStorage.removeItem('unlost_completed_skills');
-          localStorage.removeItem('unlost_weekly_goals');
-          window.UnlostApp.showToast('Workspace reset to defaults');
-          setTimeout(() => window.location.reload(), 1000);
-        }
-      });
-    }
-
-    const deletionBtn = document.getElementById('request-deletion-btn');
-    if (deletionBtn) {
-      deletionBtn.addEventListener('click', async () => {
-        const reason = prompt('Please specify your reason for requesting complete account and data erasure (e.g. Completed admissions / No longer need platform):');
-        if (reason === null) return;
-        
-        try {
-          if (window.UnlostFirebase && typeof window.UnlostFirebase.submitDeletionRequest === 'function') {
-            await window.UnlostFirebase.submitDeletionRequest(reason);
-          }
-          window.UnlostApp.showToast('Data erasure request submitted to administrator.');
-          alert('Your request for data erasure has been logged. Under UNLOST privacy policy, your account records and survey responses will be processed for erasure.');
-        } catch (err) {
-          alert('Could not submit deletion request: ' + (err.message || 'Please ensure you are signed in.'));
-        }
+        const keysToClear = [
+          'unlost_student_profile',
+          'unlost_student_bookmarks',
+          'unlost_completed_milestones',
+          'unlost_completed_skills',
+          'unlost_weekly_goals',
+          'unlost_scholarship_status',
+          'unlost_survey_result',
+          'unlost_guidance_checklist'
+        ];
+        keysToClear.forEach(k => localStorage.removeItem(k));
+        window.UnlostApp.showToast('All local workspace data cleared from this browser');
+        setTimeout(() => window.location.reload(), 700);
       });
     }
   }

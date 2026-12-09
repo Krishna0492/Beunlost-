@@ -689,7 +689,7 @@ window.UnlostReportGenerator = {
       doc.setFontSize(8.5);
       doc.setTextColor(...COLOR_SILVER);
       const nextStepsText = [
-        '1. Login to your UNLOST Student Dashboard (beunlost.in/dashboard.html).',
+        '1. Open your UNLOST Student Dashboard directly (beunlost.in/dashboard.html) — no login required.',
         '2. Add your top recommended career to "My Career Direction" to activate your personalized milestone tracker.',
         '3. Shortlist 3-5 target institutions on the College Directory and review their verified admission portals.',
         '4. Add your immediate weekly target to "My Learning Goals" on your dashboard.',

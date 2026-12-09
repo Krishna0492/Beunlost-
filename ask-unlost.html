@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ask UNLOST AI — Student Career Guidance Assistant</title>
+  <meta name="description" content="Ask practical questions about careers, degrees, marks, colleges, non-ITR scholarships, and roadmaps — immediately accessible without login.">
+  <meta property="og:title" content="Ask UNLOST AI — Student Career Guidance Assistant">
+  <meta property="og:description" content="Calm, honest student career guidance powered by UNLOST's verified career, college, exam, and scholarship library.">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+  <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <style>
+    .ask-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .ask-prompts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .ask-prompt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid rgba(199, 208, 223, 0.16);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ask-prompt-btn:hover {
+      border-color: rgba(223, 194, 134, 0.55);
+      background: rgba(223, 194, 134, 0.08);
+      color: #ffffff;
+    }
+    .ask-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-height: 360px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 0.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .ask-msg {
+      padding: 1.25rem 1.4rem;
+      border-radius: 14px;
+      line-height: 1.65;
+    }
+    .ask-msg-user {
+      align-self: flex-end;
+      max-width: 82%;
+      background: linear-gradient(135deg, rgba(223, 194, 134, 0.16), rgba(18, 28, 54, 0.9));
+      border: 1px solid rgba(223, 194, 134, 0.36);
+      color: #ffffff;
+    }
+    .ask-msg-ai {
+      align-self: flex-start;
+      width: 100%;
+      background: rgba(8, 14, 29, 0.9);
+      border: 1px solid rgba(199, 208, 223, 0.16);
+      color: var(--text-main);
+    }
+    .ask-steps {
+      list-style: none;
+      margin: 0.9rem 0 1.1rem;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .ask-steps li {
+      display: flex;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .ask-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold-champagne);
+      flex-shrink: 0;
+      padding-top: 0.15rem;
+    }
+    .ask-composer {
+      display: flex;
+      gap: 0.75rem;
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .ask-layout {
+        grid-template-columns: 1fr;
+      }
+      .ask-composer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
+          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <span class="unlost-logo-year">2027</span>
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="./index.html" class="nav-link">Home</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
+            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
+            <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
+            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 3.75rem 0 5.5rem;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 2.25rem;">
+        <span class="section-eyebrow">ASK UNLOST AI · OPEN GUIDANCE DESK</span>
+        <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.6rem;">Calm, Practical Answers for Your 2027 Direction.</h1>
+        <p class="section-subtitle" style="max-width: 720px;">
+          Ask about degrees, board marks, career transitions, entrance exams, or non-ITR scholarships. Answers draw from UNLOST's verified library and optionally adapt to your local profile—no login required.
+        </p>
+      </div>
+
+      <div class="ask-layout">
+        <!-- Sidebar: Student Context & Suggested Prompts -->
+        <aside style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="charcoal-card" style="padding: 1.35rem;">
+            <div class="mono" style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--gold-champagne); margin-bottom: 0.55rem;">LOCAL PROFILE CONTEXT</div>
+            <p id="ask-profile-summary" style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.9rem;">
+              No local profile filled yet. Guidance works immediately, or you can personalize it.
+            </p>
+            <label style="display: flex; align-items: center; gap: 0.55rem; font-size: 0.83rem; color: var(--text-main); cursor: pointer; margin-bottom: 0.9rem;">
+              <input type="checkbox" id="use-local-profile" checked style="accent-color: var(--gold-champagne); width: 15px; height: 15px;">
+              <span>Include my local profile in answers</span>
+            </label>
+            <a href="./profile.html" class="btn btn-outline btn-sm" style="width: 100%;">Update Local Profile</a>
+          </div>
+
+          <div class="charcoal-card" style="padding: 1.35rem;">
+            <div class="mono" style="font-size: 0.7rem; letter-spacing: 0.14em; color: var(--gold-champagne); margin-bottom: 0.75rem;">POPULAR STUDENT QUESTIONS</div>
+            <div class="ask-prompts-list">
+              <button type="button" class="ask-prompt-btn" data-prompt="I scored 72% in Class 12 PCM and love AI. Should I choose B.Tech CS or B.Sc CS & AI?">
+                "I scored 72% in Class 12 PCM and love AI. Should I choose B.Tech CS or B.Sc CS & AI?"
+              </button>
+              <button type="button" class="ask-prompt-btn" data-prompt="My family does not file ITR. Which scholarships can I apply for using alternative income proof?">
+                "My family does not file ITR. Which scholarships accept alternative income proof?"
+              </button>
+              <button type="button" class="ask-prompt-btn" data-prompt="Build a realistic 90-day career discovery and skill plan for 2027.">
+                "Build a realistic 90-day career discovery and skill plan for 2027."
+              </button>
+              <button type="button" class="ask-prompt-btn" data-prompt="Which entrance exams should I target for Computer Science, Design, or Medicine?">
+                "Which entrance exams should I target for CS, Design, or Medicine?"
+              </button>
+              <button type="button" class="ask-prompt-btn" data-prompt="I am completely unsure about my career direction. Where should I start?">
+                "I am unsure about my career direction. Where should I start?"
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Conversation Area -->
+        <section class="charcoal-card" style="padding: 1.75rem;">
+          <div id="ask-thread" class="ask-thread" aria-live="polite">
+            <div class="ask-msg ask-msg-ai">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
+                <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold-champagne);">UNLOST GUIDANCE ENGINE</span>
+                <span class="tag tag-silver" style="font-size: 0.7rem;">Open Access · 2027</span>
+              </div>
+              <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: #ffffff; margin-bottom: 0.5rem;">
+                What would you like clarity on today?
+              </h2>
+              <p style="font-size: 0.92rem; color: var(--text-muted);">
+                Type any question below—or choose a prompt on the left—to get structured action steps, matched careers, verified entrance exams, colleges, and scholarship paths from UNLOST's curated database.
+              </p>
+            </div>
+          </div>
+
+          <form id="ask-form" class="ask-composer">
+            <label for="ask-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Ask your career question</label>
+            <input
+              type="text"
+              id="ask-input"
+              class="form-input"
+              placeholder="Ask about a career, degree comparison, exam, college budget, or scholarship..."
+              required
+              style="flex: 1; padding: 0.88rem 1.05rem; font-size: 0.94rem;"
+            >
+            <button type="submit" class="btn btn-primary" style="padding: 0.88rem 1.5rem;">Ask UNLOST</button>
+          </form>
+
+          <p style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--text-dim);">
+            Guidance is generated locally in your browser from UNLOST's verified career, college, exam, and scholarship library. Always confirm current application deadlines on official portals.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="ny-footer-grid">
+        <div>
+          <a href="./index.html" class="unlost-logo">
+            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <span class="unlost-logo-year">2027</span>
+          </a>
+          <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
+          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
+          <p class="ny-footer-local">Open-access student platform with no login required. Your profile, bookmarks, and assessment progress stay locally in this browser and do not sync across devices.</p>
+        </div>
+        <div class="ny-footer-col">
+          <h4>Explore</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./career-explorer.html">Explore Careers</a></li>
+            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
+            <li><a href="./entrance-exams.html">Entrance Exams</a></li>
+            <li><a href="./skill-development.html">Skills Hub</a></li>
+          </ul>
+        </div>
+        <div class="ny-footer-col">
+          <h4>Resources</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./colleges.html">Colleges</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./ask-unlost.html">Ask UNLOST AI</a></li>
+            <li><a href="./dashboard.html">Student Workspace</a></li>
+            <li><a href="./aptitude-test.html">Aptitude Test</a></li>
+            <li><a href="./guidance.html">8-Step Guidance</a></li>
+          </ul>
+        </div>
+        <div class="ny-footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./about.html">About UNLOST</a></li>
+            <li><a href="./contact.html">Contact Support</a></li>
+            <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
+            <li><a href="https://instagram.com/beunlost.in" target="_blank" rel="noopener noreferrer">@beunlost.in</a></li>
+            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ny-footer-bottom">
+        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
+        <div style="display: flex; gap: 1.25rem;">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Use</a>
+          <a href="./settings.html">Local Data Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/newyear2027.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const thread = document.getElementById('ask-thread');
+      const form = document.getElementById('ask-form');
+      const input = document.getElementById('ask-input');
+      const profileCheckbox = document.getElementById('use-local-profile');
+      const profileSummaryEl = document.getElementById('ask-profile-summary');
+
+      const profile = window.UnlostApp.getStudentProfile();
+      const summaryParts = [profile.fullName, profile.educationLevel, profile.stream, profile.state].filter(Boolean);
+      if (summaryParts.length) {
+        profileSummaryEl.textContent = summaryParts.join(' · ');
+      }
+
+      function buildGuidanceAnswer(rawQuestion) {
+        const q = rawQuestion.toLowerCase();
+        const data = window.UNLOST_DATA || { careers: [], colleges: [], entranceExams: [], scholarships: [], roadmaps: [] };
+        const useProfile = profileCheckbox && profileCheckbox.checked;
+        const p = useProfile ? profile : {};
+        const contextBits = [p.educationLevel, p.stream, p.class12Marks ? 'Class 12: ' + p.class12Marks : ''].filter(Boolean);
+        const contextNote = contextBits.length ? ' Adapted to your local profile (' + contextBits.join(' · ') + ').' : '';
+
+        // Match specific careers from UNLOST_DATA
+        const matchedCareers = (data.careers || []).filter(c => {
+          const hay = (c.title + ' ' + c.category + ' ' + c.overview + ' ' + (c.importantSkills || []).join(' ')).toLowerCase();
+          return q.split(/\s+/).some(w => w.length > 3 && hay.includes(w));
+        }).slice(0, 3);
+
+        // Match scholarships if relevant
+        if (q.includes('scholarship') || q.includes('itr') || q.includes('fee') || q.includes('budget') || q.includes('income') || q.includes('afford')) {
+          const topSch = (data.scholarships || []).slice(0, 3);
+          return {
+            topic: 'Scholarships & Financial Aid',
+            headline: 'Practical Scholarship & Non-ITR Aid Strategy',
+            summary: 'Not having an Income Tax Return (ITR) never blocks you from major Indian scholarships. State Revenue / Tehsildar Income Certificates and notarized income affidavits are widely accepted across government and private foundation aid.' + contextNote,
+            steps: [
+              'Obtain an official Tehsildar / Revenue Office Income Certificate via your state e-District portal early.',
+              'Track National Scholarship Portal (scholarships.gov.in) openings for Central Sector, Post-Matric, and State Merit schemes.',
+              'Apply to foundation scholarships that explicitly support non-ITR households: ' + (topSch.map(s => s.name).join(', ') || 'Reliance Foundation, FFE, HDFC Parivartan') + '.',
+              'Compare total 4-year tuition and hostel expenses across public universities before taking high-interest loans.'
+            ],
+            links: [
+              { label: 'Explore Scholarships Directory', href: './scholarships.html' },
+              { label: 'Browse Verified Colleges', href: './colleges.html' }
+            ]
+          };
+        }
+
+        if (q.includes('b.sc') || q.includes('bsc') || q.includes('b.tech') || q.includes('btech') || q.includes('marks') || q.includes('72%') || q.includes('75%') || q.includes('ai') || q.includes('computer')) {
+          return {
+            topic: 'Degrees, Marks & Computing Pathways',
+            headline: 'B.Tech CS vs. B.Sc CS & AI — Choosing with Clarity',
+            summary: 'Board marks alone never close the door to software engineering or artificial intelligence. What matters most over the next 4 years is curriculum depth (DSA, linear algebra, systems) plus real deployed projects.' + contextNote,
+            steps: [
+              'Evaluate accredited B.Tech CS/AI programs via JEE Main, state CETs, and CUET alongside 4-year Honours B.Sc CS & AI or IIT Madras BS in Data Science.',
+              'Check whether the college syllabus covers Data Structures, Algorithms, Operating Systems, Databases, and Probability—not just buzzwords.',
+              'Build 2–3 real projects on GitHub and learn Python, Git, and SQL steadily through the UNLOST Skills Hub.',
+              'Keep postgraduate flexibility open: GATE (CS / Data Science & AI) and NIMCET allow strong transitions from either degree.'
+            ],
+            links: [
+              { label: 'Compare Tech & AI Careers', href: './career-explorer.html' },
+              { label: 'Review Entrance Exams', href: './entrance-exams.html' },
+              { label: 'Open Skills Hub', href: './skill-development.html' }
+            ]
+          };
+        }
+
+        if (q.includes('exam') || q.includes('jee') || q.includes('neet') || q.includes('clat') || q.includes('uceed') || q.includes('cuet') || q.includes('gate')) {
+          const exams = (data.entranceExams || []).slice(0, 4).map(e => e.name).join(', ');
+          return {
+            topic: 'Entrance Examinations',
+            headline: 'Focused Entrance Exam Planning for 2027',
+            summary: 'Select 2–3 primary entrance exams aligned with your target degree rather than scattering energy across too many tests. Build around NCERT mastery, timed mock tests, and an error-logbook.' + contextNote,
+            steps: [
+              'Match exams to your pathway: Engineering (JEE Main/Adv, BITSAT, State CETs), Medicine (NEET UG), Design (UCEED, NID DAT), Law (CLAT), Central Universities (CUET UG).',
+              'Download the official syllabus and past 5 years of papers before buying extra reference books.',
+              'Schedule one timed mock test every 14 days and spend equal time reviewing conceptual vs. calculation mistakes.',
+              'Explore UNLOST\'s verified exam profiles (' + (exams || 'JEE, NEET, CUET, UCEED') + ') for eligibility and official portals.'
+            ],
+            links: [
+              { label: 'Explore Entrance Exams', href: './entrance-exams.html' },
+              { label: 'View Stage Roadmaps', href: './roadmaps.html' }
+            ]
+          };
+        }
+
+        if (q.includes('roadmap') || q.includes('90-day') || q.includes('90 days') || q.includes('schedule') || q.includes('plan')) {
+          return {
+            topic: '90-Day Action Plan',
+            headline: 'Your Practical 90-Day Direction Blueprint for 2027',
+            summary: 'You do not need every answer for the next 10 years today—you only need a calm, verifiable 90-day execution rhythm that builds real momentum.' + contextNote,
+            steps: [
+              'Days 1–30 (Self-Discovery): Complete the 6-dimension Career DNA Assessment and read 3 full career profiles including their day-to-day challenges.',
+              'Days 31–60 (Skill & Syllabus Momentum): Dedicate 60–90 minutes daily to one core subject and one hands-on skill track from the Skills Hub.',
+              'Days 61–90 (Shortlisting): Bookmark 5–8 colleges across aspirational, realistic, and safe tiers, plus 3 scholarships that fit your household profile.',
+              'Review your completed milestones every Sunday in your open-access UNLOST Dashboard.'
+            ],
+            links: [
+              { label: 'Take Career DNA Assessment', href: './survey.html' },
+              { label: 'Open Educational Roadmaps', href: './roadmaps.html' },
+              { label: 'Open 2027 Workspace', href: './dashboard.html' }
+            ]
+          };
+        }
+
+        const careerLinks = matchedCareers.map(c => ({
+          label: 'Career Profile: ' + c.title,
+          href: './career-details.html?id=' + encodeURIComponent(c.id)
+        }));
+
+        return {
+          topic: matchedCareers.length ? 'Matched Career Insights' : 'Career Discovery & Clarity',
+          headline: matchedCareers.length ? ('Exploring ' + matchedCareers[0].title + ' & Related Paths') : 'Starting Your 2027 Career Discovery Calmly',
+          summary: matchedCareers.length
+            ? (matchedCareers[0].overview + contextNote)
+            : ('Feeling uncertain is completely normal—it means you are taking your future seriously. Combine structured self-assessment with transparent college, exam, and skill research to find a practical direction.' + contextNote),
+          steps: matchedCareers.length
+            ? [
+                'Required Education: ' + ((matchedCareers[0].requiredEducation && matchedCareers[0].requiredEducation[0]) || 'Relevant undergraduate degree or verified portfolio'),
+                'Core Skills to Start Building: ' + ((matchedCareers[0].importantSkills || []).slice(0, 3).join(', ') || 'Foundational analytical & practical craft'),
+                'Key Entrance Exams: ' + ((matchedCareers[0].entranceExams || []).join(', ') || 'Check university admissions criteria'),
+                'Save this career locally and open its step-by-step roadmap to track your 2027 milestones.'
+              ]
+            : [
+                'Complete the Career DNA Assessment (no login needed) to get indicative matches across 6 dimensions.',
+                'Browse the Career Explorer and read both the rewards and real challenges of 3 different fields.',
+                'Use the 8-Step Guidance Framework to align your stream, marks, budget, and scholarship options.',
+                'Save your shortlist directly in this browser so you can revisit and refine it anytime.'
+              ],
+          links: careerLinks.length
+            ? [...careerLinks, { label: 'Take Career DNA Assessment', href: './survey.html' }]
+            : [
+                { label: 'Take Career DNA Assessment', href: './survey.html' },
+                { label: 'Explore Career Library', href: './career-explorer.html' },
+                { label: 'Open 8-Step Guidance', href: './guidance.html' }
+              ]
+        };
+      }
+
+      function appendQuestionAndAnswer(questionText) {
+        const cleanQ = questionText.trim();
+        if (!cleanQ) return;
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'ask-msg ask-msg-user';
+        userMsg.innerHTML = `<div class="mono" style="font-size:0.68rem; color:var(--gold-champagne); margin-bottom:0.3rem;">YOU ASKED</div><div>${window.UnlostApp.escapeHtml(cleanQ)}</div>`;
+        thread.appendChild(userMsg);
+
+        const ans = buildGuidanceAnswer(cleanQ);
+        const aiMsg = document.createElement('div');
+        aiMsg.className = 'ask-msg ask-msg-ai';
+        aiMsg.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem; flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.7rem; letter-spacing:0.14em; color:var(--gold-champagne);">${window.UnlostApp.escapeHtml(ans.topic.toUpperCase())}</span>
+            <span class="tag" style="font-size:0.68rem;">Verified UNLOST Guide</span>
+          </div>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#ffffff; margin-bottom:0.55rem;">${window.UnlostApp.escapeHtml(ans.headline)}</h3>
+          <p style="font-size:0.92rem; color:var(--text-main);">${window.UnlostApp.escapeHtml(ans.summary)}</p>
+          <ul class="ask-steps">
+            ${ans.steps.map((s, idx) => `
+              <li>
+                <span class="ask-step-num">0${idx + 1}</span>
+                <span>${window.UnlostApp.escapeHtml(s)}</span>
+              </li>
+            `).join('')}
+          </ul>
+          <div style="display:flex; flex-wrap:wrap; gap:0.55rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+            ${ans.links.map(l => `<a href="${l.href}" class="btn btn-outline btn-sm">${window.UnlostApp.escapeHtml(l.label)} →</a>`).join('')}
+          </div>
+        `;
+        thread.appendChild(aiMsg);
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        appendQuestionAndAnswer(val);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.ask-prompt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prompt = btn.getAttribute('data-prompt');
+          if (prompt) appendQuestionAndAnswer(prompt);
+        });
+      });
+
+      // Auto-answer ?q= parameter if linked from another page
+      const params = new URLSearchParams(window.location.search);
+      const initialQ = params.get('q');
+      if (initialQ && initialQ.trim()) {
+        appendQuestionAndAnswer(initialQ.trim());
+      }
+    });
+  </script>
+</body>
+</html>

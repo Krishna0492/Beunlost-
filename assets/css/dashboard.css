@@ -140,7 +140,7 @@
 .dashboard-topbar {
   height: 70px;
   border-bottom: 1px solid var(--border-subtle);
-  background-color: rgba(10, 10, 13, 0.8);
+  background-color: rgba(5, 5, 5, 0.88);
   backdrop-filter: blur(12px);
   position: sticky;
   top: 0;

@@ -4,50 +4,29 @@
  */
 
 window.UnlostDashboard = {
-  async init() {
-    if (window.UnlostAuth) {
-      const user = window.UnlostAuth.requireAuth();
-      if (!user) return;
-    }
+  init() {
     this.student = window.UnlostApp.getStudentProfile();
     this.bookmarks = window.UnlostApp.getBookmarks();
     this.renderHeader();
     this.renderCards();
     this.setupEventListeners();
-
-    // Asynchronously synchronize with live Firestore profile
-    if (window.UnlostFirebase && typeof window.UnlostFirebase.waitForAuth === 'function') {
-      try {
-        const fbUser = await window.UnlostFirebase.waitForAuth();
-        if (fbUser) {
-          const cloudProfile = await window.UnlostFirebase.getStudentProfile(fbUser.uid);
-          if (cloudProfile) {
-            this.student = { ...this.student, ...cloudProfile };
-            window.UnlostApp.saveStudentProfile(this.student);
-            this.renderHeader();
-            this.renderCards();
-          }
-        }
-      } catch (e) {
-        console.debug('Dashboard background profile sync note:', e);
-      }
-    }
   },
 
   renderHeader() {
     const greetingEl = document.getElementById('dashboard-greeting');
     if (greetingEl) {
-      greetingEl.textContent = `WELCOME BACK, ${(this.student.fullName || 'STUDENT').toUpperCase()}.`;
+      const displayName = (this.student.fullName && this.student.fullName.trim()) ? this.student.fullName.toUpperCase() : 'EXPLORER';
+      greetingEl.textContent = `YOUR 2027 WORKSPACE, ${displayName}.`;
     }
 
     const avatarNameEl = document.getElementById('sidebar-student-name');
     if (avatarNameEl) {
-      avatarNameEl.textContent = this.student.fullName || 'Student';
+      avatarNameEl.textContent = this.student.fullName || 'Student Explorer';
     }
 
     const avatarSubEl = document.getElementById('sidebar-student-stream');
     if (avatarSubEl) {
-      avatarSubEl.textContent = this.student.stream || 'Secondary Education';
+      avatarSubEl.textContent = this.student.stream || this.student.educationLevel || 'Open-Access Workspace';
     }
   },
 

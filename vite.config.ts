@@ -21,10 +21,6 @@ export default defineConfig(({ command }) => {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
-          login: path.resolve(__dirname, 'login.html'),
-          register: path.resolve(__dirname, 'register.html'),
-          verifyEmail: path.resolve(__dirname, 'verify-email.html'),
-          forgotPassword: path.resolve(__dirname, 'forgot-password.html'),
           onboarding: path.resolve(__dirname, 'onboarding.html'),
           dashboard: path.resolve(__dirname, 'dashboard.html'),
           careerExplorer: path.resolve(__dirname, 'career-explorer.html'),
@@ -39,6 +35,7 @@ export default defineConfig(({ command }) => {
           scholarships: path.resolve(__dirname, 'scholarships.html'),
           scholarshipDetails: path.resolve(__dirname, 'scholarship-details.html'),
           aptitudeTest: path.resolve(__dirname, 'aptitude-test.html'),
+          askUnlost: path.resolve(__dirname, 'ask-unlost.html'),
           savedItems: path.resolve(__dirname, 'saved-items.html'),
           progress: path.resolve(__dirname, 'progress.html'),
           profile: path.resolve(__dirname, 'profile.html'),
@@ -49,8 +46,6 @@ export default defineConfig(({ command }) => {
           contact: path.resolve(__dirname, 'contact.html'),
           privacyPolicy: path.resolve(__dirname, 'privacy-policy.html'),
           terms: path.resolve(__dirname, 'terms.html'),
-          admin: path.resolve(__dirname, 'admin.html'),
-          diagnostics: path.resolve(__dirname, 'diagnostics.html'),
         },
       },
     },

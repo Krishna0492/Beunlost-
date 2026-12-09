@@ -3,217 +3,436 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Colleges Directory — UNLOST</title>
-  <meta name="description" content="Find the place that takes you forward. Verified university details, courses, eligibility and entrance requirements.">
+  <title>College Discovery &amp; Comparison — UNLOST</title>
+  <meta name="description" content="Discover and compare verified Indian and international-branch universities including IITs, NITs, IIITs, Ashoka, FLAME, Plaksha, UOW India, VIT Pune, PCCOE, DU, and Christ University.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="module" src="/src/firebase-init.ts"></script>
+  <link rel="stylesheet" href="./assets/css/newyear2027.css">
 </head>
 <body>
 
-  <!-- Navigation -->
   <header class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="./index.html" class="unlost-logo">
-          <span class="un">UN</span><span class="lost">LOST</span>
+        <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
+          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <span class="unlost-logo-year">2027</span>
         </a>
-        <nav>
+        <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
+            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
             <li><a href="./colleges.html" class="nav-link active">Colleges</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
+            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
       <div class="nav-actions">
-        <a href="./login.html" class="btn btn-ghost btn-sm">Login</a>
-        <a href="./register.html" class="btn btn-primary btn-sm">Get Started</a>
-        <button class="menu-toggle" aria-label="Toggle Navigation">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main style="padding: 4rem 0 6rem;">
+  <main style="padding: 4.5rem 0 6rem;">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">Institutions</span>
-        <h1 class="section-title">FIND THE RIGHT PLACE FOR YOUR NEXT CHAPTER.</h1>
-        <p class="section-subtitle">Objective university overview, genuine degree programs, and required entrance examinations. No commercial rankings or sponsored placements.</p>
+        <span class="section-eyebrow">VERIFIED COLLEGE DIRECTORY · ACADEMIC YEAR 2025–2026</span>
+        <h1 class="section-title">Compare universities on degrees, net cost, and real fit.</h1>
+        <p class="section-subtitle">Explore public institutions, autonomous engineering colleges, liberal arts &amp; tech universities, and international campuses without sponsored rankings or brochure bias.</p>
       </div>
 
-      <!-- Filter Controls -->
-      <div class="search-filter-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        <div class="search-input-wrapper" style="flex:1; min-width:260px;">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="college-search" class="search-input" placeholder="Search by name, branch, course, or location...">
+      <div class="disclaimer-box" style="margin-bottom: 2rem;">
+        <strong>Verification Notice (2025–2026):</strong> Tuition estimates, entrance exams, hostel availability, and aid policies are compiled from public institutional disclosures for planning purposes. Always verify final cutoffs, fee schedules, and deadlines directly on the official university admission portal linked on each card.
+      </div>
+
+      <!-- Multi-Filter Controls -->
+      <div class="charcoal-card" style="padding:1.25rem; margin-bottom:1.75rem;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:0.75rem;">
+          <div class="search-input-wrapper" style="grid-column: span 2; min-width:220px;">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="college-search" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
+          </div>
+
+          <select id="college-state-filter" class="filter-select" aria-label="Filter by state">
+            <option value="all">All States</option>
+          </select>
+
+          <select id="college-degree-filter" class="filter-select" aria-label="Filter by degree">
+            <option value="all">All Degrees</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="B.E.">B.E.</option>
+            <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+            <option value="B.Sc CS Hons">B.Sc CS (Hons)</option>
+            <option value="B.Sc CS & AI">B.Sc CS &amp; AI</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Sc">B.Sc / B.S.</option>
+            <option value="B.A.">B.A. / Liberal Arts</option>
+            <option value="B.Com">B.Com / BBA</option>
+            <option value="Integrated">Integrated / Dual Degree</option>
+            <option value="Postgraduate">Postgraduate / M.Tech / Master's</option>
+          </select>
+
+          <select id="college-tuition-filter" class="filter-select" aria-label="Filter by annual tuition">
+            <option value="all">Any Tuition Range</option>
+            <option value="under-1l">Under ₹1 Lakh / year</option>
+            <option value="1l-3l">₹1L – ₹3L / year</option>
+            <option value="3l-6l">₹3L – ₹6L / year</option>
+            <option value="above-6l">Above ₹6L / year (Check Aid)</option>
+          </select>
         </div>
 
-        <select id="college-type-filter" class="filter-select" style="min-width:180px;">
-          <option value="all">All Institution Types</option>
-          <option value="IIT">IITs (Indian Institutes of Technology)</option>
-          <option value="NIT">NITs (National Institutes of Technology)</option>
-          <option value="IIIT">IIITs (Information Technology)</option>
-          <option value="State Govt">Premier State Govt (DTU, COEP, JU)</option>
-          <option value="Private">Top Private / Deemed (BITS, VIT, Thapar)</option>
-          <option value="Medical">Medical (AIIMS)</option>
-          <option value="Design">Design (NID)</option>
-          <option value="Law">National Law Universities (NLSIU)</option>
-        </select>
-
-        <select id="college-branch-filter" class="filter-select" style="min-width:180px;">
-          <option value="all">All Disciplines / Branches</option>
-          <option value="Computer Science">Computer Science & Engineering</option>
-          <option value="Artificial Intelligence">AI & Data Science</option>
-          <option value="Electrical">Electrical / Electronics (ECE)</option>
-          <option value="Mechanical">Mechanical Engineering</option>
-          <option value="Civil">Civil / Structural</option>
-          <option value="Medicine">Medicine & Surgery (MBBS)</option>
-          <option value="Design">Design (B.Des)</option>
-          <option value="Law">Law (B.A. LL.B)</option>
-        </select>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+          <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;">
+            <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
+              <input type="checkbox" id="filter-hostel" style="accent-color:#ffffff; width:15px; height:15px;">
+              Hostel Available
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
+              <input type="checkbox" id="filter-aid" style="accent-color:#ffffff; width:15px; height:15px;">
+              Financial Aid / Scholarships Listed
+            </label>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <span id="colleges-count" class="mono" style="font-size:0.78rem; color:var(--silver-metallic);">Loading...</span>
+            <button id="reset-colleges-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          </div>
+        </div>
       </div>
 
+      <!-- Interactive Comparison Drawer -->
+      <section id="compare-section" class="charcoal-card" style="display:none; margin-bottom:2rem; border-color:rgba(255,255,255,0.3);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+          <div>
+            <span class="section-eyebrow" style="margin-bottom:0.25rem;">SIDE-BY-SIDE COMPARISON</span>
+            <h2 style="font-size:1.15rem; color:#ffffff;">Comparing <span id="compare-count" class="mono">0</span> of 3 Institutions</h2>
+          </div>
+          <button id="clear-compare-btn" class="btn btn-outline btn-sm" type="button">Clear Comparison</button>
+        </div>
+        <div class="comparison-table-wrap" id="compare-table-container"></div>
+      </section>
+
       <!-- Colleges Grid -->
-      <div id="colleges-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.75rem;">
+      <div id="colleges-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom">
-        <div>© 2025 UNLOST. Not lost. Just finding my way.</div>
+      <div class="ny-footer-grid">
         <div>
-          <a href="mailto:beunlost.in@gmail.com" style="color:var(--silver-metallic); text-decoration:underline; margin-right:1.5rem;">beunlost.in@gmail.com</a>
-          <a href="./dashboard.html" style="color:var(--text-dim); text-decoration:underline;">Student Dashboard</a>
+          <a href="./index.html" class="unlost-logo">
+            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <span class="unlost-logo-year">2027</span>
+          </a>
+          <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
+          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
+          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Explore</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./career-explorer.html">Explore Careers</a></li>
+            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
+            <li><a href="./entrance-exams.html">Entrance Exams</a></li>
+            <li><a href="./skill-development.html">Skills Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Resources</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./colleges.html">Colleges</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./ask-unlost.html">Ask UNLOST AI</a></li>
+            <li><a href="./dashboard.html">Student Workspace</a></li>
+            <li><a href="./aptitude-test.html">Aptitude Test</a></li>
+            <li><a href="./guidance.html">8-Step Guidance</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./about.html">About UNLOST</a></li>
+            <li><a href="./contact.html">Contact Support</a></li>
+            <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
+            <li><a href="https://instagram.com/beunlost.in" target="_blank" rel="noopener noreferrer">@beunlost.in</a></li>
+            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ny-footer-bottom">
+        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Use</a>
+          <a href="./settings.html">Local Data Settings</a>
         </div>
       </div>
     </div>
   </footer>
 
   <script src="./assets/js/data.js"></script>
-  <script src="./assets/js/auth.js"></script>
   <script src="./assets/js/app.js"></script>
   <script>
+    function esc(str) {
+      if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') return window.UnlostApp.escapeHtml(str);
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    const TUITION_LABELS = {
+      'under-1l': 'Under ₹1L/yr',
+      '1l-3l': '₹1L – ₹3L/yr',
+      '3l-6l': '₹3L – ₹6L/yr',
+      'above-6l': 'Above ₹6L/yr'
+    };
+
     function initColleges() {
       const data = window.UNLOST_DATA;
       if (!data || !data.colleges) {
         setTimeout(initColleges, 100);
         return;
       }
+
       const colleges = data.colleges;
       const grid = document.getElementById('colleges-grid');
+      const countEl = document.getElementById('colleges-count');
       const searchInput = document.getElementById('college-search');
-      const typeSelect = document.getElementById('college-type-filter');
-      const branchSelect = document.getElementById('college-branch-filter');
+      const stateSelect = document.getElementById('college-state-filter');
+      const degreeSelect = document.getElementById('college-degree-filter');
+      const tuitionSelect = document.getElementById('college-tuition-filter');
+      const hostelChk = document.getElementById('filter-hostel');
+      const aidChk = document.getElementById('filter-aid');
+      const resetBtn = document.getElementById('reset-colleges-btn');
+      const compareSection = document.getElementById('compare-section');
+      const compareCount = document.getElementById('compare-count');
+      const compareContainer = document.getElementById('compare-table-container');
+      const clearCompareBtn = document.getElementById('clear-compare-btn');
+
       if (!grid) return;
 
+      let compareIds = [];
+
+      // Populate State dropdown dynamically
+      const states = Array.from(new Set(colleges.map(c => c.state).filter(Boolean))).sort();
+      states.forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st;
+        stateSelect.appendChild(opt);
+      });
+
+      const renderCompare = () => {
+        if (!compareIds.length) {
+          compareSection.style.display = 'none';
+          return;
+        }
+        compareSection.style.display = 'block';
+        compareCount.textContent = String(compareIds.length);
+        const selected = compareIds.map(id => colleges.find(c => c.id === id)).filter(Boolean);
+
+        compareContainer.innerHTML = `
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                ${selected.map(c => `
+                  <th>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                      <span>${esc(c.name)}</span>
+                      <button type="button" onclick="toggleCompareCollege('${esc(c.id)}')" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:0.85rem;" title="Remove">✕</button>
+                    </div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color:var(--text-dim);">Location &amp; Type</td>
+                ${selected.map(c => `<td>${esc(c.location)}<br><span style="color:var(--text-muted); font-size:0.8rem;">${esc(c.institutionType || 'University')}</span></td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Academic Year</td>
+                ${selected.map(c => `<td class="mono">${esc(c.academicYear || '2025–2026')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Degrees Offered</td>
+                ${selected.map(c => `<td>${esc((c.degrees || []).join(', '))}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Entrance Exams</td>
+                ${selected.map(c => `<td>${esc((c.entranceExams || []).join(' · '))}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Est. Annual Tuition</td>
+                ${selected.map(c => `<td>${esc(c.feeInfo || TUITION_LABELS[c.tuitionBand] || 'Verify on official portal')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Hostel</td>
+                ${selected.map(c => `<td>${c.hostelAvailable ? 'Available — ' + esc(c.hostelInfo || 'On-campus / partner hostels') : 'Limited / Day Scholar'}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Financial Aid</td>
+                ${selected.map(c => `<td>${esc(c.scholarshipsInfo || 'Verify state/institutional schemes')}</td>`).join('')}
+              </tr>
+              <tr>
+                <td style="color:var(--text-dim);">Official Portal</td>
+                ${selected.map(c => `<td><a href="${esc(c.admissionPortal || c.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Portal ↗</a></td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        `;
+      };
+
       const render = () => {
-        const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
-        const type = typeSelect ? typeSelect.value : 'all';
-        const branch = branchSelect ? branchSelect.value : 'all';
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const st = stateSelect.value;
+        const deg = degreeSelect.value;
+        const tuition = tuitionSelect.value;
+        const onlyHostel = hostelChk.checked;
+        const onlyAid = aidChk.checked;
 
         const filtered = colleges.filter(c => {
-          const branches = (c.engineeringBranches || []).concat(c.courses || []);
-          const matchQ = !q || 
-            c.name.toLowerCase().includes(q) || 
-            c.location.toLowerCase().includes(q) || 
-            branches.some(b => b.toLowerCase().includes(q));
+          const allText = [
+            c.name, c.location, c.state, c.city, c.institutionType, c.overview,
+            ...(c.degrees || []), ...(c.courses || []), ...(c.engineeringBranches || []), ...(c.entranceExams || [])
+          ].join(' ').toLowerCase();
 
-          let matchType = true;
-          if (type !== 'all') {
-            const instType = (c.institutionType || '').toLowerCase();
-            const name = c.name.toLowerCase();
-            if (type === 'IIT') matchType = instType.includes('iit') || name.startsWith('iit ');
-            else if (type === 'NIT') matchType = instType.includes('nit') || name.startsWith('nit ');
-            else if (type === 'IIIT') matchType = instType.includes('iiit') || name.startsWith('iiit ');
-            else if (type === 'State Govt') matchType = instType.includes('state') || instType.includes('autonomous');
-            else if (type === 'Private') matchType = instType.includes('private') || instType.includes('deemed');
-            else if (type === 'Medical') matchType = instType.includes('medical');
-            else if (type === 'Design') matchType = instType.includes('design');
-            else if (type === 'Law') matchType = instType.includes('law');
-          }
+          const matchQ = !q || allText.includes(q);
+          const matchState = st === 'all' || (c.state || '').toLowerCase() === st.toLowerCase();
+          const matchDegree = deg === 'all' ||
+            (c.degrees || []).some(d => d.toLowerCase().includes(deg.toLowerCase())) ||
+            (c.courses || []).some(co => co.toLowerCase().includes(deg.toLowerCase()));
+          const matchTuition = tuition === 'all' || c.tuitionBand === tuition;
+          const matchHostel = !onlyHostel || Boolean(c.hostelAvailable);
+          const matchAid = !onlyAid || Boolean(c.financialAidAvailable);
 
-          let matchBranch = true;
-          if (branch !== 'all') {
-            matchBranch = branches.some(b => b.toLowerCase().includes(branch.toLowerCase()));
-          }
-
-          return matchQ && matchType && matchBranch;
+          return matchQ && matchState && matchDegree && matchTuition && matchHostel && matchAid;
         });
 
-        if (filtered.length === 0) {
-          grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:3rem;">No colleges match your filter criteria.</p>`;
+        countEl.textContent = `${filtered.length} OF ${colleges.length} INSTITUTIONS`;
+
+        if (!filtered.length) {
+          grid.innerHTML = `
+            <div class="charcoal-card" style="grid-column:1/-1; text-align:center; padding:3.5rem 1.5rem;">
+              <p style="color:var(--text-muted); margin-bottom:1rem;">No colleges match your current filters.</p>
+              <button type="button" onclick="document.getElementById('reset-colleges-btn').click()" class="btn btn-outline btn-sm">Reset Filters</button>
+            </div>
+          `;
           return;
         }
 
         grid.innerHTML = filtered.map(c => {
-          const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function') ? window.UnlostApp.isSaved('colleges', c.id) : false;
-          const placement = c.placementStats;
+          const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function')
+            ? window.UnlostApp.isSaved('colleges', c.id)
+            : false;
+          const isCompared = compareIds.includes(c.id);
+          const offerings = (c.engineeringBranches && c.engineeringBranches.length > 0) ? c.engineeringBranches : (c.courses || []);
+
           return `
-            <div class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${isCompared ? 'border-color:rgba(255,255,255,0.45);' : ''}">
               <div>
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
-                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                    <span class="tag tag-silver">${c.institutionType || 'Autonomous'}</span>
-                    <span class="tag">${c.location.split(',')[1] || c.location}</span>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.75rem;">
+                  <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                    <span class="tag tag-silver">${esc(c.state || c.location)}</span>
+                    <span class="tag mono">${esc(c.academicYear || '2025–2026')}</span>
                   </div>
-                  <button onclick="toggleSaveCollege('${c.id}', this)" class="btn btn-ghost btn-icon" title="Save to Shortlist">
+                  <button onclick="toggleSaveCollege('${esc(c.id)}', this)" class="btn btn-ghost btn-icon" title="Save to Shortlist" aria-label="Save college">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                   </button>
                 </div>
-                <h3 class="card-title" style="font-size:1.15rem; margin-bottom:0.4rem;">${c.name}</h3>
-                <p class="card-desc" style="font-size:0.85rem; line-height:1.5; margin-bottom:0.75rem;">${c.overview}</p>
 
-                ${placement ? `
-                  <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:0.65rem 0.85rem; margin-bottom:0.75rem; font-size:0.8rem;">
-                    <div style="font-size:0.68rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.25rem;">Verified Career Track Record</div>
-                    <div style="color:var(--silver-metallic); font-weight:600; line-height:1.4;">
-                      ${placement.highlight || (placement.medianSalary ? `Median: ${placement.medianSalary} • Placement Rate: ${placement.placementRate}` : 'Consistently ranked among premier recruiters.')}
-                    </div>
+                <h2 class="card-title" style="font-size:1.12rem; margin-bottom:0.3rem;">${esc(c.name)}</h2>
+                <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:0.65rem;">${esc(c.institutionType || 'University')} · ${esc(c.location)}</div>
+                <p class="card-desc" style="font-size:0.86rem; line-height:1.55; margin-bottom:0.9rem;">${esc(c.overview)}</p>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.9rem; font-size:0.78rem;">
+                  <div style="padding:0.55rem 0.7rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+                    <span style="color:var(--text-dim); display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;">Tuition Band</span>
+                    <span style="color:#ffffff; font-weight:600;">${esc(TUITION_LABELS[c.tuitionBand] || 'Verify Portal')}</span>
                   </div>
-                ` : ''}
+                  <div style="padding:0.55rem 0.7rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
+                    <span style="color:var(--text-dim); display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;">Hostel &amp; Aid</span>
+                    <span style="color:#ffffff; font-weight:600;">${c.hostelAvailable ? 'Hostel' : 'Day'} · ${c.financialAidAvailable ? 'Aid Info' : 'Standard'}</span>
+                  </div>
+                </div>
 
-                <div style="margin-bottom:1rem;">
-                  <div style="font-size:0.72rem; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.35rem;">Key Offerings</div>
+                <div style="margin-bottom:0.95rem;">
+                  <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-dim); margin-bottom:0.35rem;">Degrees &amp; Programs</div>
                   <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                    ${((c.engineeringBranches && c.engineeringBranches.length > 0) ? c.engineeringBranches : c.courses).slice(0, 3).map(b => `<span class="tag" style="font-size:0.75rem;">${b}</span>`).join('')}
-                    ${((c.engineeringBranches || c.courses).length > 3) ? `<span class="tag" style="font-size:0.75rem;">+${(c.engineeringBranches || c.courses).length - 3} more</span>` : ''}
+                    ${offerings.slice(0, 3).map(b => `<span class="tag" style="font-size:0.73rem;">${esc(b)}</span>`).join('')}
+                    ${offerings.length > 3 ? `<span class="tag" style="font-size:0.73rem;">+${offerings.length - 3} more</span>` : ''}
                   </div>
                 </div>
               </div>
 
-              <div style="border-top:1px solid var(--border-subtle); padding-top:1rem; display:flex; gap:0.5rem;">
-                <a href="./college-details.html?id=${c.id}" class="btn btn-primary btn-sm" style="flex:1;">Full Overview</a>
-                <a href="${c.admissionPortal || c.officialWebsite}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Portal ↗</a>
+              <div style="border-top:1px solid var(--border-subtle); padding-top:0.9rem; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <a href="./college-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm" style="flex:1;">Overview</a>
+                <button type="button" onclick="toggleCompareCollege('${esc(c.id)}')" class="btn ${isCompared ? 'btn-primary' : 'btn-outline'} btn-sm">
+                  ${isCompared ? 'Comparing ✓' : 'Compare'}
+                </button>
+                <a href="${esc(c.admissionPortal || c.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Portal ↗</a>
               </div>
-            </div>
+            </article>
           `;
         }).join('');
       };
 
       window.toggleSaveCollege = (id, btn) => {
-        const isNowSaved = (window.UnlostApp && typeof window.UnlostApp.toggleBookmark === 'function') ? window.UnlostApp.toggleBookmark('colleges', id) : false;
+        const isNowSaved = (window.UnlostApp && typeof window.UnlostApp.toggleBookmark === 'function')
+          ? window.UnlostApp.toggleBookmark('colleges', id)
+          : false;
         const svg = btn ? btn.querySelector('svg') : null;
         if (svg) svg.setAttribute('fill', isNowSaved ? 'white' : 'none');
       };
 
-      if (searchInput) searchInput.addEventListener('input', render);
-      if (typeSelect) typeSelect.addEventListener('change', render);
-      if (branchSelect) branchSelect.addEventListener('change', render);
+      window.toggleCompareCollege = (id) => {
+        if (compareIds.includes(id)) {
+          compareIds = compareIds.filter(x => x !== id);
+        } else {
+          if (compareIds.length >= 3) {
+            if (window.UnlostApp) window.UnlostApp.showToast('You can compare up to 3 colleges at a time.');
+            return;
+          }
+          compareIds.push(id);
+        }
+        renderCompare();
+        render();
+      };
+
+      clearCompareBtn.addEventListener('click', () => {
+        compareIds = [];
+        renderCompare();
+        render();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        stateSelect.value = 'all';
+        degreeSelect.value = 'all';
+        tuitionSelect.value = 'all';
+        hostelChk.checked = false;
+        aidChk.checked = false;
+        render();
+      });
+
+      [searchInput, stateSelect, degreeSelect, tuitionSelect, hostelChk, aidChk].forEach(el => {
+        el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', render);
+      });
+
       render();
     }
 
@@ -223,5 +442,6 @@
       initColleges();
     }
   </script>
+  <script src="./assets/js/newyear2027.js"></script>
 </body>
 </html>

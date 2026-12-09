@@ -4,41 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Scholarship Details — UNLOST</title>
-  <meta name="description" content="Verified scholarship information, grant amounts, eligibility, and official application portals.">
+  <meta name="description" content="Verified scholarship details, eligibility, Non-ITR documentation guidance, status tracker, and official application link.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script type="module" src="/src/firebase-init.ts"></script>
+  <link rel="stylesheet" href="./assets/css/newyear2027.css">
 </head>
 <body>
 
-  <!-- Navigation -->
   <header class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
-        <a href="./index.html" class="unlost-logo">
-          <span class="un">UN</span><span class="lost">LOST</span>
+        <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
+          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <span class="unlost-logo-year">2027</span>
         </a>
-        <nav>
+        <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
+            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./scholarships.html" class="nav-link active">Scholarships</a></li>
-            <li><a href="./about.html" class="nav-link">About</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
+            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
       <div class="nav-actions">
-        <a href="./login.html" class="btn btn-ghost btn-sm">Login</a>
-        <a href="./register.html" class="btn btn-primary btn-sm">Get Started</a>
-        <button class="menu-toggle" aria-label="Toggle Navigation">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
@@ -50,81 +45,187 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom">
-        <div>© 2026 UNLOST. Not lost. Just finding my way.</div>
-        <div><a href="./scholarships.html" style="color:var(--silver-metallic); text-decoration:underline;">Back to Scholarships</a></div>
+      <div class="ny-footer-grid">
+        <div>
+          <a href="./index.html" class="unlost-logo">
+            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <span class="unlost-logo-year">2027</span>
+          </a>
+          <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
+          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
+          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Explore</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./career-explorer.html">Explore Careers</a></li>
+            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
+            <li><a href="./entrance-exams.html">Entrance Exams</a></li>
+            <li><a href="./skill-development.html">Skills Hub</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Resources</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./colleges.html">Colleges</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./ask-unlost.html">Ask UNLOST AI</a></li>
+            <li><a href="./dashboard.html">Student Workspace</a></li>
+            <li><a href="./aptitude-test.html">Aptitude Test</a></li>
+            <li><a href="./guidance.html">8-Step Guidance</a></li>
+          </ul>
+        </div>
+
+        <div class="ny-footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul class="ny-footer-links">
+            <li><a href="./about.html">About UNLOST</a></li>
+            <li><a href="./contact.html">Contact Support</a></li>
+            <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
+            <li><a href="https://instagram.com/beunlost.in" target="_blank" rel="noopener noreferrer">@beunlost.in</a></li>
+            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ny-footer-bottom">
+        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
+        <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Use</a>
+          <a href="./settings.html">Local Data Settings</a>
+        </div>
       </div>
     </div>
   </footer>
 
   <script src="./assets/js/data.js"></script>
-  <script src="./assets/js/auth.js"></script>
   <script src="./assets/js/app.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get('id') || 'inspire-dst';
-      const scholarship = window.UNLOST_DATA.scholarships.find(s => s.id === id) || window.UNLOST_DATA.scholarships[0];
-      const isSaved = window.UnlostApp.isSaved('scholarships', scholarship.id);
+    function esc(str) {
+      if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') return window.UnlostApp.escapeHtml(str);
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
-      document.title = `${scholarship.name} — UNLOST Aid`;
+    function bootScholarshipDetails() {
+      const data = window.UNLOST_DATA;
+      if (!data || !data.scholarships) {
+        setTimeout(bootScholarshipDetails, 100);
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || data.scholarships[0].id;
+      const sc = data.scholarships.find(s => s.id === id) || data.scholarships[0];
+      const isSaved = window.UnlostApp.isSaved('scholarships', sc.id);
+      const statuses = window.UnlostApp.getScholarshipStatuses();
+      const currentStatus = statuses[sc.id] || '';
+
+      document.title = `${sc.name} — UNLOST Scholarships`;
       const container = document.getElementById('scholarship-details-content');
 
       container.innerHTML = `
         <div style="margin-bottom: 2.5rem;">
-          <a href="./scholarships.html" style="color:var(--text-muted); font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            Back to Scholarships
+          <a href="./scholarships.html" style="color:var(--text-muted); font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1.25rem;">
+            ← Back to Scholarships
           </a>
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
-            <div>
-              <span class="tag tag-silver" style="margin-bottom:0.5rem;">${scholarship.educationLevel}</span>
-              <h1 class="section-title" style="margin-bottom:0.5rem;">${scholarship.name}</h1>
-              <p class="section-subtitle">${scholarship.provider}</p>
+            <div style="max-width:740px;">
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.8rem;">
+                <span class="tag tag-silver">${esc(sc.type || 'Scholarship')}</span>
+                <span class="tag">${esc(sc.basis || 'Merit-cum-Means')}</span>
+                <span class="tag">${esc(sc.state || 'All India')}</span>
+              </div>
+              <h1 class="section-title" style="margin-bottom:0.5rem;">${esc(sc.name)}</h1>
+              <p class="section-subtitle">${esc(sc.provider)}</p>
             </div>
-            <div style="display:flex; gap:0.75rem;">
-              <button onclick="toggleSaveScholarship('${scholarship.id}', this)" class="btn btn-outline">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-                ${isSaved ? 'Saved' : 'Save Scholarship'}
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button onclick="toggleSaveDetail('${esc(sc.id)}', this)" class="btn btn-outline btn-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span>${isSaved ? 'Saved' : 'Save Scholarship'}</span>
               </button>
-              <a href="${scholarship.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <a href="${esc(sc.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 Official Application Portal ↗
               </a>
             </div>
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:2rem;">
-          <div class="charcoal-card">
-            <h3 class="card-title">Award Grant & Support</h3>
-            <div style="font-size:1.5rem; font-weight:800; color:#ffffff; margin:0.75rem 0;">${scholarship.amount}</div>
-            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">
-              Funding provided directly to eligible scholars to cover university tuition, study materials, research mentorship, and living expenses.
-            </p>
+        <div class="two-col-detail">
+          <div style="display:flex; flex-direction:column; gap:1.75rem;">
+            <section class="charcoal-card">
+              <h2 class="card-title">Grant / Financial Support</h2>
+              <div style="font-size:1.35rem; font-weight:800; color:#ffffff; margin:0.75rem 0;">${esc(sc.amount)}</div>
+              <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.65;">
+                <strong style="color:#ffffff;">Covered Programs:</strong> ${esc(sc.courses || sc.educationLevel)}
+              </p>
+            </section>
+
+            <section class="charcoal-card">
+              <h2 class="card-title">Non-ITR &amp; Income Documentation Guidance</h2>
+              <p style="color:var(--text-main); font-size:0.93rem; line-height:1.65; margin-top:0.75rem;">
+                ${esc(sc.nonItrNote || 'Verify accepted state revenue/Tehsildar income certificates directly on the official portal.')}
+              </p>
+              <div class="disclaimer-box" style="margin-top:1rem;">
+                Document rules vary by state and academic cycle. Always confirm exact required income proofs and renewal requirements on the official portal before submission. Eligibility is never guaranteed.
+              </div>
+            </section>
           </div>
 
-          <div class="charcoal-card">
-            <h3 class="card-title">Eligibility Requirements</h3>
-            <p style="color:var(--text-primary); font-size:0.95rem; margin-top:0.75rem; line-height:1.5;">
-              ${scholarship.eligibility}
-            </p>
-            <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border-subtle); color:var(--text-muted); font-size:0.85rem;">
-              <strong>Application Schedule:</strong> ${scholarship.applicationPeriod}
-            </div>
-          </div>
+          <aside style="display:flex; flex-direction:column; gap:1.75rem;">
+            <section class="charcoal-card">
+              <h3 class="card-title">Eligibility &amp; Schedule</h3>
+              <p style="color:var(--text-main); font-size:0.92rem; margin-top:0.75rem; line-height:1.6;">${esc(sc.eligibility)}</p>
+              <div style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid var(--border-subtle); font-size:0.86rem; color:var(--text-muted);">
+                <div><strong style="color:#ffffff;">Education Level:</strong> ${esc(sc.educationLevel)}</div>
+                <div style="margin-top:0.4rem;"><strong style="color:#ffffff;">Typical Window:</strong> ${esc(sc.applicationPeriod)}</div>
+              </div>
+            </section>
+
+            <section class="charcoal-card">
+              <h3 class="card-title">Track My Application</h3>
+              <p style="font-size:0.85rem; color:var(--text-muted); margin:0.5rem 0 0.85rem;">Keep your scholarship workflow synced to your Student Dashboard.</p>
+              <select class="form-select" onchange="updateDetailStatus('${esc(sc.id)}', this.value)" aria-label="Track scholarship status">
+                <option value="" ${currentStatus === '' ? 'selected' : ''}>Not Tracked</option>
+                <option value="Saved" ${currentStatus === 'Saved' ? 'selected' : ''}>Saved</option>
+                <option value="Preparing Docs" ${currentStatus === 'Preparing Docs' ? 'selected' : ''}>Preparing Docs</option>
+                <option value="Applied" ${currentStatus === 'Applied' ? 'selected' : ''}>Applied</option>
+                <option value="Awarded" ${currentStatus === 'Awarded' ? 'selected' : ''}>Awarded</option>
+              </select>
+            </section>
+          </aside>
         </div>
       `;
 
-      window.toggleSaveScholarship = (sid, btn) => {
+      window.toggleSaveDetail = (sid, btn) => {
         const isNowSaved = window.UnlostApp.toggleBookmark('scholarships', sid);
         const svg = btn.querySelector('svg');
+        const span = btn.querySelector('span');
         if (svg) svg.setAttribute('fill', isNowSaved ? 'white' : 'none');
-        btn.textContent = isNowSaved ? 'Saved' : 'Save Scholarship';
+        if (span) span.textContent = isNowSaved ? 'Saved' : 'Save Scholarship';
       };
-    });
+
+      window.updateDetailStatus = (sid, status) => {
+        window.UnlostApp.setScholarshipStatus(sid, status);
+        if (status && !window.UnlostApp.isSaved('scholarships', sid)) {
+          window.UnlostApp.toggleBookmark('scholarships', sid);
+        }
+      };
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootScholarshipDetails);
+    } else {
+      bootScholarshipDetails();
+    }
   </script>
+  <script src="./assets/js/newyear2027.js"></script>
 </body>
 </html>

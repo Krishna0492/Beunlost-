@@ -1531,6 +1531,1391 @@ const UNLOST_DATA_STORE = {
   ]
 };
 
+// ============================================================================
+// UNLOST COMPREHENSIVE ENRICHMENT & VERIFIED EXPANSION (2025-2026)
+// ============================================================================
+(function enrichUnlostDataset(store) {
+  const careerMetaMap = {
+    'software-engineer': {
+      category: 'Technology & Engineering',
+      dnaProfile: { tech: 3, science: 1, business: 1, creative: 1, people: 0, lawPolicy: 0 },
+      mathIntensity: 'medium',
+      affordablePathway: true,
+      schoolSubjects: ['Mathematics', 'Computer Science / IT', 'Physics', 'English'],
+      salaryContext: 'India entry roles typically span ₹4–12 LPA depending on city, company tier, and portfolio; senior engineers in major hubs (Bengaluru, Pune, Hyderabad, NCR) or global remote teams earn significantly more. Compensation varies widely by skill depth, not just degree title.',
+      futureDemand: 'High long-term demand across cloud infrastructure, distributed systems, AI tooling, and enterprise software; entry-level hiring increasingly favors builders with real deployed projects over rote syntax.',
+      advantages: ['Strong skill-first meritocracy and remote/global flexibility', 'Multiple affordable entry degrees (B.Tech, B.Sc CS, BCA) + self-taught portfolios', 'Direct feedback loop from building working products'],
+      challenges: ['Continuous reskilling required as frameworks and AI tools evolve', 'Intense entry-level competition for freshers without strong projects or internships', 'Long debugging cycles and deadline pressure in product teams'],
+      alternativePathways: ['B.Sc Computer Science / B.Sc CS & AI + open-source portfolio', 'BCA + MCA or direct product engineering internships', 'Any undergraduate degree + structured CS fundamentals (CS50, DSA, full-stack systems)']
+    },
+    'ai-researcher': {
+      category: 'Technology & Engineering',
+      dnaProfile: { tech: 3, science: 3, business: 0, creative: 1, people: 0, lawPolicy: 0 },
+      mathIntensity: 'high',
+      affordablePathway: true,
+      schoolSubjects: ['Mathematics (Calculus, Probability, Linear Algebra)', 'Computer Science', 'Physics'],
+      salaryContext: 'Applied AI/ML engineers in India generally start around ₹6–18 LPA depending on company and research depth; specialized research scientists globally command premium packages after M.S./Ph.D. or strong publications.',
+      futureDemand: 'Very high structural growth across healthcare, robotics, software, finance, and scientific discovery, though hype-only roles are filtering out in favor of solid math and engineering rigor.',
+      advantages: ['Work at the frontier of modern computing and scientific discovery', 'High cross-industry mobility across tech, bio, finance, and robotics', 'Abundant free world-class research papers and open-source tools'],
+      challenges: ['Heavy mathematical and statistical prerequisites', 'Rapidly shifting research landscape', 'True research-scientist roles often require postgraduate degrees or publications'],
+      alternativePathways: ['B.Sc Computer Science & AI or B.Sc Data Science + Kaggle/GitHub research', 'B.Tech in any branch + GATE Data Science & AI (DA) for M.Tech at IITs/IISc', 'Online rigorous math + Fast.ai / Stanford CS229 + applied LLM engineering']
+    },
+    'product-designer': {
+      category: 'Other Fields',
+      dnaProfile: { tech: 1, science: 0, business: 1, creative: 3, people: 2, lawPolicy: 0 },
+      mathIntensity: 'low',
+      affordablePathway: true,
+      schoolSubjects: ['Art / Design', 'Psychology', 'Computer Applications', 'English Communication'],
+      salaryContext: 'Junior UI/UX and Product Designers in Indian metro hubs typically earn ₹4–10 LPA; experienced product designers and design leads in tech companies earn ₹18–40+ LPA. Freelance and global remote work also expand range.',
+      futureDemand: 'Steady demand as digital products compete on clarity, accessibility, and human-centered workflows — especially designers who understand both user psychology and frontend constraints.',
+      advantages: ['Portfolio quality outweighs board marks or college brand', 'Accessible from any Class 12 stream (Science, Commerce, or Arts)', 'Blends visual craft, psychology, and technology'],
+      challenges: ['Subjective design critiques and stakeholder alignment', 'High competition at junior level for generic clone portfolios', 'Requires strong research rigor, not just visual aesthetics'],
+      alternativePathways: ['B.Des via UCEED/NID DAT', 'Any bachelor’s degree + 3–4 original end-to-end UX case studies', 'Frontend engineering + Design Systems specialization']
+    },
+    'investment-banker': {
+      category: 'Business & Finance',
+      dnaProfile: { tech: 1, science: 1, business: 3, creative: 0, people: 1, lawPolicy: 1 },
+      mathIntensity: 'high',
+      affordablePathway: false,
+      schoolSubjects: ['Mathematics', 'Economics', 'Accountancy', 'Business Studies'],
+      salaryContext: 'Analyst compensation varies dramatically between boutique advisory firms (₹6–12 LPA) and global bulge-bracket banks in Mumbai/Bengaluru/global hubs (significantly higher with performance bonuses).',
+      futureDemand: 'Selective and cyclical — tied to capital markets, M&A activity, and private equity deal flow.',
+      advantages: ['Rapid financial literacy, deal exposure, and executive network', 'Strong exit opportunities into private equity, corporate strategy, or startups', 'High earning ceiling for top performers'],
+      challenges: ['Very demanding hours (often 65–85+ hrs/week during live deals)', 'Strong pedigree bias toward premier MBAs, CAs, and top econ/commerce colleges', 'High performance pressure and market cyclicality'],
+      alternativePathways: ['B.Com / B.A. Economics + CFA Level 1–3', 'Chartered Accountancy (CA) -> Investment Banking / Valuation', 'Engineering / Economics UG + CAT -> Top MBA in Finance']
+    },
+    'data-scientist': {
+      category: 'Technology & Engineering',
+      dnaProfile: { tech: 3, science: 2, business: 2, creative: 0, people: 0, lawPolicy: 0 },
+      mathIntensity: 'high',
+      affordablePathway: true,
+      schoolSubjects: ['Mathematics', 'Statistics', 'Computer Science', 'Economics'],
+      salaryContext: 'Data Analysts typically begin at ₹4–8 LPA and Data Scientists around ₹7–15 LPA in Indian cities; experienced leads in fintech, e-commerce, and AI products earn substantially higher.',
+      futureDemand: 'Strong demand for analysts who can connect SQL/Python modeling directly to measurable business or scientific decisions.',
+      advantages: ['Bridges mathematics, coding, and business decision-making', 'Open to Statistics, Economics, CS, and Engineering graduates', 'Applicable in almost every modern sector'],
+      challenges: ['Real-world data is messy — 70% of work is cleaning and defining problems', 'Crowded entry market from superficial certificate programs', 'Requires both statistical honesty and communication clarity'],
+      alternativePathways: ['B.Sc Statistics / Mathematics / Economics + Python & SQL', 'B.Sc Computer Science / Data Science + public analytics portfolio', 'Start as Business/Data Analyst and grow into Applied Data Science']
+    },
+    'corporate-lawyer': {
+      category: 'Other Fields',
+      dnaProfile: { tech: 0, science: 0, business: 2, creative: 0, people: 2, lawPolicy: 3 },
+      mathIntensity: 'low',
+      affordablePathway: true,
+      schoolSubjects: ['Political Science', 'Legal Studies', 'English', 'Economics / History'],
+      salaryContext: 'Entry salaries vary sharply: Tier-1 corporate law firms in Mumbai/Delhi offer ₹12–18 LPA, while independent litigation or smaller chambers often begin modestly (₹2–5 LPA) before scaling with reputation.',
+      futureDemand: 'Consistent demand in technology privacy, M&A, regulatory compliance, intellectual property, and dispute resolution.',
+      advantages: ['Open to students from any Class 12 stream via CLAT/AILET or 3-year LL.B', 'High intellectual autonomy and institutional respect', 'Broad career spectrum across firms, in-house tech counsel, courts, and policy'],
+      challenges: ['Long drafting and research hours in corporate transactions', 'Slow early income in independent litigation without strong mentorship', 'Heavy reading volume and regulatory precision'],
+      alternativePathways: ['5-year Integrated B.A. LL.B / BBA LL.B via CLAT, MH-CET Law, or state universities', 'Any 3-year bachelor’s degree + 3-year LL.B (e.g., DU Faculty of Law, GLC Mumbai)', 'Company Secretary (CS) + LL.B for corporate governance roles']
+    },
+    'chartered-accountant': {
+      category: 'Business & Finance',
+      dnaProfile: { tech: 0, science: 0, business: 3, creative: 0, people: 0, lawPolicy: 2 },
+      mathIntensity: 'medium',
+      affordablePathway: true,
+      schoolSubjects: ['Accountancy', 'Economics', 'Business Studies', 'Mathematics (helpful)'],
+      salaryContext: 'Newly qualified CAs in India commonly start around ₹8–12 LPA via ICAI campus placements, scaling significantly with Big-4, corporate CFO tracks, or independent practice.',
+      futureDemand: 'Resilient statutory demand across taxation, audit, corporate finance, and advisory.',
+      advantages: ['Very low total exam/tuition cost compared to expensive private degrees', 'Statutory signing authority recognized across India', 'Accessible regardless of Class 12 board percentage once Foundation is cleared'],
+      challenges: ['Low pass percentages requiring disciplined multi-attempt resilience', 'Intensive articleship plus exam preparation balance', 'High regulatory compliance detail'],
+      alternativePathways: ['B.Com + ACCA / CPA for global accounting roles', 'CMA (Cost & Management Accounting) or CS (Company Secretary)', 'Direct entry to CA Intermediate after graduation with qualifying marks']
+    }
+  };
+
+  store.careers.forEach(c => {
+    const extra = careerMetaMap[c.id];
+    if (extra) {
+      Object.assign(c, extra);
+    } else {
+      c.dnaProfile = c.dnaProfile || { tech: 1, science: 2, business: 1, creative: 1, people: 2, lawPolicy: 1 };
+      c.schoolSubjects = c.schoolSubjects || ['Core Stream Subjects', 'English Communication', 'Analytical Reasoning'];
+      c.salaryContext = c.salaryContext || 'Compensation varies significantly by city, employer type (public vs. private vs. research), specialization, and experience level.';
+      c.futureDemand = c.futureDemand || 'Steady long-term relevance for professionals who combine formal qualifications with applied experience.';
+      c.advantages = c.advantages || ['Clear structured progression', 'Meaningful real-world impact'];
+      c.challenges = c.challenges || ['Competitive entry exams or specialized licensing', 'Requires sustained discipline over multiple years'];
+      c.alternativePathways = c.alternativePathways || ['Interdisciplinary undergraduate degree + specialized Master’s or certifications'];
+    }
+  });
+
+  const additionalCareers = [
+    {
+      id: 'machine-learning-engineer',
+      title: 'Machine Learning Engineer',
+      category: 'Technology & Engineering',
+      industry: 'Artificial Intelligence & Production ML',
+      educationLevel: "Bachelor's / Master's in CS, Math, or Engineering",
+      overview: 'Design, train, optimize, and deploy scalable machine learning models and inference pipelines in real-world production software.',
+      whatTheyDo: ['Build end-to-end data ingestion, feature engineering, and model training pipelines', 'Optimize model latency, accuracy, and GPU/cloud inference cost', 'Monitor model drift and reliability across production environments', 'Collaborate with software and product engineers to ship AI features'],
+      schoolSubjects: ['Mathematics (Calculus, Matrices, Probability)', 'Computer Science', 'Physics'],
+      requiredEducation: ['B.Tech / B.E. in CS, AI & ML, or Data Science', 'B.Sc Computer Science & AI / B.Sc Data Science + strong engineering portfolio', 'M.Tech / M.S. in Machine Learning or AI'],
+      relevantCourses: ['Linear Algebra & Probability', 'Machine Learning', 'Deep Learning & MLOps', 'Distributed Systems'],
+      importantSkills: ['Python', 'PyTorch / TensorFlow', 'MLOps & Docker', 'Statistics & Linear Algebra', 'System Design'],
+      entranceExams: ['JEE Main / Advanced', 'MHT-CET / KCET / WBJEE', 'CUET UG (for B.Sc CS)', 'GATE (DA / CS)'],
+      careerPathways: ['Junior ML Engineer -> Production ML Engineer -> Senior ML Architect -> Principal AI Engineer'],
+      salaryContext: 'In India, entry ML roles typically range from ₹6–16 LPA based on engineering depth and company stage; experienced ML engineers in product companies earn substantially more.',
+      futureDemand: 'Very high demand for engineers who can move models from notebooks into reliable, cost-effective production systems.',
+      advantages: ['High technical leverage and global opportunities', 'Practical GitHub deployments weigh heavily in hiring'],
+      challenges: ['Requires strong dual mastery of software engineering and math', 'Fast-moving tooling ecosystem'],
+      alternativePathways: ['Start as Backend/Python Engineer and transition into MLOps/ML Engineering', 'B.Sc CS / BCA + deployed open-source ML apps'],
+      learningResources: [{ title: 'Fast.ai Practical Deep Learning', type: 'Free Course' }, { title: 'Andrew Ng Machine Learning Specialization', type: 'Course' }],
+      relatedCareerIds: ['ai-researcher', 'software-engineer', 'data-scientist'],
+      dnaProfile: { tech: 3, science: 2, business: 0, creative: 1, people: 0, lawPolicy: 0 },
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'ece-engineer',
+      title: 'Electronics & Communication Engineer (ECE)',
+      category: 'Technology & Engineering',
+      industry: 'Hardware, Telecom & Embedded Systems',
+      educationLevel: "Bachelor's (B.Tech / B.E. ECE)",
+      overview: 'Design electronic circuits, embedded firmware, signal processing systems, wireless communication hardware, and IoT devices.',
+      whatTheyDo: ['Architect PCB layouts, microcontrollers, and embedded C/C++ firmware', 'Develop 5G/wireless communication and signal processing systems', 'Test hardware prototypes using oscilloscopes, FPGAs, and simulation suites', 'Bridge hardware engineering with edge AI and IoT software'],
+      schoolSubjects: ['Physics (Electricity & Magnetism)', 'Mathematics', 'Computer Science'],
+      requiredEducation: ['B.Tech / B.E. in Electronics & Communication Engineering', 'B.Sc Electronics + M.Sc / M.Tech Specialization'],
+      relevantCourses: ['Digital Electronics', 'Signals & Systems', 'Microprocessors & Embedded Systems', 'Communication Engineering'],
+      importantSkills: ['Embedded C / C++', 'Verilog / FPGA', 'Circuit Design & PCB', 'Signal Processing', 'RTOS'],
+      entranceExams: ['JEE Main / Advanced', 'MHT-CET', 'BITSAT', 'GATE (EC)'],
+      careerPathways: ['Embedded / Hardware Engineer -> Systems Architect -> Principal Hardware Lead / Telecom Specialist'],
+      salaryContext: 'Core electronics roles in India often start at ₹4.5–12 LPA (higher at multinational chip/hardware firms); combining ECE with VLSI or Embedded Linux accelerates growth.',
+      futureDemand: 'Growing steadily with India’s electronics manufacturing, EV automotive systems, aerospace, and telecom infrastructure push.',
+      advantages: ['Flexible pivot into either core hardware/semiconductors or software/AI', 'Tangible physical engineering impact'],
+      challenges: ['Core hardware jobs are more concentrated in hubs like Bengaluru, Pune, Hyderabad, Noida', 'Requires dedicated lab practice beyond theory'],
+      alternativePathways: ['Diploma in Electronics -> Lateral Entry B.Tech', 'ECE UG + GATE (EC) -> IIT/IISc M.Tech in Microelectronics or Embedded Systems'],
+      learningResources: [{ title: 'NPTEL Digital Circuits & Embedded Systems', type: 'Free Course' }, { title: 'MIT OCW 6.002 Circuits & Electronics', type: 'Free Course' }],
+      relatedCareerIds: ['semiconductor-vlsi', 'robotics-engineer', 'software-engineer'],
+      dnaProfile: { tech: 3, science: 2, business: 0, creative: 1, people: 0, lawPolicy: 0 },
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'semiconductor-vlsi',
+      title: 'Semiconductor & VLSI Engineer',
+      category: 'Technology & Engineering',
+      industry: 'Chip Design & Microelectronics',
+      educationLevel: "B.Tech (ECE/EE) + M.Tech VLSI / Specialized Training",
+      overview: 'Design, verify, and fabricate integrated circuits, processors, AI accelerators, and system-on-chip (SoC) architectures.',
+      whatTheyDo: ['Write RTL code in Verilog/SystemVerilog for digital processors', 'Run functional verification, timing analysis, and physical chip layout', 'Collaborate with semiconductor foundries on fabrication yield and power efficiency'],
+      schoolSubjects: ['Physics', 'Mathematics', 'Computer Science'],
+      requiredEducation: ['B.Tech in ECE / Electrical / Instrumentation', 'M.Tech in VLSI Design & Microelectronics (highly valued)'],
+      relevantCourses: ['CMOS VLSI Design', 'Computer Architecture', 'Digital Verification', 'Semiconductor Device Physics'],
+      importantSkills: ['Verilog & SystemVerilog', 'UVM Verification', 'Static Timing Analysis', 'CMOS Physics', 'Linux & Scripting'],
+      entranceExams: ['JEE Main / Advanced', 'GATE (EC / EE)'],
+      careerPathways: ['RTL / Verification Engineer -> SoC Architect -> Principal Silicon Engineer'],
+      salaryContext: 'Semiconductor design centers in Bengaluru, Hyderabad, and Noida offer competitive compensation (often ₹10–25+ LPA for M.Tech/specialized hires, varying by firm).',
+      futureDemand: 'High strategic global and Indian growth driven by AI chips, automotive silicon, and domestic semiconductor investments.',
+      advantages: ['Deep technical moat with less crowding than generic web development', 'High long-term career stability and compensation'],
+      challenges: ['Steep learning curve; premier roles often prefer M.Tech or strong verification training', 'Hardware toolchains are specialized'],
+      alternativePathways: ['B.Tech ECE from a state/autonomous college + GATE EC -> M.Tech VLSI at IIT/NIT/IIIT', 'Specialized VLSI verification apprenticeship programs'],
+      learningResources: [{ title: 'NPTEL CMOS Digital VLSI Design', type: 'Free Course' }, { title: 'ChipVerify SystemVerilog Guides', type: 'Free Resource' }],
+      relatedCareerIds: ['ece-engineer', 'robotics-engineer'],
+      dnaProfile: { tech: 3, science: 3, business: 0, creative: 0, people: 0, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'robotics-engineer',
+      title: 'Robotics & Autonomous Systems Engineer',
+      category: 'Technology & Engineering',
+      industry: 'Robotics, Automation & Mechatronics',
+      educationLevel: "B.Tech (Robotics / Mechanical / ECE / CS) + Projects",
+      overview: 'Combine mechanical engineering, electronics, control theory, and AI vision to build autonomous machines, drones, and industrial robots.',
+      whatTheyDo: ['Design kinematics, actuators, sensors, and embedded control loops', 'Program autonomous navigation and perception in ROS2, C++, and Python', 'Simulate and stress-test robotic systems before physical deployment'],
+      schoolSubjects: ['Physics (Mechanics & Electricity)', 'Mathematics', 'Computer Science'],
+      requiredEducation: ['B.Tech in Robotics & Cyber-Physical Systems / Mechatronics / Mechanical / ECE / CS', 'M.S. / M.Tech in Robotics'],
+      relevantCourses: ['Control Systems', 'Computer Vision', 'ROS2 & Autonomous Navigation', 'Kinematics & Dynamics'],
+      importantSkills: ['C++ & Python', 'ROS2', 'Control Theory', 'CAD & Prototyping', 'Computer Vision / SLAM'],
+      entranceExams: ['JEE Main / Advanced', 'Plaksha / BITSAT / MHT-CET', 'GATE'],
+      careerPathways: ['Robotics Software/Hardware Engineer -> Autonomy Lead -> Principal Robotics Architect'],
+      salaryContext: 'Entry roles in Indian robotics startups and industrial automation firms generally range ₹5–14 LPA, rising sharply for specialized autonomy/perception engineers globally.',
+      futureDemand: 'Expanding across warehouse logistics, surgical robotics, defense/drones, agriculture, and smart manufacturing.',
+      advantages: ['Exciting interdisciplinary blend of physical hardware and AI', 'Hands-on building and experimentation'],
+      challenges: ['Smaller domestic entry-level market than pure software; requires standout hardware/ROS projects', 'Hardware iteration can be costly'],
+      alternativePathways: ['B.Tech Mechanical or ECE + university robotics club + ROS2/Gazebo open-source projects', 'Interdisciplinary B.Tech (e.g., Plaksha Robotics & Cyber-Physical Systems)'],
+      learningResources: [{ title: 'Modern Robotics (Northwestern / Kevin Lynch)', type: 'Free Course' }, { title: 'ROS2 Official Documentation & Tutorials', type: 'Free Docs' }],
+      relatedCareerIds: ['ece-engineer', 'machine-learning-engineer', 'semiconductor-vlsi'],
+      dnaProfile: { tech: 3, science: 2, business: 0, creative: 2, people: 0, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'high',
+      affordablePathway: false
+    },
+    {
+      id: 'cybersecurity-engineer',
+      title: 'Cybersecurity Analyst & Security Engineer',
+      category: 'Technology & Engineering',
+      industry: 'Information Security & Cloud Defense',
+      educationLevel: "Bachelor's (B.Tech / B.Sc CS / BCA) + Practical Security Labs",
+      overview: 'Protect networks, cloud infrastructure, applications, and user data from attacks through ethical hacking, threat detection, and secure architecture.',
+      whatTheyDo: ['Conduct penetration testing, code audits, and vulnerability assessments', 'Monitor security operations (SOC) and respond to real-time threats', 'Harden cloud infrastructure, identity access, and cryptographic protocols'],
+      schoolSubjects: ['Computer Science', 'Mathematics', 'Logical Reasoning'],
+      requiredEducation: ['B.Tech CS / IT, B.Sc Computer Science, or BCA', 'Hands-on security labs & recognized certifications (e.g., Security+, OSCP later)'],
+      relevantCourses: ['Computer Networks', 'Operating Systems & Linux', 'Cryptography', 'Web Application Security'],
+      importantSkills: ['Linux & Networking', 'Python / Bash Scripting', 'Web & Cloud Security', 'Threat Analysis', 'Incident Response'],
+      entranceExams: ['JEE Main / State CET', 'CUET UG', 'Direct University Admissions'],
+      careerPathways: ['SOC / Security Analyst -> Penetration Tester / AppSec Engineer -> Principal Security Architect / CISO'],
+      salaryContext: 'Entry security analysts in India typically earn ₹4.5–10 LPA; experienced cloud/AppSec engineers and red-team specialists command ₹18–40+ LPA.',
+      futureDemand: 'Structurally resilient global demand as digital banking, AI infrastructure, and enterprise compliance expand.',
+      advantages: ['Merit-based skill demonstration via CTFs, bug bounties, and labs', 'Accessible without an IIT tag or 95% board marks'],
+      challenges: ['Requires strong foundational knowledge of networking and OS before offensive tools', 'High-stakes incident response pressure'],
+      alternativePathways: ['B.Sc CS / BCA + TryHackMe / Hack The Box + PortSwigger Web Security Academy', 'System Administration / Networking -> Security Engineering'],
+      learningResources: [{ title: 'PortSwigger Web Security Academy', type: 'Free Labs' }, { title: 'picoCTF & OverTheWire Wargames', type: 'Free Practice' }],
+      relatedCareerIds: ['software-engineer', 'it-cloud-engineer'],
+      dnaProfile: { tech: 3, science: 1, business: 0, creative: 1, people: 0, lawPolicy: 1 },
+      isUnconventional: true,
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'it-cloud-engineer',
+      title: 'Information Technology & Cloud Systems Engineer',
+      category: 'Technology & Engineering',
+      industry: 'Cloud Infrastructure, DevOps & Enterprise IT',
+      educationLevel: "B.Tech IT / CS, B.Sc IT/CS, or BCA",
+      overview: 'Build, automate, and keep mission-critical cloud servers, databases, networks, and deployment pipelines running smoothly at scale.',
+      whatTheyDo: ['Manage Linux servers, cloud infrastructure (AWS/GCP/Azure), and CI/CD pipelines', 'Automate infrastructure using containers, Kubernetes, and Terraform', 'Ensure uptime, backups, observability, and cost efficiency'],
+      schoolSubjects: ['Computer Science / IT', 'Mathematics', 'English'],
+      requiredEducation: ['B.Tech IT/CS, B.Sc CS/IT, or BCA', 'Cloud practitioner & Linux hands-on labs'],
+      relevantCourses: ['Operating Systems', 'Computer Networks', 'Database Management', 'Cloud Architecture'],
+      importantSkills: ['Linux Administration', 'Networking & DNS', 'Docker & Kubernetes', 'AWS / GCP / Azure', 'CI/CD Automation'],
+      entranceExams: ['State CET / JEE Main', 'CUET UG / University Admissions'],
+      careerPathways: ['Systems / Cloud Support Engineer -> DevOps / SRE -> Cloud Solutions Architect'],
+      salaryContext: 'Starting salaries typically fall between ₹4–9 LPA in Indian tech cities; skilled DevOps/SRE and Cloud Architects earn ₹15–35+ LPA.',
+      futureDemand: 'Consistent enterprise demand across SaaS, banking, telecom, and public digital infrastructure.',
+      advantages: ['Clear, practical skill ladder with affordable entry degrees', 'Less algorithm-puzzle bias than pure Big Tech SWE interviews'],
+      challenges: ['On-call rotations for production outages', 'Requires careful attention to security and reliability'],
+      alternativePathways: ['BCA / B.Sc IT + Linux + AWS/GCP free-tier deployment projects', 'Diploma in IT + hands-on DevOps apprenticeships'],
+      learningResources: [{ title: 'Linux Journey', type: 'Free Guide' }, { title: 'Google Cloud Skills Boost / AWS Skill Builder', type: 'Free Tier' }],
+      relatedCareerIds: ['software-engineer', 'cybersecurity-engineer'],
+      dnaProfile: { tech: 3, science: 0, business: 1, creative: 0, people: 0, lawPolicy: 0 },
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'physics-researcher',
+      title: 'Physicist & Computational Research Scientist',
+      category: 'Science & Research',
+      industry: 'Fundamental Physics, Quantum & Applied R&D',
+      educationLevel: "B.Sc / B.S. Physics -> M.Sc -> Ph.D.",
+      overview: 'Investigate the fundamental laws of matter, energy, optics, astrophysics, and quantum systems — or apply physics modeling to deep tech.',
+      whatTheyDo: ['Conduct theoretical modeling or precision laboratory experiments', 'Write computational simulations in Python/C++ for physical systems', 'Publish peer-reviewed findings and collaborate on national/global instruments'],
+      schoolSubjects: ['Physics', 'Mathematics', 'Chemistry / Computer Science'],
+      requiredEducation: ['B.Sc (Hons) / B.S. Research in Physics (IISc, IISERs, IITs, DU, Ashoka)', 'M.Sc & Ph.D. for independent research careers'],
+      relevantCourses: ['Classical & Quantum Mechanics', 'Electrodynamics', 'Statistical Physics', 'Computational Physics'],
+      importantSkills: ['Advanced Calculus & Differential Equations', 'Scientific Programming (Python)', 'Experimental Design', 'Technical Writing'],
+      entranceExams: ['IAT (IISER Aptitude Test)', 'NEST', 'CUET UG', 'IIT JAM / JEST (Postgraduate)'],
+      careerPathways: ['B.S./B.Sc Physics -> M.Sc/Ph.D. -> Scientist (ISRO/BARC/TIFR/Academia) or Quantum/Quant R&D'],
+      salaryContext: 'Funded Ph.D. stipends (JRF/SRF) cover living costs; ISRO/DRDO/BARC scientists earn stable government payscales, while quantum computing & quantitative finance roles pay high private-sector packages.',
+      futureDemand: 'Growing niche demand in quantum technologies, photonics, clean energy, semiconductors, and computational modeling.',
+      advantages: ['Deep intellectual rigor and freedom of inquiry', 'Strong pivot potential into AI, data science, or quantitative finance'],
+      challenges: ['Long academic timeline (7–10 years for Ph.D. + postdoc)', 'Limited permanent academic faculty positions globally'],
+      alternativePathways: ['B.Sc Physics + M.Sc Data Science / Quantum Tech', 'B.Tech Engineering Physics for dual industry/research flexibility'],
+      learningResources: [{ title: 'MIT OCW 8.01–8.04 Physics Series', type: 'Free Lectures' }, { title: 'Feynman Lectures on Physics (Online)', type: 'Free Book' }],
+      relatedCareerIds: ['mathematics-quant', 'ai-researcher', 'semiconductor-vlsi'],
+      dnaProfile: { tech: 2, science: 3, business: 0, creative: 0, people: 0, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'mathematics-quant',
+      title: 'Mathematician & Quantitative Researcher',
+      category: 'Science & Research',
+      industry: 'Pure Math, Cryptography, Actuarial & Quant Finance',
+      educationLevel: "B.Sc / B.Math / B.Stat -> M.Sc / M.Stat / Actuarial",
+      overview: 'Use pure and applied mathematics, probability, and stochastic modeling to solve problems in cryptography, AI theory, insurance, and markets.',
+      whatTheyDo: ['Develop mathematical proofs, statistical models, or optimization algorithms', 'Price risk in insurance/actuarial science or quantitative trading', 'Design cryptographic and algorithmic frameworks'],
+      schoolSubjects: ['Mathematics', 'Statistics', 'Computer Science / Economics'],
+      requiredEducation: ['B.Math / B.Stat (ISI), B.Sc Mathematics (CMI, DU, IISERs, Ashoka)', 'M.Sc Mathematics / Actuarial Science exams (IAI / IFoA)'],
+      relevantCourses: ['Real Analysis', 'Linear Algebra', 'Probability Theory', 'Stochastic Processes', 'Optimization'],
+      importantSkills: ['Proof-Based Mathematics', 'Probability & Statistics', 'Python / R / C++', 'Modeling & Optimization'],
+      entranceExams: ['ISI Admission Test', 'CMI Entrance Exam', 'CUET UG', 'IIT JAM (MA/MS)'],
+      careerPathways: ['Math/Stats UG -> Actuarial Analyst / Quant Researcher / Cryptographer / Academic Mathematician'],
+      salaryContext: 'Ranges from academic fellowships and ₹6–12 LPA analytics/actuarial entry roles to very high compensation at quantitative research and algorithmic trading firms.',
+      futureDemand: 'Strong enduring value — mathematical foundations age far slower than software frameworks.',
+      advantages: ['Rare analytical leverage across AI, finance, security, and research', 'Affordable elite public institutions (ISI, DU, IISERs)'],
+      challenges: ['Abstract proof-based university math is very different from school calculation', 'Actuarial & quant tracks require sustained exam discipline'],
+      alternativePathways: ['B.Sc Mathematics from any recognized university + Actuarial Science (IAI) exams', 'B.Sc Math + Python/SQL -> Data Science'],
+      learningResources: [{ title: '3Blue1Brown Essence of Linear Algebra & Calculus', type: 'Free Video Series' }, { title: 'MIT OCW 18.06 Linear Algebra', type: 'Free Course' }],
+      relatedCareerIds: ['data-scientist', 'physics-researcher', 'economics-policy'],
+      dnaProfile: { tech: 2, science: 3, business: 2, creative: 0, people: 0, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'chemistry-materials',
+      title: 'Chemist & Materials Scientist',
+      category: 'Science & Research',
+      industry: 'Pharmaceuticals, Battery Tech, Polymers & Clean Energy',
+      educationLevel: "B.Sc Chemistry / B.Tech Chemical -> M.Sc / Ph.D.",
+      overview: 'Create and test new molecules, pharmaceuticals, EV battery materials, sustainable polymers, and semiconductor chemicals.',
+      whatTheyDo: ['Synthesize and characterize chemical compounds in analytical labs', 'Develop next-generation battery electrolytes, catalysts, or drug formulations', 'Ensure quality control, safety compliance, and scalable manufacturing'],
+      schoolSubjects: ['Chemistry', 'Physics', 'Mathematics or Biology'],
+      requiredEducation: ['B.Sc (Hons) Chemistry / B.Tech Chemical or Materials Engineering', 'M.Sc / Ph.D. for R&D leadership'],
+      relevantCourses: ['Organic & Inorganic Chemistry', 'Physical Chemistry', 'Spectroscopy', 'Materials Characterization'],
+      importantSkills: ['Wet Lab Precision', 'Analytical Instrumentation (HPLC/NMR)', 'Computational Chemistry', 'Safety & Quality Standards'],
+      entranceExams: ['IAT (IISER)', 'CUET UG', 'JEE Main (Chemical Engg)', 'IIT JAM (CY)'],
+      careerPathways: ['Lab Analyst / R&D Chemist -> Senior Formulation Scientist -> Principal Materials Researcher'],
+      salaryContext: 'Entry industrial/pharma roles in India often start at ₹3.5–7 LPA; M.Sc/Ph.D. R&D scientists in battery tech, specialty chemicals, and pharma earn substantially higher.',
+      futureDemand: 'Rising demand in EV batteries, green hydrogen, specialty chemicals, and pharmaceutical discovery.',
+      advantages: ['Direct tangible contribution to energy transition and medicine', 'Strong industrial base in India (Gujarat, Maharashtra, Telangana)'],
+      challenges: ['B.Sc-only lab roles often have modest starting pay without M.Sc/Ph.D. or chemical engineering', 'Requires strict lab safety discipline'],
+      alternativePathways: ['B.Sc Chemistry + M.Sc Analytical/Organic Chemistry or MBA in Pharma Management', 'B.Tech Chemical Engineering for faster industrial entry'],
+      learningResources: [{ title: 'NPTEL Chemistry & Materials Courses', type: 'Free Course' }, { title: 'Khan Academy Organic & AP Chemistry', type: 'Free Course' }],
+      relatedCareerIds: ['biotech-scientist', 'physics-researcher'],
+      dnaProfile: { tech: 1, science: 3, business: 0, creative: 0, people: 1, lawPolicy: 0 },
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'economics-policy',
+      title: 'Economist & Public Policy Analyst',
+      category: 'Business & Finance',
+      industry: 'Macroeconomics, Consulting, Think Tanks & Government',
+      educationLevel: "B.A. / B.Sc Economics -> M.A. / M.Sc Economics or MPP",
+      overview: 'Analyze markets, inflation, trade, inequality, and human incentives using econometrics to advise businesses, banks, and governments.',
+      whatTheyDo: ['Build econometric models on labor, pricing, healthcare, or macroeconomic data', 'Evaluate public policies and corporate pricing strategies', 'Author policy briefs and market forecasts for banks, multilateral bodies, or firms'],
+      schoolSubjects: ['Mathematics (Strongly Recommended)', 'Economics', 'Statistics', 'English'],
+      requiredEducation: ['B.A. (Hons) / B.Sc Economics (DU, Ashoka, FLAME, GIPE, IIT BS Economics)', 'M.A. / M.Sc Economics (DSE, ISI, IGIDR) or MPP'],
+      relevantCourses: ['Micro & Macroeconomics', 'Econometrics', 'Game Theory', 'Development Economics', 'Statistical Computing'],
+      importantSkills: ['Econometrics & Statistics', 'R / Python / Stata', 'Policy Writing', 'Data Interpretation', 'Critical Reasoning'],
+      entranceExams: ['CUET UG', 'IIT JAM (Economics) / CUET PG / ISI MSQE', 'Ashoka AAT / FLAME FEAT'],
+      careerPathways: ['Economic Research Analyst -> Economist / Policy Consultant -> Chief Economist / Senior Policy Advisor'],
+      salaryContext: 'Economic analysts in consulting, fintech, and corporate research typically start at ₹6–14 LPA (higher after premier M.A. Economics); think-tank/NGO roles begin more modestly.',
+      futureDemand: 'Strong demand in digital marketplaces, financial regulation, ESG/climate policy, and data-driven corporate strategy.',
+      advantages: ['Bridges quantitative rigor with real-world human and social questions', 'Opens doors to finance, consulting, tech economics, UPSC, and global institutions'],
+      challenges: ['Modern university economics is math-heavy — Class 12 Mathematics is essential for top programs', 'Pure policy roles often require a Master’s'],
+      alternativePathways: ['B.A. Economics (without heavy math initially) + quantitative bridge courses in statistics & Python', 'Engineering/Math UG + M.A. Economics via IIT JAM / ISI'],
+      learningResources: [{ title: 'CORE Econ — The Economy (Free Open Textbook)', type: 'Free Textbook' }, { title: 'MIT OCW 14.01 Principles of Microeconomics', type: 'Free Course' }],
+      relatedCareerIds: ['investment-banker', 'data-scientist', 'management-strategy'],
+      dnaProfile: { tech: 1, science: 2, business: 3, creative: 0, people: 2, lawPolicy: 3 },
+      mathIntensity: 'high',
+      affordablePathway: true
+    },
+    {
+      id: 'management-strategy',
+      title: 'Management, Product & Strategy Professional',
+      category: 'Business & Finance',
+      industry: 'Product Management, Consulting & Operations',
+      educationLevel: "Any Bachelor's (BBA / B.Tech / B.Com / B.A.) + Experience / MBA",
+      overview: 'Define what products or services organizations should build, align engineering/design/marketing teams, and steer measurable business growth.',
+      whatTheyDo: ['Translate customer pain points into prioritized product roadmaps', 'Analyze market competition, unit economics, and growth metrics', 'Lead cross-functional launches and operational turnarounds'],
+      schoolSubjects: ['Economics', 'Mathematics', 'Business Studies', 'English Communication'],
+      requiredEducation: ['Any strong undergraduate degree (BBA, B.Tech, B.A. Eco, B.Com, Liberal Arts)', 'Optional MBA (IIMs, ISB, XLRI, FMS) after 1–3 years of work'],
+      relevantCourses: ['Strategy & Operations', 'Accounting & Corporate Finance', 'Consumer Behavior', 'Data Analytics'],
+      importantSkills: ['Structured Problem-Solving', 'User Discovery', 'Spreadsheet & SQL Analytics', 'Stakeholder Communication', 'Execution'],
+      entranceExams: ['IPMAT / CUET UG (UG)', 'CAT / XAT / GMAT (MBA)'],
+      careerPathways: ['Business Analyst / APM -> Product Manager / Consultant -> VP Product / General Manager'],
+      salaryContext: 'Entry analysts start around ₹5–12 LPA across firms; post-MBA or experienced Product Managers in tech hubs often earn ₹18–40+ LPA.',
+      futureDemand: 'Consistent demand for operators who combine AI/data fluency with strong customer judgment and execution.',
+      advantages: ['Open to every academic stream', 'High leadership visibility and transferable skills across industries'],
+      challenges: ['Responsibility without direct authority — constant alignment challenges', 'MBA programs can be expensive without scholarships/ROI discipline'],
+      alternativePathways: ['Start in startup operations, growth, or analytics right after graduation instead of rushing into an expensive MBA', 'Build and launch a small digital product to break into APM roles'],
+      learningResources: [{ title: 'Y Combinator Startup School (Free)', type: 'Free Course' }, { title: 'Lenny’s Product Guides & Case Studies', type: 'Reading' }],
+      relatedCareerIds: ['entrepreneurship', 'economics-policy', 'product-designer'],
+      dnaProfile: { tech: 1, science: 0, business: 3, creative: 1, people: 2, lawPolicy: 1 },
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'entrepreneurship',
+      title: 'Entrepreneur & Venture Builder',
+      category: 'Business & Finance',
+      industry: 'Startups, Independent Business & Social Ventures',
+      educationLevel: "Any Degree — Driven by Execution & Domain Depth",
+      overview: 'Identify underserved real-world problems, validate solutions with paying customers, build resilient teams, and grow sustainable businesses.',
+      whatTheyDo: ['Interview customers and validate real willingness to pay before overbuilding', 'Manage product delivery, sales, cash flow, and legal/tax compliance', 'Iterate rapidly through failures while preserving capital and trust'],
+      schoolSubjects: ['Economics', 'Accountancy / Math', 'Computer Science or Domain Craft', 'Communication'],
+      requiredEducation: ['No mandatory degree — though CS, Engineering, Design, Economics, or Liberal Arts provides strong domain leverage and peer networks'],
+      relevantCourses: ['Unit Economics & Financial Accounting', 'Sales & Distribution', 'Product Prototyping', 'Business Law'],
+      importantSkills: ['Customer Discovery & Sales', 'Financial Discipline', 'Rapid Prototyping', 'Resilience Under Uncertainty', 'Hiring & Leadership'],
+      entranceExams: ['None required — optional university entrepreneurship tracks (Ashoka, Plaksha, FLAME, IIT incubators)'],
+      careerPathways: ['Student Builder / Freelancer -> Early-Stage Founder -> Bootstrapped Business Owner or Venture-Backed CEO'],
+      salaryContext: 'Highly asymmetric: early founders often earn little or zero while validating; successful bootstrapped or funded ventures can create substantial long-term wealth.',
+      futureDemand: 'Timeless — every technological shift (AI, climate, healthcare, local services) creates fresh opportunities for focused builders.',
+      advantages: ['Complete ownership over your work, direction, and impact', 'Board marks never block a customer who values your solution'],
+      challenges: ['High failure rate and income volatility', 'Emotional stress of carrying financial and team responsibility'],
+      alternativePathways: ['Work 2–3 years at a high-growth startup first to learn execution while saving a runway', 'Start with a low-capital service or digital micro-business during college'],
+      learningResources: [{ title: 'YC Startup School', type: 'Free Curriculum' }, { title: 'Paul Graham Essays on Startups', type: 'Free Essays' }],
+      relatedCareerIds: ['management-strategy', 'software-engineer', 'product-designer'],
+      dnaProfile: { tech: 1, science: 0, business: 3, creative: 2, people: 2, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'psychology-behavioral',
+      title: 'Psychologist & Behavioral Scientist',
+      category: 'Other Fields',
+      industry: 'Clinical Mental Health, UX Research & Organizational Psychology',
+      educationLevel: "B.A. / B.Sc Psychology -> M.A. / M.Sc -> M.Phil / RCI License (Clinical)",
+      overview: 'Study human cognition, emotion, and behavior to support mental health, design humane products, or improve workplaces and education.',
+      whatTheyDo: ['Conduct psychological assessments and evidence-based therapy (with clinical licensing)', 'Run behavioral experiments and qualitative UX/consumer research', 'Design organizational wellbeing, learning, and human-factors programs'],
+      schoolSubjects: ['Psychology', 'Biology (helpful for neuro/clinical)', 'Statistics', 'English'],
+      requiredEducation: ['B.A. / B.Sc (Hons) Psychology (DU, Ashoka, FLAME, Christ, BHU)', 'M.A./M.Sc Psychology + RCI-recognized M.Phil / Psy.D for Clinical Psychologist license in India'],
+      relevantCourses: ['Cognitive Psychology', 'Research Methods & Statistics', 'Abnormal Psychology', 'Behavioral Economics'],
+      importantSkills: ['Active Listening & Empathy', 'Research Design & Statistics', 'Ethical Boundaries', 'Behavioral Analysis'],
+      entranceExams: ['CUET UG', 'University Entrances (Ashoka AAT, Christ, FLAME)', 'CUET PG / NIMHANS Entrance'],
+      careerPathways: ['Psychology UG -> Master’s -> Counseling / Clinical Psychologist (RCI) OR UX / Behavioral Researcher in Tech'],
+      salaryContext: 'Early counseling/clinic roles in India often start modestly (₹3–6 LPA) and grow with licensing and private practice; Behavioral/UX Researchers in tech firms typically earn ₹8–20+ LPA.',
+      futureDemand: 'Rising mental health awareness across urban India plus steady tech demand for human-computer interaction and behavioral researchers.',
+      advantages: ['Deeply meaningful human-centered work', 'Open to Arts, Science, and Commerce students'],
+      challenges: ['Clinical practice requires lengthy postgraduate RCI licensing', 'Emotional load requires strong personal boundaries and supervision'],
+      alternativePathways: ['Combine Psychology with Statistics/Data Science for Behavioral Economics or UX Research', 'Organizational Psychology -> People Analytics & HR Strategy'],
+      learningResources: [{ title: 'Yale Introduction to Psychology (Open Yale Courses)', type: 'Free Lectures' }, { title: 'APA Research & Ethics Primers', type: 'Reference' }],
+      relatedCareerIds: ['product-designer', 'social-sciences-development', 'doctor-physician'],
+      dnaProfile: { tech: 0, science: 2, business: 0, creative: 1, people: 3, lawPolicy: 1 },
+      isUnconventional: true,
+      mathIntensity: 'low',
+      affordablePathway: true
+    },
+    {
+      id: 'media-journalism',
+      title: 'Journalist, Documentary & Digital Media Strategist',
+      category: 'Other Fields',
+      industry: 'Editorial Media, Investigation, Film & Digital Publishing',
+      educationLevel: "B.A. Journalism / Mass Comm / Liberal Arts + Published Portfolio",
+      overview: 'Investigate stories, verify facts, produce visual/audio narratives, and communicate complex realities to public audiences.',
+      whatTheyDo: ['Research, interview sources, and verify facts under editorial standards', 'Write long-form articles, produce video essays, podcasts, or documentaries', 'Build audience strategy and independent digital media publications'],
+      schoolSubjects: ['English / Regional Literature', 'History', 'Political Science', 'Media Studies'],
+      requiredEducation: ['B.A. Journalism & Mass Communication / BMM / Liberal Arts', 'PG Diploma (IIMC, ACJ, XIC) or direct published portfolio'],
+      relevantCourses: ['Investigative Reporting', 'Media Law & Ethics', 'Documentary Production', 'Data Journalism'],
+      importantSkills: ['Clear Writing & Editing', 'Fact-Checking & Research', 'Audio/Video Storytelling', 'Interviewing', 'Digital Distribution'],
+      entranceExams: ['CUET UG', 'IIMC / ACJ Entrance (PG)', 'University Portfolios'],
+      careerPathways: ['Reporter / Content Producer -> Senior Editor / Documentary Filmmaker -> Independent Media Founder / Editorial Director'],
+      salaryContext: 'Traditional newsroom entry roles often start at ₹3–6 LPA; specialized data journalists, documentary producers, and digital media leads earn higher with portfolio leverage.',
+      futureDemand: 'Traditional print is shrinking while high-trust investigative niches, video journalism, brand storytelling, and data journalism are growing.',
+      advantages: ['Portfolio and published work speak louder than marks', 'High variety, public engagement, and creative autonomy'],
+      challenges: ['Volatile media business models and tight deadlines', 'Requires strong ethical backbone against clickbait'],
+      alternativePathways: ['Study Economics, Science, or Law + write consistently to become a specialist domain journalist', 'Build an independent newsletter/documentary channel while in college'],
+      learningResources: [{ title: 'Reuters Digital Journalism Training', type: 'Free Course' }, { title: 'Poynter News University Free Guides', type: 'Free Resource' }],
+      relatedCareerIds: ['product-designer', 'social-sciences-development', 'corporate-lawyer'],
+      dnaProfile: { tech: 0, science: 0, business: 1, creative: 3, people: 2, lawPolicy: 2 },
+      mathIntensity: 'low',
+      affordablePathway: true
+    },
+    {
+      id: 'social-sciences-development',
+      title: 'Social Scientist & Development Sector Specialist',
+      category: 'Other Fields',
+      industry: 'Public Policy, Education, Urban Governance & Impact Organizations',
+      educationLevel: "B.A. Social Sciences / Sociology / Political Science -> Master's (TISS / Public Policy)",
+      overview: 'Work on education, public health systems, climate resilience, rural livelihoods, and civic governance through field research and program design.',
+      whatTheyDo: ['Conduct field surveys and impact evaluations across communities', 'Design and manage social programs with NGOs, foundations, or state governments', 'Advise civic agencies on inclusive policy implementation'],
+      schoolSubjects: ['Sociology', 'Political Science', 'History', 'Economics / Geography'],
+      requiredEducation: ['B.A. (Hons) Sociology, Political Science, History, or Social Work (DU, TISS, Ashoka, Azim Premji University)', 'M.A. Development Studies / Public Policy / MSW'],
+      relevantCourses: ['Social Research Methods', 'Public Governance', 'Development Economics', 'Program Evaluation'],
+      importantSkills: ['Field Research & Empathy', 'Policy Writing', 'Quantitative & Qualitative Evaluation', 'Stakeholder Facilitation'],
+      entranceExams: ['CUET UG', 'CUET PG (for TISS / DU / JNU)', 'Azim Premji / Ashoka Entrance'],
+      careerPathways: ['Field Associate / Fellow -> Program Manager -> Policy Director / Global Development Consultant'],
+      salaryContext: 'Fellowships (e.g., Teach For India, LAMP, Gandhi Fellowship) offer modest stipends; established roles in multilateral organizations, CSR, and policy consultancies offer solid mid-to-senior compensation.',
+      futureDemand: 'Steady institutional demand in ESG, state governance fellowships, philanthropy, and climate adaptation.',
+      advantages: ['Direct measurable impact on education, equity, and public systems', 'Strong foundation for UPSC and global public policy scholarships'],
+      challenges: ['Slower systemic change and modest entry salaries in grassroots NGOs', 'Requires strong writing and data evaluation to stand out'],
+      alternativePathways: ['Combine any UG degree with a 1–2 year national fellowship (LAMP, Teach For India, Chief Minister’s Good Governance Associates)', 'M.A. at TISS or Azim Premji University'],
+      learningResources: [{ title: 'J-PAL Evaluating Social Programs (MITx)', type: 'Free Audit' }, { title: 'PRS Legislative Research Policy Briefs', type: 'Free Reading' }],
+      relatedCareerIds: ['economics-policy', 'civil-services', 'psychology-behavioral'],
+      dnaProfile: { tech: 0, science: 1, business: 0, creative: 1, people: 3, lawPolicy: 3 },
+      mathIntensity: 'low',
+      affordablePathway: true
+    },
+    {
+      id: 'architecture-urban',
+      title: 'Architect & Sustainable Urban Designer',
+      category: 'Other Fields',
+      industry: 'Architecture, Spatial Design & Sustainable Cities',
+      educationLevel: "5-Year B.Arch (COA Recognized)",
+      overview: 'Design functional, climate-responsive buildings, public spaces, and resilient cities balancing aesthetics, structural physics, and human experience.',
+      whatTheyDo: ['Conceptualize spatial layouts, daylighting, and sustainable building envelopes', 'Draft technical architectural blueprints and 3D BIM models', 'Coordinate with structural engineers, urban planners, and construction teams'],
+      schoolSubjects: ['Mathematics (Mandatory for B.Arch in India)', 'Physics / Drawing', 'Geography'],
+      requiredEducation: ['5-Year B.Arch from a Council of Architecture (COA) recognized school (SPA Delhi, IIT Roorkee/Kharagpur, CEPT, JJ College)', 'Optional M.Arch / Urban Design'],
+      relevantCourses: ['Architectural Design Studio', 'Building Construction & Structures', 'Sustainable / Climate Architecture', 'Urban Planning'],
+      importantSkills: ['Spatial Sketching & Visualization', 'AutoCAD / Revit / Rhino', 'Structural & Material Awareness', 'Sustainable Design'],
+      entranceExams: ['NATA (National Aptitude Test in Architecture)', 'JEE Main Paper 2 (B.Arch)', 'JEE Advanced AAT (for IITs)'],
+      careerPathways: ['Junior Architect -> Project Architect -> Principal Studio Partner / Sustainable Urban Planner'],
+      salaryContext: 'Junior architects in Indian studios often start modestly (₹3–6 LPA); experienced BIM specialists, urban designers, and independent studio principals build strong practices over time.',
+      futureDemand: 'Growing focus on green buildings, climate-resilient urban infrastructure, and computational/BIM architecture.',
+      advantages: ['Rare fusion of engineering precision, art, and lasting physical legacy', 'Statutory licensing through Council of Architecture'],
+      challenges: ['Intense 5-year studio workload and relatively low initial studio pay', 'Requires patience to build independent client reputation'],
+      alternativePathways: ['B.Arch -> UX/Spatial Computing or Sustainable Real Estate Consulting', 'B.Plan (4-Year Bachelor of Planning) via JEE Main Paper 2B'],
+      learningResources: [{ title: 'ArchDaily Technical & Case Study Library', type: 'Free Reference' }, { title: 'MIT OCW Architecture Lectures', type: 'Free Course' }],
+      relatedCareerIds: ['product-designer', 'environmental-scientist'],
+      dnaProfile: { tech: 1, science: 1, business: 1, creative: 3, people: 1, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'medium',
+      affordablePathway: true
+    },
+    {
+      id: 'academic-applied-research',
+      title: 'Interdisciplinary Research & Deep-Tech Scientist',
+      category: 'Science & Research',
+      industry: 'Universities, National Labs & Industrial R&D',
+      educationLevel: "B.S. / B.Sc (Hons) / B.Tech -> M.S. / Ph.D.",
+      overview: 'Push the edge of human knowledge across computational biology, climate science, cognitive AI, or clean energy in research labs.',
+      whatTheyDo: ['Formulate original research questions and review global literature', 'Design rigorous experiments, datasets, or mathematical proofs', 'Publish in peer-reviewed journals and translate breakthroughs into technology'],
+      schoolSubjects: ['Mathematics', 'Core Sciences (Physics / Chemistry / Biology)', 'Computer Science'],
+      requiredEducation: ['4-Year B.S. (Research) at IISc / IISERs / IITs / Ashoka / Plaksha', 'Direct Ph.D. or M.S. + Ph.D. in India or abroad (typically funded via fellowships)'],
+      relevantCourses: ['Scientific Method & Statistics', 'Domain Core', 'Computational Modeling', 'Research Ethics'],
+      importantSkills: ['Literature Synthesis', 'Experimental Rigor', 'Data & Statistical Programming', 'Academic Writing'],
+      entranceExams: ['IAT (IISER)', 'NEST', 'GATE / CSIR-NET / UGC-NET', 'GRE (for select global programs)'],
+      careerPathways: ['Undergraduate Researcher -> Funded Ph.D. Scholar -> Postdoctoral Fellow -> Principal Investigator / R&D Scientist'],
+      salaryContext: 'Funded Indian/international Ph.D.s provide living stipends with zero/low tuition; industrial R&D labs pay competitively once specialized.',
+      futureDemand: 'High value in AI safety, genomics, climate engineering, and advanced materials.',
+      advantages: ['Funded postgraduate education options make elite global research accessible regardless of family wealth', 'Deep intellectual autonomy'],
+      challenges: ['Requires high tolerance for slow progress and experimental setbacks', 'Competitive academic job market'],
+      alternativePathways: ['Any recognized B.Sc/B.Tech + cold-emailing professors for summer research internships (SRFP / IASc-INSA-NASI)', 'Publish an undergraduate thesis to qualify for funded M.S./Ph.D.'],
+      learningResources: [{ title: 'IASc Summer Research Fellowship Portal', type: 'Opportunity' }, { title: 'arXiv & Google Scholar Open Papers', type: 'Free Library' }],
+      relatedCareerIds: ['physics-researcher', 'ai-researcher', 'biotech-scientist'],
+      dnaProfile: { tech: 2, science: 3, business: 0, creative: 1, people: 1, lawPolicy: 0 },
+      isUnconventional: true,
+      mathIntensity: 'high',
+      affordablePathway: true
+    }
+  ];
+
+  additionalCareers.forEach(c => {
+    if (!store.careers.some(existing => existing.id === c.id)) {
+      store.careers.push(c);
+    }
+  });
+
+  // 2. Add 6-Stage Educational Roadmaps covering all 10 required points
+  const stageRoadmaps = [
+    {
+      id: 'stage-after-10',
+      careerId: 'software-engineer',
+      stage: 'After Class 10',
+      isStageRoadmap: true,
+      title: 'Stage 1: After Class 10 — Choosing Your Stream Without Regret',
+      overview: 'How to select subjects, explore careers early, avoid herd pressure, and build foundational habits before Class 11 begins.',
+      milestones: [
+        { id: 'st10-1', phase: '1. What to Study & Stream Strategy', title: 'Select Stream by Eligibility Doors, Not Peer Pressure', duration: 'Months 1–2', keyActions: ['Understand real eligibility rules: PCM keeps Engineering, CS, Architecture, Economics & Finance open; PCB opens Medicine & Life Sciences; Commerce + Math keeps Eco, CA & Finance open; Humanities opens Law, Psychology, Policy & Design.', 'Keep Mathematics if you are undecided and reasonably comfortable — it preserves the widest set of degrees.', 'Never pick a stream solely because of a single board percentage or neighbor advice.'] },
+        { id: 'st10-2', phase: '2. Core Subjects & 3. Early Exams', title: 'Build Conceptual Grounding & Optional Olympiads', duration: 'Months 3–6', keyActions: ['Master NCERT basics thoroughly before touching heavy coaching modules.', 'Explore low-pressure aptitude benchmarks like IOQM, NSO, or coding contests purely for learning.'] },
+        { id: 'st10-3', phase: '4. Degree & 5. College Awareness', title: 'Learn Beyond Just "IIT or MBBS"', duration: 'Months 6–9', keyActions: ['Research diverse options early: IITs/NITs, IISERs (Research), Ashoka/FLAME (Liberal Arts & CS), Plaksha (Tech), NLUs (Law), NID (Design), DU (Hons), and state autonomous colleges.', 'Discuss realistic family budget and scholarship eligibility openly now.'] },
+        { id: 'st10-4', phase: '6. Skills, 7. Free Certs, 8–10. Portfolio & Long-Term Plan', title: 'Start One Real Skill Outside Textbooks', duration: 'Months 9–12', keyActions: ['Pick one foundational skill: Python/CS50x, writing essays, Figma design, or Excel/financial literacy (3–4 hrs/week).', 'Build 1 tiny public project (a simple webpage, science blog, or math notes repository) — early curiosity compounds.', 'Avoid paid scam certificates; prioritize free reputable learning (Khan Academy, CS50, NPTEL).'] }
+      ]
+    },
+    {
+      id: 'stage-class-11',
+      careerId: 'software-engineer',
+      stage: 'Class 11',
+      isStageRoadmap: true,
+      title: 'Stage 2: Class 11 — Mastering Fundamentals & Building Direction',
+      overview: 'Class 11 is the conceptual foundation of almost every competitive exam and university degree. Use this year to stabilize fundamentals and test real career interest.',
+      milestones: [
+        { id: 'st11-1', phase: '1. Study Focus & 2. Core Subjects', title: 'Close the Class 10-to-11 Difficulty Jump Cleanly', duration: 'Terms 1–2', keyActions: ['Expect the syllabus jump — focus on understanding derivations, proofs, and first principles instead of memorizing shortcuts.', 'Maintain a weekly mistake notebook for your hardest two subjects.'] },
+        { id: 'st11-2', phase: '3. Entrance Exams & 4. Degree Mapping', title: 'Shortlist 2 Primary Exams + 2 Resilient Backups', duration: 'Mid-Year', keyActions: ['Map your target degrees to exact exams: JEE Main/State CET (B.Tech), CUET UG (Central Univ B.Sc/B.A./B.Com), CLAT (Law), UCEED/NID (Design), NEET (Medical), IPMAT (Management), SAT/AAT/FEAT (Holistic universities).', 'Never rely on a single high-variance exam without a Plan B.'] },
+        { id: 'st11-3', phase: '5. College Research & 6–7. Skills/Certifications', title: 'Audit Real Curricula & Build Applied Competence', duration: 'Months 6–10', keyActions: ['Compare actual college syllabi (e.g., B.Tech CS vs B.Sc CS & AI vs BCA) on official university websites.', 'Complete 1 structured free course (CS50P, MIT OCW intro, or Zerodha Varsity) and document takeaways.'] },
+        { id: 'st11-4', phase: '8. Micro-Internships, 9. Portfolio & 10. Long-Term Plan', title: 'Create Evidence of Genuine Interest', duration: 'Year-End', keyActions: ['Shadow a professional, volunteer at a local organization, or participate in a school/online hackathon or essay competition.', 'Keep a clean folder of your projects, Olympiad/competition work, and extracurriculars for holistic college applications.'] }
+      ]
+    },
+    {
+      id: 'stage-class-12',
+      careerId: 'software-engineer',
+      stage: 'Class 12',
+      isStageRoadmap: true,
+      title: 'Stage 3: Class 12 — Balancing Boards, Entrances & Application Deadlines',
+      overview: 'A calm, high-execution calendar for Class 12 students juggling board eligibility cutoffs, national/state entrance tests, and scholarship applications.',
+      milestones: [
+        { id: 'st12-1', phase: '1. Study Balance & 2. Board Eligibility', title: 'Protect Your Board Percentage Thresholds', duration: 'Apr – Dec', keyActions: ['Keep board preparation consistent: 60%–75% thresholds matter for JOSAA/IITs/NITs, several scholarships, and holistic universities.', 'Solve last 5 years of board papers under timed conditions by December.'] },
+        { id: 'st12-2', phase: '3. Entrance Exams & 4–5. Multi-Tier College List', title: 'Build a 3-Tier College Portfolio (Reach, Match, Safe)', duration: 'Oct – Mar', keyActions: ['Track real registration windows: JEE Main (Nov/Feb), CLAT (Jul–Nov), Ashoka/Plaksha/FLAME Early Rounds (Oct–Jan), CUET UG (Feb–Mar), MHT-CET / State CETs (Jan–Mar).', 'Include at least 2 financially safe, high-ROI colleges alongside dream institutions.'] },
+        { id: 'st12-3', phase: '6–7. Skills & Financial Aid Prep', title: 'Prepare Income & Scholarship Documentation Early', duration: 'Dec – Apr', keyActions: ['Gather Class 10 marksheet, domicile, and income proof (ITR or state Tehsildar income certificate if family has no ITR) ahead of admission chaos.', 'Avoid burning out — protect 7+ hours of sleep before exam months.'] },
+        { id: 'st12-4', phase: '8–10. Post-Exam Portfolio & Long-Term Planning', title: 'Use the 3-Month Window After Exams Wisely', duration: 'May – Jul', keyActions: ['Once exams finish, spend 6–8 weeks learning practical college-ready skills (Git, Python, writing, Excel, or Figma) before Semester 1 begins.', 'Compare actual offer letters on total 4-year net cost (tuition + hostel − scholarship), not just brochure hype.'] }
+      ]
+    },
+    {
+      id: 'stage-after-12',
+      careerId: 'software-engineer',
+      stage: 'After Class 12',
+      isStageRoadmap: true,
+      title: 'Stage 4: After Class 12 — College Selection, Low-Mark Alternatives & Drop-Year Honesty',
+      overview: 'Practical guidance for students holding their Class 12 results — choosing between degrees, navigating counseling, evaluating a drop year, and recovering from lower-than-expected marks.',
+      milestones: [
+        { id: 'st12p-1', phase: '1. Objective Audit & 2. Eligibility Reality', title: 'Separate Emotional Disappointment from Real Options', duration: 'Weeks 1–2', keyActions: ['List your exact scores (Board %, PCM/PCB %, CET/JEE/CUET percentiles) and annual family budget objectively.', 'If marks are 55%–75%, remember: B.Sc CS, BCA, state CET colleges, BBA/B.Com, design, and skill-first portfolios remain wide open.'] },
+        { id: 'st12p-2', phase: '3. Counseling & 4–5. Degree/College Comparison', title: 'Compare Degree Quality, Peer Group & Net Cost', duration: 'Weeks 2–6', keyActions: ['Compare B.Tech CS vs B.Sc CS & AI vs BCA honestly on math rigor, 3 vs 4 year NEP Hons structure, total cost, and master’s eligibility.', 'Evaluate a drop year strictly: only take a drop if you have a clear daily study plan, mental energy, and identified specific score gaps — never out of fear.'] },
+        { id: 'st12p-3', phase: '6–7. Pre-College Skills & Certifications', title: 'Launch a 90-Day Skill Head Start', duration: 'Months 1–3', keyActions: ['Complete one high-signal foundational track (e.g., CS50x + 2 deployed apps, or Statistics + SQL + Tableau, or 3 UX case studies).', 'Apply for NSP, state EBC/MahaDBT, Reliance Foundation, FFE, and institutional need-based aid as soon as admission confirms.'] },
+        { id: 'st12p-4', phase: '8–10. Internships, Portfolio & 4-Year Strategy', title: 'Design Year 1 of College Before You Arrive', duration: 'Pre-Semester 1', keyActions: ['Set a rule: your college name opens or narrows the first interview; your public portfolio, internships, and communication decide the next 40 years.', 'Map your first 2 semesters of clubs, faculty mentorship, and GitHub/writing habits.'] }
+      ]
+    },
+    {
+      id: 'stage-undergraduate',
+      careerId: 'software-engineer',
+      stage: 'Undergraduate',
+      isStageRoadmap: true,
+      title: 'Stage 5: Undergraduate — Turning Any College Into a Launchpad',
+      overview: 'Semester-by-semester roadmap for college students (from Tier-1 to Tier-3 campuses) to build rare skills, land internships, publish portfolios, and secure strong post-graduation outcomes.',
+      milestones: [
+        { id: 'stug-1', phase: '1–2. Academics & Core Foundations (Year 1)', title: 'Protect a Clean CGPA While Learning Real Fundamentals', duration: 'Semesters 1–2', keyActions: ['Maintain 7.5–8.0+ CGPA so automated placement/PG filters never reject you.', 'Master core fundamentals your syllabus glosses over: programming/DSA, statistics, structured writing, and spreadsheet fluency.'] },
+        { id: 'stug-2', phase: '6–7. Applied Skills & 9. Public Portfolio (Year 2)', title: 'Ship 3 Real-World Projects That Solve Actual Problems', duration: 'Semesters 3–4', keyActions: ['Stop building identical clone tutorials — ship projects with real users, clean documentation, tests, or published case studies.', 'Earn only high-signal credentials or open-source contributions; skip paid mass-market completion badges.'] },
+        { id: 'stug-3', phase: '8. Internships & Research (Year 3)', title: 'Secure Real Industry or Faculty Research Experience', duration: 'Semesters 5–6', keyActions: ['Apply systematically to startups, summer research fellowships (IASc/IIT SRFP), and off-campus internships with tailored cold emails showing your work.', 'Prepare for GATE / CAT / GRE / UPSC / CFA if pursuing postgraduate specialization.'] },
+        { id: 'stug-4', phase: '3–5 & 10. Placement, Higher Studies & Long-Term Plan (Final Year)', title: 'Convert Skills Into Offers or Funded Higher Study', duration: 'Semesters 7–8', keyActions: ['Run weekly mock interviews (technical + behavioral) with peers or mentors.', 'Compare full-time job offers vs M.Tech/M.S./MBA on skill growth and financial ROI, not just headline CTC.'] }
+      ]
+    },
+    {
+      id: 'stage-after-grad',
+      careerId: 'software-engineer',
+      stage: 'After Graduation',
+      isStageRoadmap: true,
+      title: 'Stage 6: After Graduation — First Roles, PG Specialization & Career Pivots',
+      overview: 'Structured navigation for fresh graduates and career switchers deciding between off-campus job hunting, Master’s/MBA/GATE/UPSC, or transitioning into a higher-growth field.',
+      milestones: [
+        { id: 'stag-1', phase: '1–2. Skill Gap Audit & Positioning', title: 'Audit Why Applications Aren’t Converting', duration: 'Weeks 1–3', keyActions: ['Evaluate honestly: is the bottleneck your resume clarity, portfolio proof, interview depth, or outreach volume?', 'Pick ONE target role family for 90 days instead of applying blindly to 10 unrelated job titles.'] },
+        { id: 'stag-2', phase: '3–5. Postgraduate & Exam ROI Decision', title: 'Evaluate M.Tech / M.S. / MBA / UOW / Research Critically', duration: 'Months 1–2', keyActions: ['Only take education debt for a Master’s/MBA if the institution has verified placement transparency or unlocks a mandatory credential (e.g., VLSI, Clinical Psych, Top MBA, Funded Ph.D.).', 'Consider high-ROI Indian exams (GATE for IIT/IISc M.Tech with stipend, CAT/XAT, UGC-NET, or global branch campuses like UOW India for specialized FinTech/Computing).'] },
+        { id: 'stag-3', phase: '6–9. Proof-of-Work Sprint & Targeted Outreach', title: 'Build a High-Signal Capstone & Network Directly', duration: 'Months 2–4', keyActions: ['Build one production-grade capstone project or industry case analysis tailored to companies you want to join.', 'Send concise, respectful value-first messages to hiring managers and alumni rather than relying solely on job portals.'] },
+        { id: 'stag-4', phase: '10. Long-Term Career Compounding', title: 'Plan Your First 24 Months of Career Trajectory', duration: 'Ongoing', keyActions: ['Optimize your first job for steep learning, strong teammates, and measurable ownership.', 'Re-evaluate your career roadmap every 12 months with financial literacy and continuous skill upgrades.'] }
+      ]
+    }
+  ];
+
+  stageRoadmaps.reverse().forEach(sr => {
+    if (!store.roadmaps.some(r => r.id === sr.id)) {
+      store.roadmaps.unshift(sr);
+    }
+  });
+
+  // 3. Add requested verified colleges (Ashoka, FLAME, Plaksha, UOW India, VIT Pune, PCCOE, DU, Christ)
+  const requestedColleges = [
+    {
+      id: 'ashoka-university',
+      name: 'Ashoka University',
+      location: 'Sonipat, Haryana (Delhi NCR)',
+      state: 'Haryana',
+      city: 'Sonipat',
+      institutionType: 'Private Liberal Arts & Sciences University',
+      academicYear: '2025–2026',
+      overview: 'Research-focused liberal arts and sciences university offering interdisciplinary 3-year and 4-year Honours undergraduate programs with strong need-based financial aid.',
+      degrees: ['B.Sc (Hons)', 'B.Sc Computer Science', 'B.Sc CS Hons', 'B.A. (Hons)', 'Integrated'],
+      courses: [
+        'B.Sc (Hons) Computer Science',
+        'B.Sc (Hons) Computer Science & Entrepreneurship',
+        'B.Sc (Hons) Mathematics / Physics / Biology / Psychology',
+        'B.A. (Hons) Economics / Economics & Finance',
+        'B.A. (Hons) Political Science / History / Sociology / English'
+      ],
+      engineeringBranches: ['Computer Science (B.Sc Hons)', 'Computer Science & Entrepreneurship', 'Mathematics & Computing'],
+      eligibility: 'Class 12 completion from any recognized board (CBSE, ICSE, State Boards, IB, Cambridge) across Science, Commerce, or Humanities streams. Holistic evaluation considers essays, academics, and assessment.',
+      entranceExams: ['Ashoka Aptitude Assessment (AAA)', 'On-the-spot Essay', 'Personal Interview (SAT/ACT optional)'],
+      admissionInfo: 'Multi-round holistic admissions (Rounds 1–4) with separate need-based financial aid assessment after admission offer.',
+      applicationProcedure: 'Apply online via apply.ashoka.edu.in; submit transcripts, personal essay, and take the Ashoka Aptitude Assessment.',
+      feeInfo: 'Tuition + Residence approx. ₹10–12 Lakh/year (before need-based aid); verify current academic year schedule on official portal.',
+      tuitionBand: 'above-6l',
+      hostelAvailable: true,
+      hostelInfo: 'Fully residential campus with mandatory on-campus hostel and dining facilities.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Need-based financial aid ranging from partial tuition waivers up to 100% tuition + residence waiver depending on verified family financial need (evaluated independently of admission).',
+      officialWebsite: 'https://www.ashoka.edu.in',
+      admissionPortal: 'https://www.ashoka.edu.in/admissions/',
+      placementStats: {
+        highlight: 'Graduates place across consulting, tech, research, policy, and funded global Master’s/Ph.D. programs. Check official Career Development Office reports for current-year figures.',
+        topRecruiters: ['McKinsey', 'BCG', 'Microsoft', 'Deloitte', 'J-PAL', 'Global Grad Schools'],
+        source: 'Official Ashoka University Career Development Office (verify latest cycle on ashoka.edu.in)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'flame-university',
+      name: 'FLAME University',
+      location: 'Pune, Maharashtra',
+      state: 'Maharashtra',
+      city: 'Pune',
+      institutionType: 'Private Liberal Education University',
+      academicYear: '2025–2026',
+      overview: 'Interdisciplinary residential university in Pune anchored in liberal education across Computer Science, Data Science, Economics, Business, Psychology, and Design.',
+      degrees: ['B.Sc Computer Science', 'B.Sc', 'B.A.', 'BBA', 'B.Des'],
+      courses: [
+        'B.Sc (Hons) Computer Science',
+        'B.Sc (Hons) Data Science & Economics / Applied Mathematics',
+        'B.A. (Hons) Economics / Psychology / Literary & Cultural Studies',
+        'BBA / BBA (Communications Management)',
+        'B.Des (Experience Design)'
+      ],
+      engineeringBranches: ['Computer Science (B.Sc Hons)', 'Data Science & Economics', 'Experience Design (B.Des)'],
+      eligibility: 'Passed Class 12 (any recognized board, minimum passing/aggregate criteria per program on official portal); open to all streams.',
+      entranceExams: ['FEAT (FLAME Entrance Aptitude Test)', 'SAT / ACT (accepted in lieu of FEAT)', 'Personal Interview'],
+      admissionInfo: 'Holistic admissions evaluating FEAT/SAT score, essays, Statement of Purpose, extracurriculars, and interview across multiple cycles.',
+      applicationProcedure: 'Submit online application on apply.flame.edu.in, appear for FEAT (or submit SAT/ACT), and complete interview.',
+      feeInfo: 'Tuition + mandatory residential housing typically ₹10–12+ Lakh/year; verify latest 2025–2026 fee schedule on flame.edu.in.',
+      tuitionBand: 'above-6l',
+      hostelAvailable: true,
+      hostelInfo: 'Residential campus near Pune with twin/single student housing and dining.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Merit scholarships at admission, need-based financial support, and special achiever scholarships subject to committee review.',
+      officialWebsite: 'https://www.flame.edu.in',
+      admissionPortal: 'https://www.flame.edu.in/admissions',
+      placementStats: {
+        highlight: 'Focuses on multidisciplinary corporate placements, analytics/design roles, family-business leadership, and postgraduate admissions. Refer to official FLAME Career Services reports.',
+        topRecruiters: ['Consulting Firms', 'Analytics & FinTech', 'Design Studios', 'Global Universities'],
+        source: 'FLAME University Career Services (verify latest cycle on flame.edu.in)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'plaksha-university',
+      name: 'Plaksha University',
+      location: 'Mohali, Punjab (Chandigarh Region)',
+      state: 'Punjab',
+      city: 'Mohali',
+      institutionType: 'Private Not-for-Profit Technology University',
+      academicYear: '2025–2026',
+      overview: 'Reimagined not-for-profit engineering university founded by technology leaders, offering interdisciplinary B.Tech degrees centered on AI, Robotics, Biological Systems, and Data/Economics.',
+      degrees: ['B.Tech', 'B.Sc CS & AI'],
+      courses: [
+        'B.Tech Computer Science and Artificial Intelligence',
+        'B.Tech Robotics and Cyber-Physical Systems',
+        'B.Tech Biological Systems Engineering',
+        'B.Tech Data Science, Economics and Business'
+      ],
+      engineeringBranches: ['Computer Science & Artificial Intelligence', 'Robotics & Cyber-Physical Systems', 'Biological Systems Engineering', 'Data Science, Economics & Business'],
+      eligibility: 'Class 12 with Mathematics (Physics required for select B.Tech tracks); students choose their major after a common interdisciplinary foundation.',
+      entranceExams: ['JEE Main', 'SAT / ACT', 'Class 12 Predicted/Final Boards + Holistic Interview'],
+      admissionInfo: 'Holistic rolling admission rounds evaluating academic rigor, problem-solving projects, test scores (JEE/SAT/ACT), and personal interaction.',
+      applicationProcedure: 'Apply online via plaksha.edu.in with transcripts, activities, essays, and optional JEE/SAT scores.',
+      feeInfo: 'Tuition + Hostel approx. ₹9–11 Lakh/year before aid; verify official 2025–2026 fee schedule on plaksha.edu.in.',
+      tuitionBand: 'above-6l',
+      hostelAvailable: true,
+      hostelInfo: 'Modern residential campus in Mohali with hostels, maker labs, and dining.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Substantial need-based and merit scholarships (up to 100% tuition & hostel waivers for qualifying students) supported by university philanthropy.',
+      officialWebsite: 'https://plaksha.edu.in',
+      admissionPortal: 'https://plaksha.edu.in/ug/admissions',
+      placementStats: {
+        highlight: 'Project-driven undergraduate engineering model with industry capstones, tech internships, and startup incubation. Verify current graduating cohort disclosures on plaksha.edu.in.',
+        topRecruiters: ['Technology Product Firms', 'AI & Robotics Startups', 'Research Labs'],
+        source: 'Plaksha University Official Disclosures (plaksha.edu.in)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'uow-india',
+      name: 'University of Wollongong India (UOW India)',
+      location: 'GIFT City, Gandhinagar, Gujarat',
+      state: 'Gujarat',
+      city: 'Gandhinagar',
+      institutionType: 'International Branch Campus (Australian Public University)',
+      academicYear: '2025–2026',
+      overview: 'First Australian university campus operating in India’s GIFT City (IFSC), delivering globally recognized University of Wollongong degrees locally in Computing and Financial Technology.',
+      degrees: ['Postgraduate / Master’s', 'Computing & FinTech'],
+      courses: [
+        'Master of Computing (Data Analytics)',
+        'Graduate Certificate in Computing',
+        'Master of Financial Technology (FinTech)',
+        'Master of Financial Technology (Extension)',
+        'Graduate Certificate in Financial Technology'
+      ],
+      engineeringBranches: ['Computing (Data Analytics)', 'Financial Technology (FinTech)'],
+      eligibility: 'Currently focused on postgraduate programs requiring a recognized bachelor’s degree and English proficiency (check official UOW India portal for any newly launched undergraduate intakes).',
+      entranceExams: ['Academic Transcript Review', 'English Proficiency (IELTS / PTE / Recognized Exemption)'],
+      admissionInfo: 'Direct application to UOW India GIFT City campus; awards the same University of Wollongong Australia qualification.',
+      applicationProcedure: 'Apply directly on uow.edu.au/india; verify current intake dates, tuition in USD/INR, and eligibility.',
+      feeInfo: 'International branch campus fee structure (significantly lower than studying in Australia; confirm exact current-year tuition on uow.edu.au/india).',
+      tuitionBand: 'above-6l',
+      hostelAvailable: false,
+      hostelInfo: 'GIFT City / Gandhinagar student housing assistance and partner accommodations; confirm latest residential arrangements with campus.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Merit-based bursaries and inaugural/academic scholarships offered periodically; verify active schemes directly on uow.edu.au/india.',
+      officialWebsite: 'https://www.uow.edu.au/india/',
+      admissionPortal: 'https://www.uow.edu.au/india/study/',
+      placementStats: {
+        highlight: 'Located inside GIFT City International Financial Services Centre (IFSC) with close FinTech & global banking proximity. Confirm current cohort outcomes directly with UOW India.',
+        topRecruiters: ['GIFT City Financial Institutions', 'Global Tech & Analytics Consultancies'],
+        source: 'University of Wollongong India Official Portal (uow.edu.au/india)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'vit-pune',
+      name: 'Vishwakarma Institute of Technology (VIT Pune)',
+      location: 'Pune, Maharashtra',
+      state: 'Maharashtra',
+      city: 'Pune',
+      institutionType: 'Autonomous Private Engineering Institute (SPPU Affiliated)',
+      academicYear: '2025–2026',
+      overview: 'Well-established autonomous engineering college in Pune known for project-centric curricula, active coding culture, and high MHT-CET/JEE admission demand.',
+      degrees: ['B.Tech', 'M.Tech', 'MCA'],
+      courses: [
+        'B.Tech Computer Engineering',
+        'B.Tech Information Technology',
+        'B.Tech Artificial Intelligence & Data Science',
+        'B.Tech CS (AI & ML / Software Engineering / Data Science)',
+        'B.Tech Electronics & Telecommunication (ENTC)',
+        'B.Tech Mechanical Engineering'
+      ],
+      engineeringBranches: ['Computer Engineering', 'Information Technology', 'Artificial Intelligence & Data Science', 'Electronics & Telecommunication (ENTC)', 'Mechanical Engineering'],
+      eligibility: 'Class 12 with Physics, Mathematics, and Chemistry/CS/Vocational meeting Maharashtra CET Cell minimum eligibility criteria.',
+      entranceExams: ['MHT-CET (Maharashtra State Quota)', 'JEE Main (All India Quota)'],
+      admissionInfo: 'Centralized Admission Process (CAP) conducted by Maharashtra State CET Cell based on MHT-CET / JEE Main merit.',
+      applicationProcedure: 'Register via Maharashtra State CET Cell CAP portal (cetcell.mahacet.org) and select VIT Pune institute code during option filling.',
+      feeInfo: 'Approx. ₹1.9–2.1 Lakh/year (regulated by Maharashtra Fee Regulating Authority; verify current academic year notice on vit.edu).',
+      tuitionBand: '1l-3l',
+      hostelAvailable: true,
+      hostelInfo: 'Partner hostels and nearby student PGs in Bibwewadi / Kondhwa, Pune.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Eligible Maharashtra domicile students can apply via MahaDBT (Rajarshi Shahu Maharaj EBC 50% tuition waiver, OBC/SC/ST/VJNT schemes, and TFWS seats).',
+      officialWebsite: 'https://www.vit.edu',
+      admissionPortal: 'https://www.vit.edu/admissions',
+      placementStats: {
+        highlight: 'Strong Pune tech & product recruitment pipeline across software, fintech, and core engineering. Always verify branch-wise placement disclosures on vit.edu.',
+        topRecruiters: ['NVIDIA', 'Barclays', 'Deutsche Bank', 'BMC Software', 'Infosys', 'TCS'],
+        source: 'VIT Pune Official Placement Portal & NIRF Filing (vit.edu)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'pccoe-pune',
+      name: 'Pimpri Chinchwad College of Engineering (PCCOE)',
+      location: 'Nigdi, Pune, Maharashtra',
+      state: 'Maharashtra',
+      city: 'Pune',
+      institutionType: 'Autonomous Private Engineering Institute (SPPU Affiliated)',
+      academicYear: '2025–2026',
+      overview: 'Disciplined, placement-focused autonomous engineering institute in Pimpri-Chinchwad (Pune) with strong MHT-CET cutoffs and regulated affordable fees.',
+      degrees: ['B.Tech', 'M.Tech', 'MCA'],
+      courses: [
+        'B.Tech Computer Engineering',
+        'B.Tech Computer Engineering (Regional / AI & ML)',
+        'B.Tech Information Technology',
+        'B.Tech Electronics & Telecommunication (ENTC)',
+        'B.Tech Mechanical Engineering',
+        'B.Tech Civil Engineering'
+      ],
+      engineeringBranches: ['Computer Engineering', 'Computer Science & AI/ML', 'Information Technology', 'Electronics & Telecommunication (ENTC)', 'Mechanical Engineering', 'Civil Engineering'],
+      eligibility: 'Class 12 PCM/relevant subjects fulfilling Maharashtra State CET Cell eligibility rules.',
+      entranceExams: ['MHT-CET (Maharashtra State Quota)', 'JEE Main (All India Quota)'],
+      admissionInfo: 'Admissions strictly through Maharashtra State CET Cell Centralized Admission Process (CAP) plus institutional/TFWS quotas.',
+      applicationProcedure: 'Participate in Maharashtra CAP rounds via cetcell.mahacet.org using PCCOE institute code.',
+      feeInfo: 'Approx. ₹1.4–1.7 Lakh/year (FRA-approved fee structure; verify latest academic year fee on pccoepune.com).',
+      tuitionBand: '1l-3l',
+      hostelAvailable: true,
+      hostelInfo: 'On-campus boys & girls hostels with mess facilities in Nigdi, Pune.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'MahaDBT scholarships (EBC 50% tuition reimbursement for income under ₹8L, TFWS seats, SC/ST/OBC/SBC/Minority scholarships).',
+      officialWebsite: 'https://www.pccoepune.com',
+      admissionPortal: 'https://www.pccoepune.com/admissions.php',
+      placementStats: {
+        highlight: 'Consistent Pune IT, automotive, and product engineering recruitment with structured placement training. Check branch-wise stats on pccoepune.com.',
+        topRecruiters: ['BMC Software', 'KPIT', 'Bajaj Auto', 'ZF', 'Capgemini', 'TCS'],
+        source: 'PCCOE Official Placement Cell & NIRF Filing (pccoepune.com)',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'delhi-university',
+      name: 'University of Delhi (North & South Campus Colleges)',
+      location: 'New Delhi, Delhi NCR',
+      state: 'Delhi',
+      city: 'New Delhi',
+      institutionType: 'Central Public University',
+      academicYear: '2025–2026',
+      overview: 'Premier central public university offering highly affordable 3/4-year Honours degrees across Computer Science, Economics, Mathematics, Commerce, Psychology, and Humanities.',
+      degrees: ['B.Sc Computer Science', 'B.Sc CS Hons', 'B.Sc', 'B.A.', 'B.Com'],
+      courses: [
+        'B.Sc (Hons) Computer Science (Hansraj, SGGSCC, Shaheed Sukhdev, Deen Dayal Upadhyaya)',
+        'B.A. (Hons) Economics (SRCC, St. Stephen’s, Hindu, LSR)',
+        'B.Com (Hons) / BMS / BFIA',
+        'B.Sc (Hons) Physics / Mathematics / Statistics / Chemistry',
+        'B.A. (Hons) Psychology / Political Science / Sociology'
+      ],
+      engineeringBranches: ['Computer Science (B.Sc Hons)', 'Statistics & Mathematics', 'Economics & Finance'],
+      eligibility: 'Class 12 from any recognized board + CUET UG subject combination matching the chosen DU program (Mathematics required for B.Sc CS Hons & B.A. Eco Hons).',
+      entranceExams: ['CUET UG (Common University Entrance Test)'],
+      admissionInfo: 'Common Seat Allocation System (CSAS-UG) based purely on normalized CUET UG scores.',
+      applicationProcedure: 'Appear for CUET UG (exams.nta.ac.in/CUET-UG) and register on DU CSAS portal (admission.uod.ac.in).',
+      feeInfo: 'Highly subsidized public university tuition: approx. ₹15,000–₹45,000/year depending on college and lab course.',
+      tuitionBand: 'under-1l',
+      hostelAvailable: true,
+      hostelInfo: 'Select constituent colleges offer limited merit-based hostels; abundant student PGs across North/South Campus.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'DU Financial Support Scheme (FSS — up to 100% fee waiver for low-income families), Central Sector NSP scholarships, and college endowments.',
+      officialWebsite: 'https://www.du.ac.in',
+      admissionPortal: 'https://admission.uod.ac.in',
+      placementStats: {
+        highlight: 'High return-on-investment public education with strong recruitment in analytics, consulting, finance, and top postgraduate placements.',
+        topRecruiters: ['Deloitte', 'EY', 'McKinsey', 'Bain Capability Network', 'D.E. Shaw', 'KPMG'],
+        source: 'University of Delhi Constituent Placement Cells & NIRF Filing',
+        year: '2025–2026'
+      }
+    },
+    {
+      id: 'christ-university',
+      name: 'Christ (Deemed to be University)',
+      location: 'Bengaluru, Karnataka (also Pune Lavasa & Delhi NCR)',
+      state: 'Karnataka',
+      city: 'Bengaluru',
+      institutionType: 'Private Deemed University',
+      academicYear: '2025–2026',
+      overview: 'Multidisciplinary university widely chosen for BCA, B.Sc Computer Science, B.Sc Data Science, Psychology, Economics, Law, and Commerce with structured campus discipline.',
+      degrees: ['BCA', 'B.Sc Computer Science', 'B.Sc', 'B.A.', 'B.Com', 'B.Tech'],
+      courses: [
+        'BCA (Bachelor of Computer Applications)',
+        'B.Sc (Hons) Computer Science / Data Science / Artificial Intelligence',
+        'B.A. (Hons) Psychology / Economics / Media',
+        'B.Com (Hons) / BBA (Finance & International Business)',
+        'B.Tech (Kengeri Campus)'
+      ],
+      engineeringBranches: ['Computer Applications (BCA)', 'Computer Science & Data Science (B.Sc)', 'B.Tech CSE / AI'],
+      eligibility: 'Class 12 pass from recognized board; specific subjects (such as Mathematics/CS) required for select B.Sc/B.Tech programs.',
+      entranceExams: ['Christ University Entrance Test (CUET-Christ)', 'Micro Presentation & Personal Interview'],
+      admissionInfo: 'Multi-round admissions combining entrance test, skill assessment, micro-presentation, and personal interview.',
+      applicationProcedure: 'Apply online via christuniversity.in/apply-online across Round 1–3 windows.',
+      feeInfo: 'Approx. ₹1.2–2.6 Lakh/year depending on program and campus (verify exact current fee on christuniversity.in).',
+      tuitionBand: '1l-3l',
+      hostelAvailable: true,
+      hostelInfo: 'University residence halls plus wide student housing near Central & Kengeri campuses.',
+      financialAidAvailable: true,
+      scholarshipsInfo: 'Merit scholarships and institutional financial assistance for economically deserving students.',
+      officialWebsite: 'https://christuniversity.in',
+      admissionPortal: 'https://christuniversity.in/admission-all',
+      placementStats: {
+        highlight: 'Active undergraduate placement cell in Bengaluru tech & finance ecosystem for BCA, B.Sc CS, BBA, and B.Com students.',
+        topRecruiters: ['Goldman Sachs', 'Deloitte', 'DE Shaw', 'EY', 'Wipro', 'TCS'],
+        source: 'Christ University Placement Office (christuniversity.in)',
+        year: '2025–2026'
+      }
+    }
+  ];
+
+  requestedColleges.reverse().forEach(col => {
+    if (!store.colleges.some(c => c.id === col.id)) {
+      store.colleges.unshift(col);
+    }
+  });
+
+  store.colleges.forEach(c => {
+    if (!c.state) {
+      const parts = (c.location || '').split(',');
+      c.city = parts[0] ? parts[0].trim() : '';
+      c.state = parts[1] ? parts[1].trim() : c.location || 'India';
+    }
+    if (!c.degrees) {
+      const allText = ((c.courses || []).join(' ') + ' ' + (c.engineeringBranches || []).join(' ')).toLowerCase();
+      const degs = [];
+      if (allText.includes('b.tech') || allText.includes('btech')) degs.push('B.Tech');
+      if (allText.includes('b.e.') || allText.includes('b.e ')) degs.push('B.E.');
+      if (allText.includes('b.sc') && allText.includes('computer')) degs.push('B.Sc Computer Science');
+      if (allText.includes('b.sc') || allText.includes('b.s.')) degs.push('B.Sc');
+      if (allText.includes('bca')) degs.push('BCA');
+      if (allText.includes('b.a.')) degs.push('B.A.');
+      if (allText.includes('b.com')) degs.push('B.Com');
+      if (allText.includes('dual') || allText.includes('integrated')) degs.push('Integrated');
+      if (allText.includes('mbbs')) degs.push('MBBS');
+      if (allText.includes('ll.b')) degs.push('LL.B');
+      if (allText.includes('b.des')) degs.push('B.Des');
+      c.degrees = degs.length ? degs : ['Undergraduate'];
+    }
+    if (!c.tuitionBand) {
+      const feeStr = (c.feeInfo || '').toLowerCase();
+      if (feeStr.includes('1,628') || feeStr.includes('5,000') || feeStr.includes('subsidized') || feeStr.includes('15,000') || feeStr.includes('20,000') || feeStr.includes('60,000') || feeStr.includes('80,000')) {
+        c.tuitionBand = 'under-1l';
+      } else if (feeStr.includes('5 lakh') || feeStr.includes('6 lakh') || feeStr.includes('10') || feeStr.includes('2.5 lakh per semester')) {
+        c.tuitionBand = 'above-6l';
+      } else if (feeStr.includes('3 lakh') || feeStr.includes('4 lakh')) {
+        c.tuitionBand = '3l-6l';
+      } else {
+        c.tuitionBand = '1l-3l';
+      }
+    }
+    if (c.hostelAvailable === undefined) c.hostelAvailable = true;
+    if (c.financialAidAvailable === undefined) c.financialAidAvailable = Boolean(c.scholarshipsInfo);
+    if (!c.academicYear) c.academicYear = '2025–2026';
+  });
+
+  // 4. Scholarships with income, state, type, basis & Non-ITR documentation notes
+  const scholarshipMeta = {
+    'inspire-dst': {
+      type: 'Government',
+      basis: 'Merit',
+      state: 'All India',
+      maxIncomeLakhs: 99,
+      courses: 'B.Sc / B.S. / Integrated M.Sc (Basic & Natural Sciences)',
+      nonItrAccepted: true,
+      nonItrNote: 'Purely merit-based (no family income proof or ITR required).'
+    },
+    'reliance-foundation': {
+      type: 'Private',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 15,
+      courses: 'All First-Year Undergraduate Degrees (B.Tech, B.Sc, B.A., B.Com, BCA)',
+      nonItrAccepted: true,
+      nonItrNote: 'State/Tehsildar-issued Family Income Certificate or official income affidavit is commonly accepted when ITR is not filed (verify current cycle document list on portal).'
+    },
+    'aditya-birla': {
+      type: 'Private',
+      basis: 'Merit',
+      state: 'All India',
+      maxIncomeLakhs: 99,
+      courses: 'IITs, BITS Pilani, IIMs, XLRI, Premier NLUs',
+      nonItrAccepted: true,
+      nonItrNote: 'Merit-led selection at partner campuses; ITR is not a barrier to applying.'
+    },
+    'central-sector-nsp': {
+      type: 'Government',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 4.5,
+      courses: 'All Regular UG & PG Degrees',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts official State Revenue Authority / Tehsildar / SDM Income Certificate — ITR is NOT mandatory for families below taxable limits.'
+    },
+    'pmsss-jk': {
+      type: 'Government',
+      basis: 'Need-Based',
+      state: 'Jammu & Kashmir',
+      maxIncomeLakhs: 8,
+      courses: 'Engineering, Medical, General UG Degrees',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts Tehsildar / Revenue Officer issued Income Certificate for J&K / Ladakh domicile families without ITR.'
+    },
+    'tata-scholarship': {
+      type: 'Private',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 8,
+      courses: 'MBBS, BDS, Nursing & Allied Healthcare',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts official family income certificates, bank statements, or salary slips where ITR is unavailable (subject to trust verification).'
+    }
+  };
+
+  store.scholarships.forEach(s => {
+    Object.assign(s, scholarshipMeta[s.id] || {
+      type: 'Government',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 8,
+      courses: 'Undergraduate Degrees',
+      nonItrAccepted: true,
+      nonItrNote: 'Verify accepted state income certificate formats directly on the official portal.'
+    });
+  });
+
+  const extraScholarships = [
+    {
+      id: 'mahadbt-ebc-shahu',
+      name: 'Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavritti (MahaDBT EBC)',
+      provider: 'Government of Maharashtra (Directorate of Technical & Higher Education)',
+      type: 'Government',
+      basis: 'Need-Based',
+      state: 'Maharashtra',
+      maxIncomeLakhs: 8,
+      courses: 'B.Tech, B.E., Pharmacy, Architecture, MBA, Professional CAP Seats',
+      educationLevel: 'Undergraduate & Postgraduate (Maharashtra Domicile)',
+      amount: '50% Tuition Fee & Exam Fee Reimbursement for eligible CAP admissions',
+      eligibility: 'Maharashtra domicile students admitted through Centralized Admission Process (CAP) in recognized institutes (e.g., VIT Pune, PCCOE, COEP) with family income ≤ ₹8 Lakh.',
+      nonItrAccepted: true,
+      nonItrNote: 'Specifically accepts Maharashtra Tahsildar / MahaOnline / Aaple Sarkar Income Certificate — ITR is NOT required.',
+      officialUrl: 'https://mahadbt.maharashtra.gov.in',
+      applicationPeriod: 'Typically October – March annually (verify active MahaDBT cycle)'
+    },
+    {
+      id: 'ffe-scholarship',
+      name: 'Foundation For Excellence (FFE) Scholarship',
+      provider: 'Foundation For Excellence India Trust',
+      type: 'Private',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 3,
+      courses: 'B.E. / B.Tech, Integrated M.Tech, MBBS, 5-Year Law, B.Pharm',
+      educationLevel: 'First-Year Professional Undergraduate',
+      amount: 'Substantial annual tuition & living support + structured corporate mentorship',
+      eligibility: 'Academically strong 1st-year professional degree students with annual family income typically ≤ ₹3 Lakh (verify exact cutoffs on ffe.org).',
+      nonItrAccepted: true,
+      nonItrNote: 'Explicitly supports non-ITR households using official Revenue/Tehsildar Income Certificates, employer letters, or facilitator verification.',
+      officialUrl: 'https://ffe.org/scholarships/',
+      applicationPeriod: 'August – December annually'
+    },
+    {
+      id: 'aicte-pragati-girls',
+      name: 'AICTE Pragati Scholarship Scheme for Girl Students',
+      provider: 'All India Council for Technical Education (AICTE), Govt. of India',
+      type: 'Government',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 8,
+      courses: 'AICTE-Approved Technical Degree (B.Tech / B.E.) & Diploma Programs',
+      educationLevel: 'First-Year / Lateral-Entry Female Technical Students',
+      amount: '₹50,000 per annum for every year of study (up to 4 years)',
+      eligibility: 'Up to 2 girl children per family admitted to AICTE-approved degree/diploma institutions with family income ≤ ₹8 Lakh.',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts State/UT competent authority Income Certificate (Tehsildar/SDM) on the National Scholarship Portal (NSP) — ITR not mandatory.',
+      officialUrl: 'https://scholarships.gov.in',
+      applicationPeriod: 'August – November annually on NSP'
+    },
+    {
+      id: 'hdfc-parivartan-ecss',
+      name: 'HDFC Bank Parivartan’s ECSS Programme',
+      provider: 'HDFC Bank CSR',
+      type: 'Private',
+      basis: 'Need-Based',
+      state: 'All India',
+      maxIncomeLakhs: 2.5,
+      courses: 'Class 1–12, Diploma, General & Professional UG / PG Degrees',
+      educationLevel: 'School, Undergraduate & Postgraduate',
+      amount: 'Up to ₹50,000 (General UG) to ₹75,000 (Professional UG/PG) per year',
+      eligibility: 'Students with minimum 55% in previous exam and annual family income ≤ ₹2.5 Lakh, or facing documented personal/family financial crisis.',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts Gram Panchayat / Ward Councillor / Tehsildar income certificate or official affidavit when ITR is absent (verify current document guidelines).',
+      officialUrl: 'https://www.hdfcbank.com/personal/about-us/corporate-social-responsibility',
+      applicationPeriod: 'Typically July – December annually'
+    },
+    {
+      id: 'kotak-kanya-scholarship',
+      name: 'Kotak Kanya Scholarship',
+      provider: 'Kotak Education Foundation',
+      type: 'Private',
+      basis: 'Merit-cum-Means',
+      state: 'All India',
+      maxIncomeLakhs: 6,
+      courses: 'Engineering, MBBS, Architecture, Design, Integrated LL.B & Professional UG',
+      educationLevel: 'Meritorious Girl Students (1st Year UG)',
+      amount: 'Up to ₹1,50,000 per year until graduation (subject to renewal criteria)',
+      eligibility: 'Meritorious female students scoring 75%+ in Class 12 admitted to reputed NAAC/NIRF-accredited professional institutes with family income ≤ ₹6 Lakh.',
+      nonItrAccepted: true,
+      nonItrNote: 'Accepts government-issued family income certificate where parents do not file ITR (confirm latest rules on official portal).',
+      officialUrl: 'https://kotakeducation.org',
+      applicationPeriod: 'July – September annually'
+    },
+    {
+      id: 'ashoka-plaksha-institutional-aid',
+      name: 'Institutional Need-Based Financial Aid (Ashoka / Plaksha / IIIT-H)',
+      provider: 'Partner Not-for-Profit & Autonomous Universities',
+      type: 'Institutional',
+      basis: 'Need-Based',
+      state: 'All India',
+      maxIncomeLakhs: 15,
+      courses: 'B.Sc Hons, B.A. Hons, B.Tech CS & AI, Dual Degrees',
+      educationLevel: 'Undergraduate',
+      amount: '25% to 100% Tuition (and in select cases Hostel & Dining) Fee Waivers',
+      eligibility: 'Admitted students demonstrating verified financial need through the university’s dedicated Financial Aid office.',
+      nonItrAccepted: true,
+      nonItrNote: 'Universities like Ashoka & Plaksha evaluate non-ITR households using bank statements, state income certificates, business/farm declarations, and written financial-circumstance statements — contact the Financial Aid office directly.',
+      officialUrl: 'https://www.ashoka.edu.in/financial-aid/',
+      applicationPeriod: 'Immediately following admission offer in each round'
+    }
+  ];
+
+  extraScholarships.forEach(sc => {
+    if (!store.scholarships.some(x => x.id === sc.id)) {
+      store.scholarships.push(sc);
+    }
+  });
+
+  // 5. Complete 10-Category Skills Hub
+  store.skills = [
+    {
+      id: 'sk-programming',
+      title: 'Programming & Algorithmic Problem Solving',
+      category: 'Programming',
+      level: 'Beginner to Intermediate',
+      duration: '12–16 Weeks (6–8 hrs/week)',
+      description: 'Learn how to think like a computer scientist using Python or C++ — variables, functions, recursion, data structures, and clean debugging.',
+      whyItMatters: 'Programming is the universal literacy of technology, research, data analysis, and automation — regardless of whether your degree says B.Tech, B.Sc, or Economics.',
+      beginnerRoadmap: [
+        'Weeks 1–4: Master Python syntax, loops, functions, files, and debugging basics.',
+        'Weeks 5–8: Learn core data structures (arrays, hash maps, stacks, queues, trees) and Git/GitHub.',
+        'Weeks 9–12: Solve 75–100 graded logic problems and write modular, tested CLI utilities.',
+        'Weeks 13–16: Build one non-trivial desktop/automation project with clean README documentation.'
+      ],
+      freeResources: [
+        { name: 'Harvard CS50x & CS50P (cs50.harvard.edu)', url: 'https://cs50.harvard.edu/python/' },
+        { name: 'NPTEL Programming, Data Structures & Algorithms using Python', url: 'https://nptel.ac.in' }
+      ],
+      projects: ['Personal expense & budget CLI tracker', 'Automated timetable & exam countdown organizer', 'File-deduplicator and PDF study note indexer'],
+      recommendedFor: ['Software Engineering', 'AI & ML', 'Data Science', 'Research']
+    },
+    {
+      id: 'sk-web-dev',
+      title: 'Modern Web Development (Frontend & Backend)',
+      category: 'Web Development',
+      level: 'Beginner to Intermediate',
+      duration: '14–18 Weeks (8 hrs/week)',
+      description: 'Build fast, responsive, accessible web applications using semantic HTML, CSS, JavaScript, React, REST APIs, and databases.',
+      whyItMatters: 'Shipping live web applications gives any student instant, verifiable proof of skill that employers, clients, and colleges can inspect in 30 seconds.',
+      beginnerRoadmap: [
+        'Weeks 1–4: Semantic HTML5, Flexbox/CSS Grid, responsive design, and clean typography.',
+        'Weeks 5–9: Core JavaScript (DOM, async/await, fetch APIs, state management).',
+        'Weeks 10–14: React components, routing, and building a Node/Express or Firebase backend.',
+        'Weeks 15–18: Deploy 2 live apps with authentication, error handling, and real user testing.'
+      ],
+      freeResources: [
+        { name: 'The Odin Project (Full-Stack Free Curriculum)', url: 'https://www.theodinproject.com' },
+        { name: 'MDN Web Docs & freeCodeCamp', url: 'https://developer.mozilla.org' }
+      ],
+      projects: ['College & Scholarship comparison web app', 'Markdown study notes workspace with local/cloud sync', 'Local small-business booking & catalog site'],
+      recommendedFor: ['Software Engineering', 'Product Design', 'Entrepreneurship']
+    },
+    {
+      id: 'sk-ai',
+      title: 'Artificial Intelligence & Applied Machine Learning',
+      category: 'Artificial Intelligence',
+      level: 'Intermediate',
+      duration: '16–20 Weeks (8 hrs/week)',
+      description: 'Understand how supervised models, neural networks, embeddings, and modern LLMs work — and how to evaluate them honestly.',
+      whyItMatters: 'Moving from passive AI user to someone who understands datasets, evaluation metrics, and applied ML tooling sets you apart across every modern field.',
+      beginnerRoadmap: [
+        'Weeks 1–4: Python NumPy, Pandas, Matplotlib, and basic probability/linear algebra intuition.',
+        'Weeks 5–9: Classical ML (regression, decision trees, clustering, cross-validation) with scikit-learn.',
+        'Weeks 10–14: Neural networks & PyTorch fundamentals using Fast.ai.',
+        'Weeks 15–20: Build and evaluate an applied ML or structured LLM tool with clear failure-mode analysis.'
+      ],
+      freeResources: [
+        { name: 'Fast.ai Practical Deep Learning for Coders', url: 'https://course.fast.ai' },
+        { name: 'Google Machine Learning Crash Course', url: 'https://developers.google.com/machine-learning/crash-course' }
+      ],
+      projects: ['Public civic dataset predictor with error analysis', 'Document Q&A study assistant using structured citations', 'Image classifier trained on a custom real-world dataset'],
+      recommendedFor: ['AI & ML', 'Data Science', 'Robotics', 'Research']
+    },
+    {
+      id: 'sk-math',
+      title: 'Applied Mathematics & Quantitative Intuition',
+      category: 'Mathematics',
+      level: 'All Levels',
+      duration: '10–14 Weeks (5 hrs/week)',
+      description: 'Build visual, intuitive command over linear algebra, probability, statistics, and discrete math — without rote formula memorization.',
+      whyItMatters: 'Quantitative clarity powers Computer Science, AI, Economics, Finance, Engineering, and scientific research — and heals math anxiety caused by rushed school teaching.',
+      beginnerRoadmap: [
+        'Weeks 1–3: Visual Linear Algebra (vectors, transformations, matrices, eigenvalues).',
+        'Weeks 4–7: Probability, Bayes’ theorem, distributions, and statistical thinking.',
+        'Weeks 8–10: Discrete math (sets, logic, graphs, combinatorics) for CS & reasoning.',
+        'Weeks 11–14: Apply concepts to real datasets or simulations in Python/spreadsheets.'
+      ],
+      freeResources: [
+        { name: '3Blue1Brown Visual Math Series', url: 'https://www.3blue1brown.com' },
+        { name: 'Khan Academy Statistics, Calculus & Linear Algebra', url: 'https://www.khanacademy.org/math' }
+      ],
+      projects: ['Monte Carlo simulation of exam/investment scenarios', 'Visual explainer notebook on Bayes’ Theorem', 'Statistical audit of public weather or transit data'],
+      recommendedFor: ['Engineering', 'AI & ML', 'Economics', 'Finance', 'Physics']
+    },
+    {
+      id: 'sk-communication',
+      title: 'Clear Writing, Speaking & Interview Communication',
+      category: 'Communication',
+      level: 'Essential (All Levels)',
+      duration: '8–10 Weeks (3–4 hrs/week)',
+      description: 'Structure ideas clearly in emails, essays, presentations, and interviews so capable work never goes unnoticed.',
+      whyItMatters: 'Thousands of skilled students lose internships, scholarships, and interviews not from lack of intelligence, but because they cannot articulate their thinking calmly.',
+      beginnerRoadmap: [
+        'Weeks 1–2: Learn pyramid writing (lead with the point, back with 3 structured reasons, cut filler).',
+        'Weeks 3–5: Write 1 short 400-word essay or project breakdown every week and edit it ruthlessly.',
+        'Weeks 6–8: Practice 2-minute spoken explanations of technical/academic topics on camera.',
+        'Weeks 9–10: Conduct 4 structured mock interviews (admissions, scholarship, or internship).'
+      ],
+      freeResources: [
+        { name: 'Purdue OWL Academic & Professional Writing Lab', url: 'https://owl.purdue.edu' },
+        { name: 'MIT OpenCourseWare Communication Intensive Guides', url: 'https://ocw.mit.edu' }
+      ],
+      projects: ['Clean 1-page student resume & outreach email templates', '5 published learning essays explaining concepts simply', 'Recorded 3-minute portfolio walkthrough'],
+      recommendedFor: ['All Careers', 'Law', 'Management', 'Holistic College Admissions']
+    },
+    {
+      id: 'sk-problem-solving',
+      title: 'First-Principles Problem Solving & Structured Reasoning',
+      category: 'Problem-Solving',
+      level: 'All Levels',
+      duration: '8–12 Weeks (4 hrs/week)',
+      description: 'Break ambiguous real-world problems into testable root causes, weigh trade-offs calmly, and avoid logical fallacies.',
+      whyItMatters: 'Every top exam, engineering debug session, consulting case, and life decision rewards people who stay calm and decompose messy situations systematically.',
+      beginnerRoadmap: [
+        'Weeks 1–3: Learn MECE issue trees (breaking any problem into non-overlapping parts).',
+        'Weeks 4–6: Practice guesstimation, Fermi estimation, and data sanity-checking.',
+        'Weeks 7–9: Study common cognitive biases (confirmation bias, sunk cost, herd thinking).',
+        'Weeks 10–12: Write 3 real-world decision memos (e.g., choosing a degree, diagnosing a school/local bottleneck).'
+      ],
+      freeResources: [
+        { name: 'Farnam Street Mental Models Library', url: 'https://fs.blog/mental-models/' },
+        { name: 'MIT OCW Critical Thinking & Systems Reasoning', url: 'https://ocw.mit.edu' }
+      ],
+      projects: ['Decision matrix comparing your top 3 colleges/careers', 'Root-cause breakdown of a local civic or campus inefficiency'],
+      recommendedFor: ['All Careers', 'Strategy', 'Engineering', 'Civil Services']
+    },
+    {
+      id: 'sk-financial-literacy',
+      title: 'Personal Finance, Budgeting & Economic Literacy',
+      category: 'Financial Literacy',
+      level: 'Beginner (Essential)',
+      duration: '6–8 Weeks (3 hrs/week)',
+      description: 'Understand compounding, inflation, education loan math, taxes/ITR basics, emergency funds, and how to evaluate career/degree ROI.',
+      whyItMatters: 'Students who understand loan interest, living budgets, and scholarship ROI avoid crippling debt traps and make calmer career choices.',
+      beginnerRoadmap: [
+        'Weeks 1–2: Cash-flow budgeting, tracking expenses, and inflation vs. real returns.',
+        'Weeks 3–4: Simple vs. compound interest, education loan EMI math, and moratorium traps.',
+        'Weeks 5–6: Basics of Indian banking, PAN, ITR vs. non-ITR income certificates, and insurance.',
+        'Weeks 7–8: Long-term index investing concepts and reading basic financial statements.'
+      ],
+      freeResources: [
+        { name: 'Zerodha Varsity — Personal Finance & Markets (Free)', url: 'https://zerodha.com/varsity/' },
+        { name: 'RBI Financial Literacy Guides', url: 'https://www.rbi.org.in/financialeducation/' }
+      ],
+      projects: ['4-year college net-cost & education loan ROI spreadsheet', 'Monthly student living budget template'],
+      recommendedFor: ['All Students', 'Finance', 'Entrepreneurship', 'Economics']
+    },
+    {
+      id: 'sk-entrepreneurship',
+      title: 'Entrepreneurship, User Discovery & Unit Economics',
+      category: 'Entrepreneurship',
+      level: 'Beginner to Intermediate',
+      duration: '10–12 Weeks (5 hrs/week)',
+      description: 'Learn how real businesses validate customer pain, price value honestly, acquire first users, and measure profit vs. vanity metrics.',
+      whyItMatters: 'Even if you never start a company, thinking like an owner makes you far more valuable in internships, product teams, and independent freelance work.',
+      beginnerRoadmap: [
+        'Weeks 1–3: Conduct 15 honest user interviews without pitching your idea first.',
+        'Weeks 4–6: Map basic unit economics (customer acquisition cost, margins, breakeven).',
+        'Weeks 7–9: Launch a minimal working prototype or service offer to 5 real testers.',
+        'Weeks 10–12: Review real user feedback and document what worked vs. failed.'
+      ],
+      freeResources: [
+        { name: 'Y Combinator Startup School (Free)', url: 'https://www.startupschool.org' },
+        { name: 'Stanford How to Start a Startup Lectures', url: 'https://startupclass.samaltman.com' }
+      ],
+      projects: ['Micro-service or digital study tool tested with 10 real students', '1-page unit economics breakdown of an Indian business you admire'],
+      recommendedFor: ['Entrepreneurship', 'Management', 'Product Design', 'Engineering']
+    },
+    {
+      id: 'sk-research',
+      title: 'Scientific & Academic Research Methods',
+      category: 'Research',
+      level: 'Beginner to Intermediate',
+      duration: '10–12 Weeks (4–5 hrs/week)',
+      description: 'Learn how to read peer-reviewed papers, synthesize literature, design unbiased surveys/experiments, and cite sources with academic integrity.',
+      whyItMatters: 'Research literacy unlocks funded fellowships, undergraduate publications, strong university essays, and immunity to internet misinformation.',
+      beginnerRoadmap: [
+        'Weeks 1–3: Learn how to search Google Scholar/arXiv and dissect a paper (abstract, method, limitations).',
+        'Weeks 4–6: Understand control groups, sampling bias, correlation vs. causation, and ethics.',
+        'Weeks 7–9: Practice proper citation management (Zotero) and clear structured synthesis.',
+        'Weeks 10–12: Write a 1,500-word literature review or original mini-study on a topic you care about.'
+      ],
+      freeResources: [
+        { name: 'Understanding Research Methods (Free Audit — Univ. of London)', url: 'https://www.coursera.org' },
+        { name: 'Google Scholar & MIT Libraries Research Guides', url: 'https://scholar.google.com' }
+      ],
+      projects: ['Annotated 8-paper literature synthesis on a science or policy question', 'Original small-sample survey with transparent methodology & limitations'],
+      recommendedFor: ['Science & Research', 'Psychology', 'Economics', 'Law', 'AI']
+    },
+    {
+      id: 'sk-design',
+      title: 'UI/UX Design, Visual Hierarchy & Prototyping',
+      category: 'Design',
+      level: 'Beginner to Intermediate',
+      duration: '10–14 Weeks (6 hrs/week)',
+      description: 'Master typography, spacing, accessibility contrast, user flows, wireframing, and interactive prototyping using Figma.',
+      whyItMatters: 'Strong design judgment elevates everything from software interfaces and slide decks to architecture, startups, and communication.',
+      beginnerRoadmap: [
+        'Weeks 1–3: Study visual hierarchy, grid systems, spacing, and typography fundamentals.',
+        'Weeks 4–6: Learn Figma auto-layout, components, and accessible color contrast.',
+        'Weeks 7–10: Practice UX research — map user pain points before opening Figma.',
+        'Weeks 11–14: Redesign a frustrating everyday app flow and document your reasoning as a case study.'
+      ],
+      freeResources: [
+        { name: 'Figma Learn — Official Design Basics (Free)', url: 'https://help.figma.com/hc/en-us/categories/360002051613' },
+        { name: 'Google Material Design & WCAG Accessibility Guidelines', url: 'https://m3.material.io' }
+      ],
+      projects: ['Accessible redesign of a public transit or exam portal', 'Complete monochrome design token system in Figma'],
+      recommendedFor: ['Product Design', 'Web Development', 'Architecture', 'Media']
+    }
+  ];
+})(UNLOST_DATA_STORE);
+
 // Export to window global
 window.UNLOST_DATA = UNLOST_DATA_STORE;
 

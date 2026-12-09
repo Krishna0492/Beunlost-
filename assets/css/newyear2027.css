@@ -1,0 +1,924 @@
+/* ==========================================================================
+   UNLOST — NEW YEAR 2027 EDITION THEME
+   Sophisticated Midnight Celebration: Deep Midnight Black, Dark Navy,
+   Metallic Silver, Champagne Gold, and Crisp White Typography.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-pitch: #03050b;
+  --bg-primary: #060a15;
+  --bg-secondary: #0b1224;
+  --bg-card: rgba(12, 19, 37, 0.84);
+  --bg-card-hover: rgba(18, 28, 54, 0.94);
+  --border-subtle: rgba(199, 208, 223, 0.14);
+  --border-light: rgba(255, 255, 255, 0.16);
+  --border-gold: rgba(223, 194, 134, 0.34);
+  --border-focus: #dfc286;
+
+  --text-pure: #ffffff;
+  --text-primary: #f1f5fb;
+  --text-main: #dbe4f2;
+  --text-muted: #9aa8c0;
+  --text-dim: #73829c;
+
+  --silver-light: #eef2f7;
+  --silver-metallic: #c7d0df;
+  --silver-dark: #8e9bb2;
+  --silver-gradient: linear-gradient(135deg, #ffffff 0%, #cfd8e6 50%, #94a3b8 100%);
+
+  --gold-light: #f6e7c1;
+  --gold-champagne: #dfc286;
+  --gold-deep: #b39252;
+  --gold-gradient: linear-gradient(135deg, #fbf1d8 0%, #dfc286 48%, #b39252 100%);
+
+  --accent-blue: #60a5fa;
+  --accent-green: #34d399;
+  --accent-amber: #dfc286;
+
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base Midnight Sky Surface */
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-pitch);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -12%, rgba(25, 42, 86, 0.52), transparent 68%),
+    radial-gradient(circle at 84% 16%, rgba(223, 194, 134, 0.08), transparent 42%),
+    radial-gradient(circle at 14% 72%, rgba(199, 208, 223, 0.05), transparent 46%),
+    linear-gradient(180deg, #040711 0%, #070d1c 48%, #040711 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  position: relative;
+}
+
+/* Ambient Fireworks & Starlight Canvas (Non-Obstructive) */
+#ny2027-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.88;
+}
+
+main,
+footer.site-footer,
+.dashboard-layout {
+  position: relative;
+  z-index: 2;
+}
+
+header.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+}
+
+/* Keep scroll-reveal sections readable immediately while preserving subtle upward glide */
+.reveal-on-scroll {
+  opacity: 0.94;
+  transform: translateY(12px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Page Entrance */
+@keyframes nyPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: nyPageFadeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Typography Helpers */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Brand Logo Lockup */
+.unlost-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.unlost-logo .un {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.unlost-logo .lost {
+  color: #ffffff;
+}
+
+.unlost-logo-year {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--gold-champagne);
+  border-left: 1px solid rgba(223, 194, 134, 0.35);
+  padding-left: 0.5rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR — OPEN ACCESS 2027 HEADER
+   ========================================================================== */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(5, 9, 20, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(223, 194, 134, 0.16);
+}
+
+.nav-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  min-width: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding: 0.45rem 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--gold-gradient);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Primary 2027 Champagne Gold / Silver CTA Buttons */
+.btn {
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.btn-ny-cta,
+.btn-primary {
+  background: var(--gold-gradient);
+  color: #070b15;
+  border: 1px solid rgba(246, 231, 193, 0.55);
+  box-shadow: 0 4px 20px rgba(223, 194, 134, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-ny-cta:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, #fff6df 0%, #ead19a 50%, #c6a360 100%);
+  color: #040711;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(223, 194, 134, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-ny-nav {
+  padding: 0.56rem 1.05rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.btn-outline {
+  background: rgba(12, 19, 37, 0.65);
+  color: var(--silver-light);
+  border: 1px solid rgba(199, 208, 223, 0.26);
+}
+
+.btn-outline:hover {
+  background: rgba(223, 194, 134, 0.1);
+  border-color: rgba(223, 194, 134, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-metallic {
+  background: var(--silver-gradient);
+  color: #070b15;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn-metallic:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #e4eaf3 60%, #b5c2d4 100%);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   NEW YEAR 2027 HOMEPAGE HERO
+   ========================================================================== */
+
+.ny-hero {
+  position: relative;
+  min-height: calc(100vh - 74px);
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0 5rem;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(223, 194, 134, 0.14);
+}
+
+.ny-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(223, 194, 134, 0.11), transparent 52%),
+    radial-gradient(ellipse 75% 48% at 50% 100%, rgba(20, 36, 78, 0.48), transparent 72%);
+  pointer-events: none;
+}
+
+.ny-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.ny-hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+.ny-hero-wordmark {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ny-hero-wordmark .un {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ny-hero-wordmark .lost {
+  color: #ffffff;
+}
+
+.ny-hero-divider {
+  width: 36px;
+  height: 1px;
+  background: var(--gold-gradient);
+  opacity: 0.7;
+}
+
+.ny-hero-edition {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+}
+
+.ny-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 4.45rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.ny-hero-title .ny-gold-accent {
+  background: linear-gradient(110deg, #ffffff 10%, #f5e5bd 42%, #dfc286 68%, #ffffff 95%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: nyGoldShimmer 8s ease-in-out infinite;
+}
+
+.ny-hero-subtitle {
+  font-size: clamp(1.04rem, 1.45vw, 1.2rem);
+  line-height: 1.72;
+  color: var(--text-main);
+  max-width: 600px;
+  margin-bottom: 2.25rem;
+}
+
+.ny-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.ny-hero-actions .btn-lg {
+  padding: 0.92rem 1.7rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ny-open-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.ny-open-note strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* Right Column: Animated 2027 Monolith + Live Countdown */
+.ny-year-showcase {
+  position: relative;
+  padding: 2.6rem 2.2rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(13, 22, 44, 0.88) 0%, rgba(6, 10, 22, 0.92) 100%);
+  border: 1px solid rgba(223, 194, 134, 0.28);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+  overflow: hidden;
+}
+
+.ny-year-showcase::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  background: radial-gradient(circle at 50% 42%, rgba(223, 194, 134, 0.14), transparent 54%);
+  pointer-events: none;
+}
+
+.ny-year-eyebrow {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--silver-metallic);
+  margin-bottom: 0.85rem;
+}
+
+.ny-year-numeral {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 8.2vw, 7.2rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    110deg,
+    #b7c4d9 0%,
+    #ffffff 24%,
+    #f6e7c1 48%,
+    #dfc286 64%,
+    #9faec7 84%,
+    #ffffff 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 28px rgba(223, 194, 134, 0.22));
+  animation: nyGoldShimmer 7s ease-in-out infinite, nyFloatGentle 6s ease-in-out infinite;
+  margin-bottom: 0.9rem;
+  user-select: none;
+}
+
+.ny-year-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 194, 134, 0.55), transparent);
+  margin: 1.25rem 0 1.4rem;
+}
+
+.ny-countdown-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 1rem;
+}
+
+.ny-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.4rem;
+}
+
+.ny-cd-unit {
+  background: rgba(4, 8, 18, 0.75);
+  border: 1px solid rgba(199, 208, 223, 0.16);
+  border-radius: 11px;
+  padding: 0.85rem 0.4rem;
+}
+
+.ny-cd-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ny-cd-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.ny-year-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   CARDS, SECTIONS & EDITORIAL HIERARCHY
+   ========================================================================== */
+
+.charcoal-card,
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.charcoal-card:hover {
+  border-color: rgba(223, 194, 134, 0.34);
+  background: var(--bg-card-hover);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(223, 194, 134, 0.08);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.card-title {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.card-desc {
+  color: var(--text-muted);
+}
+
+/* Subtle metallic tags */
+.tag {
+  background: rgba(199, 208, 223, 0.08);
+  color: var(--silver-light);
+  border: 1px solid rgba(199, 208, 223, 0.18);
+  border-radius: 6px;
+}
+
+.tag-silver {
+  background: rgba(223, 194, 134, 0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(223, 194, 134, 0.28);
+}
+
+.tag-success {
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.32);
+}
+
+/* Inputs & Selects */
+.form-input,
+.form-select,
+.form-textarea {
+  background: rgba(5, 9, 20, 0.85);
+  border: 1px solid rgba(199, 208, 223, 0.2);
+  color: #ffffff;
+  border-radius: 9px;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--gold-champagne);
+  box-shadow: 0 0 0 3px rgba(223, 194, 134, 0.16);
+}
+
+/* Progress bars */
+.progress-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  background: var(--gold-gradient);
+}
+
+/* Disclaimer & Local Storage Notice */
+.disclaimer-box,
+.local-storage-notice {
+  background: rgba(11, 18, 36, 0.78);
+  border: 1px solid rgba(223, 194, 134, 0.24);
+  border-left: 3px solid var(--gold-champagne);
+  border-radius: 10px;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.86rem;
+  color: var(--text-main);
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   PREMIUM NEW YEAR 2027 FOOTER
+   ========================================================================== */
+
+.site-footer {
+  background: linear-gradient(180deg, rgba(6, 10, 22, 0.92) 0%, #03050b 100%);
+  border-top: 1px solid rgba(223, 194, 134, 0.2);
+  padding: 4.25rem 0 2.25rem;
+  margin-top: auto;
+}
+
+.ny-footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid rgba(199, 208, 223, 0.12);
+}
+
+.ny-footer-motto {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 1rem 0 0.4rem;
+}
+
+.ny-footer-wish {
+  font-size: 0.94rem;
+  color: var(--gold-light);
+  margin-bottom: 1.15rem;
+}
+
+.ny-footer-local {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 390px;
+}
+
+.ny-footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 1rem;
+}
+
+.ny-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  padding: 0;
+  margin: 0;
+}
+
+.ny-footer-links a {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.ny-footer-links a:hover {
+  color: #ffffff;
+}
+
+.ny-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.ny-footer-bottom a {
+  color: var(--silver-metallic);
+}
+
+.ny-footer-bottom a:hover {
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   DASHBOARD SIDEBAR & WORKSPACE HARMONY
+   ========================================================================== */
+
+.dashboard-sidebar {
+  background: rgba(5, 9, 20, 0.94) !important;
+  border-right: 1px solid rgba(223, 194, 134, 0.16) !important;
+}
+
+.dashboard-topbar {
+  background: rgba(6, 10, 22, 0.86) !important;
+  border-bottom: 1px solid rgba(223, 194, 134, 0.16) !important;
+  backdrop-filter: blur(14px);
+}
+
+.dashboard-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+.sidebar-item.active {
+  background: rgba(223, 194, 134, 0.12) !important;
+  color: var(--gold-light) !important;
+  border-left: 2px solid var(--gold-champagne);
+}
+
+.quick-action-grid {
+  grid-template-columns: repeat(6, 1fr) !important;
+}
+
+@media (max-width: 1200px) {
+  .quick-action-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .quick-action-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ==========================================================================
+   ANIMATIONS & MOTION ACCESSIBILITY
+   ========================================================================== */
+
+@keyframes nyGoldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes nyFloatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1140px) {
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background: #050914 !important;
+    border-bottom: 1px solid rgba(223, 194, 134, 0.28);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem 1.75rem;
+    gap: 0.75rem;
+    z-index: 130 !important;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.88);
+  }
+
+  .nav-links.mobile-open {
+    display: flex;
+  }
+
+  .nav-link {
+    font-size: 1rem;
+    width: 100%;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(199, 208, 223, 0.08);
+  }
+
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(199, 208, 223, 0.24);
+    background: rgba(12, 19, 37, 0.85);
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .ny-hero {
+    min-height: auto;
+    padding: 3.25rem 0 4rem;
+  }
+
+  .ny-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ny-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-container {
+    padding: 0 0.85rem;
+    height: 66px;
+    gap: 0.5rem;
+  }
+
+  .unlost-logo {
+    font-size: 1.2rem;
+  }
+
+  .unlost-logo-year {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .nav-links {
+    top: 66px;
+  }
+
+  .btn-ny-nav {
+    padding: 0.44rem 0.64rem;
+    font-size: 0.63rem;
+    letter-spacing: 0.03em;
+  }
+
+  .ny-year-showcase {
+    padding: 1.9rem 1.25rem;
+  }
+
+  .ny-countdown-grid {
+    gap: 0.45rem;
+  }
+
+  .ny-cd-value {
+    font-size: 1.25rem;
+  }
+
+  .ny-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .two-col-form,
+  .two-col-detail {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  #ny2027-canvas {
+    display: none !important;
+  }
+}
