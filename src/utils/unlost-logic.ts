@@ -662,3 +662,184 @@ export function generateAskUnlostGuidance(
     disclaimer: 'UNLOST provides structured educational guidance to support thoughtful student decisions, not guaranteed outcomes.',
   };
 }
+
+export interface AuthValidationResult {
+  valid: boolean;
+  error?: string;
+}
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const ALLOWED_INTERNAL_REDIRECTS = new Set([
+  'index.html',
+  'dashboard.html',
+  'profile.html',
+  'saved-items.html',
+  'progress.html',
+  'survey.html',
+  'career-explorer.html',
+  'career-details.html',
+  'colleges.html',
+  'college-details.html',
+  'scholarships.html',
+  'scholarship-details.html',
+  'roadmaps.html',
+  'roadmap-details.html',
+  'entrance-exams.html',
+  'exam-details.html',
+  'skill-development.html',
+  'aptitude-test.html',
+  'ask-unlost.html',
+  'guidance.html',
+  'onboarding.html',
+  'settings.html',
+]);
+
+/**
+ * Validates login email and password fields before calling Supabase
+ */
+export function validateLoginInput(email: string, password: string): AuthValidationResult {
+  const cleanEmail = (email || '').trim();
+  const cleanPassword = password || '';
+
+  if (!cleanEmail) {
+    return { valid: false, error: 'Please enter your email address.' };
+  }
+  if (!EMAIL_PATTERN.test(cleanEmail)) {
+    return { valid: false, error: 'Please enter a valid email address.' };
+  }
+  if (!cleanPassword) {
+    return { valid: false, error: 'Please enter your password.' };
+  }
+  if (cleanPassword.length < 6) {
+    return { valid: false, error: 'Password must be at least 6 characters long.' };
+  }
+  return { valid: true };
+}
+
+/**
+ * Validates simple registration fields (full name, email, password, confirm password)
+ */
+export function validateRegisterInput(
+  fullName: string,
+  email: string,
+  password: string,
+  confirmPassword: string
+): AuthValidationResult {
+  const cleanName = (fullName || '').trim();
+  const cleanEmail = (email || '').trim();
+  const cleanPassword = password || '';
+  const cleanConfirm = confirmPassword || '';
+
+  if (cleanName.length < 2) {
+    return { valid: false, error: 'Please enter your full name (at least 2 characters).' };
+  }
+  if (cleanName.length > 100) {
+    return { valid: false, error: 'Full name must be 100 characters or fewer.' };
+  }
+  if (!cleanEmail || !EMAIL_PATTERN.test(cleanEmail)) {
+    return { valid: false, error: 'Please enter a valid email address.' };
+  }
+  if (cleanPassword.length < 8) {
+    return { valid: false, error: 'Password must be at least 8 characters long.' };
+  }
+  if (!/[A-Za-z]/.test(cleanPassword) || !/[0-9]/.test(cleanPassword)) {
+    return { valid: false, error: 'Password must include at least one letter and one number.' };
+  }
+  if (cleanPassword !== cleanConfirm) {
+    return { valid: false, error: 'Passwords do not match. Please re-enter both fields.' };
+  }
+  return { valid: true };
+}
+
+/**
+ * Validates new password + confirm password during password reset
+ */
+export function validateNewPasswordInput(
+  password: string,
+  confirmPassword: string
+): AuthValidationResult {
+  const cleanPassword = password || '';
+  const cleanConfirm = confirmPassword || '';
+
+  if (cleanPassword.length < 8) {
+    return { valid: false, error: 'New password must be at least 8 characters long.' };
+  }
+  if (!/[A-Za-z]/.test(cleanPassword) || !/[0-9]/.test(cleanPassword)) {
+    return { valid: false, error: 'New password must include at least one letter and one number.' };
+  }
+  if (cleanPassword !== cleanConfirm) {
+    return { valid: false, error: 'Passwords do not match.' };
+  }
+  return { valid: true };
+}
+
+/**
+ * Sanitizes ?redirect=... values against a strict allowlist of internal HTML pages
+ * to prevent open redirect attacks.
+ */
+export function sanitizeInternalRedirect(
+  redirectParam: string | null | undefined,
+  fallback: string = './dashboard.html'
+): string {
+  if (!redirectParam) return fallback;
+  const raw = String(redirectParam).trim();
+  if (!raw || raw.startsWith('//') || raw.includes('://') || raw.toLowerCase().startsWith('javascript:')) {
+    return fallback;
+  }
+
+  // Strip optional leading ./ or /
+  const stripped = raw.replace(/^\.?\//, '');
+  // Split path from optional query string (e.g., career-details.html?id=software-engineer)
+  const [pagePart, queryPart] = stripped.split('?');
+  if (!pagePart || pagePart.includes('..') || pagePart.includes('/') || pagePart.includes('\\')) {
+    return fallback;
+  }
+  if (!ALLOWED_INTERNAL_REDIRECTS.has(pagePart)) {
+    return fallback;
+  }
+
+  if (queryPart && /^[a-zA-Z0-9_=&%.-]+$/.test(queryPart)) {
+    return `./${pagePart}?${queryPart}`;
+  }
+  return `./${pagePart}`;
+}
+
+/**
+ * Translates raw Supabase Auth errors into clear, calm student-facing messages
+ */
+export function mapSupabaseAuthError(rawMessage: string | null | undefined): string {
+  const msg = String(rawMessage || '').trim();
+  const lower = msg.toLowerCase();
+
+  if (!msg) {
+    return 'Something went wrong while contacting the authentication service. Please try again.';
+  }
+  if (lower.includes('invalid login credentials') || lower.includes('invalid_credentials')) {
+    return 'Incorrect email address or password. Please check your details and try again.';
+  }
+  if (lower.includes('email not confirmed') || lower.includes('email_not_confirmed')) {
+    return 'Your email address is not verified yet. Please check your inbox for the verification link, or request a new one below.';
+  }
+  if (lower.includes('user already registered') || lower.includes('already been registered') || lower.includes('duplicate')) {
+    return 'An account with this email address already exists. Please log in or reset your password.';
+  }
+  if (lower.includes('provider is not enabled') || lower.includes('unsupported provider')) {
+    return 'Google sign-in is not enabled in this Supabase project yet. Please sign in with email and password, or enable the Google provider in your Supabase Auth settings.';
+  }
+  if (lower.includes('rate limit') || lower.includes('too many requests') || lower.includes('over_email_send_rate_limit')) {
+    return 'Too many attempts in a short time. Please wait a minute and try again.';
+  }
+  if (lower.includes('expired') || lower.includes('invalid_grant') || lower.includes('session_not_found')) {
+    return 'Your session or verification link has expired. Please request a fresh link or log in again.';
+  }
+  if (lower.includes('weak password') || lower.includes('password should be at least')) {
+    return 'Please choose a stronger password with at least 8 characters, including letters and numbers.';
+  }
+  if (lower.includes('failed to fetch') || lower.includes('network')) {
+    return 'Unable to reach Supabase right now. Check your internet connection and verify VITE_SUPABASE_URL.';
+  }
+
+  return msg;
+}
+

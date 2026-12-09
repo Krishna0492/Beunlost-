@@ -119,7 +119,8 @@ window.UnlostProfile = {
 
         window.UnlostApp.saveStudentProfile(updated);
         this.populateProfileForm(updated);
-        window.UnlostApp.showToast('Student profile saved locally in this browser');
+        const isAuthed = Boolean(window.UnlostAuth && window.UnlostAuth.isAuthenticated());
+        window.UnlostApp.showToast(isAuthed ? 'Student profile saved and synced to your account' : 'Student profile saved locally in this browser');
       });
     }
   },

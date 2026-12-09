@@ -131,19 +131,46 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download Career Report (PDF)
           </button>
-          <a href="./profile.html" class="btn btn-outline btn-sm">Profile</a>
+          <a href="./profile.html" id="topbar-profile-btn" class="btn btn-outline btn-sm">Profile</a>
+          <a href="./login.html?redirect=dashboard.html" id="topbar-login-btn" class="btn btn-ny-cta btn-sm" hidden>Login</a>
+          <button type="button" id="topbar-logout-btn" class="btn btn-ghost btn-sm btn-nav-logout" hidden>Logout</button>
         </div>
       </header>
 
       <!-- DASHBOARD WORKSPACE -->
       <main class="dashboard-content">
+        <!-- SIGNED-OUT GATE (shown only when not logged in) -->
+        <section id="dashboard-auth-gate" class="dashboard-auth-gate" aria-label="Student Account Required for Personal Dashboard" hidden>
+          <span class="section-eyebrow">PERSONAL STUDENT WORKSPACE</span>
+          <h1>Sign In to Access Your UNLOST Dashboard</h1>
+          <p>
+            General exploration across UNLOST is always open without an account. Sign in to unlock your personal dashboard, synced career recommendations, college &amp; scholarship shortlists, and previously generated reports.
+          </p>
+          <div class="dashboard-auth-gate-features">
+            <div class="dashboard-auth-gate-feature">Saved Career DNA assessments &amp; downloadable PDF reports</div>
+            <div class="dashboard-auth-gate-feature">Synced college, exam &amp; scholarship shortlists across devices</div>
+            <div class="dashboard-auth-gate-feature">Personal roadmap milestones &amp; weekly learning goals</div>
+            <div class="dashboard-auth-gate-feature">Private per-student storage protected by Row Level Security</div>
+          </div>
+          <div id="dashboard-gate-config-note" class="auth-setup-notice" style="text-align:left; margin-bottom:1.5rem;" hidden>
+            <strong>Supabase Setup Required:</strong> Configure <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> and run <code>supabase/schema.sql</code> to enable live sign-in and personal dashboards.
+          </div>
+          <div class="dashboard-auth-gate-actions">
+            <a href="./login.html?redirect=dashboard.html" class="btn btn-ny-cta">Login to Dashboard</a>
+            <a href="./register.html?redirect=dashboard.html" class="btn btn-outline">Create an Account</a>
+          </div>
+          <a href="./career-explorer.html" class="auth-back-link">Continue exploring careers, colleges &amp; scholarships publicly &rarr;</a>
+        </section>
+
+        <!-- AUTHENTICATED WORKSPACE CONTENT -->
+        <div id="dashboard-workspace-content">
         <div class="welcome-banner">
           <h1 class="welcome-title" id="dashboard-greeting">YOUR 2027 WORKSPACE, EXPLORER.</h1>
-          <p class="welcome-subtitle">New Year. New Possibilities. Track your career direction, roadmaps, bookmarks, and goals—no login needed.</p>
+          <p class="welcome-subtitle" id="dashboard-welcome-sub">New Year. New Possibilities. Your career recommendations, saved colleges, scholarships, and reports stay synced to your account.</p>
         </div>
 
-        <div class="local-storage-notice" style="margin-bottom: 1.5rem;">
-          <strong>Local-First Workspace:</strong> Your profile, milestones, bookmarks, and weekly goals are stored privately in this browser's local storage and do not sync across devices. You can export a JSON backup anytime in <a href="./settings.html" style="color:var(--gold-light); text-decoration:underline;">Local Data Settings</a>.
+        <div class="local-storage-notice" id="dashboard-sync-notice" style="margin-bottom: 1.5rem;">
+          <strong>Account Sync Active:</strong> Your profile, saved items, assessment reports, and progress are linked privately to your UNLOST account and protected by Supabase Row Level Security.
         </div>
 
         <!-- NEXT ACTION BANNER -->
@@ -166,7 +193,7 @@
           </div>
         </div>
 
-        <!-- 10 DASHBOARD CARDS -->
+        <!-- DASHBOARD CARDS -->
         <div class="dashboard-grid">
           <!-- CARD 10: QUICK ACTIONS -->
           <div class="dash-card grid-col-12">
@@ -298,6 +325,18 @@
             <div class="dash-card-body" id="card-scholarships"></div>
           </div>
 
+          <!-- SAVED CAREER REPORTS & ASSESSMENTS -->
+          <div class="dash-card grid-col-12">
+            <div class="dash-card-header">
+              <h2 class="dash-card-title">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                Previously Generated Career Reports
+              </h2>
+              <span class="tag tag-silver">Account Archive</span>
+            </div>
+            <div class="dash-card-body" id="card-saved-reports"></div>
+          </div>
+
           <!-- CARD 8: RECENT ACTIVITY -->
           <div class="dash-card grid-col-6">
             <div class="dash-card-header">
@@ -320,6 +359,7 @@
             <div class="dash-card-body" id="card-recommendations"></div>
           </div>
         </div>
+        </div><!-- /#dashboard-workspace-content -->
 
         <!-- Compact New Year 2027 Workspace Footer -->
         <footer class="site-footer" style="margin-top: 3rem; border-radius: 14px; padding: 2rem;">
@@ -340,6 +380,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/data.js"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/report-generator.js"></script>

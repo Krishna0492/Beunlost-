@@ -1,32 +1,112 @@
 /**
  * UNLOST — Student Dashboard Controller
- * Powers the 10 workspace cards, progress calculations, and interactive state.
+ * Connects to Supabase Authentication, renders the signed-out welcome gate when logged out,
+ * and powers the authenticated student workspace, saved reports, and cloud-synced progress.
  */
 
 window.UnlostDashboard = {
-  init() {
+  _listenersBound: false,
+  _savedReports: [],
+
+  async init() {
+    if (window.UnlostAuth && typeof window.UnlostAuth.ready === 'function') {
+      await window.UnlostAuth.ready();
+    }
+
+    this.applyAuthState();
+
+    if (!this._listenersBound) {
+      this._listenersBound = true;
+      this.setupEventListeners();
+      window.addEventListener('unlost-auth-changed', () => {
+        this.applyAuthState();
+      });
+    }
+  },
+
+  async applyAuthState() {
+    const auth = window.UnlostAuth;
+    const isAuthed = Boolean(auth && auth.isAuthenticated());
+
+    const gateEl = document.getElementById('dashboard-auth-gate');
+    const workspaceEl = document.getElementById('dashboard-workspace-content');
+    const gateConfigNote = document.getElementById('dashboard-gate-config-note');
+    const topbarPdfBtn = document.getElementById('topbar-download-pdf-btn');
+    const topbarProfileBtn = document.getElementById('topbar-profile-btn');
+    const topbarLoginBtn = document.getElementById('topbar-login-btn');
+    const topbarLogoutBtn = document.getElementById('topbar-logout-btn');
+
+    if (!isAuthed) {
+      if (gateEl) gateEl.hidden = false;
+      if (workspaceEl) workspaceEl.hidden = true;
+      if (gateConfigNote) {
+        gateConfigNote.hidden = Boolean(auth && auth.isConfigured());
+      }
+      if (topbarPdfBtn) topbarPdfBtn.hidden = true;
+      if (topbarProfileBtn) topbarProfileBtn.hidden = true;
+      if (topbarLoginBtn) topbarLoginBtn.hidden = false;
+      if (topbarLogoutBtn) topbarLogoutBtn.hidden = true;
+
+      const avatarNameEl = document.getElementById('sidebar-student-name');
+      const avatarSubEl = document.getElementById('sidebar-student-stream');
+      const initialsEl = document.getElementById('sidebar-avatar-initials');
+      if (avatarNameEl) avatarNameEl.textContent = 'Guest Explorer';
+      if (avatarSubEl) avatarSubEl.textContent = 'Sign in to sync workspace';
+      if (initialsEl) initialsEl.textContent = 'UN';
+      return;
+    }
+
+    if (gateEl) gateEl.hidden = true;
+    if (workspaceEl) workspaceEl.hidden = false;
+    if (topbarPdfBtn) topbarPdfBtn.hidden = false;
+    if (topbarProfileBtn) topbarProfileBtn.hidden = false;
+    if (topbarLoginBtn) topbarLoginBtn.hidden = true;
+    if (topbarLogoutBtn) topbarLogoutBtn.hidden = false;
+
     this.student = window.UnlostApp.getStudentProfile();
+    if ((!this.student.fullName || !this.student.fullName.trim()) && auth) {
+      this.student.fullName = auth.getDisplayName();
+    }
     this.bookmarks = window.UnlostApp.getBookmarks();
+
+    if (auth && typeof auth.fetchSavedReports === 'function') {
+      this._savedReports = await auth.fetchSavedReports();
+    } else {
+      this._savedReports = [];
+    }
+
     this.renderHeader();
     this.renderCards();
-    this.setupEventListeners();
+  },
+
+  esc(value) {
+    return window.UnlostApp.escapeHtml(value);
   },
 
   renderHeader() {
+    const rawName = (this.student.fullName && this.student.fullName.trim())
+      ? this.student.fullName.trim()
+      : (window.UnlostAuth ? window.UnlostAuth.getDisplayName() : 'Explorer');
+
     const greetingEl = document.getElementById('dashboard-greeting');
     if (greetingEl) {
-      const displayName = (this.student.fullName && this.student.fullName.trim()) ? this.student.fullName.toUpperCase() : 'EXPLORER';
-      greetingEl.textContent = `YOUR 2027 WORKSPACE, ${displayName}.`;
+      greetingEl.textContent = `WELCOME BACK, ${rawName.toUpperCase()}.`;
     }
 
     const avatarNameEl = document.getElementById('sidebar-student-name');
     if (avatarNameEl) {
-      avatarNameEl.textContent = this.student.fullName || 'Student Explorer';
+      avatarNameEl.textContent = rawName;
+    }
+
+    const initialsEl = document.getElementById('sidebar-avatar-initials');
+    if (initialsEl) {
+      initialsEl.textContent = rawName.split(/\s+/).slice(0, 2).map(s => s[0]).join('').toUpperCase() || 'UN';
     }
 
     const avatarSubEl = document.getElementById('sidebar-student-stream');
     if (avatarSubEl) {
-      avatarSubEl.textContent = this.student.stream || this.student.educationLevel || 'Open-Access Workspace';
+      const userEmail = window.UnlostAuth && window.UnlostAuth.getUser() ? window.UnlostAuth.getUser().email : '';
+      avatarSubEl.textContent = this.student.stream || this.student.educationLevel || userEmail || 'UNLOST Student Account';
     }
   },
 
@@ -38,30 +118,42 @@ window.UnlostDashboard = {
     this.renderExamTracker();
     this.renderScholarshipTracker();
     this.renderLearningGoals();
+    this.renderSavedReports();
     this.renderRecentActivity();
     this.renderRecommendedSteps();
   },
 
-  // CARD 1: My Career Direction
+  // CARD 1: My Career Direction & Saved Recommendations
   renderCareerDirection() {
     const container = document.getElementById('card-career-direction');
     if (!container) return;
 
-    const careers = this.student.careerGoals || ['Software Architect'];
+    const careers = (this.student.careerGoals && this.student.careerGoals.length > 0)
+      ? this.student.careerGoals
+      : ['Take Career DNA Assessment to generate recommendations'];
+    const savedCareerIds = this.bookmarks.careers || [];
+    const savedCareerItems = (window.UNLOST_DATA?.careers || []).filter(c => savedCareerIds.includes(c.id));
+
     container.innerHTML = `
       <div style="margin-bottom: 1rem;">
         <span class="tag tag-silver">Active Focus</span>
-        <h4 style="color:#ffffff; font-size:1.15rem; margin-top:0.4rem; font-weight:700;">${careers.join(' & ')}</h4>
-        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.25rem;">
-          Aligned with your selected stream: <strong style="color:#ffffff;">${this.student.stream}</strong>
+        <h4 style="color:#ffffff; font-size:1.1rem; margin-top:0.45rem; font-weight:700;">${careers.map(c => this.esc(c)).join(' &middot; ')}</h4>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">
+          ${this.student.stream ? `Aligned with your stream: <strong style="color:#ffffff;">${this.esc(this.student.stream)}</strong>` : 'Complete optional student onboarding anytime to tailor streams and eligibility.'}
         </p>
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        ${(this.student.interests || []).map(i => `<span class="tag">${i}</span>`).join('')}
-      </div>
-      <div style="margin-top: 1.25rem;">
+      ${savedCareerItems.length > 0 ? `
+        <div style="margin-bottom:0.85rem;">
+          <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.08em;">Saved Careers (${savedCareerItems.length})</div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            ${savedCareerItems.map(c => `<a href="./career-details.html?id=${encodeURIComponent(c.id)}" class="tag">${this.esc(c.title)}</a>`).join('')}
+          </div>
+        </div>
+      ` : ''}
+      <div style="margin-top: 1.15rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <a href="./survey.html" class="btn btn-primary btn-sm">Career Assessment</a>
         <a href="./career-explorer.html" class="btn btn-outline btn-sm">Explore Careers</a>
-        <a href="./profile.html" class="btn btn-ghost btn-sm">Edit Direction</a>
+        <a href="./profile.html" class="btn btn-ghost btn-sm">Optional Profile</a>
       </div>
     `;
   },
@@ -80,8 +172,8 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <h4 style="color:#fff; font-size:1rem; font-weight:600;">${activeRoadmap.title}</h4>
-          <span style="color:var(--text-muted); font-size:0.8rem;">Current: ${activeRoadmap.milestones[completed < total ? completed : total - 1].title}</span>
+          <h4 style="color:#fff; font-size:1rem; font-weight:600;">${this.esc(activeRoadmap.title)}</h4>
+          <span style="color:var(--text-muted); font-size:0.8rem;">Current: ${this.esc(activeRoadmap.milestones[completed < total ? completed : total - 1].title)}</span>
         </div>
         <span class="tag tag-silver">${percent}% Complete</span>
       </div>
@@ -96,18 +188,18 @@ window.UnlostDashboard = {
           return `
             <li class="interactive-item">
               <div class="item-left">
-                <input type="checkbox" class="item-checkbox" data-mid="${m.id}" ${isDone ? 'checked' : ''}>
+                <input type="checkbox" class="item-checkbox" data-mid="${this.esc(m.id)}" ${isDone ? 'checked' : ''}>
                 <span style="color:${isDone ? 'var(--text-muted)' : '#ffffff'}; text-decoration:${isDone ? 'line-through' : 'none'};">
-                  ${m.title}
+                  ${this.esc(m.title)}
                 </span>
               </div>
-              <span class="tag" style="font-size:0.7rem;">${m.duration}</span>
+              <span class="tag" style="font-size:0.7rem;">${this.esc(m.duration)}</span>
             </li>
           `;
         }).join('')}
       </ul>
       <div style="margin-top: 1rem;">
-        <a href="./roadmap-details.html?id=${activeRoadmap.id}" class="btn btn-outline btn-sm">View Full Roadmap</a>
+        <a href="./roadmap-details.html?id=${encodeURIComponent(activeRoadmap.id)}" class="btn btn-outline btn-sm">View Full Roadmap</a>
       </div>
     `;
   },
@@ -127,10 +219,10 @@ window.UnlostDashboard = {
           return `
             <li class="interactive-item">
               <div class="item-left">
-                <input type="checkbox" class="skill-checkbox" data-sid="${s.id}" ${isDone ? 'checked' : ''}>
+                <input type="checkbox" class="skill-checkbox" data-sid="${this.esc(s.id)}" ${isDone ? 'checked' : ''}>
                 <div>
-                  <div style="color:${isDone ? 'var(--text-muted)' : '#ffffff'}; font-weight:600; text-decoration:${isDone ? 'line-through' : 'none'};">${s.title}</div>
-                  <div style="font-size:0.75rem; color:var(--text-muted);">${s.category} • ${s.level}</div>
+                  <div style="color:${isDone ? 'var(--text-muted)' : '#ffffff'}; font-weight:600; text-decoration:${isDone ? 'line-through' : 'none'};">${this.esc(s.title)}</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted);">${this.esc(s.category)} &bull; ${this.esc(s.level)}</div>
                 </div>
               </div>
               <span class="tag ${isDone ? 'tag-success' : 'tag-silver'}">${isDone ? 'Mastered' : 'In Progress'}</span>
@@ -149,13 +241,13 @@ window.UnlostDashboard = {
     const container = document.getElementById('card-colleges');
     if (!container) return;
 
-    const savedIds = this.bookmarks.colleges || ['iit-bombay'];
+    const savedIds = this.bookmarks.colleges || [];
     const colleges = window.UNLOST_DATA.colleges.filter(c => savedIds.includes(c.id));
 
     if (colleges.length === 0) {
       container.innerHTML = `
-        <p style="color:var(--text-muted); font-size:0.9rem;">No colleges shortlisted yet.</p>
-        <a href="./colleges.html" class="btn btn-outline btn-sm" style="margin-top:0.75rem;">Discover Colleges</a>
+        <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.55;">No colleges shortlisted in your account yet.</p>
+        <a href="./colleges.html" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">Discover Colleges</a>
       `;
       return;
     }
@@ -165,10 +257,10 @@ window.UnlostDashboard = {
         ${colleges.map(c => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${c.name}</div>
-              <div style="color:var(--text-muted); font-size:0.75rem;">${c.location}</div>
+              <div style="color:#ffffff; font-weight:600;">${this.esc(c.name)}</div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(c.location)}</div>
             </div>
-            <a href="./college-details.html?id=${c.id}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Details</a>
+            <a href="./college-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Details</a>
           </li>
         `).join('')}
       </ul>
@@ -183,18 +275,26 @@ window.UnlostDashboard = {
     const container = document.getElementById('card-exams');
     if (!container) return;
 
-    const savedIds = this.bookmarks.exams || ['jee-advanced'];
+    const savedIds = this.bookmarks.exams || [];
     const exams = window.UNLOST_DATA.entranceExams.filter(e => savedIds.includes(e.id));
+
+    if (exams.length === 0) {
+      container.innerHTML = `
+        <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.55;">No entrance exams tracked yet.</p>
+        <a href="./entrance-exams.html" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">Browse Exams</a>
+      `;
+      return;
+    }
 
     container.innerHTML = `
       <ul class="interactive-list">
         ${exams.map(e => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${e.name}</div>
-              <div style="color:var(--text-muted); font-size:0.75rem;">${e.datesNote}</div>
+              <div style="color:#ffffff; font-weight:600;">${this.esc(e.name)}</div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(e.datesNote)}</div>
             </div>
-            <a href="./exam-details.html?id=${e.id}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Syllabus</a>
+            <a href="./exam-details.html?id=${encodeURIComponent(e.id)}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Syllabus</a>
           </li>
         `).join('')}
       </ul>
@@ -209,16 +309,24 @@ window.UnlostDashboard = {
     const container = document.getElementById('card-scholarships');
     if (!container) return;
 
-    const savedIds = this.bookmarks.scholarships || ['inspire-dst'];
+    const savedIds = this.bookmarks.scholarships || [];
     const scholarships = window.UNLOST_DATA.scholarships.filter(s => savedIds.includes(s.id));
+
+    if (scholarships.length === 0) {
+      container.innerHTML = `
+        <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.55;">No scholarships saved to your account yet.</p>
+        <a href="./scholarships.html" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">Explore Scholarships</a>
+      `;
+      return;
+    }
 
     container.innerHTML = `
       <ul class="interactive-list">
         ${scholarships.map(s => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${s.name}</div>
-              <div style="color:var(--text-muted); font-size:0.75rem;">${s.amount}</div>
+              <div style="color:#ffffff; font-weight:600;">${this.esc(s.name)}</div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(s.amount)}</div>
             </div>
             <span class="tag tag-silver">Saved</span>
           </li>
@@ -236,9 +344,9 @@ window.UnlostDashboard = {
     if (!container) return;
 
     const goals = JSON.parse(localStorage.getItem('unlost_weekly_goals') || JSON.stringify([
-      { id: 'g1', text: 'Solve 10 algorithm problems (Arrays & Maps)', done: true },
-      { id: 'g2', text: 'Review Class 12 Calculus & Vector Algebra', done: false },
-      { id: 'g3', text: 'Read 2 research articles on AI alignment', done: false }
+      { id: 'g1', text: 'Complete Career DNA Assessment and review top 3 pathways', done: false },
+      { id: 'g2', text: 'Shortlist 3 realistic colleges and entrance exams', done: false },
+      { id: 'g3', text: 'Check scholarship eligibility and income certificate timeline', done: false }
     ]));
 
     container.innerHTML = `
@@ -246,9 +354,9 @@ window.UnlostDashboard = {
         ${goals.map(g => `
           <li class="interactive-item">
             <div class="item-left">
-              <input type="checkbox" class="goal-checkbox" data-gid="${g.id}" ${g.done ? 'checked' : ''}>
+              <input type="checkbox" class="goal-checkbox" data-gid="${this.esc(g.id)}" ${g.done ? 'checked' : ''}>
               <span style="color:${g.done ? 'var(--text-muted)' : '#ffffff'}; text-decoration:${g.done ? 'line-through' : 'none'};">
-                ${g.text}
+                ${this.esc(g.text)}
               </span>
             </div>
           </li>
@@ -256,9 +364,76 @@ window.UnlostDashboard = {
       </ul>
       <div style="margin-top: 1rem; display:flex; gap:0.5rem;">
         <input type="text" id="new-goal-input" placeholder="Add a target milestone..." class="form-input" style="padding:0.4rem 0.75rem; font-size:0.85rem;">
-        <button id="add-goal-btn" class="btn btn-primary btn-sm">Add</button>
+        <button id="add-goal-btn" type="button" class="btn btn-primary btn-sm">Add</button>
       </div>
     `;
+  },
+
+  // SAVED CAREER REPORTS CARD
+  renderSavedReports() {
+    const container = document.getElementById('card-saved-reports');
+    if (!container) return;
+
+    const reports = Array.isArray(this._savedReports) ? this._savedReports : [];
+    const localSurvey = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('unlost_survey_result') || 'null');
+      } catch (e) {
+        return null;
+      }
+    })();
+
+    if (reports.length === 0 && !localSurvey) {
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <p style="color:var(--text-muted); font-size:0.9rem; margin:0;">
+            No saved Career DNA reports yet. Complete the 6-dimension Career Assessment to generate and archive your personalized PDF dossier.
+          </p>
+          <a href="./survey.html" class="btn btn-ny-cta btn-sm">Start Career Assessment</a>
+        </div>
+      `;
+      return;
+    }
+
+    const displayList = reports.length > 0
+      ? reports
+      : [{
+          id: 'local-latest',
+          title: `Career DNA Report — ${localSurvey.recommendedCareers?.[0]?.title || 'Personalized Direction'}`,
+          summary: `Top matches: ${(localSurvey.recommendedCareers || []).map(r => r.title).slice(0, 3).join(', ')}`,
+          created_at: new Date().toISOString(),
+          payload: localSurvey
+        }];
+
+    container.innerHTML = `
+      <ul class="interactive-list">
+        ${displayList.map((r, idx) => {
+          const dateLabel = r.created_at ? new Date(r.created_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : 'Recent';
+          return `
+            <li class="interactive-item" style="flex-wrap:wrap; gap:0.75rem;">
+              <div>
+                <div style="color:#ffffff; font-weight:600;">${this.esc(r.title)}</div>
+                <div style="color:var(--text-muted); font-size:0.8rem;">${this.esc(r.summary || 'Saved career report')} &bull; ${this.esc(dateLabel)}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm saved-report-pdf-btn" data-report-idx="${idx}">Download PDF</button>
+            </li>
+          `;
+        }).join('')}
+      </ul>
+    `;
+
+    container.querySelectorAll('.saved-report-pdf-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-report-idx'));
+        const rec = displayList[idx];
+        if (rec && rec.payload && window.UnlostReportGenerator && typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
+          window.UnlostApp.showToast('Generating your saved Career Report PDF...');
+          window.UnlostReportGenerator.generate6PageReport(rec.payload);
+        } else {
+          window.location.href = './survey.html';
+        }
+      });
+    });
   },
 
   // CARD 8: Recent Activity
@@ -266,27 +441,33 @@ window.UnlostDashboard = {
     const container = document.getElementById('card-activity');
     if (!container) return;
 
+    const totalSaved =
+      (this.bookmarks.careers?.length || 0) +
+      (this.bookmarks.colleges?.length || 0) +
+      (this.bookmarks.scholarships?.length || 0) +
+      (this.bookmarks.exams?.length || 0);
+
     container.innerHTML = `
       <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.85rem;">
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
-          <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-metallic); margin-top:6px;"></div>
-          <div>
-            <div style="color:#ffffff;">Explored <a href="./career-details.html?id=software-engineer" style="text-decoration:underline;">Software Engineer & Systems</a></div>
-            <div style="color:var(--text-dim); font-size:0.75rem;">Today</div>
-          </div>
-        </div>
-        <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:var(--accent-green); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">Saved <a href="./colleges.html" style="text-decoration:underline;">IIT Bombay</a> to your college shortlist</div>
-            <div style="color:var(--text-dim); font-size:0.75rem;">Yesterday</div>
+            <div style="color:#ffffff;">Signed in with Supabase Authentication</div>
+            <div style="color:var(--text-dim); font-size:0.75rem;">Active session</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.75rem; align-items:flex-start;">
+          <div style="width:8px; height:8px; border-radius:50%; background:var(--gold-champagne); margin-top:6px;"></div>
+          <div>
+            <div style="color:#ffffff;">${totalSaved} saved item${totalSaved === 1 ? '' : 's'} synced across your workspace</div>
+            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./saved-items.html" style="text-decoration:underline;">View all saved items</a></div>
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-metallic); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">Completed student orientation and onboarding</div>
-            <div style="color:var(--text-dim); font-size:0.75rem;">2 days ago</div>
+            <div style="color:#ffffff;">${this._savedReports.length} archived Career DNA report${this._savedReports.length === 1 ? '' : 's'}</div>
+            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or retake Career Assessment</a></div>
           </div>
         </div>
       </div>
@@ -300,20 +481,25 @@ window.UnlostDashboard = {
 
     container.innerHTML = `
       <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; margin-bottom:0.75rem;">
-        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">1. Take the Aptitude Discovery Quiz</div>
-        <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Confirm whether your analytical traits lean more toward core systems engineering or artificial intelligence.</div>
-        <a href="./aptitude-test.html" class="btn btn-metallic btn-sm">Start 5-Min Test</a>
+        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">1. Complete Your Career DNA Assessment</div>
+        <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Generate personalized career matches and save the 6-page report directly to your account.</div>
+        <a href="./survey.html" class="btn btn-metallic btn-sm">Start Assessment</a>
       </div>
       <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem;">
-        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">2. Review JEE Advanced Syllabus</div>
-        <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Benchmark your Class 12 mathematics & physics preparation against verified requirements.</div>
-        <a href="./exam-details.html?id=jee-advanced" class="btn btn-outline btn-sm">Review Exam Details</a>
+        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">2. Optional Student Onboarding</div>
+        <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Add your stream, state, or scholarship preferences whenever you want tailored guidance.</div>
+        <a href="./onboarding.html" class="btn btn-outline btn-sm">Open Optional Onboarding</a>
       </div>
     `;
   },
 
+  syncProgress() {
+    if (window.UnlostAuth && window.UnlostAuth.isAuthenticated() && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+      void window.UnlostAuth.saveWorkspaceItemsToCloud();
+    }
+  },
+
   setupEventListeners() {
-    // Milestone toggling
     document.addEventListener('change', (e) => {
       if (e.target.classList.contains('item-checkbox')) {
         const mid = e.target.getAttribute('data-mid');
@@ -325,9 +511,9 @@ window.UnlostDashboard = {
         }
         localStorage.setItem('unlost_completed_milestones', JSON.stringify(completed));
         this.renderRoadmap();
+        this.syncProgress();
       }
 
-      // Skill toggling
       if (e.target.classList.contains('skill-checkbox')) {
         const sid = e.target.getAttribute('data-sid');
         let completed = JSON.parse(localStorage.getItem('unlost_completed_skills') || '["sk-problem-solving"]');
@@ -338,31 +524,44 @@ window.UnlostDashboard = {
         }
         localStorage.setItem('unlost_completed_skills', JSON.stringify(completed));
         this.renderSkills();
+        this.syncProgress();
       }
 
-      // Goal toggling
       if (e.target.classList.contains('goal-checkbox')) {
         const gid = e.target.getAttribute('data-gid');
         let goals = JSON.parse(localStorage.getItem('unlost_weekly_goals') || '[]');
         goals = goals.map(g => g.id === gid ? { ...g, done: e.target.checked } : g);
         localStorage.setItem('unlost_weekly_goals', JSON.stringify(goals));
         this.renderLearningGoals();
+        this.syncProgress();
       }
     });
 
-    // Add Goal button
-    const addGoalBtn = document.getElementById('add-goal-btn');
-    const newGoalInput = document.getElementById('new-goal-input');
-    if (addGoalBtn && newGoalInput) {
-      addGoalBtn.addEventListener('click', () => {
-        const text = newGoalInput.value.trim();
+    // Delegate click for dynamically rendered Add Goal button
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'add-goal-btn') {
+        const newGoalInput = document.getElementById('new-goal-input');
+        const text = (newGoalInput?.value || '').trim();
         if (!text) return;
         let goals = JSON.parse(localStorage.getItem('unlost_weekly_goals') || '[]');
         goals.push({ id: 'g_' + Date.now(), text, done: false });
         localStorage.setItem('unlost_weekly_goals', JSON.stringify(goals));
         newGoalInput.value = '';
         this.renderLearningGoals();
-        window.UnlostApp.showToast('Learning goal added');
+        this.syncProgress();
+        window.UnlostApp.showToast('Learning goal saved');
+      }
+    });
+
+    // Topbar Logout button
+    const topbarLogoutBtn = document.getElementById('topbar-logout-btn');
+    if (topbarLogoutBtn) {
+      topbarLogoutBtn.addEventListener('click', async () => {
+        topbarLogoutBtn.disabled = true;
+        topbarLogoutBtn.textContent = 'Logging out…';
+        if (window.UnlostAuth) {
+          await window.UnlostAuth.signOut();
+        }
       });
     }
 
@@ -390,13 +589,12 @@ window.UnlostDashboard = {
       } catch (e) {}
 
       if (!surveyData) {
-        // Build fallback survey data from student profile
-        const activeCareer = (this.student.careerGoals && this.student.careerGoals[0]) || 'Software Architect';
+        const activeCareer = (this.student?.careerGoals && this.student.careerGoals[0]) || 'Software Architect';
         surveyData = {
           answers: {
-            fullName: this.student.fullName || 'Student',
-            currentClass: this.student.stream || '12th Standard',
-            stream: this.student.stream || 'Science (PCM)',
+            fullName: this.student?.fullName || 'Student',
+            currentClass: this.student?.stream || '12th Standard',
+            stream: this.student?.stream || 'Science (PCM)',
             primaryMotivation: 'Mastering core technologies, technical depth, and solving complex problems.',
             workEnvironment: 'Hybrid / Deep focus studio',
             dailyStudyHours: '4-6 Hours'
@@ -460,6 +658,6 @@ window.UnlostDashboard = {
 
 document.addEventListener('DOMContentLoaded', () => {
   if (document.body.classList.contains('dashboard-page')) {
-    window.UnlostDashboard.init();
+    void window.UnlostDashboard.init();
   }
 });

@@ -88,6 +88,15 @@ window.UnlostApp = {
   },
 
   toggleBookmark(type, id) {
+    const isAuthed = Boolean(window.UnlostAuth && window.UnlostAuth.isAuthenticated());
+    if (!isAuthed) {
+      this.showAuthPrompt(
+        'Sign in to save your shortlist',
+        'Browsing is always open. Log in or create a free UNLOST account to save personalized careers, colleges, and scholarships across devices.'
+      );
+      return false;
+    }
+
     const b = this.getBookmarks();
     if (!Array.isArray(b[type])) b[type] = [];
 
@@ -100,10 +109,69 @@ window.UnlostApp = {
     } else {
       b[type].push(id);
       isNowSaved = true;
-      this.showToast('Saved locally in this browser');
+      this.showToast('Saved to your UNLOST account');
     }
     this.saveBookmarks(b);
+    if (window.UnlostAuth && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+      void window.UnlostAuth.saveWorkspaceItemsToCloud();
+    }
     return isNowSaved;
+  },
+
+  showAuthPrompt(title, description) {
+    let prompt = document.getElementById('unlost-save-prompt');
+    if (prompt) prompt.remove();
+
+    const currentFile = (window.location.pathname.split('/').pop() || 'index.html') + (window.location.search || '');
+    const loginHref = `./login.html?redirect=${encodeURIComponent(currentFile)}`;
+    const registerHref = `./register.html?redirect=${encodeURIComponent(currentFile)}`;
+
+    prompt = document.createElement('div');
+    prompt.id = 'unlost-save-prompt';
+    prompt.className = 'unlost-save-prompt';
+    prompt.setAttribute('role', 'dialog');
+    prompt.setAttribute('aria-label', title);
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'unlost-save-prompt-title';
+    titleEl.textContent = title;
+
+    const textEl = document.createElement('div');
+    textEl.className = 'unlost-save-prompt-text';
+    textEl.textContent = description;
+
+    const actionsEl = document.createElement('div');
+    actionsEl.className = 'unlost-save-prompt-actions';
+
+    const loginBtn = document.createElement('a');
+    loginBtn.href = loginHref;
+    loginBtn.className = 'btn btn-ny-cta btn-sm';
+    loginBtn.textContent = 'Login';
+
+    const regBtn = document.createElement('a');
+    regBtn.href = registerHref;
+    regBtn.className = 'btn btn-outline btn-sm';
+    regBtn.textContent = 'Create Account';
+
+    const dismissBtn = document.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.className = 'btn btn-ghost btn-sm';
+    dismissBtn.textContent = 'Not now';
+    dismissBtn.addEventListener('click', () => prompt.remove());
+
+    actionsEl.appendChild(loginBtn);
+    actionsEl.appendChild(regBtn);
+    actionsEl.appendChild(dismissBtn);
+
+    prompt.appendChild(titleEl);
+    prompt.appendChild(textEl);
+    prompt.appendChild(actionsEl);
+    document.body.appendChild(prompt);
+
+    clearTimeout(this._promptTimeout);
+    this._promptTimeout = setTimeout(() => {
+      if (prompt && prompt.parentNode) prompt.remove();
+    }, 9000);
   },
 
   getScholarshipStatuses() {
@@ -121,6 +189,9 @@ window.UnlostApp = {
     try {
       localStorage.setItem(SCHOLARSHIP_STATUS_KEY, JSON.stringify(statuses));
     } catch (e) {}
+    if (window.UnlostAuth && window.UnlostAuth.isAuthenticated() && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+      void window.UnlostAuth.saveWorkspaceItemsToCloud();
+    }
     this.showToast(`Scholarship status updated: ${status}`);
   },
 
@@ -191,6 +262,9 @@ window.UnlostApp = {
     try {
       localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify(profile));
     } catch (e) {}
+    if (window.UnlostAuth && window.UnlostAuth.isAuthenticated() && typeof window.UnlostAuth.saveProfileToCloud === 'function') {
+      void window.UnlostAuth.saveProfileToCloud(profile);
+    }
   },
 
   getProfileCompletion(profile) {

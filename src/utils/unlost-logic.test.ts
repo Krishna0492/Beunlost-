@@ -10,6 +10,11 @@ import {
   calculateNewYear2027Countdown,
   calculateProfileCompletionPercent,
   generateAskUnlostGuidance,
+  validateLoginInput,
+  validateRegisterInput,
+  validateNewPasswordInput,
+  sanitizeInternalRedirect,
+  mapSupabaseAuthError,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -183,6 +188,48 @@ test('generateAskUnlostGuidance produces tailored non-ITR scholarship and degree
   assert.equal(degreeRes.topic, 'Degrees, Marks & Computing Pathways');
   assert.ok(degreeRes.recommendedLinks.some((l) => l.href === './career-explorer.html'));
 });
+
+test('validateLoginInput enforces valid email and password length', () => {
+  assert.equal(validateLoginInput('', 'secret12').valid, false);
+  assert.equal(validateLoginInput('not-an-email', 'secret12').valid, false);
+  assert.equal(validateLoginInput('student@example.com', '').valid, false);
+  assert.equal(validateLoginInput('student@example.com', '123').valid, false);
+  assert.equal(validateLoginInput('student@example.com', 'pass1234').valid, true);
+});
+
+test('validateRegisterInput validates full name, email, password strength, and confirmation match', () => {
+  assert.equal(validateRegisterInput('A', 'student@example.com', 'Pass1234', 'Pass1234').valid, false);
+  assert.equal(validateRegisterInput('Aarav Mehta', 'bad-email', 'Pass1234', 'Pass1234').valid, false);
+  assert.equal(validateRegisterInput('Aarav Mehta', 'aarav@example.com', 'short1', 'short1').valid, false);
+  assert.equal(validateRegisterInput('Aarav Mehta', 'aarav@example.com', 'onlyletters', 'onlyletters').valid, false);
+  assert.equal(validateRegisterInput('Aarav Mehta', 'aarav@example.com', 'Pass1234', 'Different1').valid, false);
+  assert.equal(validateRegisterInput('Aarav Mehta', 'aarav@example.com', 'Pass1234', 'Pass1234').valid, true);
+});
+
+test('validateNewPasswordInput checks password strength and confirmation match', () => {
+  assert.equal(validateNewPasswordInput('weak', 'weak').valid, false);
+  assert.equal(validateNewPasswordInput('StrongPass1', 'StrongPass2').valid, false);
+  assert.equal(validateNewPasswordInput('StrongPass1', 'StrongPass1').valid, true);
+});
+
+test('sanitizeInternalRedirect blocks external URLs, javascript schemes, and path traversal', () => {
+  assert.equal(sanitizeInternalRedirect('dashboard.html'), './dashboard.html');
+  assert.equal(sanitizeInternalRedirect('./career-details.html?id=software-engineer'), './career-details.html?id=software-engineer');
+  assert.equal(sanitizeInternalRedirect('https://evil.example/phish'), './dashboard.html');
+  assert.equal(sanitizeInternalRedirect('//evil.example'), './dashboard.html');
+  assert.equal(sanitizeInternalRedirect('javascript:alert(1)'), './dashboard.html');
+  assert.equal(sanitizeInternalRedirect('../etc/passwd'), './dashboard.html');
+  assert.equal(sanitizeInternalRedirect('unknown-page.html'), './dashboard.html');
+});
+
+test('mapSupabaseAuthError translates raw errors to clear student-friendly guidance', () => {
+  assert.ok(mapSupabaseAuthError('Invalid login credentials').includes('Incorrect email address or password'));
+  assert.ok(mapSupabaseAuthError('Email not confirmed').includes('not verified'));
+  assert.ok(mapSupabaseAuthError('User already registered').includes('already exists'));
+  assert.ok(mapSupabaseAuthError('Unsupported provider: provider is not enabled').includes('Google sign-in is not enabled'));
+  assert.ok(mapSupabaseAuthError('Token has expired or is invalid').includes('expired'));
+});
+
 
 
 

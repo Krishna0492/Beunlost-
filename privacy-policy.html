@@ -35,6 +35,9 @@
         </nav>
       </div>
       <div class="nav-actions">
+        <div class="nav-auth-slot">
+          <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
+        </div>
         <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -52,21 +55,21 @@
       </div>
 
       <div class="charcoal-card" style="line-height:1.75; font-size:0.95rem; color:var(--text-muted); display:flex; flex-direction:column; gap:1.5rem; padding:2rem;">
-        <p>At <strong style="color:#ffffff;">UNLOST</strong>, we believe student career guidance should be open, calm, and private. You can explore every career profile, assessment, college directory, scholarship finder, and roadmap immediately without creating an account or signing in.</p>
+        <p>At <strong style="color:#ffffff;">UNLOST</strong>, we believe student career guidance should be open, calm, and private. You can browse every career profile, college directory, scholarship finder, skill guide, and assessment immediately without creating an account.</p>
 
         <div>
-          <h3 style="color:#ffffff; font-size:1.15rem; margin-bottom:0.5rem;">1. Local Browser Storage (No Cross-Device Sync)</h3>
-          <p>Your student profile preferences, saved bookmarks, roadmap milestones, weekly goals, and Career DNA assessment results are stored directly in your browser's <code style="color:var(--gold-light);">localStorage</code>. This information stays on your device and does not automatically sync across other browsers or devices. We never sell student data to commercial coaching institutes or third-party advertisers.</p>
+          <h3 style="color:#ffffff; font-size:1.15rem; margin-bottom:0.5rem;">1. Optional Student Accounts &amp; Row Level Security</h3>
+          <p>When you choose to create an optional UNLOST account using Supabase Authentication (email/password or Google sign-in), we collect only your full name and email address during sign-up. Your saved careers, college and scholarship shortlists, Career DNA reports, and optional onboarding preferences are stored privately in Supabase with strict Row Level Security (<code style="color:var(--gold-light);">auth.uid() = user_id</code>) so only you can view or edit your own records.</p>
         </div>
 
         <div>
-          <h3 style="color:#ffffff; font-size:1.15rem; margin-bottom:0.5rem;">2. Zero Account &amp; Password Collection</h3>
-          <p>UNLOST does not require user registration, passwords, OTPs, or third-party authentication. You can use the entire platform freely without sharing personal login credentials.</p>
+          <h3 style="color:#ffffff; font-size:1.15rem; margin-bottom:0.5rem;">2. Zero Commercial Selling of Student Data</h3>
+          <p>We never sell student profiles, marks, income details, or career reports to commercial coaching institutes, lenders, or third-party advertisers.</p>
         </div>
 
         <div>
           <h3 style="color:#ffffff; font-size:1.15rem; margin-bottom:0.5rem;">3. Full Data Ownership, Export &amp; Reset</h3>
-          <p>You retain full control over your local workspace. At any time, you can download a JSON backup of your saved data or permanently clear everything stored in your browser from the <a href="./settings.html" style="color:var(--gold-light); text-decoration:underline;">Local Data Settings</a> page.</p>
+          <p>You retain full control over your workspace data. At any time, you can download a JSON backup of your saved data, log out on shared devices, or clear local browser data from the <a href="./settings.html" style="color:var(--gold-light); text-decoration:underline;">Data Settings</a> page.</p>
         </div>
       </div>
     </div>
@@ -134,6 +137,7 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/newyear2027.js"></script>
 </body>

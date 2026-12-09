@@ -31,6 +31,9 @@
         </nav>
       </div>
       <div class="nav-actions">
+        <div class="nav-auth-slot">
+          <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
+        </div>
         <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -124,6 +127,7 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/roadmaps.js"></script>
   <script>

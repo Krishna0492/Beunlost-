@@ -146,6 +146,9 @@
         </nav>
       </div>
       <div class="nav-actions">
+        <div class="nav-auth-slot">
+          <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
+        </div>
         <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -186,11 +189,7 @@
             </div>
 
             <div class="ny-open-note">
-              <span><strong>Open Access:</strong> Zero login barriers.</span>
-              <span aria-hidden="true">•</span>
-              <span>Assessments, roadmaps, colleges &amp; scholarships open immediately.</span>
-              <span aria-hidden="true">•</span>
-              <span>Progress saves privately in your browser.</span>
+              <span><strong>Open Browsing:</strong> Explore careers, colleges &amp; scholarships freely. Optional account saves your dashboard, shortlists &amp; reports across devices.</span>
             </div>
           </div>
 
@@ -504,11 +503,11 @@
             Your Future Begins With One Honest Step.
           </h2>
           <p class="section-subtitle" style="max-width: 580px; margin: 0 auto 2rem;">
-            No account creation. No login walls. Open your personal 2027 student workspace, personalize your profile locally, or jump straight into the Career DNA Assessment.
+            Explore all careers, colleges, and scholarships freely, or create a free UNLOST account to save your Career DNA reports and personal 2027 dashboard across devices.
           </p>
           <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
             <a href="./dashboard.html" class="btn btn-ny-cta btn-lg">Start Your 2027 Journey</a>
-            <a href="./onboarding.html" class="btn btn-outline btn-lg">Set Up Local Profile</a>
+            <a href="./register.html" class="btn btn-outline btn-lg">Create Free Account</a>
           </div>
         </div>
       </div>
@@ -526,7 +525,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Public career discovery with optional free student accounts to save Career DNA reports, shortlists, and progress privately across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -578,6 +577,7 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/newyear2027.js"></script>
 </body>
