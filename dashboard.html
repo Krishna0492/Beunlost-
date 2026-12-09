@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
+  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
   <title>Student Workspace Dashboard — UNLOST 2027</title>
-  <meta name="description" content="Open-access student career guidance workspace, roadmaps, bookmarks, goals, and 6-page PDF report generator.">
+  <meta name="description" content="Open-access student career guidance workspace, roadmaps, bookmarks, goals, and personalised 15-page PDF report archive.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/dashboard.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <link rel="stylesheet" href="./assets/css/upgrade3d.css">
 </head>
 <body class="dashboard-page">
 
@@ -20,7 +23,7 @@
     <aside class="dashboard-sidebar">
       <div class="sidebar-brand">
         <a href="./index.html" class="unlost-logo">
-          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
           <span class="unlost-logo-year">2027</span>
         </a>
         <button type="button" id="sidebar-close" class="sidebar-close-btn" aria-label="Close Sidebar Navigation">
@@ -130,10 +133,10 @@
         </div>
 
         <div class="topbar-actions">
-          <button id="topbar-download-pdf-btn" class="btn btn-primary btn-sm" title="Download your 6-page personalized career roadmap PDF">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span class="topbar-pdf-full">Download Career Report (PDF)</span>
-            <span class="topbar-pdf-short">PDF Report</span>
+          <button id="topbar-download-pdf-btn" class="btn btn-primary btn-sm" title="Complete 8-Step Career Discovery to unlock your 15-page personalised PDF report">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            <span class="topbar-pdf-full">Unlock 15-Page Report</span>
+            <span class="topbar-pdf-short">8-Step Guide</span>
           </button>
           <a href="./profile.html" id="topbar-profile-btn" class="btn btn-outline btn-sm">Profile</a>
           <a href="./login.html?redirect=dashboard.html" id="topbar-login-btn" class="btn btn-ny-cta btn-sm" hidden>Login</a>
@@ -151,7 +154,7 @@
             General exploration across UNLOST is always open without an account. Sign in to unlock your personal dashboard, synced career recommendations, college &amp; scholarship shortlists, and previously generated reports.
           </p>
           <div class="dashboard-auth-gate-features">
-            <div class="dashboard-auth-gate-feature">Saved Career DNA assessments &amp; downloadable PDF reports</div>
+            <div class="dashboard-auth-gate-feature">Saved 8-Step Career Discovery assessments &amp; 15-page personalised PDF reports</div>
             <div class="dashboard-auth-gate-feature">Synced college, exam &amp; scholarship shortlists across devices</div>
             <div class="dashboard-auth-gate-feature">Personal roadmap milestones &amp; weekly learning goals</div>
             <div class="dashboard-auth-gate-feature">Private per-student storage protected by Row Level Security</div>
@@ -181,19 +184,19 @@
         <div id="next-action-hero" class="charcoal-card next-action-hero" data-dash-animate>
           <div class="next-action-copy">
             <div class="next-action-meta">
-              <span class="tag tag-silver" style="font-size:0.7rem;">RECOMMENDED NEXT STEP</span>
-              <span style="font-size:0.8rem; color:var(--text-dim);">2027 Personalized Dossier</span>
+              <span class="tag tag-silver" style="font-size:0.7rem;" id="next-action-badge">GUIDED DISCOVERY FIRST</span>
+              <span style="font-size:0.8rem; color:var(--text-dim);">15-Page Personalised Dossier</span>
             </div>
             <div id="next-action-title" style="font-weight:700; color:#ffffff; font-size:1.05rem;">
-              Download your comprehensive 6-Page Career Guidance Report (PDF)
+              Complete the 8-Step Guided Career Discovery to Unlock Your 15-Page PDF
             </div>
             <div id="next-action-desc" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">
-              Complete with 4-phase milestone matrix, daily study timetable, and verified pathways.
+              Share your academics, real-world scenarios, and thinking style so your report contains genuine personalised matches, exams, colleges, and a 90-day study plan.
             </div>
           </div>
           <div class="next-action-actions">
-            <a href="./survey.html" class="btn btn-outline btn-sm">Career Assessment</a>
-            <button id="hero-download-pdf-btn" class="btn btn-primary btn-sm">Download 6-Page PDF</button>
+            <a href="./survey.html" class="btn btn-outline btn-sm">8-Step Discovery</a>
+            <button id="hero-download-pdf-btn" class="btn btn-primary btn-sm">Start Discovery to Unlock</button>
           </div>
         </div>
 

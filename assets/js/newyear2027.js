@@ -253,7 +253,103 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
+  function initUnlostLogoTransparency() {
+    const logos = Array.from(document.querySelectorAll('img.unlost-logo-img'));
+    if (!logos.length) return;
+
+    let cachedTransparentUrl = null;
+
+    function applyToAll(dataUrl) {
+      logos.forEach((img) => {
+        if (dataUrl) img.src = dataUrl;
+        img.classList.add('is-keyed');
+      });
+    }
+
+    function processLogoImage(sourceImg) {
+      if (cachedTransparentUrl) {
+        applyToAll(cachedTransparentUrl);
+        return;
+      }
+      if (!sourceImg.naturalWidth || !sourceImg.naturalHeight) return;
+
+      try {
+        const w = sourceImg.naturalWidth;
+        const h = sourceImg.naturalHeight;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+
+        ctx.drawImage(sourceImg, 0, 0);
+        const corner = ctx.getImageData(Math.min(2, w - 1), Math.min(2, h - 1), 1, 1).data;
+        const hasWhiteBg = corner[3] > 240 && corner[0] > 235 && corner[1] > 235 && corner[2] > 235;
+
+        if (!hasWhiteBg) {
+          applyToAll(null);
+          return;
+        }
+
+        const imageData = ctx.getImageData(0, 0, w, h);
+        const data = imageData.data;
+        let minX = w;
+        let minY = h;
+        let maxX = 0;
+        let maxY = 0;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+            const alpha = lum >= 248 ? 0 : Math.min(255, Math.round((255 - lum) * 1.15));
+            data[idx] = 0;
+            data[idx + 1] = 0;
+            data[idx + 2] = 0;
+            data[idx + 3] = alpha;
+
+            if (alpha > 12) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        if (maxX <= minX || maxY <= minY) return;
+        ctx.putImageData(imageData, 0, 0);
+
+        const pad = Math.max(4, Math.round((maxY - minY) * 0.06));
+        const cropX = Math.max(0, minX - pad);
+        const cropY = Math.max(0, minY - pad);
+        const cropW = Math.min(w - cropX, maxX - minX + 1 + pad * 2);
+        const cropH = Math.min(h - cropY, maxY - minY + 1 + pad * 2);
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = cropW;
+        outCanvas.height = cropH;
+        const outCtx = outCanvas.getContext('2d');
+        if (!outCtx) return;
+
+        outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+        cachedTransparentUrl = outCanvas.toDataURL('image/png');
+        applyToAll(cachedTransparentUrl);
+      } catch (_err) {
+        // Fallback silently to CSS invert + screen blend mode
+      }
+    }
+
+    const primary = logos[0];
+    if (primary.complete && primary.naturalWidth > 0) {
+      processLogoImage(primary);
+    } else {
+      primary.addEventListener('load', () => processLogoImage(primary), { once: true });
+    }
+  }
+
   function bootAtmosphere() {
+    initUnlostLogoTransparency();
     initCountdown();
     initCanvasAtmosphere();
   }

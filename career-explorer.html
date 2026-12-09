@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
+  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
   <title>Career Explorer — UNLOST</title>
-  <meta name="description" content="Explore 26+ verified career paths across Technology & Engineering, Science & Research, Business & Finance, and interdisciplinary fields with honest trade-offs.">
+  <meta name="description" content="Explore 30 complete A-H career profiles across Technology, Science & Research, Business & Finance, Medicine, Design, Law, and Civil Services with side-by-side comparison.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <link rel="stylesheet" href="./assets/css/upgrade3d.css">
 </head>
 <body>
 
@@ -15,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
           <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
@@ -23,10 +26,10 @@
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link active">Explore Careers</a></li>
             <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
-            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
@@ -42,47 +45,55 @@
     </div>
   </header>
 
-  <main style="padding: 4.5rem 0 6rem;">
+  <main style="padding: 3.5rem 0 7rem;">
     <div class="container">
-      <div class="section-header">
+      <nav class="unlost-breadcrumb" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">Career Explorer</span>
+      </nav>
+
+      <div class="section-header" style="margin-bottom: 2rem;">
         <span class="section-eyebrow">CAREER INTELLIGENCE LIBRARY</span>
         <h1 class="section-title">Explore real careers — without the brochure hype.</h1>
-        <p class="section-subtitle">Structured overviews, school subjects, required degrees, entrance exams, honest salary context, challenges, and alternative pathways for students across streams.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
-          <a href="./survey.html" class="btn btn-primary btn-sm">Take Career DNA Assessment</a>
-          <a href="./roadmaps.html" class="btn btn-outline btn-sm">View 6-Stage Roadmaps</a>
-          <a href="./entrance-exams.html" class="btn btn-ghost btn-sm">Entrance Exams Directory →</a>
+        <p class="section-subtitle">Every profile covers Sections A–H: real daily work, Class 10-to-PG roadmap, categorized skills, honest Indian &amp; global salary progression, challenges, action plans, and linked exams/colleges. Select up to 3 careers to compare side by side.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.35rem;">
+          <a href="./survey.html" class="btn btn-primary btn-sm">Start 8-Step Guided Discovery</a>
+          <a href="./roadmaps.html" class="btn btn-outline btn-sm">View Educational Roadmaps</a>
+          <a href="./entrance-exams.html" class="btn btn-ghost btn-sm">18 Complete Entrance Exam Guides →</a>
         </div>
       </div>
 
-      <div class="search-filter-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        <div class="search-input-wrapper" style="flex:1; min-width:250px;">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="career-search" class="search-input" placeholder="Search by role, skill, school subject, or exam...">
+      <div class="charcoal-card" style="padding: 1.25rem; margin-bottom: 1.5rem;">
+        <div class="search-filter-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0;">
+          <div class="search-input-wrapper" style="flex:1; min-width:240px;">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="career-search" class="search-input" placeholder="Search by role, skill, school subject, or exam...">
+          </div>
+
+          <select id="category-filter" class="filter-select" aria-label="Filter by career field">
+            <option value="all">All Career Fields</option>
+            <option value="Technology & Engineering">Technology &amp; Engineering</option>
+            <option value="Science & Research">Science &amp; Research</option>
+            <option value="Business & Finance">Business &amp; Finance</option>
+            <option value="Other Fields">Other Fields (Design, Law, Policy, Psychology, Civil Services)</option>
+          </select>
+
+          <select id="education-filter" class="filter-select" aria-label="Filter by pathway type">
+            <option value="all">All Pathways</option>
+            <option value="affordable">Budget-Friendly / Multiple Entry Paths</option>
+            <option value="unconventional">Unconventional &amp; Interdisciplinary</option>
+            <option value="low-math">Low-Math Friendly</option>
+          </select>
         </div>
 
-        <select id="category-filter" class="filter-select" aria-label="Filter by career field">
-          <option value="all">All Career Fields</option>
-          <option value="Technology & Engineering">Technology &amp; Engineering</option>
-          <option value="Science & Research">Science &amp; Research</option>
-          <option value="Business & Finance">Business &amp; Finance</option>
-          <option value="Other Fields">Other Fields (Design, Law, Policy, Psychology, Civil Services)</option>
-        </select>
-
-        <select id="education-filter" class="filter-select" aria-label="Filter by pathway type">
-          <option value="all">All Pathways</option>
-          <option value="affordable">Budget-Friendly / Multiple Entry Paths</option>
-          <option value="unconventional">Unconventional &amp; Interdisciplinary</option>
-          <option value="low-math">Low-Math Friendly</option>
-        </select>
+        <div id="careers-meta-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.85rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-muted);">
+          <span id="careers-count" class="mono">Loading careers...</span>
+          <span style="font-size:0.78rem; color:var(--text-dim);">Click <strong>Compare</strong> on any 2–3 cards to evaluate pathways side by side.</span>
+        </div>
       </div>
 
-      <div id="careers-meta-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem; font-size:0.85rem; color:var(--text-muted);">
-        <span id="careers-count" class="mono">Loading careers...</span>
-        <span style="font-size:0.8rem; color:var(--text-dim);">Salary ranges &amp; demand notes are indicative — outcomes depend on skill depth, city, and market cycles.</span>
-      </div>
-
-      <div id="careers-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
+      <div id="careers-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.5rem;">
         <!-- Rendered via JS -->
       </div>
     </div>
@@ -93,14 +104,13 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo">
-            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
             <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
           <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
-
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
@@ -112,7 +122,6 @@
             <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
@@ -124,7 +133,6 @@
             <li><a href="./guidance.html">8-Step Guidance</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Connect &amp; Legal</h4>
           <ul class="ny-footer-links">
@@ -150,8 +158,11 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/exams-data.js"></script>
+  <script src="./assets/js/career-enrichment.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/effects3d.js"></script>
   <script src="./assets/js/careers.js"></script>
   <script>
     function bootCareers() {

@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exam Pattern & Syllabus — UNLOST</title>
-  <meta name="description" content="Verified examination details, paper pattern, syllabus, and official preparation guidelines.">
+  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
+  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <title>Entrance Examination Complete Guide — UNLOST</title>
+  <meta name="description" content="Complete 31-section entrance examination profile: eligibility, chapter-wise syllabus, paper pattern, marking scheme, fees, counselling, and official portal.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/upgrade3d.css">
 </head>
 <body>
 
-  <!-- Navigation -->
   <header class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
           <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
@@ -27,10 +26,10 @@
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
             <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link active">Exams</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
-            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
@@ -46,26 +45,24 @@
     </div>
   </header>
 
-  <main style="padding: 4rem 0 6rem;">
+  <main style="padding: 3.25rem 0 6rem;">
     <div class="container" id="exam-details-content">
-      <!-- Injected via JS -->
+      <!-- Dynamically rendered 31-section profile -->
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo">
-            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
             <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
           <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
-
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
@@ -77,7 +74,6 @@
             <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
@@ -89,7 +85,6 @@
             <li><a href="./guidance.html">8-Step Guidance</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Connect &amp; Legal</h4>
           <ul class="ny-footer-links">
@@ -102,7 +97,6 @@
           </ul>
         </div>
       </div>
-
       <div class="ny-footer-bottom">
         <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
@@ -115,87 +109,398 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/exams-data.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/effects3d.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get('id') || 'jee-advanced';
-      const exam = window.UNLOST_DATA.entranceExams.find(e => e.id === id) || window.UNLOST_DATA.entranceExams[0];
-      const isSaved = window.UnlostApp.isSaved('exams', exam.id);
+    (function () {
+      function esc(str) {
+        if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') return window.UnlostApp.escapeHtml(str);
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
-      document.title = `${exam.name} — UNLOST Examination Hub`;
-      const container = document.getElementById('exam-details-content');
+      function renderExamDetails() {
+        const exams = window.UNLOST_EXAMS_31 || (window.UNLOST_DATA && window.UNLOST_DATA.entranceExams) || [];
+        if (!exams.length) {
+          setTimeout(renderExamDetails, 100);
+          return;
+        }
 
-      container.innerHTML = `
-        <div style="margin-bottom: 2.5rem;">
-          <a href="./entrance-exams.html" style="color:var(--text-muted); font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1rem;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            Back to Exams
-          </a>
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
-            <div>
-              <span class="tag tag-silver" style="margin-bottom:0.5rem;">${exam.governingBody}</span>
-              <h1 class="section-title" style="margin-bottom:0.5rem;">${exam.name}</h1>
-              <p class="section-subtitle">${exam.targetPrograms}</p>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id') || 'jee-advanced';
+        const exam = exams.find(e => e.id === id) || exams[0];
+        const isSaved = window.UnlostApp && typeof window.UnlostApp.isSaved === 'function'
+          ? window.UnlostApp.isSaved('exams', exam.id)
+          : false;
+
+        document.title = `${exam.name} Complete 31-Section Guide — UNLOST`;
+        const container = document.getElementById('exam-details-content');
+        const ed = exam.eligibilityDetailed || {};
+        const pd = exam.patternDetails || {};
+        const vs = exam.verificationStatus || {};
+        const syllabusSections = Array.isArray(exam.subjectWiseSyllabus) ? exam.subjectWiseSyllabus : [];
+
+        const relatedExams = exams.filter(e => e.id !== exam.id && e.category === exam.category).slice(0, 4);
+
+        container.innerHTML = `
+          <nav class="unlost-breadcrumb" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="./entrance-exams.html">Entrance Exams</a>
+            <span aria-hidden="true">/</span>
+            <span class="crumb-current">${esc(exam.name)}</span>
+          </nav>
+
+          <!-- Header -->
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem; margin-bottom:1.75rem;">
+            <div style="max-width:780px;">
+              <div class="card-meta-line" style="margin-bottom:0.65rem;">
+                <span>${esc(exam.category || 'Entrance Examination')}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>${esc(exam.level || 'National')}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Last verified: ${esc(exam.lastVerified || 'Verify on official portal')}</span>
+              </div>
+              <h1 class="section-title" style="margin-bottom:0.55rem;">${esc(exam.name)}</h1>
+              <p class="section-subtitle" style="margin-bottom:0.6rem;">${esc(exam.overview)}</p>
+              <div style="font-size:0.86rem; color:var(--gold-light);">
+                <strong>Conducting Authority:</strong> ${esc(exam.governingBody)}
+              </div>
             </div>
-            <div style="display:flex; gap:0.75rem;">
-              <button onclick="toggleSaveExam('${exam.id}', this)" class="btn btn-outline">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-                ${isSaved ? 'Saved to Tracker' : 'Save Exam'}
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button type="button" onclick="toggleSaveExam('${esc(exam.id)}', this)" class="btn btn-outline btn-sm" id="save-exam-detail-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <span>${isSaved ? 'Saved to Tracker' : 'Save Exam'}</span>
               </button>
-              <a href="${exam.officialUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Official Examination Site ↗
+              <a href="${esc(exam.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Official Portal ↗
               </a>
             </div>
           </div>
-        </div>
 
-        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:2rem;">
-          <div style="display:flex; flex-direction:column; gap:2rem;">
-            <div class="charcoal-card">
-              <h3 class="card-title">Exam Structure & Pattern</h3>
-              <p style="color:var(--text-primary); font-size:0.95rem; line-height:1.6; margin-top:0.75rem;">
-                ${exam.examPattern}
-              </p>
+          <!-- Information Verification Legend (Confirmed vs Previous-Year vs Tentative) -->
+          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(223,194,134,0.34);">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; color:var(--gold-champagne); margin-bottom:0.85rem;">
+              VERIFICATION TRANSPARENCY &middot; LAST VERIFIED: ${esc(exam.lastVerified || 'December 2026')}
             </div>
-
-            <div class="charcoal-card">
-              <h3 class="card-title">Syllabus Overview</h3>
-              <p style="color:var(--text-primary); font-size:0.95rem; line-height:1.6; margin-top:0.75rem;">
-                ${exam.syllabus}
-              </p>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:2rem;">
-            <div class="charcoal-card">
-              <h3 class="card-title">Eligibility Criteria</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-top:0.75rem;">
-                ${exam.eligibility}
-              </p>
-            </div>
-
-            <div class="charcoal-card">
-              <h3 class="card-title">Schedule & Verification</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem; line-height:1.5; margin-top:0.75rem;">
-                ${exam.datesNote}
-              </p>
-              <div style="margin-top:1rem; padding:0.75rem; background:var(--bg-pitch); border-radius:var(--radius-md); font-size:0.8rem; color:var(--silver-metallic);">
-                ℹ️ Always verify exact registration cutoff dates on the official authority portal.
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.9rem;">
+              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">Confirmed Core Framework</div>
+                <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.confirmed || exam.examPattern)}</p>
+              </div>
+              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--silver-light); margin-bottom:0.3rem;">Previous-Year Brochure Reference</div>
+                <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.previousYear || 'Refer to official past brochure for baseline fees and cutoffs.')}</p>
+              </div>
+              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid rgba(223,194,134,0.28); border-radius:8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--gold-light); margin-bottom:0.3rem;">Tentative 2027 Cycle (Verify Officially)</div>
+                <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.tentative || exam.datesNote)}</p>
               </div>
             </div>
-          </div>
-        </div>
-      `;
+          </section>
 
-      window.toggleSaveExam = (eid, btn) => {
-        const isNowSaved = window.UnlostApp.toggleBookmark('exams', eid);
-        const svg = btn.querySelector('svg');
-        if (svg) svg.setAttribute('fill', isNowSaved ? 'white' : 'none');
-        btn.textContent = isNowSaved ? 'Saved to Tracker' : 'Save Exam';
-      };
-    });
+          <!-- Section Quick Jump Nav -->
+          <div class="exam-jump-bar" role="navigation" aria-label="Examination Sections">
+            <a href="#sec-overview">Overview &amp; Institutes</a>
+            <a href="#sec-eligibility">Eligibility &amp; Attempts</a>
+            <a href="#sec-syllabus">Chapter-Wise Syllabus</a>
+            <a href="#sec-pattern">Paper Pattern &amp; Marking</a>
+            <a href="#sec-application">Application, Fees &amp; Dates</a>
+            <a href="#sec-counselling">Results &amp; Counselling</a>
+            <a href="#sec-strategy">Strategy &amp; Resources</a>
+          </div>
+
+          <div class="two-col-detail">
+            <!-- MAIN LEFT COLUMN -->
+            <div style="display:flex; flex-direction:column; gap:1.75rem; min-width:0;">
+
+              <!-- 1-5: Overview, Purpose, Courses & Participating Institutes -->
+              <section id="sec-overview" class="charcoal-card">
+                <h2 class="card-title">01. Purpose, Courses Offered &amp; Participating Institutes</h2>
+                <p style="color:var(--text-main); font-size:0.94rem; line-height:1.68; margin:0.85rem 0 1.25rem;">
+                  <strong style="color:#ffffff;">Purpose:</strong> ${esc(exam.purpose || exam.overview)}
+                </p>
+
+                <div style="margin-bottom:1.25rem;">
+                  <div class="detail-subhead">Courses &amp; Degrees Offered</div>
+                  <ul class="clean-list">
+                    ${(exam.coursesOffered || [exam.targetPrograms]).map(c => `<li>${esc(c)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="detail-subhead">Participating Colleges &amp; Institutes</div>
+                  <ul class="clean-list">
+                    ${(exam.participatingColleges || []).map(inst => `<li>${esc(inst)}</li>`).join('')}
+                  </ul>
+                </div>
+              </section>
+
+              <!-- 6-11: Detailed Eligibility & Attempt Rules -->
+              <section id="sec-eligibility" class="charcoal-card">
+                <h2 class="card-title">02. Complete Eligibility Criteria &amp; Attempt Rules</h2>
+                <div class="spec-grid" style="margin-top:1rem;">
+                  <div class="spec-item">
+                    <div class="spec-label">Qualification / Prerequisite</div>
+                    <div class="spec-val">${esc(ed.jeeMainQualification || exam.eligibility)}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Age Restrictions</div>
+                    <div class="spec-val">${esc(ed.ageRestrictions || 'Verify latest official brochure.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Class 12 Subject Requirements</div>
+                    <div class="spec-val">${esc(ed.class12Subjects || 'Verify required subjects on portal.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Minimum Percentage Requirement</div>
+                    <div class="spec-val">${esc(ed.minPercentage || 'Check board aggregate rule.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Category-Wise Eligibility &amp; Reservations</div>
+                    <div class="spec-val">${esc(ed.categoryEligibility || 'Central/State government reservation norms apply.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Number of Attempts &amp; Restrictions</div>
+                    <div class="spec-val">${esc(ed.attemptsLimit || 'Check official brochure.')}</div>
+                  </div>
+                  <div class="spec-item" style="grid-column: 1 / -1;">
+                    <div class="spec-label">Previous Admission / Re-Appearance Restrictions</div>
+                    <div class="spec-val">${esc(ed.previousAdmissionRestriction || 'Verify institutional re-admission policy on the official portal.')}</div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 12-13: Complete Subject-Wise & Detailed Chapter-Wise Syllabus -->
+              <section id="sec-syllabus" class="charcoal-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+                  <h2 class="card-title" style="margin:0;">03. Complete Subject-Wise &amp; Chapter-Wise Syllabus</h2>
+                  <span style="font-size:0.78rem; color:var(--text-muted);">${syllabusSections.length} Subject Sections</span>
+                </div>
+
+                ${syllabusSections.length > 0 ? `
+                  <div class="syllabus-tabs" role="tablist" aria-label="Syllabus Subjects">
+                    ${syllabusSections.map((s, idx) => `
+                      <button type="button" role="tab" class="syllabus-tab ${idx === 0 ? 'active' : ''}" data-syl-idx="${idx}" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                        ${esc(s.subject)}
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div id="syllabus-panels">
+                    ${syllabusSections.map((s, idx) => `
+                      <div class="syllabus-panel ${idx === 0 ? 'active' : ''}" data-syl-panel="${idx}">
+                        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">${esc(s.summary)}</p>
+                        <div style="display:flex; flex-direction:column; gap:0.85rem;">
+                          ${(s.chapters || []).map(ch => `
+                            <div style="padding:1rem 1.1rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:10px;">
+                              <div style="font-weight:700; color:#ffffff; font-size:0.95rem; margin-bottom:0.4rem;">${esc(ch.unit)}</div>
+                              <p style="font-size:0.86rem; color:var(--text-main); line-height:1.65; margin:0;">${esc(ch.topics)}</p>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <p style="color:var(--text-main); line-height:1.65;">${esc(exam.syllabus)}</p>
+                `}
+              </section>
+
+              <!-- 14-20: Examination Pattern, Questions, Marks, Duration, Marking Scheme -->
+              <section id="sec-pattern" class="charcoal-card">
+                <h2 class="card-title">04. Examination Pattern, Marking Scheme &amp; Question Types</h2>
+                <p style="color:var(--text-main); font-size:0.93rem; line-height:1.65; margin:0.85rem 0 1.2rem;">
+                  ${esc(exam.examPattern)}
+                </p>
+
+                <div class="spec-grid">
+                  <div class="spec-item">
+                    <div class="spec-label">Paper Structure</div>
+                    <div class="spec-val">${esc(pd.papers || 'Check official brochure')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Total Questions</div>
+                    <div class="spec-val">${esc(pd.totalQuestions || 'Refer to official pattern')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Total Marks</div>
+                    <div class="spec-val">${esc(pd.totalMarks || 'Refer to official brochure')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Examination Duration</div>
+                    <div class="spec-val">${esc(pd.duration || 'Check official schedule')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Marking Scheme</div>
+                    <div class="spec-val">${esc(pd.markingScheme || 'Verify live exam instructions.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Negative Marking Rules</div>
+                    <div class="spec-val">${esc(pd.negativeMarking || 'Verify official brochure.')}</div>
+                  </div>
+                </div>
+
+                ${Array.isArray(pd.questionTypes) && pd.questionTypes.length ? `
+                  <div style="margin-top:1.25rem;">
+                    <div class="detail-subhead">Question Formats Tested</div>
+                    <ul class="clean-list">
+                      ${pd.questionTypes.map(qt => `<li>${esc(qt)}</li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+              </section>
+
+              <!-- 21-24: Application Process, Documents, Fees & Dates -->
+              <section id="sec-application" class="charcoal-card">
+                <h2 class="card-title">05. Application Process, Required Documents &amp; Fees</h2>
+
+                <div style="margin:1rem 0 1.25rem;">
+                  <div class="detail-subhead">Step-by-Step Application Process</div>
+                  <ol class="clean-ol">
+                    ${(exam.applicationProcess || []).map(step => `<li>${esc(step)}</li>`).join('')}
+                  </ol>
+                </div>
+
+                <div style="margin-bottom:1.25rem;">
+                  <div class="detail-subhead">Required Documents Checklist</div>
+                  <ul class="clean-list">
+                    ${(exam.requiredDocuments || []).map(doc => `<li>${esc(doc)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div style="padding:1rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:10px;">
+                  <div class="spec-label">Application Fees &amp; Category Concessions (Previous-Year Reference)</div>
+                  <p style="font-size:0.88rem; color:var(--text-main); line-height:1.6; margin:0.35rem 0 0;">${esc(exam.applicationFees || 'Verify exact current-year fees on the official portal.')}</p>
+                </div>
+              </section>
+
+              <!-- 25-28: Admit Card, Results, Counselling & Seat Allocation -->
+              <section id="sec-counselling" class="charcoal-card">
+                <h2 class="card-title">06. Admit Card, Result Declaration &amp; Counselling Procedure</h2>
+                <div class="spec-grid" style="margin-top:1rem;">
+                  <div class="spec-item">
+                    <div class="spec-label">Admit Card Release</div>
+                    <div class="spec-val">${esc(exam.admitCardInfo || 'Downloadable from official portal prior to exam.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Result &amp; Rank Declaration</div>
+                    <div class="spec-val">${esc(exam.resultProcess || 'Published online with scorecards and qualifying cutoffs.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Counselling Authority &amp; Procedure</div>
+                    <div class="spec-val">${esc(exam.counsellingProcedure || 'Check respective admission portal.')}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Seat Allocation Process</div>
+                    <div class="spec-val">${esc(exam.seatAllocationProcess || 'Merit-based multi-round choice filling and verification.')}</div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 29-30: Preparation Strategy & Recommended Resources -->
+              <section id="sec-strategy" class="charcoal-card">
+                <h2 class="card-title">07. Preparation Strategy &amp; Recommended Resources</h2>
+                <div style="margin:1rem 0 1.25rem;">
+                  <div class="detail-subhead">Actionable Preparation Strategy</div>
+                  <ul class="clean-list">
+                    ${(exam.preparationStrategy || []).map(st => `<li>${esc(st)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="detail-subhead">Recommended Preparation Resources</div>
+                  <ul class="clean-list">
+                    ${(exam.recommendedResources || []).map(res => `<li>${esc(res)}</li>`).join('')}
+                  </ul>
+                </div>
+              </section>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside style="display:flex; flex-direction:column; gap:1.5rem; min-width:0;">
+              <section class="charcoal-card" style="border-color: rgba(223,194,134,0.32);">
+                <h3 class="card-title">Important Dates &amp; Cycle</h3>
+                <p style="color:var(--text-main); font-size:0.88rem; line-height:1.65; margin-top:0.75rem;">
+                  ${esc(exam.datesNote)}
+                </p>
+                <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle); font-size:0.78rem; color:var(--text-dim);">
+                  Last Verified: ${esc(exam.lastVerified || 'December 2026')}<br>
+                  Never treat tentative schedules as confirmed without checking the official bulletin.
+                </div>
+              </section>
+
+              <section class="charcoal-card">
+                <h3 class="card-title">Official Websites &amp; Portals</h3>
+                <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.9rem;">
+                  <a href="${esc(exam.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="justify-content:center;">
+                    Primary Exam Portal ↗
+                  </a>
+                  ${(exam.secondaryLinks || []).map(lnk => `
+                    <a href="${esc(lnk.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="justify-content:center;">
+                      ${esc(lnk.label)} ↗
+                    </a>
+                  `).join('')}
+                </div>
+              </section>
+
+              <section class="charcoal-card">
+                <h3 class="card-title">Next Exploration Steps</h3>
+                <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem;">
+                  <a href="./colleges.html" class="btn btn-outline btn-sm" style="justify-content:center;">Explore Participating Colleges</a>
+                  <a href="./survey.html" class="btn btn-outline btn-sm" style="justify-content:center;">Check Career Fit (8-Step Guide)</a>
+                  <a href="./ask-unlost.html?q=${encodeURIComponent('Build a practical preparation timeline and backup plan for ' + exam.name)}" class="btn btn-ghost btn-sm" style="justify-content:center;">Ask UNLOST AI About ${esc(exam.shortName || exam.name)} →</a>
+                </div>
+              </section>
+
+              ${relatedExams.length ? `
+                <section class="charcoal-card">
+                  <h3 class="card-title">Related Examinations</h3>
+                  <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem;">
+                    ${relatedExams.map(re => `
+                      <a href="./exam-details.html?id=${encodeURIComponent(re.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(4,7,17,0.72); display:block;">
+                        <div style="font-size:0.9rem; font-weight:600; color:#ffffff;">${esc(re.name)}</div>
+                        <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem;">${esc(re.level)}</div>
+                      </a>
+                    `).join('')}
+                  </div>
+                </section>
+              ` : ''}
+            </aside>
+          </div>
+        `;
+
+        // Bind syllabus subject tabs
+        container.querySelectorAll('.syllabus-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            const idx = tab.getAttribute('data-syl-idx');
+            container.querySelectorAll('.syllabus-tab').forEach(t => {
+              const active = t.getAttribute('data-syl-idx') === idx;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            container.querySelectorAll('.syllabus-panel').forEach(p => {
+              p.classList.toggle('active', p.getAttribute('data-syl-panel') === idx);
+            });
+          });
+        });
+
+        window.toggleSaveExam = (eid, btn) => {
+          const isNowSaved = window.UnlostApp.toggleBookmark('exams', eid);
+          const svg = btn.querySelector('svg');
+          const span = btn.querySelector('span');
+          if (svg) svg.setAttribute('fill', isNowSaved ? 'white' : 'none');
+          if (span) span.textContent = isNowSaved ? 'Saved to Tracker' : 'Save Exam';
+        };
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderExamDetails);
+      } else {
+        renderExamDetails();
+      }
+    })();
   </script>
   <script src="./assets/js/newyear2027.js"></script>
 </body>

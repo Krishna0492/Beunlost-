@@ -1,8 +1,10 @@
 /**
- * UNLOST — Career Explorer & Detailed Career Intelligence Controller
+ * UNLOST — Career Explorer, Side-by-Side Comparison & Complete A–H Career Profile Controller
  */
 
 window.UnlostCareers = {
+  compareIds: [],
+
   esc(str) {
     if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') {
       return window.UnlostApp.escapeHtml(str);
@@ -23,21 +25,198 @@ window.UnlostCareers = {
   },
 
   getData() {
+    if (window.UnlostCareerEnricher && typeof window.UnlostCareerEnricher.enrichAll === 'function') {
+      window.UnlostCareerEnricher.enrichAll();
+    }
     return (window.UNLOST_DATA && window.UNLOST_DATA.careers) ? window.UNLOST_DATA.careers : [];
+  },
+
+  renderGlassIcon(career) {
+    const key = career.glassIconKey || 'engineering';
+    if (window.UnlostGlassIcons && typeof window.UnlostGlassIcons.renderBadge === 'function') {
+      return window.UnlostGlassIcons.renderBadge(key, career.title);
+    }
+    return '';
   },
 
   initExplorer() {
     this.careers = this.getData();
     if (!this.careers.length) {
-      setTimeout(() => {
-        this.careers = this.getData();
-        this.renderCareerGrid(this.careers);
-        this.setupFilters();
-      }, 150);
+      setTimeout(() => this.initExplorer(), 140);
       return;
     }
-    this.renderCareerGrid(this.careers);
+
+    const urlQ = new URLSearchParams(window.location.search).get('q');
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    const searchInput = document.getElementById('career-search');
+    const catSelect = document.getElementById('category-filter');
+    if (urlQ && searchInput) searchInput.value = urlQ;
+    if (urlCat && catSelect) {
+      const hasOpt = Array.from(catSelect.options).some(o => o.value === urlCat);
+      if (hasOpt) catSelect.value = urlCat;
+    }
+
+    this.ensureCompareUI();
     this.setupFilters();
+    this.applyCurrentFilters();
+  },
+
+  ensureCompareUI() {
+    if (!document.getElementById('career-compare-dock')) {
+      const dock = document.createElement('div');
+      dock.id = 'career-compare-dock';
+      dock.className = 'compare-dock';
+      dock.setAttribute('aria-live', 'polite');
+      document.body.appendChild(dock);
+    }
+    if (!document.getElementById('career-compare-modal')) {
+      const modal = document.createElement('div');
+      modal.id = 'career-compare-modal';
+      modal.className = 'compare-modal-backdrop';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', 'Side-by-Side Career Comparison');
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) this.closeComparisonModal();
+      });
+      document.body.appendChild(modal);
+    }
+  },
+
+  toggleCompare(id) {
+    const idx = this.compareIds.indexOf(id);
+    if (idx > -1) {
+      this.compareIds.splice(idx, 1);
+    } else {
+      if (this.compareIds.length >= 3) {
+        if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
+          window.UnlostApp.showToast('You can compare up to 3 careers side by side.');
+        }
+        return;
+      }
+      this.compareIds.push(id);
+    }
+    this.updateCompareDock();
+    this.applyCurrentFilters();
+  },
+
+  clearCompare() {
+    this.compareIds = [];
+    this.updateCompareDock();
+    this.closeComparisonModal();
+    this.applyCurrentFilters();
+  },
+
+  updateCompareDock() {
+    const dock = document.getElementById('career-compare-dock');
+    if (!dock) return;
+    if (!this.compareIds.length) {
+      dock.classList.remove('is-visible');
+      dock.innerHTML = '';
+      return;
+    }
+    const selected = this.compareIds
+      .map(id => this.careers.find(c => c.id === id))
+      .filter(Boolean);
+
+    dock.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.09em; color:var(--gold-champagne); font-weight:700;">
+          Compare Careers (${selected.length}/3 selected)
+        </div>
+        <div class="compare-chip-row">
+          ${selected.map(c => `
+            <span class="compare-chip">
+              ${this.esc(c.title)}
+              <button type="button" onclick="window.UnlostCareers.toggleCompare('${this.esc(c.id)}')" aria-label="Remove ${this.esc(c.title)}">&times;</button>
+            </span>
+          `).join('')}
+        </div>
+      </div>
+      <div style="display:flex; gap:0.55rem; align-items:center;">
+        <button type="button" onclick="window.UnlostCareers.clearCompare()" class="btn btn-ghost btn-sm">Clear</button>
+        <button type="button" onclick="window.UnlostCareers.openComparisonModal()" class="btn btn-primary btn-sm" ${selected.length < 2 ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''}>
+          Compare Side-by-Side
+        </button>
+      </div>
+    `;
+    dock.classList.add('is-visible');
+  },
+
+  openComparisonModal() {
+    if (this.compareIds.length < 2) return;
+    const modal = document.getElementById('career-compare-modal');
+    if (!modal) return;
+    const items = this.compareIds
+      .map(id => this.careers.find(c => c.id === id))
+      .filter(Boolean)
+      .map(c => window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(c) : c);
+
+    const rows = [
+      { label: 'Category & Field', fn: c => `${this.normalizeCategory(c.category)} — ${c.industry || ''}` },
+      { label: 'Entry Degree', fn: c => c.educationLevel || 'Relevant UG Degree' },
+      { label: 'School Subjects', fn: c => (c.schoolSubjects || []).join(', ') },
+      { label: 'Math Intensity', fn: c => (c.mathIntensity || 'Medium').toUpperCase() },
+      { label: 'Key Entrance Exams', fn: c => (c.linkedExams || []).map(e => e.name).join(', ') || (c.entranceExams || []).slice(0, 3).join(', ') },
+      { label: 'Entry-Level Pay', fn: c => c.salaryTiers ? c.salaryTiers.entry : (c.salaryContext || 'Varies by employer') },
+      { label: 'Mid-Career Pay', fn: c => c.salaryTiers ? c.salaryTiers.mid : 'Depends on specialization' },
+      { label: 'Work Environment', fn: c => c.workEnvironment || 'Office / Hybrid / Specialized' },
+      { label: 'Top Skills Required', fn: c => (c.importantSkills || []).slice(0, 4).join(', ') },
+      { label: 'Honest Challenges', fn: c => (c.challenges || []).slice(0, 2).join(' • ') },
+      { label: 'Education Cost Note', fn: c => c.challengeDetails ? c.challengeDetails.educationCost : 'Varies across public & private colleges' }
+    ];
+
+    modal.innerHTML = `
+      <div class="compare-modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-champagne); font-weight:700;">UNLOST SIDE-BY-SIDE COMPARISON</div>
+            <h2 style="font-size:1.35rem; color:#ffffff; margin-top:0.25rem;">Comparing ${items.length} Career Pathways</h2>
+          </div>
+          <button type="button" onclick="window.UnlostCareers.closeComparisonModal()" class="btn btn-outline btn-sm">Close &times;</button>
+        </div>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                ${items.map(c => `
+                  <th>
+                    <div style="display:flex; align-items:center; gap:0.6rem;">
+                      ${this.renderGlassIcon(c)}
+                      <div>
+                        <div style="font-size:0.98rem;">${this.esc(c.title)}</div>
+                        <a href="./career-details.html?id=${encodeURIComponent(c.id)}" style="font-size:0.74rem; color:var(--gold-light); font-weight:500;">Open Full Guide →</a>
+                      </div>
+                    </div>
+                  </th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td>${this.esc(r.label)}</td>
+                  ${items.map(c => `<td style="color:var(--text-primary);">${this.esc(r.fn(c))}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="disclaimer-box" style="margin-top:1rem; font-size:0.8rem;">
+          Indicative ranges only. Actual salaries, competition, and timelines depend on specialization, college tier, portfolio execution, and economic cycles.
+        </div>
+      </div>
+    `;
+
+    modal.classList.add('is-open');
+  },
+
+  closeComparisonModal() {
+    const modal = document.getElementById('career-compare-modal');
+    if (modal) modal.classList.remove('is-open');
   },
 
   renderCareerGrid(items) {
@@ -46,100 +225,125 @@ window.UnlostCareers = {
     if (!grid) return;
 
     if (countEl) {
-      countEl.textContent = `${items.length} OF ${this.careers.length} CAREER PATHS`;
+      countEl.textContent = `${items.length} OF ${this.careers.length} COMPLETE CAREER PROFILES`;
     }
 
     if (items.length === 0) {
       grid.innerHTML = `
         <div class="charcoal-card" style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1.5rem;">
           <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">No career paths match those filters.</p>
-          <button onclick="window.UnlostCareers.resetFilters()" class="btn btn-outline btn-sm">Reset Filters</button>
+          <button type="button" onclick="window.UnlostCareers.resetFilters()" class="btn btn-outline btn-sm">Reset Filters</button>
         </div>
       `;
       return;
     }
 
-    grid.innerHTML = items.map(c => {
+    grid.innerHTML = items.map(raw => {
+      const c = window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(raw) : raw;
       const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function')
         ? window.UnlostApp.isSaved('careers', c.id)
         : false;
+      const isCompared = this.compareIds.includes(c.id);
       const group = this.normalizeCategory(c.category);
+
       return `
-        <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; ${isCompared ? 'border-color: rgba(223,194,134,0.58);' : ''}">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.85rem;">
-              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                <span class="tag tag-silver">${this.esc(group)}</span>
-                ${c.isUnconventional ? `<span class="tag">Interdisciplinary</span>` : ''}
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.9rem;">
+              <div style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
+                ${this.renderGlassIcon(c)}
+                <div class="card-meta-line" style="min-width:0;">
+                  <span>${this.esc(group)}</span>
+                  ${c.mathIntensity ? `<span aria-hidden="true">&middot;</span><span>Math: ${this.esc(c.mathIntensity)}</span>` : ''}
+                </div>
               </div>
-              <button onclick="window.UnlostCareers.toggleSave('${this.esc(c.id)}', this)" class="btn btn-ghost btn-icon" title="${isSaved ? 'Remove bookmark' : 'Save career'}" aria-label="Save career">
+              <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(c.id)}', this)" class="btn btn-ghost btn-icon" title="${isSaved ? 'Remove bookmark' : 'Save career'}" aria-label="Save ${this.esc(c.title)}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               </button>
             </div>
 
-            <h2 class="card-title" style="font-size:1.18rem;">${this.esc(c.title)}</h2>
-            <p class="card-desc" style="font-size:0.9rem; line-height:1.6;">${this.esc(c.overview)}</p>
+            <h2 class="card-title" style="font-size:1.16rem; margin-bottom:0.45rem;">${this.esc(c.title)}</h2>
+            <p class="card-desc" style="font-size:0.89rem; line-height:1.58; margin-bottom:1rem;">${this.esc(c.overview)}</p>
 
-            <div style="margin-bottom:1rem;">
-              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:0.4rem;">Core Skills</div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
-                ${(c.importantSkills || []).slice(0, 3).map(s => `<span class="tag">${this.esc(s)}</span>`).join('')}
+            <div style="font-size:0.8rem; color:var(--text-muted); padding:0.72rem 0.85rem; background:rgba(6,7,11,0.78); border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:1rem; display:flex; flex-direction:column; gap:0.4rem;">
+              <div>
+                <span style="color:var(--silver-metallic); text-transform:uppercase; font-size:0.66rem; letter-spacing:0.07em; font-weight:700;">Entry Degree: </span>
+                <span style="color:#ffffff;">${this.esc(c.educationLevel)}</span>
               </div>
-            </div>
-
-            <div style="font-size:0.8rem; color:var(--text-muted); padding:0.65rem 0.8rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); margin-bottom:1.1rem;">
-              <span style="color:var(--text-dim); text-transform:uppercase; font-size:0.68rem; letter-spacing:0.06em; display:block; margin-bottom:0.2rem;">Entry Degree</span>
-              ${this.esc(c.educationLevel)}
+              <div>
+                <span style="color:var(--silver-metallic); text-transform:uppercase; font-size:0.66rem; letter-spacing:0.07em; font-weight:700;">Core Skills: </span>
+                <span>${this.esc((c.importantSkills || []).slice(0, 3).join(' · '))}</span>
+              </div>
             </div>
           </div>
 
-          <div style="display:flex; gap:0.5rem; border-top:1px solid var(--border-subtle); padding-top:1rem;">
-            <a href="./career-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm" style="flex:1;">Full Career Profile</a>
-            <a href="./ask-unlost.html?q=${encodeURIComponent('Give me an honest breakdown of becoming a ' + c.title + ' in India, including realistic backups.')}" class="btn btn-outline btn-sm" title="Ask UNLOST AI">Ask AI</a>
+          <div style="display:flex; gap:0.5rem; border-top:1px solid var(--border-subtle); padding-top:0.95rem;">
+            <a href="./career-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Full A–H Guide</a>
+            <button type="button" onclick="window.UnlostCareers.toggleCompare('${this.esc(c.id)}')" class="btn btn-outline btn-sm" style="${isCompared ? 'border-color:rgba(223,194,134,0.7); color:#efe0bc;' : ''}">
+              ${isCompared ? 'Selected ✓' : 'Compare'}
+            </button>
           </div>
         </article>
       `;
     }).join('');
+
+    if (window.UnlostEffects3D && typeof window.UnlostEffects3D.bindCards === 'function') {
+      window.UnlostEffects3D.bindCards(grid);
+    }
+  },
+
+  applyCurrentFilters() {
+    const searchInput = document.getElementById('career-search');
+    const categorySelect = document.getElementById('category-filter');
+    const educationSelect = document.getElementById('education-filter');
+
+    const q = (searchInput?.value || '').toLowerCase().trim();
+    const cat = categorySelect?.value || 'all';
+    const pathType = educationSelect?.value || 'all';
+
+    const filtered = this.careers.filter(c => {
+      const haystack = [
+        c.title,
+        c.overview,
+        c.industry,
+        c.educationLevel,
+        ...(c.importantSkills || []),
+        ...(c.schoolSubjects || []),
+        ...(c.entranceExams || [])
+      ].join(' ').toLowerCase();
+
+      const matchesQuery = !q || haystack.includes(q);
+      const matchesCat = cat === 'all' || this.normalizeCategory(c.category) === cat;
+
+      let matchesPath = true;
+      if (pathType === 'affordable') matchesPath = c.affordablePathway !== false;
+      else if (pathType === 'unconventional') matchesPath = Boolean(c.isUnconventional);
+      else if (pathType === 'low-math') matchesPath = c.mathIntensity === 'low';
+
+      return matchesQuery && matchesCat && matchesPath;
+    });
+
+    this.renderCareerGrid(filtered);
   },
 
   setupFilters() {
     const searchInput = document.getElementById('career-search');
     const categorySelect = document.getElementById('category-filter');
     const educationSelect = document.getElementById('education-filter');
+    const handler = () => this.applyCurrentFilters();
 
-    const apply = () => {
-      const q = (searchInput?.value || '').toLowerCase().trim();
-      const cat = categorySelect?.value || 'all';
-      const pathType = educationSelect?.value || 'all';
-
-      const filtered = this.careers.filter(c => {
-        const haystack = [
-          c.title,
-          c.overview,
-          c.industry,
-          c.educationLevel,
-          ...(c.importantSkills || []),
-          ...(c.schoolSubjects || []),
-          ...(c.entranceExams || [])
-        ].join(' ').toLowerCase();
-
-        const matchesQuery = !q || haystack.includes(q);
-        const matchesCat = cat === 'all' || this.normalizeCategory(c.category) === cat;
-
-        let matchesPath = true;
-        if (pathType === 'affordable') matchesPath = c.affordablePathway !== false;
-        else if (pathType === 'unconventional') matchesPath = Boolean(c.isUnconventional);
-        else if (pathType === 'low-math') matchesPath = c.mathIntensity === 'low';
-
-        return matchesQuery && matchesCat && matchesPath;
-      });
-
-      this.renderCareerGrid(filtered);
-    };
-
-    if (searchInput) searchInput.addEventListener('input', apply);
-    if (categorySelect) categorySelect.addEventListener('change', apply);
-    if (educationSelect) educationSelect.addEventListener('change', apply);
+    if (searchInput && !searchInput.dataset.bound) {
+      searchInput.dataset.bound = '1';
+      searchInput.addEventListener('input', handler);
+    }
+    if (categorySelect && !categorySelect.dataset.bound) {
+      categorySelect.dataset.bound = '1';
+      categorySelect.addEventListener('change', handler);
+    }
+    if (educationSelect && !educationSelect.dataset.bound) {
+      educationSelect.dataset.bound = '1';
+      educationSelect.addEventListener('change', handler);
+    }
   },
 
   resetFilters() {
@@ -171,15 +375,20 @@ window.UnlostCareers = {
   initDetails() {
     const data = window.UNLOST_DATA;
     if (!data || !data.careers) {
-      setTimeout(() => this.initDetails(), 150);
+      setTimeout(() => this.initDetails(), 140);
       return;
     }
+    if (window.UnlostCareerEnricher && typeof window.UnlostCareerEnricher.enrichAll === 'function') {
+      window.UnlostCareerEnricher.enrichAll();
+    }
+
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id') || 'software-engineer';
-    const career = data.careers.find(c => c.id === id) || data.careers[0];
-    if (!career) return;
+    const rawCareer = data.careers.find(c => c.id === id) || data.careers[0];
+    if (!rawCareer) return;
+    const career = window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(rawCareer) : rawCareer;
 
-    document.title = `${career.title} — UNLOST Career Profile`;
+    document.title = `${career.title} — Complete Career Guide | UNLOST`;
     const container = document.getElementById('career-details-content');
     if (!container) return;
 
@@ -188,6 +397,13 @@ window.UnlostCareers = {
       : false;
     const related = data.careers.filter(c => (career.relatedCareerIds || []).includes(c.id));
     const group = this.normalizeCategory(career.category);
+    const skills = career.categorizedSkills || {};
+    const salary = career.salaryTiers || {};
+    const chall = career.challengeDetails || {};
+    const action = career.actionPlan || {};
+    const linkedExams = career.linkedExams || [];
+    const linkedColleges = career.linkedColleges || [];
+    const linkedScholarships = career.linkedScholarships || [];
 
     const matchingRoadmap = (data.roadmaps || []).find(r => !r.isStageRoadmap && r.careerId === career.id);
     const roadmapHref = matchingRoadmap
@@ -197,179 +413,310 @@ window.UnlostCareers = {
     const askPrompt = `Tell me honestly how to pursue ${career.title} from my current stage, including realistic colleges, exams, skills, and alternative pathways.`;
 
     container.innerHTML = `
-      <div style="margin-bottom: 2.5rem;">
-        <a href="./career-explorer.html" style="color:var(--text-muted); font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1.25rem;">
-          ← Back to Career Explorer
-        </a>
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
-          <div style="max-width:740px;">
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
-              <span class="tag tag-silver">${this.esc(group)}</span>
-              <span class="tag">${this.esc(career.industry)}</span>
-              ${career.mathIntensity ? `<span class="tag">Math Intensity: ${this.esc(career.mathIntensity)}</span>` : ''}
+      <nav class="unlost-breadcrumb" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="./career-explorer.html">Explore Careers</a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">${this.esc(career.title)}</span>
+      </nav>
+
+      <!-- Header -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem; margin-bottom:1.75rem;">
+        <div style="display:flex; gap:1rem; align-items:flex-start; max-width:780px;">
+          ${this.renderGlassIcon(career)}
+          <div>
+            <div class="card-meta-line" style="margin-bottom:0.5rem;">
+              <span>${this.esc(group)}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>${this.esc(career.industry || 'Professional Track')}</span>
+              ${career.mathIntensity ? `<span aria-hidden="true">&middot;</span><span>Math Intensity: ${this.esc(career.mathIntensity)}</span>` : ''}
             </div>
-            <h1 class="section-title" style="margin-bottom:0.65rem;">${this.esc(career.title)}</h1>
+            <h1 class="section-title" style="margin-bottom:0.55rem;">${this.esc(career.title)}</h1>
             <p class="section-subtitle">${this.esc(career.overview)}</p>
           </div>
-          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-            <button onclick="window.UnlostCareers.toggleSave('${this.esc(career.id)}', this)" class="btn btn-outline" id="save-career-btn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-              ${isSaved ? 'Saved to Dashboard' : 'Save Career'}
-            </button>
-            <a href="${roadmapHref}" class="btn btn-outline">View Roadmaps</a>
-            <a href="./ask-unlost.html?q=${encodeURIComponent(askPrompt)}" class="btn btn-primary">Ask UNLOST AI →</a>
-          </div>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(career.id)}', this)" class="btn btn-outline btn-sm" id="save-career-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            ${isSaved ? 'Saved to Dashboard' : 'Save Career'}
+          </button>
+          <a href="${roadmapHref}" class="btn btn-outline btn-sm">View Roadmap</a>
+          <a href="./survey.html" class="btn btn-primary btn-sm">Check Career Fit (8-Step Guide)</a>
         </div>
       </div>
 
+      <!-- Quick Jump Navigation for Sections A-H -->
+      <div class="exam-jump-bar" role="navigation" aria-label="Career Profile Sections">
+        <a href="#sec-a">A. Introduction</a>
+        <a href="#sec-b">B. Daily Work</a>
+        <a href="#sec-c">C. Education Roadmap</a>
+        <a href="#sec-d">D. Categorized Skills</a>
+        <a href="#sec-e">E. Salary &amp; Market</a>
+        <a href="#sec-f">F. Challenges</a>
+        <a href="#sec-g">G. Action Plan</a>
+        <a href="#sec-h">H. Colleges, Exams &amp; More</a>
+      </div>
+
       <div class="two-col-detail">
-        <div style="display:flex; flex-direction:column; gap:1.75rem;">
-          <!-- What They Actually Do -->
-          <section class="charcoal-card">
-            <h2 class="card-title">What Professionals Actually Do</h2>
-            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
-              ${(career.whatTheyDo || []).map(item => `
-                <li style="display:flex; align-items:flex-start; gap:0.75rem; color:var(--text-main); font-size:0.95rem; line-height:1.55;">
-                  <span style="color:var(--silver-metallic); font-weight:700;">—</span>
-                  <span>${this.esc(item)}</span>
-                </li>
-              `).join('')}
-            </ul>
+        <!-- LEFT MAIN COLUMN (SECTIONS A-G) -->
+        <div style="display:flex; flex-direction:column; gap:1.75rem; min-width:0;">
+
+          <!-- SECTION A: Career Introduction -->
+          <section id="sec-a" class="charcoal-card">
+            <h2 class="card-title">A. Career Introduction — What, Why &amp; Where It Is Used</h2>
+            <div class="spec-grid" style="margin-top:1rem;">
+              <div class="spec-item" style="grid-column: 1 / -1;">
+                <div class="spec-label">What This Career Is</div>
+                <div class="spec-val">${this.esc(career.overview)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Why This Career Exists</div>
+                <div class="spec-val">${this.esc(career.whyItExists)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Where It Is Used Across Industries</div>
+                <div class="spec-val">${this.esc(career.whereUsed)}</div>
+              </div>
+            </div>
           </section>
 
-          <!-- Required School Subjects & Education -->
-          <section class="charcoal-card">
-            <h2 class="card-title">School Subjects, Degrees &amp; Curricula</h2>
-            <div style="margin-top:1rem;">
-              <div style="font-size:0.74rem; text-transform:uppercase; color:var(--silver-metallic); letter-spacing:0.08em; margin-bottom:0.5rem;">Helpful School Subjects (Classes 11–12)</div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.35rem;">
-                ${(career.schoolSubjects || []).map(sub => `<span class="tag tag-silver">${this.esc(sub)}</span>`).join('')}
-              </div>
-
-              <div style="font-size:0.74rem; text-transform:uppercase; color:var(--silver-metallic); letter-spacing:0.08em; margin-bottom:0.5rem;">Required Educational Pathways</div>
-              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.35rem;">
-                ${(career.requiredEducation || []).map(e => `
-                  <li style="color:var(--text-muted); font-size:0.92rem; display:flex; gap:0.55rem; line-height:1.5;">
-                    <span style="color:#ffffff;">✓</span><span>${this.esc(e)}</span>
-                  </li>
-                `).join('')}
+          <!-- SECTION B: Daily Work -->
+          <section id="sec-b" class="charcoal-card">
+            <h2 class="card-title">B. Daily Work, Real-World Projects &amp; Work Environment</h2>
+            <div style="margin-top:1rem; margin-bottom:1.25rem;">
+              <div class="detail-subhead">Core Professional Responsibilities</div>
+              <ul class="clean-list">
+                ${(career.whatTheyDo || []).map(item => `<li>${this.esc(item)}</li>`).join('')}
               </ul>
-
-              <div style="font-size:0.74rem; text-transform:uppercase; color:var(--silver-metallic); letter-spacing:0.08em; margin-bottom:0.5rem;">Core University Subjects</div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-                ${(career.relevantCourses || []).map(c => `<span class="tag">${this.esc(c)}</span>`).join('')}
-              </div>
             </div>
-          </section>
 
-          <!-- Honest Salary Context & Future Demand -->
-          <section class="charcoal-card">
-            <h2 class="card-title">Compensation Reality &amp; Long-Term Demand</h2>
-            <div style="display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1rem;">
-              <div style="padding:1rem 1.15rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
-                <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Honest Salary Context</div>
-                <p style="font-size:0.92rem; color:var(--text-main); line-height:1.65;">${this.esc(career.salaryContext)}</p>
-              </div>
-              <div style="padding:1rem 1.15rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
-                <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Future Demand &amp; Market Signal</div>
-                <p style="font-size:0.92rem; color:var(--text-main); line-height:1.65;">${this.esc(career.futureDemand)}</p>
-              </div>
+            <div style="margin-bottom:1.25rem;">
+              <div class="detail-subhead">Real-World Projects Professionals Handle</div>
+              <ul class="clean-list">
+                ${(career.dailyProjects || []).map(item => `<li>${this.esc(item)}</li>`).join('')}
+              </ul>
             </div>
-            <div class="disclaimer-box" style="margin-top:1rem;">
-              Compensation ranges are indicative benchmarks only and vary substantially by city, employer tier, specialization, economic cycles, and individual execution. UNLOST never guarantees salaries or placements.
-            </div>
-          </section>
 
-          <!-- Advantages & Challenges -->
-          <section class="charcoal-card">
-            <h2 class="card-title">Real Advantages &amp; Trade-Offs</h2>
-            <div class="two-col-form" style="margin-top:1rem;">
-              <div style="padding:1rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
-                <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:#ffffff; margin-bottom:0.65rem;">Key Advantages</div>
-                <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
-                  ${(career.advantages || []).map(a => `<li style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">+ ${this.esc(a)}</li>`).join('')}
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-label">Tools, Software &amp; Technologies</div>
+                <ul class="clean-list" style="margin-top:0.35rem;">
+                  ${(career.toolsAndTech || []).map(t => `<li>${this.esc(t)}</li>`).join('')}
                 </ul>
               </div>
-              <div style="padding:1rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
-                <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.65rem;">Honest Challenges</div>
-                <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem;">
-                  ${(career.challenges || []).map(ch => `<li style="font-size:0.88rem; color:var(--text-muted); line-height:1.5;">• ${this.esc(ch)}</li>`).join('')}
-                </ul>
+              <div class="spec-item">
+                <div class="spec-label">Typical Work Environment</div>
+                <div class="spec-val">${this.esc(career.workEnvironment)}</div>
               </div>
             </div>
           </section>
 
-          <!-- Alternative Pathways & Trajectory -->
-          <section class="charcoal-card">
-            <h2 class="card-title">Alternative Pathways &amp; Career Trajectory</h2>
-            <div style="margin-top:1rem;">
-              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.5rem;">Non-Traditional &amp; Backup Entry Routes</div>
-              <ul style="list-style:none; display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.25rem;">
-                ${(career.alternativePathways || []).map(ap => `
-                  <li style="padding:0.7rem 0.9rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.88rem; color:var(--text-main);">
-                    ${this.esc(ap)}
-                  </li>
-                `).join('')}
-              </ul>
-              <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.5rem;">Typical Progression</div>
-              ${(career.careerPathways || []).map(p => `
-                <div style="padding:0.75rem 0.9rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.9rem; color:#ffffff; margin-bottom:0.5rem;">
-                  ${this.esc(p)}
+          <!-- SECTION C: Educational Roadmap -->
+          <section id="sec-c" class="charcoal-card">
+            <h2 class="card-title">C. Complete Educational Roadmap (Class 10 to Career Entry)</h2>
+            <div style="display:flex; flex-direction:column; gap:0.85rem; margin-top:1rem;">
+              ${(career.roadmapByStage || []).map((st, idx) => `
+                <div style="padding:1rem 1.1rem; background:rgba(6,7,11,0.76); border:1px solid var(--border-subtle); border-radius:10px;">
+                  <div style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.09em; color:var(--gold-champagne); margin-bottom:0.3rem;">STAGE 0${idx + 1}</div>
+                  <div style="font-size:0.96rem; font-weight:700; color:#ffffff; margin-bottom:0.35rem;">${this.esc(st.stage)}</div>
+                  <p style="font-size:0.88rem; color:var(--text-primary); line-height:1.6; margin:0;">${this.esc(st.detail)}</p>
                 </div>
               `).join('')}
+            </div>
+
+            <div style="margin-top:1.25rem;">
+              <div class="detail-subhead">Core University Subjects &amp; Curriculum Areas</div>
+              <div class="spec-val" style="padding:0.85rem 1rem; background:rgba(6,7,11,0.72); border:1px solid var(--border-subtle); border-radius:8px;">
+                ${this.esc((career.relevantCourses || ['Foundational Degree Courses']).join('  ·  '))}
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION D: Categorized Skills Required -->
+          <section id="sec-d" class="charcoal-card">
+            <h2 class="card-title">D. Skills Required (Broken Down by Capability)</h2>
+            <div class="spec-grid" style="margin-top:1rem;">
+              <div class="spec-item">
+                <div class="spec-label">Technical / Domain Skills</div>
+                <ul class="clean-list">${(skills.technical || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Mathematical &amp; Analytical Skills</div>
+                <ul class="clean-list">${(skills.mathematical || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Logical &amp; Problem-Solving Skills</div>
+                <ul class="clean-list">${(skills.logical || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Communication Skills</div>
+                <ul class="clean-list">${(skills.communication || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Creativity &amp; Framing</div>
+                <ul class="clean-list">${(skills.creativity || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Practical Execution Habits</div>
+                <ul class="clean-list">${(skills.practical || []).map(s => `<li>${this.esc(s)}</li>`).join('')}</ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION E: Realistic Salary & Opportunities -->
+          <section id="sec-e" class="charcoal-card">
+            <h2 class="card-title">E. Realistic Salary Progression &amp; Market Opportunities</h2>
+            <div class="spec-grid" style="margin-top:1rem;">
+              <div class="spec-item">
+                <div class="spec-label">Entry-Level Indicative Range</div>
+                <div class="spec-val">${this.esc(salary.entry)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Mid-Career Indicative Range</div>
+                <div class="spec-val">${this.esc(salary.mid)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Experienced / Senior Level</div>
+                <div class="spec-val">${this.esc(salary.experienced)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Government vs Private Split</div>
+                <div class="spec-val">${this.esc(salary.sectorSplit)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Indian Market Landscape</div>
+                <div class="spec-val">${this.esc(salary.indianMarket)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">International Opportunities</div>
+                <div class="spec-val">${this.esc(salary.international)}</div>
+              </div>
+            </div>
+            <div style="margin-top:1rem; padding:0.9rem 1rem; background:rgba(6,7,11,0.72); border:1px solid var(--border-subtle); border-radius:8px; font-size:0.86rem; color:var(--text-primary); line-height:1.6;">
+              <strong style="color:#ffffff;">Context Note:</strong> ${this.esc(career.salaryContext)}
+            </div>
+            <div class="disclaimer-box" style="margin-top:0.9rem;">
+              Indicative compensation benchmarks only — actual pay varies significantly by city, employer tier, specialization, economic cycle, and portfolio proof. UNLOST never guarantees salaries or placements.
+            </div>
+          </section>
+
+          <!-- SECTION F: Career Challenges -->
+          <section id="sec-f" class="charcoal-card">
+            <h2 class="card-title">F. Honest Career Challenges, Competition &amp; Trade-Offs</h2>
+            <div class="spec-grid" style="margin-top:1rem;">
+              <div class="spec-item">
+                <div class="spec-label">Competition Level</div>
+                <div class="spec-val">${this.esc(chall.competition)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Education Costs &amp; ROI</div>
+                <div class="spec-val">${this.esc(chall.educationCost)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Hardest Skills &amp; Real Friction</div>
+                <div class="spec-val">${this.esc(chall.hardestSkills)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Long-Term Prospects</div>
+                <div class="spec-val">${this.esc(chall.longTermOutlook)}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION G: Career Action Plan -->
+          <section id="sec-g" class="charcoal-card" style="border-color: rgba(223,194,134,0.34);">
+            <h2 class="card-title">G. Practical Career Action Plan (How to Start Now)</h2>
+            <div style="display:flex; flex-direction:column; gap:0.85rem; margin-top:1rem;">
+              <div class="spec-item">
+                <div class="spec-label">1. What to Learn First</div>
+                <div class="spec-val">${this.esc(action.learnFirst)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">2. Projects to Build</div>
+                <div class="spec-val">${this.esc(action.projects)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">3. Worthwhile Certifications &amp; Electives</div>
+                <div class="spec-val">${this.esc(action.certifications)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">4. Internships &amp; Early Exposure</div>
+                <div class="spec-val">${this.esc(action.internships)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">5. Portfolio &amp; Proof-of-Work Standard</div>
+                <div class="spec-val">${this.esc(action.portfolioGuide)}</div>
+              </div>
             </div>
           </section>
         </div>
 
-        <aside style="display:flex; flex-direction:column; gap:1.75rem;">
-          <!-- Skills -->
+        <!-- RIGHT SIDEBAR (SECTION H: FURTHER EXPLORATION) -->
+        <aside id="sec-h" style="display:flex; flex-direction:column; gap:1.5rem; min-width:0;">
+          <!-- Entrance Exams (Clickable to exam-details.html) -->
           <section class="charcoal-card">
-            <h3 class="card-title">Critical Skills</h3>
-            <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:1rem;">
-              ${(career.importantSkills || []).map(s => `
-                <div style="padding:0.6rem 0.85rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.88rem; color:#ffffff;">
-                  ${this.esc(s)}
-                </div>
+            <h3 class="card-title">H1. Relevant Entrance Exams</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">Open complete 31-section guides with syllabus &amp; eligibility:</p>
+            <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
+              ${linkedExams.map(ex => `
+                <a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="padding:0.75rem 0.9rem; background:rgba(6,7,11,0.78); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                  <div style="font-size:0.9rem; color:#ffffff; font-weight:600;">${this.esc(ex.name)} →</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(ex.level || ex.category || 'Complete Exam Profile')}</div>
+                </a>
               `).join('')}
             </div>
-            <a href="./skill-development.html" class="btn btn-outline btn-sm" style="margin-top:1rem; width:100%;">Open Skills Hub</a>
+            <a href="./entrance-exams.html" class="btn btn-outline btn-sm" style="margin-top:0.95rem; width:100%; justify-content:center;">Browse All 18 Exams</a>
           </section>
 
-          <!-- Entrance Exams -->
+          <!-- Matched Colleges -->
           <section class="charcoal-card">
-            <h3 class="card-title">Relevant Entrance Exams</h3>
-            <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:1rem;">
-              ${(career.entranceExams || []).map(ex => `
-                <div style="padding:0.6rem 0.85rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.88rem; color:#ffffff;">
-                  ${this.esc(ex)}
-                </div>
+            <h3 class="card-title">H2. Relevant Colleges &amp; Institutes</h3>
+            <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
+              ${linkedColleges.map(col => `
+                <a href="./college-details.html?id=${encodeURIComponent(col.id)}" style="padding:0.75rem 0.9rem; background:rgba(6,7,11,0.78); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                  <div style="font-size:0.88rem; color:#ffffff; font-weight:600;">${this.esc(col.name)}</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(col.location || col.type || '')}</div>
+                </a>
               `).join('')}
             </div>
-            <a href="./entrance-exams.html" class="btn btn-outline btn-sm" style="margin-top:1rem; width:100%;">View Exam Schedules</a>
+            <a href="./colleges.html" class="btn btn-outline btn-sm" style="margin-top:0.95rem; width:100%; justify-content:center;">Explore All Colleges</a>
           </section>
 
-          <!-- Learning Resources -->
+          <!-- Scholarships -->
           <section class="charcoal-card">
-            <h3 class="card-title">Starter Learning Resources</h3>
-            <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
+            <h3 class="card-title">H3. Scholarships &amp; Financial Aid</h3>
+            <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
+              ${linkedScholarships.map(sc => `
+                <a href="./scholarship-details.html?id=${encodeURIComponent(sc.id)}" style="padding:0.75rem 0.9rem; background:rgba(6,7,11,0.78); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                  <div style="font-size:0.88rem; color:#ffffff; font-weight:600;">${this.esc(sc.name)}</div>
+                  <div style="font-size:0.75rem; color:var(--gold-light); margin-top:0.15rem;">${this.esc(sc.amount || sc.category || 'Verified Scheme')}</div>
+                </a>
+              `).join('')}
+            </div>
+            <a href="./scholarships.html" class="btn btn-outline btn-sm" style="margin-top:0.95rem; width:100%; justify-content:center;">View Scholarship Directory</a>
+          </section>
+
+          <!-- Starter Learning Resources -->
+          <section class="charcoal-card">
+            <h3 class="card-title">H4. Starter Learning Resources</h3>
+            <ul class="clean-list" style="margin-top:0.85rem;">
               ${(career.learningResources || []).map(r => `
-                <li style="padding:0.65rem 0.85rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
-                  <span class="tag tag-silver" style="font-size:0.68rem; margin-bottom:0.3rem;">${this.esc(r.type)}</span>
-                  <div style="color:#ffffff; font-size:0.88rem; font-weight:500;">${this.esc(r.title)}</div>
-                </li>
+                <li><strong style="color:#ffffff;">${this.esc(r.type)}:</strong> ${this.esc(r.title)}</li>
               `).join('')}
             </ul>
+            <a href="./ask-unlost.html?q=${encodeURIComponent(askPrompt)}" class="btn btn-outline btn-sm" style="margin-top:1rem; width:100%; justify-content:center;">Ask UNLOST AI About This Path →</a>
           </section>
 
           <!-- Related Careers -->
           ${related.length > 0 ? `
             <section class="charcoal-card">
-              <h3 class="card-title">Related Paths</h3>
-              <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:1rem;">
+              <h3 class="card-title">H5. Related Career Paths</h3>
+              <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
                 ${related.map(rc => `
-                  <a href="./career-details.html?id=${encodeURIComponent(rc.id)}" style="padding:0.7rem 0.85rem; border-radius:var(--radius-sm); border:1px solid var(--border-subtle); background:var(--bg-pitch); display:block;">
+                  <a href="./career-details.html?id=${encodeURIComponent(rc.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(6,7,11,0.78); display:block;">
                     <div style="font-size:0.9rem; color:#ffffff; font-weight:600;">${this.esc(rc.title)}</div>
-                    <div style="font-size:0.76rem; color:var(--text-muted);">${this.esc(this.normalizeCategory(rc.category))}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(this.normalizeCategory(rc.category))}</div>
                   </a>
                 `).join('')}
               </div>

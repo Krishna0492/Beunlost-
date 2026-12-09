@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
+  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
   <title>Scholarship Details — UNLOST</title>
-  <meta name="description" content="Verified scholarship details, eligibility, Non-ITR documentation guidance, status tracker, and official application link.">
+  <meta name="description" content="Verified scholarship details, eligibility, required documents checklist, step-by-step application guide, Non-ITR vs ITR income documentation guidance, and official portal.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <link rel="stylesheet" href="./assets/css/upgrade3d.css">
 </head>
 <body>
 
@@ -15,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <span><span class="un">UN</span><span class="lost">LOST</span></span>
+          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
           <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
@@ -23,10 +26,10 @@
             <li><a href="./index.html" class="nav-link">Home</a></li>
             <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
             <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link active">Scholarships</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills Hub</a></li>
-            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
           </ul>
         </nav>
       </div>
@@ -42,7 +45,7 @@
     </div>
   </header>
 
-  <main style="padding: 4rem 0 6rem;">
+  <main style="padding: 3.25rem 0 6rem;">
     <div class="container" id="scholarship-details-content">
       <!-- Injected via JS -->
     </div>
@@ -53,14 +56,13 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo">
-            <span><span class="un">UN</span><span class="lost">LOST</span></span>
+            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
             <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
           <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
-
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
@@ -72,7 +74,6 @@
             <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
@@ -84,7 +85,6 @@
             <li><a href="./guidance.html">8-Step Guidance</a></li>
           </ul>
         </div>
-
         <div class="ny-footer-col">
           <h4>Connect &amp; Legal</h4>
           <ul class="ny-footer-links">
@@ -112,6 +112,7 @@
   <script src="./assets/js/data.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/effects3d.js"></script>
   <script>
     function esc(str) {
       if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') return window.UnlostApp.escapeHtml(str);
@@ -131,27 +132,54 @@
       const isSaved = window.UnlostApp.isSaved('scholarships', sc.id);
       const statuses = window.UnlostApp.getScholarshipStatuses();
       const currentStatus = statuses[sc.id] || '';
+      const acceptsNonItr = sc.acceptsNonItr !== false;
+
+      const requiredDocs = [
+        'Academic marksheets (Class 10, Class 12, and latest semester grade card if in college)',
+        'Government Identity Proof (Aadhaar Card with active mobile number linked for OTP/OTR)',
+        'Bonafide Student Certificate / Admission Fee Receipt from current institute',
+        'Student Bank Account Passbook (Aadhaar-seeded / DBT-enabled for direct benefit transfer)',
+        acceptsNonItr
+          ? 'Family Income Certificate issued by State Revenue Authority / Tehsildar / SDM (accepted for Non-ITR families)'
+          : 'Latest Income Tax Return (ITR) / Form 16 or authorized Income Proof as specified by provider',
+        'Category / Domicile / Disability Certificate (if applying under reserved or state-domicile quota)'
+      ];
+
+      const appSteps = [
+        'Verify live academic-year eligibility rules and deadline dates directly on the official portal linked above.',
+        'Complete One-Time Registration (OTR on NSP for government schemes, or provider portal signup for private foundations).',
+        'Upload clear PDF/JPEG scans of marksheets, bonafide certificate, bank passbook, and income proof.',
+        'Submit institutional verification request through your School/College Nodal Officer before the institute deadline.',
+        'Track disbursement status and keep your renewal CGPA / attendance records ready for subsequent years.'
+      ];
 
       document.title = `${sc.name} — UNLOST Scholarships`;
       const container = document.getElementById('scholarship-details-content');
 
       container.innerHTML = `
-        <div style="margin-bottom: 2.5rem;">
-          <a href="./scholarships.html" style="color:var(--text-muted); font-size:0.85rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:1.25rem;">
-            ← Back to Scholarships
-          </a>
+        <nav class="unlost-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="./scholarships.html">Scholarships</a>
+          <span aria-hidden="true">/</span>
+          <span class="crumb-current">${esc(sc.name)}</span>
+        </nav>
+
+        <div style="margin-bottom: 2rem;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
-            <div style="max-width:740px;">
-              <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.8rem;">
-                <span class="tag tag-silver">${esc(sc.type || 'Scholarship')}</span>
-                <span class="tag">${esc(sc.basis || 'Merit-cum-Means')}</span>
-                <span class="tag">${esc(sc.state || 'All India')}</span>
+            <div style="max-width:760px;">
+              <div class="card-meta-line" style="margin-bottom:0.6rem;">
+                <span>${esc(sc.type || 'Scholarship')}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>${esc(sc.basis || 'Merit-cum-Means')}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>${esc(sc.state || 'All India')}</span>
               </div>
               <h1 class="section-title" style="margin-bottom:0.5rem;">${esc(sc.name)}</h1>
               <p class="section-subtitle">${esc(sc.provider)}</p>
             </div>
             <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-              <button onclick="toggleSaveDetail('${esc(sc.id)}', this)" class="btn btn-outline btn-sm">
+              <button type="button" onclick="toggleSaveDetail('${esc(sc.id)}', this)" class="btn btn-outline btn-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                 <span>${isSaved ? 'Saved' : 'Save Scholarship'}</span>
               </button>
@@ -163,31 +191,52 @@
         </div>
 
         <div class="two-col-detail">
-          <div style="display:flex; flex-direction:column; gap:1.75rem;">
+          <div style="display:flex; flex-direction:column; gap:1.75rem; min-width:0;">
             <section class="charcoal-card">
-              <h2 class="card-title">Grant / Financial Support</h2>
-              <div style="font-size:1.35rem; font-weight:800; color:#ffffff; margin:0.75rem 0;">${esc(sc.amount)}</div>
-              <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.65;">
+              <h2 class="card-title">Grant Amount &amp; Covered Programs</h2>
+              <div style="font-size:1.3rem; font-weight:800; color:#ffffff; margin:0.75rem 0;">${esc(sc.amount)}</div>
+              <p style="color:var(--text-primary); font-size:0.92rem; line-height:1.65;">
                 <strong style="color:#ffffff;">Covered Programs:</strong> ${esc(sc.courses || sc.educationLevel)}
               </p>
             </section>
 
-            <section class="charcoal-card">
-              <h2 class="card-title">Non-ITR &amp; Income Documentation Guidance</h2>
-              <p style="color:var(--text-main); font-size:0.93rem; line-height:1.65; margin-top:0.75rem;">
-                ${esc(sc.nonItrNote || 'Verify accepted state revenue/Tehsildar income certificates directly on the official portal.')}
-              </p>
-              <div class="disclaimer-box" style="margin-top:1rem;">
-                Document rules vary by state and academic cycle. Always confirm exact required income proofs and renewal requirements on the official portal before submission. Eligibility is never guaranteed.
+            <section class="charcoal-card" style="border-color: rgba(223,194,134,0.34);">
+              <h2 class="card-title">ITR vs Non-ITR &amp; Alternative Income Proof Guidance</h2>
+              <div class="spec-grid" style="margin-top:0.95rem;">
+                <div class="spec-item">
+                  <div class="spec-label">Income Documentation Mode</div>
+                  <div class="spec-val">${acceptsNonItr ? 'Non-ITR Friendly (State Tehsildar / Revenue Income Certificate widely accepted)' : 'Verify provider ITR / salaried income requirement'}</div>
+                </div>
+                <div class="spec-item">
+                  <div class="spec-label">Alternative Document Guidance</div>
+                  <div class="spec-val">${esc(sc.nonItrNote || 'Families without Income Tax Returns (ITR) should obtain a valid State Revenue / Tehsildar / SDM Income Certificate from their local e-District or MeeSeva/MahaOnline portal.')}</div>
+                </div>
               </div>
+              <div class="disclaimer-box" style="margin-top:1rem;">
+                Document formats and validity windows (usually 1 financial year) vary by state and academic cycle. Always confirm exact acceptable proofs on the official portal before submission.
+              </div>
+            </section>
+
+            <section class="charcoal-card">
+              <h2 class="card-title">Required Documents Checklist</h2>
+              <ul class="clean-list" style="margin-top:0.95rem;">
+                ${requiredDocs.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </section>
+
+            <section class="charcoal-card">
+              <h2 class="card-title">Step-by-Step Application Process</h2>
+              <ol class="clean-ol" style="margin-top:0.95rem;">
+                ${appSteps.map(s => `<li>${esc(s)}</li>`).join('')}
+              </ol>
             </section>
           </div>
 
-          <aside style="display:flex; flex-direction:column; gap:1.75rem;">
+          <aside style="display:flex; flex-direction:column; gap:1.5rem; min-width:0;">
             <section class="charcoal-card">
-              <h3 class="card-title">Eligibility &amp; Schedule</h3>
-              <p style="color:var(--text-main); font-size:0.92rem; margin-top:0.75rem; line-height:1.6;">${esc(sc.eligibility)}</p>
-              <div style="margin-top:1.1rem; padding-top:0.9rem; border-top:1px solid var(--border-subtle); font-size:0.86rem; color:var(--text-muted);">
+              <h3 class="card-title">Eligibility &amp; Typical Schedule</h3>
+              <p style="color:var(--text-primary); font-size:0.9rem; margin-top:0.75rem; line-height:1.6;">${esc(sc.eligibility)}</p>
+              <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle); font-size:0.86rem; color:var(--text-muted);">
                 <div><strong style="color:#ffffff;">Education Level:</strong> ${esc(sc.educationLevel)}</div>
                 <div style="margin-top:0.4rem;"><strong style="color:#ffffff;">Typical Window:</strong> ${esc(sc.applicationPeriod)}</div>
               </div>
@@ -195,7 +244,7 @@
 
             <section class="charcoal-card">
               <h3 class="card-title">Track My Application</h3>
-              <p style="font-size:0.85rem; color:var(--text-muted); margin:0.5rem 0 0.85rem;">Keep your scholarship workflow synced to your Student Dashboard.</p>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin:0.5rem 0 0.85rem;">Keep your scholarship workflow synced to your Student Dashboard.</p>
               <select class="form-select" onchange="updateDetailStatus('${esc(sc.id)}', this.value)" aria-label="Track scholarship status">
                 <option value="" ${currentStatus === '' ? 'selected' : ''}>Not Tracked</option>
                 <option value="Saved" ${currentStatus === 'Saved' ? 'selected' : ''}>Saved</option>

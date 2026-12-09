@@ -142,7 +142,47 @@ window.UnlostDashboard = {
     }
   },
 
+  hasUnlockedReport() {
+    try {
+      const raw = localStorage.getItem('unlost_survey_result');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.unlocked || (Array.isArray(parsed.recommendedCareers) && parsed.recommendedCareers.length > 0))) {
+          return true;
+        }
+      }
+    } catch {}
+    return Array.isArray(this._savedReports) && this._savedReports.length > 0;
+  },
+
+  updatePdfUnlockUI() {
+    const unlocked = this.hasUnlockedReport();
+    const topFull = document.querySelector('#topbar-download-pdf-btn .topbar-pdf-full');
+    const topShort = document.querySelector('#topbar-download-pdf-btn .topbar-pdf-short');
+    const heroBadge = document.getElementById('next-action-badge');
+    const heroTitle = document.getElementById('next-action-title');
+    const heroDesc = document.getElementById('next-action-desc');
+    const heroBtn = document.getElementById('hero-download-pdf-btn');
+
+    if (unlocked) {
+      if (topFull) topFull.textContent = 'Download 15-Page PDF Report';
+      if (topShort) topShort.textContent = '15p PDF';
+      if (heroBadge) heroBadge.textContent = 'REPORT UNLOCKED';
+      if (heroTitle) heroTitle.textContent = 'Download your personalised 15-Page Career Guidance Report (PDF)';
+      if (heroDesc) heroDesc.textContent = 'Includes Career DNA radar chart, Top 3 matches, entrance exam links, matched colleges, 90-day plan, and scholarship checklist.';
+      if (heroBtn) heroBtn.textContent = 'Download 15-Page PDF';
+    } else {
+      if (topFull) topFull.textContent = 'Unlock 15-Page Report';
+      if (topShort) topShort.textContent = '8-Step Guide';
+      if (heroBadge) heroBadge.textContent = 'GUIDED DISCOVERY FIRST';
+      if (heroTitle) heroTitle.textContent = 'Complete the 8-Step Guided Career Discovery to Unlock Your 15-Page PDF';
+      if (heroDesc) heroDesc.textContent = 'Share your academics, real-world scenarios, and thinking style so your report contains genuine personalised matches and roadmaps.';
+      if (heroBtn) heroBtn.textContent = 'Start Discovery to Unlock';
+    }
+  },
+
   renderCards() {
+    this.updatePdfUnlockUI();
     this.renderCareerDirection();
     this.renderRoadmap();
     this.renderSkills();
@@ -658,15 +698,17 @@ window.UnlostDashboard = {
 
       if (!surveyData) {
         if (window.UnlostApp) {
-          window.UnlostApp.showToast('Complete the Career DNA Assessment first to generate your personalized PDF report.');
+          window.UnlostApp.showToast('Complete the 8-Step Guided Career Discovery to unlock your personalised 15-page PDF report.');
         }
         window.location.href = './survey.html';
         return;
       }
 
       if (window.UnlostReportGenerator) {
-        window.UnlostApp.showToast('Generating your personalized 6-page PDF report...');
-        if (typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
+        window.UnlostApp.showToast('Generating your personalised 15-page PDF report...');
+        if (typeof window.UnlostReportGenerator.generateFullReport === 'function') {
+          window.UnlostReportGenerator.generateFullReport(surveyData, surveyData.analysis);
+        } else if (typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
           window.UnlostReportGenerator.generate6PageReport(surveyData, surveyData.analysis);
         } else if (typeof window.UnlostReportGenerator.downloadReportPDF === 'function') {
           window.UnlostReportGenerator.downloadReportPDF(surveyData, surveyData.analysis);
