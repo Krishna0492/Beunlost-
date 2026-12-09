@@ -15,6 +15,9 @@ import {
   validateNewPasswordInput,
   sanitizeInternalRedirect,
   mapSupabaseAuthError,
+  sanitizePdfAscii,
+  filterCollegesDirectory,
+  filterScholarshipsDirectory,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -229,6 +232,38 @@ test('mapSupabaseAuthError translates raw errors to clear student-friendly guida
   assert.ok(mapSupabaseAuthError('Unsupported provider: provider is not enabled').includes('Google sign-in is not enabled'));
   assert.ok(mapSupabaseAuthError('Token has expired or is invalid').includes('expired'));
 });
+
+test('sanitizePdfAscii replaces rupee, arrows, dashes, and checkmarks with WinAnsi-safe ASCII', () => {
+  const cleaned = sanitizePdfAscii('Tuition ₹2.5L – ₹5L → Verified ✔ • Next Step — 90 Days');
+  assert.equal(cleaned, 'Tuition INR 2.5L - INR 5L -> Verified [OK] - Next Step - 90 Days');
+  assert.ok(/^[\x20-\x7E]*$/.test(cleaned));
+});
+
+test('filterCollegesDirectory filters by public/private/international type and entrance exams', () => {
+  const colleges = [
+    { id: 'iitb', name: 'IIT Bombay', institutionType: 'Public Institute of National Importance', entranceExams: ['JEE Advanced'], tuitionBand: '1l-3l', hostelAvailable: true, financialAidAvailable: true },
+    { id: 'ashoka', name: 'Ashoka University', institutionType: 'Private Liberal Arts University', entranceExams: ['Ashoka Aptitude Assessment', 'SAT'], tuitionBand: 'above-6l', hostelAvailable: true, financialAidAvailable: true },
+    { id: 'uow', name: 'University of Wollongong India', institutionType: 'International Branch Campus', entranceExams: ['Direct Merit'], tuitionBand: 'above-6l', hostelAvailable: false, financialAidAvailable: true },
+  ];
+
+  assert.deepEqual(filterCollegesDirectory(colleges, { institutionType: 'public' }).map(c => c.id), ['iitb']);
+  assert.deepEqual(filterCollegesDirectory(colleges, { institutionType: 'private' }).map(c => c.id), ['ashoka']);
+  assert.deepEqual(filterCollegesDirectory(colleges, { institutionType: 'international' }).map(c => c.id), ['uow']);
+  assert.deepEqual(filterCollegesDirectory(colleges, { exam: 'JEE Advanced' }).map(c => c.id), ['iitb']);
+});
+
+test('filterScholarshipsDirectory filters by income, state, category, degree, and non-ITR flag', () => {
+  const schemes = [
+    { id: 'pragati', name: 'AICTE Pragati Scholarship for Girls', state: 'All India', maxIncomeLakhs: 8, eligibility: 'Girl students in B.Tech / Technical degree', courses: 'B.Tech / Engineering', nonItrAccepted: true },
+    { id: 'mahadbt', name: 'MahaDBT EBC Rajarshi Shahu', state: 'Maharashtra', maxIncomeLakhs: 8, eligibility: 'EBC students in Maharashtra colleges', courses: 'Engineering / Medical / UG', nonItrAccepted: true },
+    { id: 'merit', name: 'National Science Merit Fellowship', state: 'All India', maxIncomeLakhs: 99, eligibility: 'Top 1% Class 12 Science students', courses: 'B.Sc / Research', nonItrAccepted: false },
+  ];
+
+  assert.deepEqual(filterScholarshipsDirectory(schemes, { category: 'women', onlyNonItr: true }).map(s => s.id), ['pragati']);
+  assert.deepEqual(filterScholarshipsDirectory(schemes, { state: 'Maharashtra', degree: 'engineering' }).map(s => s.id), ['pragati', 'mahadbt']);
+  assert.deepEqual(filterScholarshipsDirectory(schemes, { onlyNonItr: true }).map(s => s.id), ['pragati', 'mahadbt']);
+});
+
 
 
 

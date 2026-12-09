@@ -843,3 +843,112 @@ export function mapSupabaseAuthError(rawMessage: string | null | undefined): str
   return msg;
 }
 
+/**
+ * Converts Unicode glyphs unsupported by jsPDF's built-in Helvetica font into clean WinAnsi ASCII
+ */
+export function sanitizePdfAscii(value: unknown): string {
+  return String(value ?? '')
+    .replace(/\u20B9/g, 'INR ')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u2192/g, '->')
+    .replace(/[\u2713\u2714]/g, '[OK]')
+    .replace(/[\u2715\u2716\u2717]/g, '[X]')
+    .replace(/[\u2022\u00B7]/g, '-')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/\u2026/g, '...')
+    .replace(/[^\x20-\x7E\n\r\t]/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export interface CollegeFilterCandidate {
+  id: string;
+  name: string;
+  state?: string;
+  institutionType?: string;
+  entranceExams?: string[];
+  tuitionBand?: string;
+  hostelAvailable?: boolean;
+  financialAidAvailable?: boolean;
+}
+
+export function filterCollegesDirectory(
+  colleges: CollegeFilterCandidate[],
+  filters: {
+    institutionType?: 'all' | 'public' | 'private' | 'international';
+    exam?: string;
+    tuitionBand?: string;
+    onlyHostel?: boolean;
+    onlyAid?: boolean;
+  }
+): CollegeFilterCandidate[] {
+  return colleges.filter((c) => {
+    const t = String(c.institutionType || '').toLowerCase();
+    const inst = filters.institutionType || 'all';
+    if (inst === 'public' && !(/public|government|central|institute of national|state university|iit|nit|iiit/.test(t) && !/private/.test(t))) {
+      return false;
+    }
+    if (inst === 'private' && !(/private|deemed|autonomous/.test(t) && !/international/.test(t))) {
+      return false;
+    }
+    if (inst === 'international' && !(/international|foreign|global|australia|gift/.test(t) || /international/.test(c.name.toLowerCase()))) {
+      return false;
+    }
+
+    const exam = (filters.exam || 'all').toLowerCase();
+    if (exam !== 'all') {
+      const examsText = (c.entranceExams || []).join(' ').toLowerCase();
+      if (exam === 'mht-cet' && !/mht-cet|cet|wbjee|kcet|comedk/.test(examsText)) return false;
+      else if (exam !== 'mht-cet' && !examsText.includes(exam)) return false;
+    }
+
+    if (filters.tuitionBand && filters.tuitionBand !== 'all' && c.tuitionBand !== filters.tuitionBand) return false;
+    if (filters.onlyHostel && !c.hostelAvailable) return false;
+    if (filters.onlyAid && !c.financialAidAvailable) return false;
+    return true;
+  });
+}
+
+export interface ScholarshipFilterCandidate {
+  id: string;
+  name: string;
+  state?: string;
+  maxIncomeLakhs?: number;
+  type?: string;
+  basis?: string;
+  eligibility?: string;
+  courses?: string;
+  nonItrAccepted?: boolean;
+}
+
+export function filterScholarshipsDirectory(
+  scholarships: ScholarshipFilterCandidate[],
+  filters: {
+    incomeCap?: number | null;
+    state?: string;
+    category?: 'all' | 'open' | 'women' | 'reserved';
+    degree?: 'all' | 'engineering' | 'medicine' | 'science' | 'ug' | 'pg';
+    onlyNonItr?: boolean;
+  }
+): ScholarshipFilterCandidate[] {
+  return scholarships.filter((s) => {
+    if (filters.incomeCap != null && (s.maxIncomeLakhs || 99) < filters.incomeCap) return false;
+    if (filters.state && filters.state !== 'all') {
+      const st = s.state || 'All India';
+      if (st !== filters.state && st !== 'All India') return false;
+    }
+    if (filters.onlyNonItr && !s.nonItrAccepted) return false;
+    const cat = filters.category || 'all';
+    const hay = [s.name, s.eligibility, s.courses].join(' ').toLowerCase();
+    if (cat === 'women' && !/girl|women|female|pragati|single girl/.test(hay)) return false;
+    if (cat === 'reserved' && !/sc|st|obc|minority|ebc|backward|reserved|post-matric/.test(hay)) return false;
+
+    const deg = filters.degree || 'all';
+    if (deg === 'engineering' && !/b\.tech|b\.e\.|engineering|technical|computer|technology|all ug|any/.test(hay)) return false;
+    if (deg === 'medicine' && !/mbbs|medical|medicine|health|bds|all ug|any/.test(hay)) return false;
+    return true;
+  });
+}
+
+

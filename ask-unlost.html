@@ -191,14 +191,14 @@
           <div id="ask-thread" class="ask-thread" aria-live="polite">
             <div class="ask-msg ask-msg-ai">
               <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
-                <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold-champagne);">UNLOST GUIDANCE ENGINE</span>
-                <span class="tag tag-silver" style="font-size: 0.7rem;">Open Access · 2027</span>
+                <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold-champagne);">UNLOST GUIDANCE DESK</span>
+                <span id="ask-mode-badge" class="tag tag-silver" style="font-size: 0.7rem;">Curated Guidance Desk · Verified Library</span>
               </div>
               <h2 style="font-family: var(--font-display); font-size: 1.35rem; color: #ffffff; margin-bottom: 0.5rem;">
                 What would you like clarity on today?
               </h2>
               <p style="font-size: 0.92rem; color: var(--text-muted);">
-                Type any question below—or choose a prompt on the left—to get structured action steps, matched careers, verified entrance exams, colleges, and scholarship paths from UNLOST's curated database.
+                Type any question below—or choose a prompt on the left—to get structured action steps, matched careers, verified colleges, entrance exams, scholarships, study plans, and skill tracks.
               </p>
             </div>
           </div>
@@ -209,15 +209,15 @@
               type="text"
               id="ask-input"
               class="form-input"
-              placeholder="Ask about a career, degree comparison, exam, college budget, or scholarship..."
+              placeholder="Ask about a career, degree comparison, college budget, exam, scholarship, or skill track..."
               required
               style="flex: 1; padding: 0.88rem 1.05rem; font-size: 0.94rem;"
             >
-            <button type="submit" class="btn btn-primary" style="padding: 0.88rem 1.5rem;">Ask UNLOST</button>
+            <button type="submit" id="ask-submit-btn" class="btn btn-primary" style="padding: 0.88rem 1.5rem;">Ask UNLOST</button>
           </form>
 
-          <p style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--text-dim);">
-            Guidance is generated locally in your browser from UNLOST's verified career, college, exam, and scholarship library. Always confirm current application deadlines on official portals.
+          <p id="ask-mode-note" style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--text-dim); line-height: 1.55;">
+            Running in transparent Curated Guidance Mode using UNLOST's verified career, college, exam, scholarship, and skills database (no external LLM backend configured on this static deployment). Guidance is indicative only—always confirm admissions cutoffs and deadlines on official portals.
           </p>
         </section>
       </div>
@@ -235,7 +235,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access student platform with no login required. Your profile, bookmarks, and assessment progress stay locally in this browser and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
         <div class="ny-footer-col">
           <h4>Explore</h4>
@@ -284,6 +284,7 @@
 
   <script src="./assets/js/data.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
+  <script type="module" src="/src/ask-unlost-client.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/newyear2027.js"></script>
   <script>
@@ -291,79 +292,154 @@
       const thread = document.getElementById('ask-thread');
       const form = document.getElementById('ask-form');
       const input = document.getElementById('ask-input');
+      const submitBtn = document.getElementById('ask-submit-btn');
       const profileCheckbox = document.getElementById('use-local-profile');
       const profileSummaryEl = document.getElementById('ask-profile-summary');
+      const modeBadge = document.getElementById('ask-mode-badge');
+      const modeNote = document.getElementById('ask-mode-note');
 
-      const profile = window.UnlostApp.getStudentProfile();
+      const profile = window.UnlostApp ? window.UnlostApp.getStudentProfile() : {};
       const summaryParts = [profile.fullName, profile.educationLevel, profile.stream, profile.state].filter(Boolean);
-      if (summaryParts.length) {
+      if (summaryParts.length && profileSummaryEl) {
         profileSummaryEl.textContent = summaryParts.join(' · ');
       }
 
+      const syncModeNotice = () => {
+        const bridge = window.UnlostAiBridge;
+        if (bridge && typeof bridge.isConfigured === 'function' && bridge.isConfigured()) {
+          if (modeBadge) modeBadge.textContent = 'Live AI Backend Connected';
+          if (modeNote) {
+            modeNote.textContent = 'Connected to your configured secure Ask UNLOST server endpoint with automatic fallback to UNLOST\'s verified library. Never rely on automated replies alone—confirm admissions cutoffs and deadlines on official portals.';
+          }
+        }
+      };
+      syncModeNotice();
+      setTimeout(syncModeNotice, 400);
+
       function buildGuidanceAnswer(rawQuestion) {
         const q = rawQuestion.toLowerCase();
-        const data = window.UNLOST_DATA || { careers: [], colleges: [], entranceExams: [], scholarships: [], roadmaps: [] };
+        const data = window.UNLOST_DATA || { careers: [], colleges: [], entranceExams: [], scholarships: [], roadmaps: [], skills: [] };
         const useProfile = profileCheckbox && profileCheckbox.checked;
-        const p = useProfile ? profile : {};
-        const contextBits = [p.educationLevel, p.stream, p.class12Marks ? 'Class 12: ' + p.class12Marks : ''].filter(Boolean);
-        const contextNote = contextBits.length ? ' Adapted to your local profile (' + contextBits.join(' · ') + ').' : '';
+        const p = useProfile ? (window.UnlostApp ? window.UnlostApp.getStudentProfile() : profile) : {};
+        const contextBits = [p.educationLevel, p.stream, p.class12Marks ? 'Class 12: ' + p.class12Marks : '', p.state].filter(Boolean);
+        const contextNote = contextBits.length ? ' Adapted to your profile (' + contextBits.join(' · ') + ').' : '';
 
-        // Match specific careers from UNLOST_DATA
+        const tokens = q.split(/\W+/).filter(w => w.length > 3);
         const matchedCareers = (data.careers || []).filter(c => {
           const hay = (c.title + ' ' + c.category + ' ' + c.overview + ' ' + (c.importantSkills || []).join(' ')).toLowerCase();
-          return q.split(/\s+/).some(w => w.length > 3 && hay.includes(w));
+          return tokens.some(w => hay.includes(w));
         }).slice(0, 3);
 
-        // Match scholarships if relevant
-        if (q.includes('scholarship') || q.includes('itr') || q.includes('fee') || q.includes('budget') || q.includes('income') || q.includes('afford')) {
-          const topSch = (data.scholarships || []).slice(0, 3);
+        const matchedColleges = (data.colleges || []).filter(c => {
+          const hay = (c.name + ' ' + c.state + ' ' + c.city + ' ' + (c.degrees || []).join(' ') + ' ' + (c.entranceExams || []).join(' ')).toLowerCase();
+          return tokens.some(w => hay.includes(w));
+        }).slice(0, 3);
+
+        const matchedSkills = (data.skills || []).filter(s => {
+          const hay = (s.title + ' ' + s.category + ' ' + s.description).toLowerCase();
+          return tokens.some(w => hay.includes(w));
+        }).slice(0, 3);
+
+        // 1. Explicit Scholarships & Non-ITR Financial Aid
+        if (q.includes('scholarship') || q.includes('itr') || q.includes('income') || q.includes('financial aid') || (q.includes('aid') && !q.includes('college'))) {
+          const nonItrList = (data.scholarships || []).filter(s => s.nonItrAccepted).slice(0, 3);
           return {
             topic: 'Scholarships & Financial Aid',
+            badge: 'Curated Library · Scholarships',
             headline: 'Practical Scholarship & Non-ITR Aid Strategy',
-            summary: 'Not having an Income Tax Return (ITR) never blocks you from major Indian scholarships. State Revenue / Tehsildar Income Certificates and notarized income affidavits are widely accepted across government and private foundation aid.' + contextNote,
+            summary: 'Not having an Income Tax Return (ITR) never blocks you from major Indian scholarships. State Revenue / Tehsildar Income Certificates and notarized affidavits are widely accepted across government and private CSR aid.' + contextNote,
             steps: [
-              'Obtain an official Tehsildar / Revenue Office Income Certificate via your state e-District portal early.',
+              'Obtain an official Tehsildar / Revenue Office Income Certificate via your state e-District / Aaple Sarkar portal before admission season.',
               'Track National Scholarship Portal (scholarships.gov.in) openings for Central Sector, Post-Matric, and State Merit schemes.',
-              'Apply to foundation scholarships that explicitly support non-ITR households: ' + (topSch.map(s => s.name).join(', ') || 'Reliance Foundation, FFE, HDFC Parivartan') + '.',
-              'Compare total 4-year tuition and hostel expenses across public universities before taking high-interest loans.'
+              'Shortlist non-ITR friendly schemes from UNLOST: ' + (nonItrList.map(s => s.name).join(', ') || 'Central Sector, NSP Post-Matric, FFE, HDFC Parivartan') + '.',
+              'Compare full 4-year net tuition + hostel costs across public universities before considering education loans.'
             ],
             links: [
               { label: 'Explore Scholarships Directory', href: './scholarships.html' },
-              { label: 'Browse Verified Colleges', href: './colleges.html' }
+              { label: 'Compare College Tuition & Aid', href: './colleges.html' }
             ]
           };
         }
 
-        if (q.includes('b.sc') || q.includes('bsc') || q.includes('b.tech') || q.includes('btech') || q.includes('marks') || q.includes('72%') || q.includes('75%') || q.includes('ai') || q.includes('computer')) {
+        // 2. Colleges & Admissions Comparison (including affordable/budget college questions)
+        if (q.includes('college') || q.includes('university') || q.includes('iit') || q.includes('nit') || q.includes('iiit') || q.includes('ashoka') || q.includes('plaksha') || q.includes('hostel') || q.includes('campus')) {
+          const names = matchedColleges.length
+            ? matchedColleges.map(c => c.name + ' (' + c.state + ')').join(', ')
+            : (data.colleges || []).slice(0, 3).map(c => c.name).join(', ');
           return {
-            topic: 'Degrees, Marks & Computing Pathways',
-            headline: 'B.Tech CS vs. B.Sc CS & AI — Choosing with Clarity',
-            summary: 'Board marks alone never close the door to software engineering or artificial intelligence. What matters most over the next 4 years is curriculum depth (DSA, linear algebra, systems) plus real deployed projects.' + contextNote,
+            topic: 'Colleges & Admissions Fit',
+            badge: 'Curated Library · Colleges',
+            headline: 'Evaluating Colleges Beyond Brochure Rankings',
+            summary: 'Choose colleges by balancing 4-year net affordability, accredited syllabus depth, accepted entrance exams, and honest alumni outcomes rather than marketing claims.' + contextNote,
             steps: [
-              'Evaluate accredited B.Tech CS/AI programs via JEE Main, state CETs, and CUET alongside 4-year Honours B.Sc CS & AI or IIT Madras BS in Data Science.',
-              'Check whether the college syllabus covers Data Structures, Algorithms, Operating Systems, Databases, and Probability—not just buzzwords.',
-              'Build 2–3 real projects on GitHub and learn Python, Git, and SQL steadily through the UNLOST Skills Hub.',
-              'Keep postgraduate flexibility open: GATE (CS / Data Science & AI) and NIMCET allow strong transitions from either degree.'
+              'Relevant verified institutions to inspect: ' + (names || 'IITs, NITs, IIITs, DU, Ashoka, Plaksha') + '.',
+              'Build a balanced 3-tier shortlist: 2 Aspirational, 3 Realistic, and 2 Safe institutions across both public and private sectors.',
+              'Use UNLOST\'s side-by-side comparison table to check annual tuition bands, hostel availability, and institutional financial aid.',
+              'Verify current academic-year cutoffs and reservation/eligibility criteria directly on each official university admission portal.'
             ],
             links: [
-              { label: 'Compare Tech & AI Careers', href: './career-explorer.html' },
-              { label: 'Review Entrance Exams', href: './entrance-exams.html' },
+              { label: 'Open College Directory & Compare', href: './colleges.html' },
+              { label: 'Check Entrance Exams', href: './entrance-exams.html' },
+              { label: 'Check Scholarships & Aid', href: './scholarships.html' }
+            ]
+          };
+        }
+
+        // 2b. General fee/budget/affordability queries
+        if (q.includes('fee') || q.includes('budget') || q.includes('afford')) {
+          const nonItrList = (data.scholarships || []).filter(s => s.nonItrAccepted).slice(0, 3);
+          return {
+            topic: 'Affordability & Financial Planning',
+            badge: 'Curated Library · Financial Aid',
+            headline: 'Planning Higher Education on a Realistic Family Budget',
+            summary: 'Public universities, state autonomous colleges, and need-based university/CSR scholarships can drastically lower total 4-year costs without sacrificing academic depth.' + contextNote,
+            steps: [
+              'Filter UNLOST Colleges by "Under ₹1L/yr" and "Public / Government" first to establish affordable baseline options.',
+              'Prepare a Tehsildar / Revenue Income Certificate early so you can apply to both government and private CSR aid.',
+              'Check non-ITR friendly schemes: ' + (nonItrList.map(s => s.name).join(', ') || 'Central Sector, NSP Post-Matric, FFE') + '.',
+              'Always compare total 4-year tuition + hostel cost rather than just first-year tuition.'
+            ],
+            links: [
+              { label: 'Explore Scholarships Directory', href: './scholarships.html' },
+              { label: 'Compare Affordable Colleges', href: './colleges.html' }
+            ]
+          };
+        }
+
+        // 3. Degrees, Marks & Computing / Academic Pathways
+        if (q.includes('b.sc') || q.includes('bsc') || q.includes('b.tech') || q.includes('btech') || q.includes('bca') || q.includes('degree') || q.includes('marks') || q.includes('72%') || q.includes('75%') || q.includes('stream')) {
+          return {
+            topic: 'Degrees, Marks & Academic Pathways',
+            badge: 'Curated Library · Degrees',
+            headline: 'Choosing Your Degree Path with Calm Clarity',
+            summary: 'Class 12 marks are only one checkpoint—never a permanent ceiling. Over 4 years, curriculum depth (core fundamentals + labs), real deployed projects, and internship readiness outweigh degree labels.' + contextNote,
+            steps: [
+              'Compare accredited B.Tech / B.E., 4-year Honours B.Sc (CS, AI, Data Science, Economics), BCA, and interdisciplinary liberal-arts degrees objectively.',
+              'Check whether the actual syllabus teaches core foundations (e.g., DSA, Systems, Statistics, or Research Methods) instead of surface buzzwords.',
+              'Build 2–3 public portfolio artifacts (GitHub repositories, research essays, or design case studies) alongside college coursework.',
+              'Remember postgraduate mobility: GATE, CUET PG, CAT, and NIMCET keep strong pivots open from multiple undergraduate degrees.'
+            ],
+            links: [
+              { label: 'Compare Careers & Degrees', href: './career-explorer.html' },
+              { label: 'Compare Verified Colleges', href: './colleges.html' },
               { label: 'Open Skills Hub', href: './skill-development.html' }
             ]
           };
         }
 
-        if (q.includes('exam') || q.includes('jee') || q.includes('neet') || q.includes('clat') || q.includes('uceed') || q.includes('cuet') || q.includes('gate')) {
+        // 4. Entrance Exams
+        if (q.includes('exam') || q.includes('jee') || q.includes('neet') || q.includes('clat') || q.includes('uceed') || q.includes('cuet') || q.includes('gate') || q.includes('bitsat') || q.includes('cet')) {
           const exams = (data.entranceExams || []).slice(0, 4).map(e => e.name).join(', ');
           return {
             topic: 'Entrance Examinations',
+            badge: 'Curated Library · Exams',
             headline: 'Focused Entrance Exam Planning for 2027',
-            summary: 'Select 2–3 primary entrance exams aligned with your target degree rather than scattering energy across too many tests. Build around NCERT mastery, timed mock tests, and an error-logbook.' + contextNote,
+            summary: 'Target 2–3 primary entrance exams aligned with your degree shortlist instead of scattering energy across 8 unrelated tests. Prioritize NCERT fundamentals, timed mocks, and an error logbook.' + contextNote,
             steps: [
-              'Match exams to your pathway: Engineering (JEE Main/Adv, BITSAT, State CETs), Medicine (NEET UG), Design (UCEED, NID DAT), Law (CLAT), Central Universities (CUET UG).',
+              'Align exams to your track: Engineering (JEE Main/Adv, BITSAT, State CETs), Medicine (NEET UG), Design (UCEED, NID DAT), Law (CLAT), Central Universities (CUET UG).',
               'Download the official syllabus and past 5 years of papers before buying extra reference books.',
-              'Schedule one timed mock test every 14 days and spend equal time reviewing conceptual vs. calculation mistakes.',
-              'Explore UNLOST\'s verified exam profiles (' + (exams || 'JEE, NEET, CUET, UCEED') + ') for eligibility and official portals.'
+              'Run one timed full-length mock every 14 days and classify mistakes into conceptual gaps vs. careless errors.',
+              'Inspect UNLOST\'s verified exam profiles (' + (exams || 'JEE Main, NEET UG, CUET UG, UCEED') + ') for official registration portals.'
             ],
             links: [
               { label: 'Explore Entrance Exams', href: './entrance-exams.html' },
@@ -372,25 +448,51 @@
           };
         }
 
-        if (q.includes('roadmap') || q.includes('90-day') || q.includes('90 days') || q.includes('schedule') || q.includes('plan')) {
+        // 5. Skills & Portfolio Building
+        if (q.includes('skill') || q.includes('python') || q.includes('web') || q.includes('ui/ux') || q.includes('design') || q.includes('data') || q.includes('finance') || q.includes('portfolio') || q.includes('startup') || q.includes('entrepreneur')) {
+          const skillNames = matchedSkills.length
+            ? matchedSkills.map(s => s.title).join(', ')
+            : 'Python & Programming, Data Analytics, Web Development, Communication';
           return {
-            topic: '90-Day Action Plan',
-            headline: 'Your Practical 90-Day Direction Blueprint for 2027',
-            summary: 'You do not need every answer for the next 10 years today—you only need a calm, verifiable 90-day execution rhythm that builds real momentum.' + contextNote,
+            topic: 'Skills & Portfolio Development',
+            badge: 'Curated Library · Skills Hub',
+            headline: 'Building Verifiable Proof of Skill',
+            summary: 'Employers, internship mentors, and scholarship panels increasingly look for tangible projects alongside academic transcripts. Focus on one core skill track for 6–8 consistent weeks.' + contextNote,
             steps: [
-              'Days 1–30 (Self-Discovery): Complete the 6-dimension Career DNA Assessment and read 3 full career profiles including their day-to-day challenges.',
-              'Days 31–60 (Skill & Syllabus Momentum): Dedicate 60–90 minutes daily to one core subject and one hands-on skill track from the Skills Hub.',
-              'Days 61–90 (Shortlisting): Bookmark 5–8 colleges across aspirational, realistic, and safe tiers, plus 3 scholarships that fit your household profile.',
-              'Review your completed milestones every Sunday in your open-access UNLOST Dashboard.'
+              'Recommended UNLOST Skills Hub tracks to start: ' + skillNames + '.',
+              'Follow a 3-stage progression: Beginner fundamentals (Weeks 1–3) -> Intermediate guided build (Weeks 4–6) -> Independent portfolio project (Weeks 7–8).',
+              'Use free reputable sources (CS50, freeCodeCamp, Khan Academy, MDN, Kaggle, MIT OCW) instead of expensive hype courses.',
+              'Document every finished project with a clear problem statement, live demo or write-up, and lessons learned.'
             ],
             links: [
-              { label: 'Take Career DNA Assessment', href: './survey.html' },
-              { label: 'Open Educational Roadmaps', href: './roadmaps.html' },
-              { label: 'Open 2027 Workspace', href: './dashboard.html' }
+              { label: 'Open Skills Development Hub', href: './skill-development.html' },
+              { label: 'Track Progress in Workspace', href: './dashboard.html' }
             ]
           };
         }
 
+        // 6. Study Plans & 90-Day Roadmaps
+        if (q.includes('roadmap') || q.includes('90-day') || q.includes('90 days') || q.includes('schedule') || q.includes('plan') || q.includes('study') || q.includes('timetable')) {
+          return {
+            topic: 'Study Plans & 90-Day Blueprint',
+            badge: 'Curated Library · Roadmaps',
+            headline: 'Your Practical 90-Day Direction & Study Blueprint',
+            summary: 'You do not need every answer for the next 10 years today—you only need a calm, sustainable 90-day weekly rhythm that combines self-discovery, core academics, and one practical skill.' + contextNote,
+            steps: [
+              'Days 1–30 (Clarity): Complete the 6-dimension Career DNA Assessment and read 3 full career profiles including their day-to-day realities.',
+              'Days 31–60 (Momentum): Commit 60–90 focused minutes daily to core exam/subject foundations plus 3 hours/week on one Skills Hub track.',
+              'Days 61–90 (Shortlisting): Bookmark 5–8 colleges across Aspirational/Realistic/Safe tiers and gather income/academic documents for 3 scholarships.',
+              'Do a 15-minute Sunday review in your UNLOST Workspace to update goals and completed milestones.'
+            ],
+            links: [
+              { label: 'Take Career DNA Assessment', href: './survey.html' },
+              { label: 'Open Educational Roadmaps', href: './roadmaps.html' },
+              { label: 'Open Student Workspace', href: './dashboard.html' }
+            ]
+          };
+        }
+
+        // 7. Careers & General Direction
         const careerLinks = matchedCareers.map(c => ({
           label: 'Career Profile: ' + c.title,
           href: './career-details.html?id=' + encodeURIComponent(c.id)
@@ -398,22 +500,23 @@
 
         return {
           topic: matchedCareers.length ? 'Matched Career Insights' : 'Career Discovery & Clarity',
+          badge: 'Curated Library · Careers',
           headline: matchedCareers.length ? ('Exploring ' + matchedCareers[0].title + ' & Related Paths') : 'Starting Your 2027 Career Discovery Calmly',
           summary: matchedCareers.length
             ? (matchedCareers[0].overview + contextNote)
-            : ('Feeling uncertain is completely normal—it means you are taking your future seriously. Combine structured self-assessment with transparent college, exam, and skill research to find a practical direction.' + contextNote),
+            : ('Feeling uncertain is completely normal—it means you are taking your future seriously. Combine structured self-assessment with transparent college, exam, and skill research to choose a grounded next step.' + contextNote),
           steps: matchedCareers.length
             ? [
                 'Required Education: ' + ((matchedCareers[0].requiredEducation && matchedCareers[0].requiredEducation[0]) || 'Relevant undergraduate degree or verified portfolio'),
                 'Core Skills to Start Building: ' + ((matchedCareers[0].importantSkills || []).slice(0, 3).join(', ') || 'Foundational analytical & practical craft'),
-                'Key Entrance Exams: ' + ((matchedCareers[0].entranceExams || []).join(', ') || 'Check university admissions criteria'),
-                'Save this career locally and open its step-by-step roadmap to track your 2027 milestones.'
+                'Key Entrance Exams: ' + ((matchedCareers[0].entranceExams || []).join(', ') || 'Check official university admissions criteria'),
+                'Save this career and open its detailed pathway to explore related colleges and scholarships.'
               ]
             : [
-                'Complete the Career DNA Assessment (no login needed) to get indicative matches across 6 dimensions.',
-                'Browse the Career Explorer and read both the rewards and real challenges of 3 different fields.',
+                'Complete the Career DNA Assessment to map your strengths across 6 dimensions and download your 6-page Career Report.',
+                'Browse the Career Explorer and read both the rewards and honest challenges of 3 different fields.',
                 'Use the 8-Step Guidance Framework to align your stream, marks, budget, and scholarship options.',
-                'Save your shortlist directly in this browser so you can revisit and refine it anytime.'
+                'Bookmark careers, colleges, and scholarships locally—or sign in with a UNLOST account to sync across devices.'
               ],
           links: careerLinks.length
             ? [...careerLinks, { label: 'Take Career DNA Assessment', href: './survey.html' }]
@@ -425,35 +528,82 @@
         };
       }
 
-      function appendQuestionAndAnswer(questionText) {
+      async function appendQuestionAndAnswer(questionText) {
         const cleanQ = questionText.trim();
         if (!cleanQ) return;
 
+        const esc = (s) => (window.UnlostApp && window.UnlostApp.escapeHtml) ? window.UnlostApp.escapeHtml(s) : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
         const userMsg = document.createElement('div');
         userMsg.className = 'ask-msg ask-msg-user';
-        userMsg.innerHTML = `<div class="mono" style="font-size:0.68rem; color:var(--gold-champagne); margin-bottom:0.3rem;">YOU ASKED</div><div>${window.UnlostApp.escapeHtml(cleanQ)}</div>`;
+        userMsg.innerHTML = `<div class="mono" style="font-size:0.68rem; color:var(--gold-champagne); margin-bottom:0.3rem;">YOU ASKED</div><div>${esc(cleanQ)}</div>`;
         thread.appendChild(userMsg);
+        thread.scrollTop = thread.scrollHeight;
 
-        const ans = buildGuidanceAnswer(cleanQ);
+        const activeProfile = (profileCheckbox && profileCheckbox.checked && window.UnlostApp)
+          ? window.UnlostApp.getStudentProfile()
+          : {};
+
+        let ans = null;
+        let usedBackend = false;
+
+        if (window.UnlostAiBridge && typeof window.UnlostAiBridge.isConfigured === 'function' && window.UnlostAiBridge.isConfigured()) {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Thinking...';
+          }
+          try {
+            const liveReply = await window.UnlostAiBridge.queryBackend(cleanQ, activeProfile);
+            if (liveReply && (liveReply.summary || liveReply.answer)) {
+              usedBackend = true;
+              ans = {
+                topic: liveReply.topic || 'Live AI Guidance',
+                badge: 'Live AI Backend',
+                headline: liveReply.headline || 'Personalized Guidance Response',
+                summary: liveReply.summary || liveReply.answer || '',
+                steps: Array.isArray(liveReply.steps) ? liveReply.steps : [],
+                links: Array.isArray(liveReply.links) ? liveReply.links : [
+                  { label: 'Explore Careers', href: './career-explorer.html' },
+                  { label: 'Browse Colleges', href: './colleges.html' }
+                ]
+              };
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Ask UNLOST';
+            }
+          }
+        }
+
+        if (!ans) {
+          ans = buildGuidanceAnswer(cleanQ);
+        }
+
         const aiMsg = document.createElement('div');
         aiMsg.className = 'ask-msg ask-msg-ai';
         aiMsg.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem; flex-wrap:wrap;">
-            <span class="mono" style="font-size:0.7rem; letter-spacing:0.14em; color:var(--gold-champagne);">${window.UnlostApp.escapeHtml(ans.topic.toUpperCase())}</span>
-            <span class="tag" style="font-size:0.68rem;">Verified UNLOST Guide</span>
+            <span class="mono" style="font-size:0.7rem; letter-spacing:0.14em; color:var(--gold-champagne);">${esc(ans.topic.toUpperCase())}</span>
+            <span class="tag" style="font-size:0.68rem;">${esc(usedBackend ? 'Live AI Backend' : (ans.badge || 'Curated UNLOST Guide'))}</span>
           </div>
-          <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#ffffff; margin-bottom:0.55rem;">${window.UnlostApp.escapeHtml(ans.headline)}</h3>
-          <p style="font-size:0.92rem; color:var(--text-main);">${window.UnlostApp.escapeHtml(ans.summary)}</p>
-          <ul class="ask-steps">
-            ${ans.steps.map((s, idx) => `
-              <li>
-                <span class="ask-step-num">0${idx + 1}</span>
-                <span>${window.UnlostApp.escapeHtml(s)}</span>
-              </li>
-            `).join('')}
-          </ul>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; color:#ffffff; margin-bottom:0.55rem;">${esc(ans.headline)}</h3>
+          <p style="font-size:0.92rem; color:var(--text-main);">${esc(ans.summary)}</p>
+          ${ans.steps && ans.steps.length ? `
+            <ul class="ask-steps">
+              ${ans.steps.map((s, idx) => `
+                <li>
+                  <span class="ask-step-num">0${idx + 1}</span>
+                  <span>${esc(s)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          ` : ''}
+          <p style="font-size:0.76rem; color:var(--text-dim); margin:0.65rem 0 0.85rem;">
+            Note: Indicative guidance only—admissions, cutoffs, and scholarship eligibility are not guaranteed. Verify official dates on institutional portals.
+          </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.55rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
-            ${ans.links.map(l => `<a href="${l.href}" class="btn btn-outline btn-sm">${window.UnlostApp.escapeHtml(l.label)} →</a>`).join('')}
+            ${(ans.links || []).map(l => `<a href="${esc(l.href)}" class="btn btn-outline btn-sm">${esc(l.label)} →</a>`).join('')}
           </div>
         `;
         thread.appendChild(aiMsg);
@@ -464,8 +614,8 @@
         e.preventDefault();
         const val = input.value.trim();
         if (!val) return;
-        appendQuestionAndAnswer(val);
         input.value = '';
+        appendQuestionAndAnswer(val);
       });
 
       document.querySelectorAll('.ask-prompt-btn').forEach(btn => {

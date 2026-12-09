@@ -56,14 +56,21 @@
 
       <!-- Multi-Filter Controls -->
       <div class="charcoal-card" style="padding:1.25rem; margin-bottom:1.75rem;">
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:0.75rem;">
-          <div class="search-input-wrapper" style="grid-column: span 2; min-width:220px;">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="college-search" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
-          </div>
+        <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="college-search" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
+        </div>
 
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.75rem;">
           <select id="college-state-filter" class="filter-select" aria-label="Filter by state">
             <option value="all">All States</option>
+          </select>
+
+          <select id="college-inst-type-filter" class="filter-select" aria-label="Filter by public or private type">
+            <option value="all">Public &amp; Private (All)</option>
+            <option value="public">Public / Government</option>
+            <option value="private">Private / Autonomous</option>
+            <option value="international">International Branch</option>
           </select>
 
           <select id="college-degree-filter" class="filter-select" aria-label="Filter by degree">
@@ -79,6 +86,20 @@
             <option value="B.Com">B.Com / BBA</option>
             <option value="Integrated">Integrated / Dual Degree</option>
             <option value="Postgraduate">Postgraduate / M.Tech / Master's</option>
+          </select>
+
+          <select id="college-exam-filter" class="filter-select" aria-label="Filter by entrance exam">
+            <option value="all">All Entrance Exams</option>
+            <option value="JEE Main">JEE Main</option>
+            <option value="JEE Advanced">JEE Advanced</option>
+            <option value="CUET">CUET UG</option>
+            <option value="NEET">NEET UG</option>
+            <option value="BITSAT">BITSAT</option>
+            <option value="MHT-CET">MHT-CET / State CET</option>
+            <option value="CLAT">CLAT</option>
+            <option value="UCEED">UCEED / NID</option>
+            <option value="SAT">SAT / Holistic / Interview</option>
+            <option value="Direct">Direct / Merit-Based</option>
           </select>
 
           <select id="college-tuition-filter" class="filter-select" aria-label="Filter by annual tuition">
@@ -121,7 +142,7 @@
       </section>
 
       <!-- Colleges Grid -->
-      <div id="colleges-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;">
+      <div id="colleges-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
     </div>
@@ -137,7 +158,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -216,7 +237,9 @@
       const countEl = document.getElementById('colleges-count');
       const searchInput = document.getElementById('college-search');
       const stateSelect = document.getElementById('college-state-filter');
+      const instTypeSelect = document.getElementById('college-inst-type-filter');
       const degreeSelect = document.getElementById('college-degree-filter');
+      const examSelect = document.getElementById('college-exam-filter');
       const tuitionSelect = document.getElementById('college-tuition-filter');
       const hostelChk = document.getElementById('filter-hostel');
       const aidChk = document.getElementById('filter-aid');
@@ -238,6 +261,26 @@
         opt.textContent = st;
         stateSelect.appendChild(opt);
       });
+
+      const matchesInstitutionType = (c, selectedType) => {
+        if (selectedType === 'all') return true;
+        const t = String(c.institutionType || '').toLowerCase();
+        if (selectedType === 'public') return /public|government|central|institute of national|state university|iit|nit|iiit/.test(t) && !/private/.test(t);
+        if (selectedType === 'private') return /private|deemed|autonomous/.test(t) && !/international/.test(t);
+        if (selectedType === 'international') return /international|foreign|global|australia|gift/.test(t) || /international/.test(String(c.name || '').toLowerCase());
+        return true;
+      };
+
+      const matchesEntranceExam = (c, selectedExam) => {
+        if (selectedExam === 'all') return true;
+        const examsText = (c.entranceExams || []).join(' ').toLowerCase();
+        const key = selectedExam.toLowerCase();
+        if (key === 'mht-cet') return /mht-cet|cet|wbjee|kcet|comedk/.test(examsText);
+        if (key === 'uceed') return /uceed|nid|nata|design/.test(examsText);
+        if (key === 'sat') return /sat|holistic|interview|ashoka|plaksha|aptitude/.test(examsText);
+        if (key === 'direct') return /merit|direct|board|class 12|holistic/.test(examsText);
+        return examsText.includes(key);
+      };
 
       const renderCompare = () => {
         if (!compareIds.length) {
@@ -304,7 +347,9 @@
       const render = () => {
         const q = (searchInput.value || '').toLowerCase().trim();
         const st = stateSelect.value;
+        const instType = instTypeSelect ? instTypeSelect.value : 'all';
         const deg = degreeSelect.value;
+        const exam = examSelect ? examSelect.value : 'all';
         const tuition = tuitionSelect.value;
         const onlyHostel = hostelChk.checked;
         const onlyAid = aidChk.checked;
@@ -317,14 +362,16 @@
 
           const matchQ = !q || allText.includes(q);
           const matchState = st === 'all' || (c.state || '').toLowerCase() === st.toLowerCase();
+          const matchInst = matchesInstitutionType(c, instType);
           const matchDegree = deg === 'all' ||
             (c.degrees || []).some(d => d.toLowerCase().includes(deg.toLowerCase())) ||
             (c.courses || []).some(co => co.toLowerCase().includes(deg.toLowerCase()));
+          const matchExam = matchesEntranceExam(c, exam);
           const matchTuition = tuition === 'all' || c.tuitionBand === tuition;
           const matchHostel = !onlyHostel || Boolean(c.hostelAvailable);
           const matchAid = !onlyAid || Boolean(c.financialAidAvailable);
 
-          return matchQ && matchState && matchDegree && matchTuition && matchHostel && matchAid;
+          return matchQ && matchState && matchInst && matchDegree && matchExam && matchTuition && matchHostel && matchAid;
         });
 
         countEl.textContent = `${filtered.length} OF ${colleges.length} INSTITUTIONS`;
@@ -426,14 +473,16 @@
       resetBtn.addEventListener('click', () => {
         searchInput.value = '';
         stateSelect.value = 'all';
+        if (instTypeSelect) instTypeSelect.value = 'all';
         degreeSelect.value = 'all';
+        if (examSelect) examSelect.value = 'all';
         tuitionSelect.value = 'all';
         hostelChk.checked = false;
         aidChk.checked = false;
         render();
       });
 
-      [searchInput, stateSelect, degreeSelect, tuitionSelect, hostelChk, aidChk].forEach(el => {
+      [searchInput, stateSelect, instTypeSelect, degreeSelect, examSelect, tuitionSelect, hostelChk, aidChk].filter(Boolean).forEach(el => {
         el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', render);
       });
 

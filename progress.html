@@ -82,7 +82,7 @@
       </div>
 
       <!-- Main Columns -->
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
+      <div class="two-col-detail" style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem;">
         <!-- Completed Milestones -->
         <div class="charcoal-card">
           <h2 class="card-title">Completed Roadmap Milestones</h2>
@@ -135,7 +135,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -191,62 +191,74 @@
   <script src="./assets/js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const completedMilestones = JSON.parse(localStorage.getItem('unlost_completed_milestones') || '["sw-m1"]');
-      const completedSkills = JSON.parse(localStorage.getItem('unlost_completed_skills') || '["sk-problem-solving"]');
-      const bookmarks = window.UnlostApp.getBookmarks();
-      const profile = window.UnlostApp.getStudentProfile();
+      const esc = (s) => (window.UnlostApp && window.UnlostApp.escapeHtml) ? window.UnlostApp.escapeHtml(s) : String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeArr = (key, fallback) => {
+        try {
+          const v = JSON.parse(localStorage.getItem(key) || 'null');
+          return Array.isArray(v) ? v : fallback;
+        } catch {
+          return fallback;
+        }
+      };
 
-      // Counts
-      document.getElementById('stat-milestones-count').textContent = completedMilestones.length;
-      document.getElementById('stat-skills-count').textContent = completedSkills.length;
-      const totalSaved = (bookmarks.careers?.length || 0) + (bookmarks.colleges?.length || 0) + (bookmarks.exams?.length || 0) + (bookmarks.roadmaps?.length || 0) + (bookmarks.scholarships?.length || 0);
-      document.getElementById('stat-bookmarks-count').textContent = totalSaved;
-      document.getElementById('stat-hours').textContent = (profile.weeklyGoalHours || 12) + 'h';
+      const renderProgress = () => {
+        const completedMilestones = safeArr('unlost_completed_milestones', []);
+        const completedSkills = safeArr('unlost_completed_skills', []);
+        const bookmarks = window.UnlostApp.getBookmarks();
+        const profile = window.UnlostApp.getStudentProfile();
 
-      // Render milestones list
-      const mListEl = document.getElementById('completed-milestones-list');
-      const allRoadmaps = window.UNLOST_DATA.roadmaps;
-      let matchedMilestones = [];
-      allRoadmaps.forEach(rm => {
-        rm.milestones.forEach(m => {
-          if (completedMilestones.includes(m.id)) {
-            matchedMilestones.push({ ...m, roadmapTitle: rm.title });
-          }
+        document.getElementById('stat-milestones-count').textContent = completedMilestones.length;
+        document.getElementById('stat-skills-count').textContent = completedSkills.length;
+        const totalSaved = (bookmarks.careers?.length || 0) + (bookmarks.colleges?.length || 0) + (bookmarks.exams?.length || 0) + (bookmarks.roadmaps?.length || 0) + (bookmarks.scholarships?.length || 0);
+        document.getElementById('stat-bookmarks-count').textContent = totalSaved;
+        document.getElementById('stat-hours').textContent = (profile.weeklyGoalHours || 12) + 'h';
+
+        const mListEl = document.getElementById('completed-milestones-list');
+        const allRoadmaps = (window.UNLOST_DATA && window.UNLOST_DATA.roadmaps) || [];
+        let matchedMilestones = [];
+        allRoadmaps.forEach(rm => {
+          (rm.milestones || []).forEach(m => {
+            if (completedMilestones.includes(m.id)) {
+              matchedMilestones.push({ ...m, roadmapTitle: rm.title });
+            }
+          });
         });
-      });
 
-      if (matchedMilestones.length === 0) {
-        mListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No milestones completed yet. Check off items in your roadmaps!</p>`;
-      } else {
-        mListEl.innerHTML = matchedMilestones.map(m => `
-          <div style="padding:0.75rem 1rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="color:#ffffff; font-weight:600; font-size:0.9rem;">✓ ${m.title}</div>
-              <div style="color:var(--text-muted); font-size:0.75rem;">${m.roadmapTitle} • ${m.phase}</div>
+        if (matchedMilestones.length === 0) {
+          mListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No milestones completed yet. Check off items in your <a href="./roadmaps.html" style="color:#ffffff; text-decoration:underline;">roadmaps</a>!</p>`;
+        } else {
+          mListEl.innerHTML = matchedMilestones.map(m => `
+            <div style="padding:0.75rem 1rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+              <div>
+                <div style="color:#ffffff; font-weight:600; font-size:0.9rem;">✓ ${esc(m.title)}</div>
+                <div style="color:var(--text-muted); font-size:0.75rem;">${esc(m.roadmapTitle)} • ${esc(m.phase)}</div>
+              </div>
+              <span class="tag tag-success">Completed</span>
             </div>
-            <span class="tag tag-success">Completed</span>
-          </div>
-        `).join('');
-      }
+          `).join('');
+        }
 
-      // Render skills list
-      const sListEl = document.getElementById('mastered-skills-list');
-      const allSkills = window.UNLOST_DATA.skills;
-      const matchedSkills = allSkills.filter(s => completedSkills.includes(s.id));
+        const sListEl = document.getElementById('mastered-skills-list');
+        const allSkills = (window.UNLOST_DATA && window.UNLOST_DATA.skills) || [];
+        const matchedSkills = allSkills.filter(s => completedSkills.includes(s.id));
 
-      if (matchedSkills.length === 0) {
-        sListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No skills marked mastered yet.</p>`;
-      } else {
-        sListEl.innerHTML = matchedSkills.map(s => `
-          <div style="padding:0.75rem 1rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="color:#ffffff; font-weight:600; font-size:0.9rem;">${s.title}</div>
-              <div style="color:var(--text-muted); font-size:0.75rem;">${s.category} • ${s.level}</div>
+        if (matchedSkills.length === 0) {
+          sListEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">No skills marked mastered yet. Track skills in the <a href="./skill-development.html" style="color:#ffffff; text-decoration:underline;">Skills Hub</a>.</p>`;
+        } else {
+          sListEl.innerHTML = matchedSkills.map(s => `
+            <div style="padding:0.75rem 1rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; gap:0.75rem;">
+              <div>
+                <div style="color:#ffffff; font-weight:600; font-size:0.9rem;">${esc(s.title)}</div>
+                <div style="color:var(--text-muted); font-size:0.75rem;">${esc(s.category)} • ${esc(s.level)}</div>
+              </div>
+              <span class="tag tag-success">Mastered</span>
             </div>
-            <span class="tag tag-success">Mastered</span>
-          </div>
-        `).join('');
-      }
+          `).join('');
+        }
+      };
+
+      renderProgress();
+      window.addEventListener('unlost-auth-changed', renderProgress);
     });
   </script>
   <script src="./assets/js/newyear2027.js"></script>

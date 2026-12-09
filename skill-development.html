@@ -45,33 +45,48 @@
   <main style="padding: 4.5rem 0 6rem;">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">10-CATEGORY SKILLS HUB</span>
+        <span class="section-eyebrow">SKILLS DEVELOPMENT HUB · 11 PRACTICAL TRACKS</span>
         <h1 class="section-title">Build proof of skill beyond your marksheet.</h1>
-        <p class="section-subtitle">Each skill track includes why it matters, a realistic beginner roadmap, verified free learning resources, hands-on projects, and estimated weekly effort.</p>
+        <p class="section-subtitle">Each skill track includes why it matters, a structured Beginner-to-Advanced roadmap, verified free learning resources, hands-on projects, and estimated weekly learning time.</p>
       </div>
 
-      <div class="search-filter-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
-        <div class="search-input-wrapper" style="flex:1; min-width:250px;">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="skill-search" class="search-input" placeholder="Search skills, resources, or project ideas...">
+      <div class="charcoal-card" style="padding:1.25rem; margin-bottom:2rem;">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap:0.75rem; align-items:center;">
+          <div class="search-input-wrapper" style="width:100%;">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="skill-search" class="search-input" placeholder="Search skills, resources, or project ideas...">
+          </div>
+
+          <select id="skill-cat-filter" class="filter-select" aria-label="Filter by skill category">
+            <option value="all">All Skill Categories</option>
+            <option value="Programming">Programming</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Web Development">Web Development</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="Communication">Communication</option>
+            <option value="Critical Thinking">Critical Thinking</option>
+            <option value="Financial Literacy">Financial Literacy</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Research">Research</option>
+          </select>
+
+          <select id="skill-level-filter" class="filter-select" aria-label="Filter by difficulty level">
+            <option value="all">All Levels (Beginner–Advanced)</option>
+            <option value="Beginner">Beginner Track</option>
+            <option value="Intermediate">Intermediate Track</option>
+            <option value="Advanced">Advanced Track</option>
+          </select>
         </div>
 
-        <select id="skill-cat-filter" class="filter-select" aria-label="Filter by skill category">
-          <option value="all">All 10 Skill Categories</option>
-          <option value="Programming">Programming</option>
-          <option value="Web Development">Web Development</option>
-          <option value="Artificial Intelligence">Artificial Intelligence</option>
-          <option value="Mathematics">Mathematics</option>
-          <option value="Communication">Communication</option>
-          <option value="Problem-Solving">Problem-Solving</option>
-          <option value="Financial Literacy">Financial Literacy</option>
-          <option value="Entrepreneurship">Entrepreneurship</option>
-          <option value="Research">Research</option>
-          <option value="Design">Design</option>
-        </select>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.9rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle);">
+          <span id="skills-count" class="mono" style="font-size:0.78rem; color:var(--silver-metallic);">Loading tracks...</span>
+          <button id="skills-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset Filters</button>
+        </div>
       </div>
 
-      <div id="skills-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.5rem;">
+      <div id="skills-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
     </div>
@@ -87,7 +102,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -156,8 +171,11 @@
 
       const skills = data.skills;
       const grid = document.getElementById('skills-grid');
+      const countEl = document.getElementById('skills-count');
       const searchInput = document.getElementById('skill-search');
       const catSelect = document.getElementById('skill-cat-filter');
+      const levelSelect = document.getElementById('skill-level-filter');
+      const resetBtn = document.getElementById('skills-reset-btn');
       if (!grid) return;
 
       const getCompleted = () => {
@@ -172,17 +190,24 @@
       const render = () => {
         const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
         const cat = catSelect ? catSelect.value : 'all';
+        const lvl = levelSelect ? levelSelect.value : 'all';
         const completedSkills = getCompleted();
 
         const filtered = skills.filter(s => {
-          const text = [s.title, s.category, s.description, s.whyItMatters, ...(s.projects || [])].join(' ').toLowerCase();
+          const text = [s.title, s.category, s.description, s.whyItMatters, s.level, s.duration, ...(s.projects || [])].join(' ').toLowerCase();
           const matchQ = !q || text.includes(q);
           const matchCat = cat === 'all' || s.category.toLowerCase() === cat.toLowerCase();
-          return matchQ && matchCat;
+          const tier = (s.levelTier || s.level || 'Beginner').toLowerCase();
+          const matchLvl = lvl === 'all' || tier.includes(lvl.toLowerCase());
+          return matchQ && matchCat && matchLvl;
         });
 
+        if (countEl) {
+          countEl.textContent = `${filtered.length} OF ${skills.length} SKILL TRACKS · ${completedSkills.length} MASTERED`;
+        }
+
         if (!filtered.length) {
-          grid.innerHTML = `<div class="charcoal-card" style="grid-column:1/-1; text-align:center; padding:3rem;"><p style="color:var(--text-muted);">No skills match your search.</p></div>`;
+          grid.innerHTML = `<div class="charcoal-card" style="grid-column:1/-1; text-align:center; padding:3rem;"><p style="color:var(--text-muted); margin-bottom:1rem;">No skill tracks match your filters.</p><button type="button" onclick="document.getElementById('skills-reset-btn').click()" class="btn btn-outline btn-sm">Reset Filters</button></div>`;
           return;
         }
 
@@ -217,17 +242,17 @@
 
                 ${(s.beginnerRoadmap && s.beginnerRoadmap.length) ? `
                   <details style="margin-bottom:0.95rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:0.7rem 0.9rem; background:rgba(255,255,255,0.02);">
-                    <summary style="cursor:pointer; font-size:0.82rem; font-weight:600; color:#ffffff;">Beginner Roadmap, Free Resources &amp; Projects</summary>
+                    <summary style="cursor:pointer; font-size:0.82rem; font-weight:600; color:#ffffff;">Beginner-to-Advanced Roadmap, Free Resources &amp; Projects</summary>
                     <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.85rem;">
                       <div>
-                        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Step-by-Step Beginner Plan</div>
+                        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Structured Learning Path (${esc(s.duration || 'Self-paced')})</div>
                         <ul style="list-style:none; display:flex; flex-direction:column; gap:0.35rem; font-size:0.83rem; color:var(--text-muted); line-height:1.5;">
                           ${s.beginnerRoadmap.map(step => `<li>— ${esc(step)}</li>`).join('')}
                         </ul>
                       </div>
                       ${(s.freeResources && s.freeResources.length) ? `
                         <div>
-                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Free Reputable Resources</div>
+                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Verified Free Resources</div>
                           <div style="display:flex; flex-direction:column; gap:0.35rem;">
                             ${s.freeResources.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.83rem; color:#ffffff; text-decoration:underline;">${esc(r.name)} ↗</a>`).join('')}
                           </div>
@@ -274,14 +299,24 @@
           if (window.UnlostApp) window.UnlostApp.showToast('Skill status updated');
         }
         localStorage.setItem('unlost_completed_skills', JSON.stringify(completed));
-        if (window.UnlostApp && typeof window.UnlostApp.syncToFirestore === 'function') {
-          window.UnlostApp.syncToFirestore({ completedSkills: completed });
+        if (window.UnlostAuth && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+          window.UnlostAuth.saveWorkspaceItemsToCloud().catch(() => {});
         }
         render();
       };
 
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          if (catSelect) catSelect.value = 'all';
+          if (levelSelect) levelSelect.value = 'all';
+          render();
+        });
+      }
+
       if (searchInput) searchInput.addEventListener('input', render);
       if (catSelect) catSelect.addEventListener('change', render);
+      if (levelSelect) levelSelect.addEventListener('change', render);
       render();
     }
 

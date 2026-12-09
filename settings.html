@@ -64,7 +64,7 @@
                 <div style="color:#ffffff; font-weight:600; font-size:0.95rem;">Weekly Goal Reminders</div>
                 <div style="color:var(--text-muted); font-size:0.8rem;">Gentle weekly prompt to check off completed roadmap milestones.</div>
               </div>
-              <input type="checkbox" checked style="accent-color:var(--silver-metallic); width:18px; height:18px;">
+              <input type="checkbox" id="pref-weekly-goals" checked style="accent-color:var(--silver-metallic); width:18px; height:18px;">
             </label>
 
             <label style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
@@ -72,7 +72,7 @@
                 <div style="color:#ffffff; font-weight:600; font-size:0.95rem;">Entrance Examination Alerts</div>
                 <div style="color:var(--text-muted); font-size:0.8rem;">Updates when official application dates for your saved exams open.</div>
               </div>
-              <input type="checkbox" checked style="accent-color:var(--silver-metallic); width:18px; height:18px;">
+              <input type="checkbox" id="pref-exam-alerts" checked style="accent-color:var(--silver-metallic); width:18px; height:18px;">
             </label>
           </div>
         </div>
@@ -92,13 +92,14 @@
           </div>
         </div>
 
-        <!-- Privacy & Local Storage -->
+        <!-- Privacy & Storage -->
         <div class="charcoal-card">
-          <h2 class="card-title">Privacy &amp; Local Storage</h2>
-          <p class="card-desc">UNLOST requires no login or account creation. All student notes, saved bookmarks, assessment results, and milestone checks are stored privately in this browser's local storage. Because data stays strictly on your device, it does not sync across other browsers or devices.</p>
+          <h2 class="card-title">Privacy, Local Storage &amp; Optional Cloud Sync</h2>
+          <p class="card-desc">You can explore UNLOST freely without an account—everything stays privately in this browser's local storage. When you optionally sign in with a UNLOST account (Supabase Auth), your profile, saved items, learning goals, and Career DNA reports sync securely under Row-Level Security so only you can access your records.</p>
           <div style="display:flex; gap:1rem; flex-wrap:wrap;">
             <a href="./privacy-policy.html" class="btn btn-outline btn-sm">Read Privacy Policy</a>
             <a href="./terms.html" class="btn btn-outline btn-sm">Read Terms of Use</a>
+            <a href="./login.html" class="btn btn-ghost btn-sm">Account Sign-In</a>
           </div>
         </div>
 
@@ -127,7 +128,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -185,6 +186,26 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       window.UnlostProfile.initSettingsPage();
+
+      const weeklyChk = document.getElementById('pref-weekly-goals');
+      const examChk = document.getElementById('pref-exam-alerts');
+      try {
+        const prefs = JSON.parse(localStorage.getItem('unlost_notification_prefs') || '{"weeklyGoals":true,"examAlerts":true}');
+        if (weeklyChk) weeklyChk.checked = prefs.weeklyGoals !== false;
+        if (examChk) examChk.checked = prefs.examAlerts !== false;
+      } catch {}
+
+      const savePrefs = () => {
+        const next = {
+          weeklyGoals: Boolean(weeklyChk && weeklyChk.checked),
+          examAlerts: Boolean(examChk && examChk.checked)
+        };
+        localStorage.setItem('unlost_notification_prefs', JSON.stringify(next));
+        if (window.UnlostApp) window.UnlostApp.showToast('Preferences saved');
+      };
+
+      if (weeklyChk) weeklyChk.addEventListener('change', savePrefs);
+      if (examChk) examChk.addEventListener('change', savePrefs);
     });
   </script>
   <script src="./assets/js/newyear2027.js"></script>

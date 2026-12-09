@@ -275,6 +275,9 @@ window.UnlostRoadmaps = {
           if (window.UnlostApp) window.UnlostApp.showToast('Milestone updated');
         }
         localStorage.setItem('unlost_completed_milestones', JSON.stringify(currentCompleted));
+        if (window.UnlostAuth && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+          window.UnlostAuth.saveWorkspaceItemsToCloud().catch(() => {});
+        }
         this.renderRoadmapDetailsView();
       });
     });

@@ -216,13 +216,36 @@ async function syncWorkspaceFromCloud(): Promise<void> {
   }
 
   try {
-    const [profileRes, savedRes, reportsRes] = await Promise.all([
+    const [
+      normProfileRes,
+      legacyProfileRes,
+      savedRes,
+      savedCareersRes,
+      savedCollegesRes,
+      savedScholarshipsRes,
+      goalsRes,
+      progressRes,
+      assessmentsRes,
+      reportsRes,
+    ] = await Promise.all([
+      client.from('profiles').select('*').eq('user_id', userId).maybeSingle(),
       client.from('student_profiles').select('full_name, email, profile_data').eq('user_id', userId).maybeSingle(),
       client
         .from('student_saved_items')
         .select('bookmarks, scholarship_statuses, completed_milestones, completed_skills, weekly_goals')
         .eq('user_id', userId)
         .maybeSingle(),
+      client.from('saved_careers').select('career_id').eq('user_id', userId),
+      client.from('saved_colleges').select('college_id').eq('user_id', userId),
+      client.from('saved_scholarships').select('scholarship_id, status').eq('user_id', userId),
+      client.from('student_goals').select('client_goal_id, title, is_completed').eq('user_id', userId),
+      client.from('learning_progress').select('item_type, item_id, status').eq('user_id', userId),
+      client
+        .from('career_assessments')
+        .select('id, assessment_type, title, personality_overview, trait_scores, strengths, growth_areas, recommended_careers, metadata, completed_at, created_at')
+        .eq('user_id', userId)
+        .order('completed_at', { ascending: false })
+        .limit(20),
       client
         .from('student_reports')
         .select('id, report_type, title, summary, payload, created_at')
@@ -231,38 +254,149 @@ async function syncWorkspaceFromCloud(): Promise<void> {
         .limit(20),
     ]);
 
-    if (profileRes.data) {
-      const cloudData = (profileRes.data.profile_data || {}) as Record<string, unknown>;
+    // 1. Merge profile (prefer normalized profiles row, fallback to legacy student_profiles)
+    if (normProfileRes.data) {
+      const np = normProfileRes.data as Record<string, unknown>;
+      const extra = (np.extra_data && typeof np.extra_data === 'object' ? np.extra_data : {}) as Record<string, unknown>;
+      const mergedProfile = {
+        ...extra,
+        fullName: String(np.full_name || extra.fullName || userName),
+        email: String(np.email || userEmail),
+        educationLevel: String(np.education_level || extra.educationLevel || ''),
+        stream: String(np.stream || extra.stream || ''),
+        board: String(np.board || extra.board || ''),
+        city: String(np.city || extra.city || ''),
+        state: String(np.state || extra.state || ''),
+        country: String(np.country || extra.country || 'India'),
+        class10Marks: String(np.class10_marks || extra.class10Marks || ''),
+        class12Marks: String(np.class12_marks || extra.class12Marks || ''),
+        preferredDegree: String(np.preferred_degree || extra.preferredDegree || ''),
+        familyIncomeRange: String(np.family_income_range || extra.familyIncomeRange || ''),
+        educationBudget: String(np.education_budget || extra.educationBudget || ''),
+        weeklyGoalHours: Number(np.weekly_goal_hours ?? extra.weeklyGoalHours ?? 10),
+        careerGoals: Array.isArray(np.career_goals) ? np.career_goals : (extra.careerGoals || []),
+      };
+      localStorage.setItem('unlost_student_profile', JSON.stringify(mergedProfile));
+    } else if (legacyProfileRes.data) {
+      const cloudData = (legacyProfileRes.data.profile_data || {}) as Record<string, unknown>;
       const mergedProfile = {
         ...cloudData,
-        fullName: profileRes.data.full_name || String(cloudData.fullName || '') || userName,
-        email: profileRes.data.email || userEmail,
+        fullName: legacyProfileRes.data.full_name || String(cloudData.fullName || '') || userName,
+        email: legacyProfileRes.data.email || userEmail,
       };
       localStorage.setItem('unlost_student_profile', JSON.stringify(mergedProfile));
     }
 
-    if (savedRes.data) {
-      if (savedRes.data.bookmarks) {
-        localStorage.setItem('unlost_student_bookmarks', JSON.stringify(savedRes.data.bookmarks));
-      }
-      if (savedRes.data.scholarship_statuses) {
-        localStorage.setItem('unlost_scholarship_status', JSON.stringify(savedRes.data.scholarship_statuses));
-      }
-      if (Array.isArray(savedRes.data.completed_milestones) && savedRes.data.completed_milestones.length > 0) {
-        localStorage.setItem('unlost_completed_milestones', JSON.stringify(savedRes.data.completed_milestones));
-      }
-      if (Array.isArray(savedRes.data.completed_skills) && savedRes.data.completed_skills.length > 0) {
-        localStorage.setItem('unlost_completed_skills', JSON.stringify(savedRes.data.completed_skills));
-      }
-      if (Array.isArray(savedRes.data.weekly_goals) && savedRes.data.weekly_goals.length > 0) {
-        localStorage.setItem('unlost_weekly_goals', JSON.stringify(savedRes.data.weekly_goals));
+    // 2. Merge bookmarks & scholarship statuses from both legacy snapshot & normalized tables
+    const baseBookmarks: Record<string, string[]> = {
+      careers: [],
+      roadmaps: [],
+      colleges: [],
+      exams: [],
+      skills: [],
+      scholarships: [],
+      ...(savedRes.data?.bookmarks || {}),
+    };
+
+    if (Array.isArray(savedCareersRes.data) && savedCareersRes.data.length > 0) {
+      baseBookmarks.careers = Array.from(
+        new Set([...(baseBookmarks.careers || []), ...savedCareersRes.data.map((r: { career_id: string }) => r.career_id)])
+      );
+    }
+    if (Array.isArray(savedCollegesRes.data) && savedCollegesRes.data.length > 0) {
+      baseBookmarks.colleges = Array.from(
+        new Set([...(baseBookmarks.colleges || []), ...savedCollegesRes.data.map((r: { college_id: string }) => r.college_id)])
+      );
+    }
+
+    const statuses: Record<string, string> = { ...(savedRes.data?.scholarship_statuses || {}) };
+    if (Array.isArray(savedScholarshipsRes.data) && savedScholarshipsRes.data.length > 0) {
+      baseBookmarks.scholarships = Array.from(
+        new Set([
+          ...(baseBookmarks.scholarships || []),
+          ...savedScholarshipsRes.data.map((r: { scholarship_id: string }) => r.scholarship_id),
+        ])
+      );
+      savedScholarshipsRes.data.forEach((r: { scholarship_id: string; status: string }) => {
+        if (r.status) statuses[r.scholarship_id] = r.status;
+      });
+    }
+
+    if (
+      savedRes.data ||
+      (savedCareersRes.data && savedCareersRes.data.length > 0) ||
+      (savedCollegesRes.data && savedCollegesRes.data.length > 0) ||
+      (savedScholarshipsRes.data && savedScholarshipsRes.data.length > 0)
+    ) {
+      localStorage.setItem('unlost_student_bookmarks', JSON.stringify(baseBookmarks));
+      if (Object.keys(statuses).length > 0) {
+        localStorage.setItem('unlost_scholarship_status', JSON.stringify(statuses));
       }
     }
 
+    // 3. Merge learning progress (milestones & skills)
+    let milestones: string[] = Array.isArray(savedRes.data?.completed_milestones) ? savedRes.data.completed_milestones : [];
+    let skills: string[] = Array.isArray(savedRes.data?.completed_skills) ? savedRes.data.completed_skills : [];
+    if (Array.isArray(progressRes.data) && progressRes.data.length > 0) {
+      const normMilestones = progressRes.data
+        .filter((p: { item_type: string; status: string }) => p.item_type === 'milestone' && p.status === 'completed')
+        .map((p: { item_id: string }) => p.item_id);
+      const normSkills = progressRes.data
+        .filter((p: { item_type: string; status: string }) => p.item_type === 'skill' && p.status === 'completed')
+        .map((p: { item_id: string }) => p.item_id);
+      if (normMilestones.length > 0) milestones = Array.from(new Set([...milestones, ...normMilestones]));
+      if (normSkills.length > 0) skills = Array.from(new Set([...skills, ...normSkills]));
+    }
+    if (milestones.length > 0) {
+      localStorage.setItem('unlost_completed_milestones', JSON.stringify(milestones));
+    }
+    if (skills.length > 0) {
+      localStorage.setItem('unlost_completed_skills', JSON.stringify(skills));
+    }
+
+    // 4. Merge weekly goals
+    if (Array.isArray(goalsRes.data) && goalsRes.data.length > 0) {
+      const mappedGoals = goalsRes.data.map((g: { client_goal_id: string; title: string; is_completed: boolean }) => ({
+        id: g.client_goal_id,
+        text: g.title,
+        done: Boolean(g.is_completed),
+      }));
+      localStorage.setItem('unlost_weekly_goals', JSON.stringify(mappedGoals));
+    } else if (Array.isArray(savedRes.data?.weekly_goals) && savedRes.data.weekly_goals.length > 0) {
+      localStorage.setItem('unlost_weekly_goals', JSON.stringify(savedRes.data.weekly_goals));
+    }
+
+    // 5. Merge career assessments & saved reports
+    const combinedReports: SavedReportRecord[] = [];
     if (Array.isArray(reportsRes.data)) {
-      localStorage.setItem(SAVED_REPORTS_CACHE_KEY, JSON.stringify(reportsRes.data));
-      // Also restore latest Career DNA survey result so PDF download works across devices
-      const latestSurvey = reportsRes.data.find((r) => r.report_type === 'career-dna' && r.payload);
+      combinedReports.push(...(reportsRes.data as SavedReportRecord[]));
+    }
+    if (Array.isArray(assessmentsRes.data) && combinedReports.length === 0) {
+      assessmentsRes.data.forEach((a: Record<string, unknown>) => {
+        const recs = Array.isArray(a.recommended_careers) ? a.recommended_careers : [];
+        const titles = recs.map((r: { title?: string }) => r.title || '').filter(Boolean).slice(0, 3).join(', ');
+        combinedReports.push({
+          id: String(a.id),
+          report_type: String(a.assessment_type || 'career-dna'),
+          title: String(a.title || 'Career DNA Assessment'),
+          summary: titles ? `Top matches: ${titles}` : 'Saved Career DNA Assessment',
+          payload: {
+            completedAt: a.completed_at,
+            personalityOverview: a.personality_overview,
+            traitScores: a.trait_scores,
+            strengths: a.strengths,
+            areasToImprove: a.growth_areas,
+            recommendedCareers: recs,
+            meta: a.metadata,
+          },
+          created_at: String(a.completed_at || a.created_at || new Date().toISOString()),
+        });
+      });
+    }
+
+    if (combinedReports.length > 0) {
+      localStorage.setItem(SAVED_REPORTS_CACHE_KEY, JSON.stringify(combinedReports));
+      const latestSurvey = combinedReports.find((r) => r.report_type === 'career-dna' && r.payload);
       if (latestSurvey && latestSurvey.payload) {
         localStorage.setItem('unlost_survey_result', JSON.stringify(latestSurvey.payload));
       }
@@ -275,18 +409,47 @@ async function syncWorkspaceFromCloud(): Promise<void> {
 async function saveProfileToCloud(profile: Record<string, unknown>): Promise<boolean> {
   const client = ensureClient();
   if (!client || !currentUser) return false;
+  const fullName = String(profile.fullName || getDisplayNameFromUser(currentUser));
+  const email = currentUser.email || String(profile.email || '');
+  const nowIso = new Date().toISOString();
+
   try {
-    const { error } = await client.from('student_profiles').upsert(
-      {
-        user_id: currentUser.id,
-        full_name: String(profile.fullName || getDisplayNameFromUser(currentUser)),
-        email: currentUser.email || String(profile.email || ''),
-        profile_data: profile,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'user_id' }
-    );
-    return !error;
+    const [normRes, legacyRes] = await Promise.all([
+      client.from('profiles').upsert(
+        {
+          user_id: currentUser.id,
+          full_name: fullName,
+          email,
+          education_level: String(profile.educationLevel || ''),
+          stream: String(profile.stream || ''),
+          board: String(profile.board || ''),
+          city: String(profile.city || ''),
+          state: String(profile.state || ''),
+          country: String(profile.country || 'India'),
+          class10_marks: String(profile.class10Marks || ''),
+          class12_marks: String(profile.class12Marks || ''),
+          preferred_degree: String(profile.preferredDegree || ''),
+          family_income_range: String(profile.familyIncomeRange || ''),
+          education_budget: String(profile.educationBudget || ''),
+          weekly_goal_hours: Math.min(100, Math.max(0, Number(profile.weeklyGoalHours) || 10)),
+          career_goals: Array.isArray(profile.careerGoals) ? profile.careerGoals : [],
+          extra_data: profile,
+          updated_at: nowIso,
+        },
+        { onConflict: 'user_id' }
+      ),
+      client.from('student_profiles').upsert(
+        {
+          user_id: currentUser.id,
+          full_name: fullName,
+          email,
+          profile_data: profile,
+          updated_at: nowIso,
+        },
+        { onConflict: 'user_id' }
+      ),
+    ]);
+    return !normRes.error || !legacyRes.error;
   } catch {
     return false;
   }
@@ -298,23 +461,98 @@ async function saveWorkspaceItemsToCloud(): Promise<boolean> {
   try {
     const bookmarks = JSON.parse(localStorage.getItem('unlost_student_bookmarks') || '{}');
     const scholarshipStatuses = JSON.parse(localStorage.getItem('unlost_scholarship_status') || '{}');
-    const completedMilestones = JSON.parse(localStorage.getItem('unlost_completed_milestones') || '[]');
-    const completedSkills = JSON.parse(localStorage.getItem('unlost_completed_skills') || '[]');
-    const weeklyGoals = JSON.parse(localStorage.getItem('unlost_weekly_goals') || '[]');
+    const completedMilestones: string[] = JSON.parse(localStorage.getItem('unlost_completed_milestones') || '[]');
+    const completedSkills: string[] = JSON.parse(localStorage.getItem('unlost_completed_skills') || '[]');
+    const weeklyGoals: Array<{ id: string; text: string; done?: boolean }> = JSON.parse(
+      localStorage.getItem('unlost_weekly_goals') || '[]'
+    );
 
-    const { error } = await client.from('student_saved_items').upsert(
+    const userId = currentUser.id;
+    const nowIso = new Date().toISOString();
+
+    // 1. Legacy unified snapshot table (fast single-row backup)
+    const legacyPromise = client.from('student_saved_items').upsert(
       {
-        user_id: currentUser.id,
+        user_id: userId,
         bookmarks,
         scholarship_statuses: scholarshipStatuses,
         completed_milestones: completedMilestones,
         completed_skills: completedSkills,
         weekly_goals: weeklyGoals,
-        updated_at: new Date().toISOString(),
+        updated_at: nowIso,
       },
       { onConflict: 'user_id' }
     );
-    return !error;
+
+    // 2. Normalized per-entity tables (strictly RLS-scoped to auth.uid() = user_id)
+    const syncNormalized = async () => {
+      const careerIds: string[] = Array.isArray(bookmarks.careers) ? bookmarks.careers : [];
+      const collegeIds: string[] = Array.isArray(bookmarks.colleges) ? bookmarks.colleges : [];
+      const scholarshipIds: string[] = Array.isArray(bookmarks.scholarships) ? bookmarks.scholarships : [];
+
+      await client.from('saved_careers').delete().eq('user_id', userId);
+      if (careerIds.length > 0) {
+        await client
+          .from('saved_careers')
+          .upsert(careerIds.map((career_id) => ({ user_id: userId, career_id })), { onConflict: 'user_id,career_id' });
+      }
+
+      await client.from('saved_colleges').delete().eq('user_id', userId);
+      if (collegeIds.length > 0) {
+        await client
+          .from('saved_colleges')
+          .upsert(collegeIds.map((college_id) => ({ user_id: userId, college_id })), { onConflict: 'user_id,college_id' });
+      }
+
+      await client.from('saved_scholarships').delete().eq('user_id', userId);
+      if (scholarshipIds.length > 0) {
+        await client.from('saved_scholarships').upsert(
+          scholarshipIds.map((scholarship_id) => ({
+            user_id: userId,
+            scholarship_id,
+            status: scholarshipStatuses[scholarship_id] || 'Saved',
+          })),
+          { onConflict: 'user_id,scholarship_id' }
+        );
+      }
+
+      await client.from('student_goals').delete().eq('user_id', userId);
+      if (weeklyGoals.length > 0) {
+        await client.from('student_goals').upsert(
+          weeklyGoals.map((g) => ({
+            user_id: userId,
+            client_goal_id: String(g.id),
+            title: String(g.text || ''),
+            is_completed: Boolean(g.done),
+          })),
+          { onConflict: 'user_id,client_goal_id' }
+        );
+      }
+
+      const progressRows = [
+        ...completedMilestones.map((item_id) => ({
+          user_id: userId,
+          item_type: 'milestone',
+          item_id,
+          status: 'completed',
+          progress_percent: 100,
+        })),
+        ...completedSkills.map((item_id) => ({
+          user_id: userId,
+          item_type: 'skill',
+          item_id,
+          status: 'completed',
+          progress_percent: 100,
+        })),
+      ];
+      await client.from('learning_progress').delete().eq('user_id', userId).in('item_type', ['milestone', 'skill']);
+      if (progressRows.length > 0) {
+        await client.from('learning_progress').upsert(progressRows, { onConflict: 'user_id,item_type,item_id' });
+      }
+    };
+
+    const [legacyResult] = await Promise.all([legacyPromise, syncNormalized().catch(() => undefined)]);
+    return !legacyResult.error;
   } catch {
     return false;
   }
@@ -329,17 +567,65 @@ async function saveReportToCloud(input: {
   const client = ensureClient();
   if (!client || !currentUser) return false;
   try {
-    const { data, error } = await client
-      .from('student_reports')
-      .insert({
-        user_id: currentUser.id,
-        report_type: input.reportType,
-        title: input.title,
-        summary: input.summary,
-        payload: input.payload,
-      })
-      .select('id, report_type, title, summary, payload, created_at')
-      .single();
+    const userId = currentUser.id;
+    const payload = input.payload || {};
+
+    // 1. Save to normalized career_assessments + assessment_answers tables
+    const saveNormalizedAssessment = async () => {
+      const { data: assessmentRow, error: aErr } = await client
+        .from('career_assessments')
+        .insert({
+          user_id: userId,
+          assessment_type: input.reportType,
+          title: input.title,
+          personality_overview: String(payload.personalityOverview || ''),
+          trait_scores: (payload.traitScores as Record<string, unknown>) || {},
+          strengths: Array.isArray(payload.strengths) ? payload.strengths : [],
+          growth_areas: Array.isArray(payload.areasToImprove) ? payload.areasToImprove : [],
+          recommended_careers: Array.isArray(payload.recommendedCareers) ? payload.recommendedCareers : [],
+          metadata: (payload.meta as Record<string, unknown>) || {},
+          completed_at: String(payload.completedAt || new Date().toISOString()),
+        })
+        .select('id')
+        .single();
+
+      if (!aErr && assessmentRow?.id && Array.isArray(payload.rawResponses)) {
+        const answerRows = (
+          payload.rawResponses as Array<{
+            questionId: string;
+            category?: string;
+            selectedOptionIndex: number;
+            selectedLabel?: string;
+          }>
+        ).map((resp) => ({
+          assessment_id: assessmentRow.id,
+          user_id: userId,
+          question_id: String(resp.questionId),
+          category: String(resp.category || ''),
+          selected_option_index: Number(resp.selectedOptionIndex) || 0,
+          selected_label: String(resp.selectedLabel || ''),
+        }));
+        if (answerRows.length > 0) {
+          await client.from('assessment_answers').upsert(answerRows, { onConflict: 'assessment_id,question_id' });
+        }
+      }
+    };
+
+    // 2. Save to student_reports archive table
+    const [{ data, error }] = await Promise.all([
+      client
+        .from('student_reports')
+        .insert({
+          user_id: userId,
+          report_type: input.reportType,
+          title: input.title,
+          summary: input.summary,
+          payload,
+        })
+        .select('id, report_type, title, summary, payload, created_at')
+        .single(),
+      saveNormalizedAssessment().catch(() => undefined),
+    ]);
 
     if (!error && data) {
       const cached = getCachedReports();
@@ -374,9 +660,42 @@ async function fetchSavedReports(): Promise<SavedReportRecord[]> {
       .eq('user_id', currentUser.id)
       .order('created_at', { ascending: false })
       .limit(20);
-    if (!error && Array.isArray(data)) {
+    if (!error && Array.isArray(data) && data.length > 0) {
       localStorage.setItem(SAVED_REPORTS_CACHE_KEY, JSON.stringify(data));
       return data as SavedReportRecord[];
+    }
+
+    // Fallback to normalized career_assessments if student_reports is empty
+    const { data: assessments } = await client
+      .from('career_assessments')
+      .select('id, assessment_type, title, personality_overview, trait_scores, strengths, growth_areas, recommended_careers, metadata, completed_at, created_at')
+      .eq('user_id', currentUser.id)
+      .order('completed_at', { ascending: false })
+      .limit(20);
+
+    if (Array.isArray(assessments) && assessments.length > 0) {
+      const mapped: SavedReportRecord[] = assessments.map((a: Record<string, unknown>) => {
+        const recs = Array.isArray(a.recommended_careers) ? a.recommended_careers : [];
+        const titles = recs.map((r: { title?: string }) => r.title || '').filter(Boolean).slice(0, 3).join(', ');
+        return {
+          id: String(a.id),
+          report_type: String(a.assessment_type || 'career-dna'),
+          title: String(a.title || 'Career DNA Assessment'),
+          summary: titles ? `Top matches: ${titles}` : 'Saved Career DNA Assessment',
+          payload: {
+            completedAt: a.completed_at,
+            personalityOverview: a.personality_overview,
+            traitScores: a.trait_scores,
+            strengths: a.strengths,
+            areasToImprove: a.growth_areas,
+            recommendedCareers: recs,
+            meta: a.metadata,
+          },
+          created_at: String(a.completed_at || a.created_at || new Date().toISOString()),
+        };
+      });
+      localStorage.setItem(SAVED_REPORTS_CACHE_KEY, JSON.stringify(mapped));
+      return mapped;
     }
   } catch {
     // fallback to cached

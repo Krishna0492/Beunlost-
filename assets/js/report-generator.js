@@ -1,774 +1,804 @@
 /**
- * UNLOST — Personalized 6-Page Student Career Guidance Report PDF Generator
- * Adheres strictly to UNLOST premium black-and-white visual identity.
- * Generates custom 6-page report from actual student survey responses.
+ * UNLOST — Personalized 6-Page Career Guidance PDF Report Generator
+ * Faithfully consumes real Career DNA Assessment results (survey.html) and
+ * Student Dashboard profile data. Uses clean ASCII-safe typography so jsPDF
+ * Helvetica renders with zero garbled symbols, zero text clipping, and zero blank pages.
  */
 
 window.UnlostReportGenerator = {
   /**
-   * Generates and downloads the personalized 6-page career report PDF
-   * @param {Object} studentProfile - Complete survey data
-   * @param {Object} analysis - Output from survey analysis
+   * Sanitizes text for jsPDF standard Helvetica encoding (WinAnsi)
    */
-  async generate6PageReport(studentProfile, analysis) {
-    return this.downloadReportPDF(studentProfile, analysis);
-  },
-
-  async downloadReportPDF(studentProfile, analysis) {
-    if (!studentProfile) {
-      studentProfile = JSON.parse(localStorage.getItem('unlost_survey_data') || '{}');
-    }
-    if (!analysis) {
-      analysis = JSON.parse(localStorage.getItem('unlost_survey_analysis') || '{}');
-    }
-
-    const studentName = studentProfile.name || 'Student';
-    const stream = studentProfile.academicStream || 'General';
-    const level = studentProfile.educationLevel || 'Class 12';
-    const dateStr = new Date().toLocaleDateString('en-IN', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-
-    // Check if jsPDF is available
-    const { jsPDF } = window.jspdf || {};
-    if (!jsPDF) {
-      console.warn('jsPDF not loaded directly, triggering print-friendly report window');
-      this.openPrintableReport(studentProfile, analysis);
-      return;
-    }
-
-    try {
-      const doc = new jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4'
-      });
-
-      const pageWidth = 210;
-      const pageHeight = 297;
-      const margin = 20;
-      const contentWidth = pageWidth - (margin * 2);
-
-      // Color Palette (UNLOST Black, White, Metallic Silver, Charcoal)
-      const COLOR_BLACK = [10, 10, 10];
-      const COLOR_CHARCOAL = [24, 24, 27];
-      const COLOR_SILVER = [161, 161, 170];
-      const COLOR_WHITE = [255, 255, 255];
-      const COLOR_MUTED = [113, 113, 122];
-
-      const drawHeader = (pageNumber, pageTitle) => {
-        // Top Brand Bar
-        doc.setFillColor(10, 10, 10);
-        doc.rect(0, 0, pageWidth, 24, 'F');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(14);
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text('UN', margin, 15);
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text('LOST', margin + 7.5, 15);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text('STUDENT CAREER DISCOVERY & GUIDANCE PLATFORM', margin + 30, 15);
-
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text(pageTitle.toUpperCase(), pageWidth - margin, 15, { align: 'right' });
-
-        // Thin separator rule
-        doc.setDrawColor(39, 39, 42);
-        doc.setLineWidth(0.5);
-        doc.line(margin, 24, pageWidth - margin, 24);
-      };
-
-      const drawFooter = (pageNumber) => {
-        doc.setDrawColor(39, 39, 42);
-        doc.setLineWidth(0.5);
-        doc.line(margin, pageHeight - 16, pageWidth - margin, pageHeight - 16);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(7.5);
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text('UNLOST • Not lost. Just finding my way. • Official portal: beunlost.in', margin, pageHeight - 10);
-        doc.text(`Page ${pageNumber} of 6`, pageWidth - margin, pageHeight - 10, { align: 'right' });
-      };
-
-      // ==========================================================
-      // PAGE 1: STUDENT PROFILE & FOUNDATIONAL OVERVIEW
-      // ==========================================================
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(1, 'Personalized Career Guidance Report');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(22);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('CONFIDENTIAL STUDENT CAREER DOSSIER', margin, 42);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10.5);
-      doc.setTextColor(...COLOR_SILVER);
-      doc.text(`Prepared for: ${studentName.toUpperCase()}`, margin, 50);
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text(`Generated on: ${dateStr} • Academic Stream: ${stream} • Level: ${level}`, margin, 56);
-
-      // Section Card: Verified Academic Profile
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(margin, 64, contentWidth, 68, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(margin, 64, contentWidth, 68, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('1. VERIFIED STUDENT ACADEMIC PROFILE', margin + 6, 73);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.setTextColor(...COLOR_SILVER);
-      
-      const profileItems = [
-        ['Student Name:', studentName, 'Current Education Level:', level],
-        ['Academic Stream:', stream, 'Education Board:', studentProfile.educationBoard || 'CBSE / Recognized Board'],
-        ['Class 10 Score:', studentProfile.class10Percentage ? `${studentProfile.class10Percentage}%` : 'Reported', 'Class 11 / Latest Score:', studentProfile.class11Percentage ? `${studentProfile.class11Percentage}%` : (studentProfile.latestScore || 'Active')],
-        ['Favourite Subjects:', (studentProfile.favouriteSubjects || ['Mathematics', 'Physics']).slice(0, 3).join(', '), 'Subjects Needing Focus:', (studentProfile.difficultSubjects || ['None reported']).slice(0, 2).join(', ')],
-        ['Primary Interests:', (studentProfile.interests || ['Technology', 'Problem Solving']).slice(0, 3).join(', '), 'Working Style:', studentProfile.workingStyle || 'Analytical & Focused']
-      ];
-
-      let py = 82;
-      profileItems.forEach(row => {
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text(row[0], margin + 6, py);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(String(row[1]), margin + 44, py);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text(row[2], margin + 92, py);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(String(row[3]), margin + 138, py);
-        py += 9.5;
-      });
-
-      // Section Card: Executive Summary & Philosophy
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(margin, 140, contentWidth, 75, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(margin, 140, contentWidth, 75, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('2. STRATEGIC EXECUTIVE SUMMARY', margin + 6, 149);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.8);
-      doc.setTextColor(...COLOR_SILVER);
-      const summaryText = [
-        `Dear ${studentName},`,
-        'Choosing a career is not about predicting the next 40 years of your life in a single afternoon. It is about understanding your foundational cognitive strengths, selecting an educational pathway that preserves optionality, and executing your next step with calm, deliberate discipline.',
-        'Based on your academic performance, subject affinities, and problem-solving preferences, this dossier synthesizes verified admissions criteria, entrance examinations, institutional requirements, and practical skill development steps.',
-        'Remember the core UNLOST premise: You do not need to have your entire future figured out. You only need to know where to direct your focus today.'
-      ];
-      let sy = 158;
-      summaryText.forEach(line => {
-        const splitLines = doc.splitTextToSize(line, contentWidth - 12);
-        doc.text(splitLines, margin + 6, sy);
-        sy += (splitLines.length * 4.5) + 2.5;
-      });
-
-      // Key Focus Callout
-      doc.setFillColor(25, 25, 30);
-      doc.roundedRect(margin, 222, contentWidth, 45, 3, 3, 'F');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10);
-      doc.setTextColor(...COLOR_SILVER);
-      doc.text('PRIMARY DIRECTIONAL THESIS', margin + 6, 231);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.8);
-      doc.setTextColor(...COLOR_WHITE);
-      const thesis = `Your cognitive indicators point strongly toward ${analysis.dominantProfile || 'Analytical & Systems Engineering'}. You demonstrate a high capacity for structured logical reasoning, structured inquiry, and persistence in complex problem solving. Focus on mastering foundational syllabus depth over superficial breadth.`;
-      doc.text(doc.splitTextToSize(thesis, contentWidth - 12), margin + 6, 238);
-
-      drawFooter(1);
-
-      // ==========================================================
-      // PAGE 2: IN-DEPTH CAREER ANALYSIS & 3 RECOMMENDATIONS
-      // ==========================================================
-      doc.addPage();
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(2, 'Career Analysis & Top 3 Options');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('TOP THREE RECOMMENDED CAREER PATHWAYS', margin, 36);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Selected via multi-factor matching across your academic stream, cognitive traits, and verified opportunities.', margin, 42);
-
-      const careers = (analysis.recommendedCareers && analysis.recommendedCareers.length > 0)
-        ? analysis.recommendedCareers
-        : [
-            {
-              name: 'Software Engineer & Systems Architect',
-              matchPercentage: 96,
-              description: 'Designs, develops, and scales modern software systems and cloud platforms.',
-              whyMatch: 'Direct alignment with quantitative problem-solving and computer science interest.',
-              requiredEducation: 'B.Tech / B.E. in Computer Science or Software Engineering',
-              entranceExams: ['JEE Main', 'JEE Advanced', 'BITSAT'],
-              skills: ['Data Structures', 'Algorithms', 'System Design', 'Git']
-            },
-            {
-              name: 'Artificial Intelligence & Machine Learning Specialist',
-              matchPercentage: 91,
-              description: 'Constructs mathematical models, neural networks, and generative algorithms.',
-              whyMatch: 'Capitalizes on mathematics, calculus, and programming curiosity.',
-              requiredEducation: 'B.Tech in AI / Computer Science / Mathematics & Computing',
-              entranceExams: ['JEE Advanced', 'JEE Main'],
-              skills: ['Python', 'Linear Algebra', 'PyTorch', 'Model Fine-Tuning']
-            },
-            {
-              name: 'Product Designer & UI/UX Specialist',
-              matchPercentage: 85,
-              description: 'Shapes digital interfaces, user workflows, and design systems.',
-              whyMatch: 'Balances technical understanding with aesthetic intuition.',
-              requiredEducation: 'Bachelor of Design (B.Des)',
-              entranceExams: ['UCEED', 'NID DAT'],
-              skills: ['Figma', 'User Research', 'Design Systems']
-            }
-          ];
-
-      let cardY = 48;
-      careers.slice(0, 3).forEach((c, idx) => {
-        doc.setFillColor(...COLOR_CHARCOAL);
-        doc.roundedRect(margin, cardY, contentWidth, 68, 3, 3, 'F');
-        doc.setDrawColor(45, 45, 50);
-        doc.roundedRect(margin, cardY, contentWidth, 68, 3, 3, 'S');
-
-        // Number Badge
-        doc.setFillColor(35, 35, 40);
-        doc.roundedRect(margin + 5, cardY + 5, 20, 7, 2, 2, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7.5);
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text(`OPTION 0${idx + 1}`, margin + 8, cardY + 10);
-
-        // Match Percentage Badge
-        doc.setFillColor(20, 40, 25);
-        doc.roundedRect(pageWidth - margin - 28, cardY + 5, 23, 7, 2, 2, 'F');
-        doc.setTextColor(52, 211, 153);
-        doc.text(`${c.matchPercentage}% MATCH`, pageWidth - margin - 26, cardY + 10);
-
-        // Career Title
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(c.name, margin + 5, cardY + 19);
-
-        // Description
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.2);
-        doc.setTextColor(...COLOR_SILVER);
-        const descLines = doc.splitTextToSize(c.description, contentWidth - 10);
-        doc.text(descLines, margin + 5, cardY + 25);
-
-        // Why it matches
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text('WHY THIS MATCHES YOU:', margin + 5, cardY + 35);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(doc.splitTextToSize(c.whyMatch, contentWidth - 45), margin + 45, cardY + 35);
-
-        // Required Education
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text('DEGREE / PATHWAY:', margin + 5, cardY + 43);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(c.requiredEducation, margin + 45, cardY + 43);
-
-        // Entrance Exams
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text('KEY ENTRANCE EXAMS:', margin + 5, cardY + 51);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text(c.entranceExams.join(', '), margin + 45, cardY + 51);
-
-        // Essential Skills
-        doc.setFont('helvetica', 'bold');
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text('CORE SKILLS TO BUILD:', margin + 5, cardY + 59);
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text((c.skills || []).join(' • '), margin + 45, cardY + 59);
-
-        cardY += 73;
-      });
-
-      drawFooter(2);
-
-      // ==========================================================
-      // PAGE 3: CHRONOLOGICAL CAREER ROADMAP & MILESTONES
-      // ==========================================================
-      doc.addPage();
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(3, 'Sequential Career Roadmap');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('FOUR-PHASE CAREER MILESTONE ROADMAP', margin, 36);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Your chronological progression from current secondary studies to professional employment.', margin, 42);
-
-      const roadmapPhases = [
-        {
-          phase: 'PHASE 1: SECONDARY FOUNDATIONS (CLASS 11 – 12)',
-          duration: '12 – 18 MONTHS',
-          objective: 'Master foundational syllabi, formula derivation, and entrance examination speed.',
-          actions: [
-            'Maintain strict conceptual depth in core subjects (Physics, Chemistry, Maths / Commerce).',
-            'Complete comprehensive practice of past 10 years entrance examination question papers.',
-            'Build an error log and revise formula handbooks bi-weekly.'
-          ]
-        },
-        {
-          phase: 'PHASE 2: ENTRANCE EXAMINATIONS & ADMISSIONS',
-          duration: '3 – 6 MONTHS',
-          objective: 'Execute high-pressure examination strategy and navigate centralized counseling.',
-          actions: [
-            'Appear for primary entrance exams (JEE Main/Adv, BITSAT, CUET, or state CETs).',
-            'Participate in JoSAA / CSAB or institutional counseling rounds strategically based on rank.',
-            'Secure enrollment in an accredited institution offering robust curriculum and placement cells.'
-          ]
-        },
-        {
-          phase: 'PHASE 3: UNDERGRADUATE MILESTONES (YEARS 1 – 3)',
-          duration: '36 MONTHS',
-          objective: 'Excel academically while constructing real-world proof-of-work and technical craft.',
-          actions: [
-            'Maintain a strong CGPA (above 8.0/10) to qualify for top-tier internships and scholarships.',
-            'Develop 2-3 production-grade open-source projects or write peer-reviewed student research.',
-            'Secure a competitive summer internship at a reputed enterprise or research laboratory.'
-          ]
-        },
-        {
-          phase: 'PHASE 4: PORTFOLIO, INTERNSHIP & CAREER LAUNCH',
-          duration: 'FINAL YEAR',
-          objective: 'Transition from student to verified professional practitioner.',
-          actions: [
-            'Complete a rigorous final capstone project demonstrating end-to-end domain ownership.',
-            'Prepare system design, technical coding interviews, or corporate case studies.',
-            'Participate in campus placement drives or pursue funded postgraduate specializations.'
-          ]
-        }
-      ];
-
-      let rY = 50;
-      roadmapPhases.forEach((phase) => {
-        doc.setFillColor(...COLOR_CHARCOAL);
-        doc.roundedRect(margin, rY, contentWidth, 48, 3, 3, 'F');
-        doc.setDrawColor(45, 45, 50);
-        doc.roundedRect(margin, rY, contentWidth, 48, 3, 3, 'S');
-
-        // Phase Header
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(phase.phase, margin + 6, rY + 8);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text(phase.duration, pageWidth - margin - 6, rY + 8, { align: 'right' });
-
-        doc.setFont('helvetica', 'italic');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_MUTED);
-        doc.text(`Key Objective: ${phase.objective}`, margin + 6, rY + 15);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_SILVER);
-        let aY = rY + 23;
-        phase.actions.forEach(act => {
-          doc.text(`•  ${act}`, margin + 6, aY);
-          aY += 6.5;
-        });
-
-        rY += 54;
-      });
-
-      drawFooter(3);
-
-      // ==========================================================
-      // PAGE 4: STRATEGIC ACTION PLAN (IMMEDIATE, SHORT & LONG TERM)
-      // ==========================================================
-      doc.addPage();
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(4, 'Strategic Action Plan');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('PERSONALIZED ACTION EXECUTION MATRIX', margin, 36);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Concrete, measurable milestones segmented into immediate, medium-term, and long-term horizons.', margin, 42);
-
-      const actionBoxes = [
-        {
-          title: 'IMMEDIATE 30-DAY TARGETS (FOUNDATION BUILDING)',
-          bullets: [
-            'Audit your current syllabus: Identify the top 3 conceptual weaknesses in your primary subjects.',
-            'Establish an uninterrupted 2-hour morning deep-work block dedicated exclusively to problem solving.',
-            'Consolidate all official exam dates, portal registration links, and eligibility criteria.',
-            'Eliminate passive reading: Replace reading notes with active recall and closed-book derivations.'
-          ]
-        },
-        {
-          title: '6-MONTH HORIZON (EXAM READINESS & SPEED)',
-          bullets: [
-            'Complete first round of syllabus coverage across all examination subjects.',
-            'Take a minimum of 1 full-length, timed mock examination every 14 days.',
-            'Maintain an Error Logbook: Every wrong answer must be solved again correctly after 48 hours.',
-            'Begin a weekend side activity (e.g. basic Python programming, technical writing, or design).'
-          ]
-        },
-        {
-          title: '1-YEAR HORIZON (APPLICATION & TRANSITION)',
-          bullets: [
-            'Execute entrance examinations under calm composure and timed pacing.',
-            'Prepare all necessary documents: Category certificates, Class 10/12 marksheets, ID verification.',
-            'Research college placement records, faculty profiles, and scholarship deadlines thoroughly.',
-            'Transition smoothly into your selected undergraduate discipline with an open, curious mindset.'
-          ]
-        },
-        {
-          title: 'PRACTICAL GUIDANCE FOR INDIAN STUDENTS',
-          bullets: [
-            'Do not rely solely on coaching materials; NCERT and standard textbook derivations are mandatory.',
-            'Be vigilant regarding JoSAA/CSAB round-wise seat acceptance and fee deposit deadlines.',
-            'Never hide weak chapters: facing difficult topics early removes fear months before the actual test.',
-            'Your peer group matters: surround yourself with disciplined students who respect focus.'
-          ]
-        }
-      ];
-
-      let abY = 50;
-      actionBoxes.forEach(box => {
-        doc.setFillColor(...COLOR_CHARCOAL);
-        doc.roundedRect(margin, abY, contentWidth, 48, 3, 3, 'F');
-        doc.setDrawColor(45, 45, 50);
-        doc.roundedRect(margin, abY, contentWidth, 48, 3, 3, 'S');
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.5);
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(box.title, margin + 6, abY + 9);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8);
-        doc.setTextColor(...COLOR_SILVER);
-        let bY = abY + 17;
-        box.bullets.forEach(b => {
-          doc.text(`✔  ${b}`, margin + 6, bY);
-          bY += 7;
-        });
-
-        abY += 54;
-      });
-
-      drawFooter(4);
-
-      // ==========================================================
-      // PAGE 5: ADAPTIVE PERSONAL TIMETABLE & STUDY ROUTINE
-      // ==========================================================
-      doc.addPage();
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(5, 'Adaptive Personal Timetable');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('ADAPTIVE DAILY & WEEKLY STUDY SCHEDULE', margin, 36);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Tailored to your current class level and available daily hours. Adaptable for weekdays vs weekends.', margin, 42);
-
-      // Timetable Table
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(margin, 48, contentWidth, 105, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(margin, 48, contentWidth, 105, 3, 3, 'S');
-
-      // Table Header
-      doc.setFillColor(30, 30, 35);
-      doc.rect(margin, 48, contentWidth, 10, 'F');
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_SILVER);
-      doc.text('TIME WINDOW', margin + 6, 54.5);
-      doc.text('ACTIVITY / WORK SESSION', margin + 45, 54.5);
-      doc.text('COGNITIVE FOCUS & EXPECTED OUTCOME', margin + 105, 54.5);
-
-      const timetableSlots = [
-        ['06:00 AM – 07:30 AM', 'Session 1: Deep Analytical Work', 'Fresh mind: Hardest numerical or conceptual derivations'],
-        ['07:30 AM – 08:30 AM', 'Breakfast, Exercise & Review', 'Physical movement, review 10 formula flashcards'],
-        ['08:30 AM – 03:30 PM', 'Academic Hours / College / School', 'Attentive classroom presence, clarify doubts with teachers'],
-        ['04:30 PM – 06:00 PM', 'Session 2: Active Problem Solving', 'Solve 20 practice questions without looking at solutions'],
-        ['06:00 PM – 06:45 PM', 'Decompression & Health Walk', 'Screen-free break to prevent mental fatigue'],
-        ['06:45 PM – 08:30 PM', 'Session 3: Secondary Subject Study', 'Cover secondary subject chapters or write notes'],
-        ['08:30 PM – 09:30 PM', 'Dinner & Family Interaction', 'Relaxation, calm conversational reset'],
-        ['09:30 PM – 10:30 PM', 'Session 4: Revision & Next Day Plan', 'Error notebook analysis + set 3 exact goals for tomorrow'],
-        ['10:45 PM – 05:45 AM', 'Restorative Sleep (7 Hours)', 'Crucial for long-term memory consolidation']
-      ];
-
-      let tY = 66;
-      timetableSlots.forEach((slot, sIdx) => {
-        if (sIdx % 2 === 1) {
-          doc.setFillColor(20, 20, 23);
-          doc.rect(margin, tY - 5, contentWidth, 10, 'F');
-        }
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(7.8);
-        doc.setTextColor(...COLOR_WHITE);
-        doc.text(slot[0], margin + 6, tY + 1.5);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setTextColor(...COLOR_SILVER);
-        doc.text(slot[1], margin + 45, tY + 1.5);
-        doc.text(slot[2], margin + 105, tY + 1.5);
-
-        tY += 10.5;
-      });
-
-      // Weekly Target Card
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(margin, 160, contentWidth, 50, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(margin, 160, contentWidth, 50, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('WEEKLY LEARNING CADENCE & REVISION PROTOCOL', margin + 6, 169);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8);
-      doc.setTextColor(...COLOR_SILVER);
-      const cadenceText = [
-        '•  1-3-7-21 Spaced Repetition Rule: Revisit every difficult topic at day 1, day 3, day 7, and day 21.',
-        '•  Sunday Mock Test Protocol: Every Sunday 09:00 AM – 12:00 PM is reserved for an authentic timed mock test.',
-        '•  Sunday Post-Test Audit: Spend 2:00 PM – 4:00 PM categorizing mistakes into Conceptual, Calculation, or Panic.',
-        '•  Weekend Practical Hour: Spend 90 minutes every Saturday working on practical skills (coding, design, or writing).'
-      ];
-      let cY = 177;
-      cadenceText.forEach(line => {
-        doc.text(line, margin + 6, cY);
-        cY += 7.5;
-      });
-
-      drawFooter(5);
-
-      // ==========================================================
-      // PAGE 6: UNLOST PRINCIPLES, RULES & NEXT STEPS
-      // ==========================================================
-      doc.addPage();
-      doc.setFillColor(15, 15, 17);
-      doc.rect(0, 0, pageWidth, pageHeight, 'F');
-      drawHeader(6, 'Rules of Engagement & Next Steps');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('UNLOST PRINCIPLES: HOW TO NAVIGATE UNCERTAINTY', margin, 36);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Guiding philosophies to maintain composure, avoid burnout, and stay focused.', margin, 42);
-
-      // 2 Column comparison: What to do vs What to avoid
-      const colWidth = (contentWidth - 8) / 2;
-
-      // Left Box: What To Do
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(margin, 48, colWidth, 90, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(margin, 48, colWidth, 90, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.setTextColor(52, 211, 153);
-      doc.text('WHAT TO DO (HIGH-LEVERAGE)', margin + 6, 57);
-
-      const doList = [
-        'Focus on daily input goals (e.g. solve 25 questions) rather than distant rank anxieties.',
-        'Benchmark yourself against official past papers, not social media boastings.',
-        'Talk to actual college seniors currently studying your target degrees.',
-        'Take full rest days when mental fatigue sets in to prevent long-term burnout.',
-        'Use the UNLOST Student Dashboard to track milestone completions.'
-      ];
-      let doY = 66;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.8);
-      doc.setTextColor(...COLOR_SILVER);
-      doList.forEach(item => {
-        const lines = doc.splitTextToSize(`✔  ${item}`, colWidth - 12);
-        doc.text(lines, margin + 6, doY);
-        doY += (lines.length * 4.5) + 3.5;
-      });
-
-      // Right Box: What To Avoid
-      const rightX = margin + colWidth + 8;
-      doc.setFillColor(...COLOR_CHARCOAL);
-      doc.roundedRect(rightX, 48, colWidth, 90, 3, 3, 'F');
-      doc.setDrawColor(45, 45, 50);
-      doc.roundedRect(rightX, 48, colWidth, 90, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
-      doc.setTextColor(248, 113, 113);
-      doc.text('WHAT TO AVOID (COMMON TRAPS)', rightX + 6, 57);
-
-      const avoidList = [
-        'Do not collect dozens of books; mastering 1-2 standard reference works is 10x more effective.',
-        'Never choose a degree solely because a friend or relative insisted without verifying your fit.',
-        'Avoid passive video bingeing: watching solutions is not the same as solving problems yourself.',
-        'Do not panic over bad mock scores; mock tests are diagnostic tools, not definitive verdicts.',
-        'Avoid isolation: maintain healthy communication with supportive family and mentors.'
-      ];
-      let avoidY = 66;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.8);
-      doc.setTextColor(...COLOR_SILVER);
-      avoidList.forEach(item => {
-        const lines = doc.splitTextToSize(`✖  ${item}`, colWidth - 12);
-        doc.text(lines, rightX + 6, avoidY);
-        avoidY += (lines.length * 4.5) + 3.5;
-      });
-
-      // Bottom Call to Action Card
-      doc.setFillColor(25, 25, 30);
-      doc.roundedRect(margin, 146, contentWidth, 70, 3, 3, 'F');
-      doc.setDrawColor(60, 60, 70);
-      doc.roundedRect(margin, 146, contentWidth, 70, 3, 3, 'S');
-
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.setTextColor(...COLOR_WHITE);
-      doc.text('NEXT STEPS IN YOUR UNLOST WORKSPACE', margin + 6, 156);
-
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...COLOR_SILVER);
-      const nextStepsText = [
-        '1. Open your UNLOST Student Dashboard directly (beunlost.in/dashboard.html) — no login required.',
-        '2. Add your top recommended career to "My Career Direction" to activate your personalized milestone tracker.',
-        '3. Shortlist 3-5 target institutions on the College Directory and review their verified admission portals.',
-        '4. Add your immediate weekly target to "My Learning Goals" on your dashboard.',
-        '5. Reach out to our guidance support team anytime at beunlost.in@gmail.com with your queries.'
-      ];
-      let nsY = 166;
-      nextStepsText.forEach(line => {
-        doc.text(line, margin + 6, nsY);
-        nsY += 8;
-      });
-
-      // Signature & Stamp
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8);
-      doc.setTextColor(...COLOR_SILVER);
-      doc.text('UNLOST GUIDANCE COUNCIL', margin + 6, 204);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.5);
-      doc.setTextColor(...COLOR_MUTED);
-      doc.text('Verified Educational Architecture • beunlost.in', margin + 6, 209);
-
-      drawFooter(6);
-
-      // Save PDF to user's device
-      const fileName = `UNLOST_Career_Report_${studentName.replace(/\s+/g, '_')}.pdf`;
-      doc.save(fileName);
-
-      if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
-        window.UnlostApp.showToast('Your 6-Page Career Report PDF has been downloaded!');
-      }
-    } catch (err) {
-      console.error('Error generating PDF report:', err);
-      if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
-        window.UnlostApp.showToast('Generating printable report...');
-      }
-      this.openPrintableReport(studentProfile, analysis);
-    }
+  cleanPdfText(input) {
+    if (input === null || input === undefined) return '';
+    return String(input)
+      .replace(/₹/g, 'Rs. ')
+      .replace(/[–—]/g, ' - ')
+      .replace(/→/g, ' -> ')
+      .replace(/←/g, ' <- ')
+      .replace(/[•·]/g, ' | ')
+      .replace(/[✓✔]/g, '[x]')
+      .replace(/[✖✗✕]/g, '[!]')
+      .replace(/[“”]/g, '"')
+      .replace(/[‘’]/g, "'")
+      .replace(/…/g, '...')
+      .replace(/[^\x20-\x7E\n]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   },
 
   /**
-   * Fallback for browser print dialog if jsPDF encounters device-specific constraints
+   * Normalizes both Career DNA result payloads and legacy (studentProfile, analysis) arguments
    */
-  openPrintableReport(studentProfile, analysis) {
-    const studentName = (studentProfile && studentProfile.name) || 'Student';
-    const stream = (studentProfile && studentProfile.academicStream) || 'Science (PCM)';
-    const dateStr = new Date().toLocaleDateString('en-IN');
-    const w = window.open('', '_blank');
-    if (!w) {
-      alert('Please allow popups to download your printable report.');
-      return;
+  normalizeReportData(primaryInput, legacyAnalysis) {
+    const raw = primaryInput && typeof primaryInput === 'object' ? primaryInput : {};
+    const storedProfile = (window.UnlostApp && typeof window.UnlostApp.getStudentProfile === 'function')
+      ? window.UnlostApp.getStudentProfile()
+      : {};
+
+    const prof = {
+      ...storedProfile,
+      ...(raw.studentProfile && typeof raw.studentProfile === 'object' ? raw.studentProfile : {}),
+      ...(raw.answers && typeof raw.answers === 'object' ? raw.answers : {}),
+    };
+
+    const studentName = this.cleanPdfText(
+      prof.fullName || raw.name || (window.UnlostAuth && window.UnlostAuth.getDisplayName ? window.UnlostAuth.getDisplayName() : '') || 'UNLOST Student'
+    );
+    const educationLevel = this.cleanPdfText(prof.educationLevel || prof.currentClass || raw.educationLevel || 'Student Explorer');
+    const stream = this.cleanPdfText(prof.stream || raw.academicStream || 'Exploring Streams');
+    const location = this.cleanPdfText(
+      [prof.city, prof.state, prof.country || 'India'].filter(Boolean).join(', ')
+    );
+    const marks10 = this.cleanPdfText(prof.class10Marks || prof.marks10 || 'Not provided');
+    const marks12 = this.cleanPdfText(prof.class12Marks || prof.marks12 || 'Not provided');
+    const budget = this.cleanPdfText(prof.educationBudget || prof.budget || 'Not specified');
+    const dailyStudyHours = this.cleanPdfText(
+      prof.dailyStudyHours || (prof.weeklyGoalHours ? `${Math.max(1, Math.round(prof.weeklyGoalHours / 7))}-${Math.max(2, Math.round(prof.weeklyGoalHours / 5))} Hours/day` : '2-3 Hours/day')
+    );
+
+    const analysisSrc = (legacyAnalysis && typeof legacyAnalysis === 'object') ? legacyAnalysis : raw;
+
+    // Normalize trait scores
+    const traitScores = (analysisSrc.traitScores && typeof analysisSrc.traitScores === 'object')
+      ? analysisSrc.traitScores
+      : {};
+
+    // Enrich career items from window.UNLOST_DATA.careers if available
+    const catalogCareers = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.careers))
+      ? window.UNLOST_DATA.careers
+      : [];
+
+    const rawRecs = Array.isArray(analysisSrc.recommendedCareers) ? analysisSrc.recommendedCareers : [];
+    const recommendedCareers = rawRecs.slice(0, 3).map((rec, idx) => {
+      const catalogMatch = catalogCareers.find(c => c.id === rec.id || (c.title && rec.title && c.title.toLowerCase() === rec.title.toLowerCase()));
+      const slot = this.cleanPdfText(
+        rec.slot || (idx === 0 ? 'Best-Match Career' : idx === 1 ? 'Alternative Career' : 'Unconventional Path')
+      );
+      const title = this.cleanPdfText(rec.title || rec.name || catalogMatch?.title || 'Recommended Career Path');
+      const fitScore = Number(rec.fitScore || rec.matchPercentage || (88 - idx * 4));
+      const matchReason = this.cleanPdfText(
+        rec.matchReason || rec.whyMatch || 'Aligned with your Career DNA assessment profile and academic preferences.'
+      );
+      const overview = this.cleanPdfText(rec.overview || rec.description || catalogMatch?.overview || '');
+      const degrees = Array.isArray(rec.degrees) && rec.degrees.length
+        ? rec.degrees.map(d => this.cleanPdfText(d))
+        : (typeof rec.requiredEducation === 'string' && rec.requiredEducation
+          ? [this.cleanPdfText(rec.requiredEducation)]
+          : (catalogMatch?.requiredEducation || ['Relevant Undergraduate Degree']).slice(0, 3).map(d => this.cleanPdfText(d)));
+      const exams = Array.isArray(rec.exams) && rec.exams.length
+        ? rec.exams.map(e => this.cleanPdfText(e))
+        : (Array.isArray(rec.entranceExams) && rec.entranceExams.length
+          ? rec.entranceExams.map(e => this.cleanPdfText(e))
+          : (catalogMatch?.entranceExams || ['CUET UG / Institutional Admissions']).slice(0, 4).map(e => this.cleanPdfText(e)));
+      const skills = Array.isArray(rec.primarySkills) && rec.primarySkills.length
+        ? rec.primarySkills.map(s => this.cleanPdfText(s))
+        : (Array.isArray(rec.skills) && rec.skills.length
+          ? rec.skills.map(s => this.cleanPdfText(s))
+          : (catalogMatch?.importantSkills || ['Problem Solving', 'Communication', 'Domain Fundamentals']).slice(0, 5).map(s => this.cleanPdfText(s)));
+      const roadmapStages = Array.isArray(rec.roadmapStages) && rec.roadmapStages.length
+        ? rec.roadmapStages.map(r => this.cleanPdfText(r))
+        : (catalogMatch?.careerPathways || ['Foundation & Degree Selection', 'Core Skill Mastery', 'Projects & Internships', 'Entry Role & Growth']).slice(0, 4).map(r => this.cleanPdfText(r));
+      const futureDemand = this.cleanPdfText(rec.futureDemand || catalogMatch?.futureDemand || '');
+      const industry = this.cleanPdfText(rec.industry || rec.category || catalogMatch?.industry || 'General');
+
+      return {
+        id: rec.id || catalogMatch?.id || `rec-${idx}`,
+        slot,
+        title,
+        fitScore,
+        matchReason,
+        overview,
+        degrees,
+        exams,
+        skills,
+        roadmapStages,
+        futureDemand,
+        industry,
+      };
+    });
+
+    const strengths = Array.isArray(analysisSrc.strengths) && analysisSrc.strengths.length
+      ? analysisSrc.strengths.map(s => this.cleanPdfText(s))
+      : Object.entries(traitScores)
+          .sort((a, b) => Number(b[1]) - Number(a[1]))
+          .slice(0, 3)
+          .map(([k, v]) => this.cleanPdfText(`${k} (${v}%)`));
+
+    const areasToImprove = Array.isArray(analysisSrc.areasToImprove) && analysisSrc.areasToImprove.length
+      ? analysisSrc.areasToImprove.map(a => this.cleanPdfText(a))
+      : Array.isArray(analysisSrc.growthAreas) && analysisSrc.growthAreas.length
+        ? analysisSrc.growthAreas.map(a => this.cleanPdfText(a))
+        : [
+            'Strengthening core fundamentals alongside timed practice',
+            'Building 2-3 verifiable public portfolio projects beyond coursework',
+            'Verifying admission cutoffs and scholarship timelines on official portals',
+          ];
+
+    const personalityOverview = this.cleanPdfText(
+      analysisSrc.personalityOverview ||
+      (analysisSrc.dominantProfile
+        ? `Dominant Career DNA direction: ${analysisSrc.dominantProfile}. Focus on matching real degrees, verified entrance exams, and hands-on skills to your goals.`
+        : `Generated from your UNLOST Career DNA Assessment. Top strengths: ${strengths.join(', ') || 'Analytical & structured discovery'}.`)
+    );
+
+    const actionableNextSteps = Array.isArray(analysisSrc.actionableNextSteps) && analysisSrc.actionableNextSteps.length
+      ? analysisSrc.actionableNextSteps.map(s => this.cleanPdfText(s))
+      : [
+          'Days 1-14: Compare full career profiles for your top 3 recommendations and note real day-to-day trade-offs.',
+          'Days 15-30: Shortlist 5-6 realistic public and aided colleges and verify entrance exam dates on official portals.',
+          'Days 31-60: Dedicate 5 hours/week to your #1 skill track in the UNLOST Skills Hub and build one tangible project.',
+          'Days 61-90: Prepare scholarship documentation (including State Revenue Income Certificate if applicable) and review weekly progress.',
+        ];
+
+    const meta = (analysisSrc.meta && typeof analysisSrc.meta === 'object') ? analysisSrc.meta : {};
+    const disclaimer = this.cleanPdfText(
+      analysisSrc.disclaimer ||
+      'This report provides structured educational guidance based on your responses. Compatibility scores are indicative only and never guarantee admissions, scholarships, or career outcomes. Always verify fees, cutoffs, and deadlines on official institutional portals.'
+    );
+
+    return {
+      generatedDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+      student: {
+        name: studentName,
+        educationLevel,
+        stream,
+        location,
+        marks10,
+        marks12,
+        budget,
+        dailyStudyHours,
+      },
+      personalityOverview,
+      traitScores,
+      strengths,
+      areasToImprove,
+      recommendedCareers,
+      actionableNextSteps,
+      meta,
+      disclaimer,
+    };
+  },
+
+  /**
+   * Matches 4-5 verified colleges from UNLOST_DATA based on top recommendation exams/degrees
+   */
+  getMatchingColleges(topRec) {
+    const colleges = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.colleges))
+      ? window.UNLOST_DATA.colleges
+      : [];
+    if (!colleges.length) return [];
+
+    const examKeywords = (topRec?.exams || []).join(' ').toLowerCase();
+    const titleLower = (topRec?.title || '').toLowerCase();
+
+    const scored = colleges.map(col => {
+      const blob = [
+        col.name,
+        col.institutionType,
+        ...(col.degrees || []),
+        ...(col.courses || []),
+        ...(col.entranceExams || []),
+      ].join(' ').toLowerCase();
+
+      let score = 0;
+      if (examKeywords.includes('neet') && blob.includes('neet')) score += 5;
+      if (examKeywords.includes('clat') && blob.includes('clat')) score += 5;
+      if ((examKeywords.includes('uceed') || examKeywords.includes('nid')) && (blob.includes('uceed') || blob.includes('nid') || blob.includes('design'))) score += 5;
+      if (examKeywords.includes('jee') && blob.includes('jee')) score += 4;
+      if (examKeywords.includes('cuet') && blob.includes('cuet')) score += 3;
+      if ((titleLower.includes('finance') || titleLower.includes('econ') || titleLower.includes('business')) && (blob.includes('economics') || blob.includes('commerce') || blob.includes('management'))) score += 4;
+      if ((titleLower.includes('software') || titleLower.includes('ai') || titleLower.includes('data')) && (blob.includes('computer science') || blob.includes('b.tech'))) score += 3;
+      if (col.financialAidAvailable) score += 1;
+      return { col, score };
+    }).sort((a, b) => b.score - a.score);
+
+    return scored.slice(0, 5).map(s => s.col);
+  },
+
+  /**
+   * Generates and downloads the personalized 6-page A4 PDF Career Report
+   */
+  generate6PageReport(primaryInput, legacyAnalysis) {
+    const report = this.normalizeReportData(primaryInput, legacyAnalysis);
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      this.downloadStructuredTextFallback(report);
+      return false;
     }
-    w.document.write(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>UNLOST Career Guidance Report — ${studentName}</title>
-        <style>
-          body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #000; color: #fff; padding: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
-          .logo { font-size: 2rem; font-weight: bold; margin-bottom: 1rem; }
-          .un { color: #a1a1aa; }
-          .lost { color: #fff; }
-          h1, h2, h3 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 0.5rem; }
-          .card { background: #18181b; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #27272a; }
-          .tag { display: inline-block; background: #27272a; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; margin-right: 0.5rem; color: #a1a1aa; }
-          @media print { body { background: #fff; color: #000; } .card { background: #f4f4f5; color: #000; border-color: #ddd; } h1, h2, h3 { color: #000; } }
-        </style>
-      </head>
-      <body>
-        <div class="logo"><span class="un">UN</span><span class="lost">LOST</span></div>
-        <h1>Personalized Student Career Dossier</h1>
-        <p>Student: <strong>${studentName}</strong> | Stream: <strong>${stream}</strong> | Date: ${dateStr}</p>
-        <div class="card">
-          <h2>Dominant Career Profile: ${analysis.dominantProfile || 'Engineering & Emerging Tech'}</h2>
-          <p>${analysis.disclaimer || 'Verified educational guidance from UNLOST.'}</p>
-        </div>
-        <button onclick="window.print()" style="padding: 0.8rem 1.5rem; background: #fff; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">Print / Save as PDF</button>
-      </body>
-      </html>
-    `);
-    w.document.close();
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageW = 210;
+    const pageH = 297;
+    const margin = 16;
+    const contentW = pageW - margin * 2;
+    const totalPages = 6;
+
+    const C = {
+      ink: [14, 17, 26],
+      charcoal: [28, 34, 48],
+      muted: [92, 102, 118],
+      border: [214, 220, 230],
+      panel: [246, 248, 252],
+      darkBanner: [10, 14, 28],
+      gold: [179, 146, 82],
+      white: [255, 255, 255],
+    };
+
+    const drawHeaderFooter = (pageNum, subtitle) => {
+      // Top header bar
+      doc.setFillColor(...C.darkBanner);
+      doc.rect(0, 0, pageW, 18, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(215, 222, 234);
+      doc.text('UN', margin, 11.5);
+      doc.setTextColor(255, 255, 255);
+      doc.text('LOST', margin + 6.5, 11.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(196, 174, 128);
+      doc.text(this.cleanPdfText(subtitle).toUpperCase(), pageW - margin, 11.5, { align: 'right' });
+
+      // Bottom footer
+      doc.setDrawColor(...C.border);
+      doc.setLineWidth(0.3);
+      doc.line(margin, pageH - 15, pageW - margin, pageH - 15);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...C.muted);
+      doc.text('UNLOST - Not lost. Just finding my way. | Indicative Educational Guidance', margin, pageH - 10);
+      doc.text(`Page ${pageNum} of ${totalPages}`, pageW - margin, pageH - 10, { align: 'right' });
+    };
+
+    const drawSectionHeading = (y, label, title) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...C.gold);
+      doc.text(this.cleanPdfText(label).toUpperCase(), margin, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(title), margin, y + 6.5);
+      doc.setDrawColor(...C.border);
+      doc.setLineWidth(0.35);
+      doc.line(margin, y + 9.5, pageW - margin, y + 9.5);
+      return y + 14;
+    };
+
+    const writeWrapped = (text, x, y, maxW, fontSize = 9.2, color = C.charcoal, lineH = 4.6, fontStyle = 'normal') => {
+      doc.setFont('helvetica', fontStyle);
+      doc.setFontSize(fontSize);
+      doc.setTextColor(...color);
+      const lines = doc.splitTextToSize(this.cleanPdfText(text), maxW);
+      doc.text(lines, x, y);
+      return y + lines.length * lineH;
+    };
+
+    const safeFileName = `UNLOST-Career-DNA-Report-${report.student.name.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'Student'}.pdf`;
+
+    // =========================================================================
+    // PAGE 1: COVER, STUDENT PROFILE & CAREER DNA BREAKDOWN
+    // =========================================================================
+    doc.setFillColor(...C.darkBanner);
+    doc.rect(0, 0, pageW, 64, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(26);
+    doc.setTextColor(210, 218, 232);
+    doc.text('UN', margin, 26);
+    doc.setTextColor(255, 255, 255);
+    doc.text('LOST', margin + 15.5, 26);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(215, 194, 140);
+    doc.text('NOT LOST. JUST FINDING MY WAY.  |  2027 CAREER GUIDANCE DOSSIER', margin, 34);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(255, 255, 255);
+    doc.text('PERSONALIZED CAREER DNA & ROADMAP REPORT', margin, 47);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(190, 200, 218);
+    doc.text(`Prepared for: ${report.student.name}   |   Generated: ${report.generatedDate}`, margin, 56);
+
+    // Student Profile Grid Box
+    let y = 73;
+    doc.setFillColor(...C.panel);
+    doc.setDrawColor(...C.border);
+    doc.roundedRect(margin, y, contentW, 38, 2.5, 2.5, 'FD');
+
+    const col1X = margin + 5;
+    const col2X = margin + contentW / 2 + 4;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...C.gold);
+    doc.text('STUDENT PROFILE SUMMARY', col1X, y + 7);
+
+    const profileRowsLeft = [
+      ['Student Name:', report.student.name],
+      ['Education Stage:', report.student.educationLevel],
+      ['Academic Stream:', report.student.stream],
+      ['Location:', report.student.location],
+    ];
+    const profileRowsRight = [
+      ['Class 10 Marks:', report.student.marks10],
+      ['Class 12 Marks:', report.student.marks12],
+      ['Budget Preference:', report.student.budget],
+      ['Target Study Time:', report.student.dailyStudyHours],
+    ];
+
+    profileRowsLeft.forEach(([lbl, val], i) => {
+      const ry = y + 14 + i * 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.muted);
+      doc.text(lbl, col1X, ry);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(val).slice(0, 34), col1X + 31, ry);
+    });
+
+    profileRowsRight.forEach(([lbl, val], i) => {
+      const ry = y + 14 + i * 6;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.muted);
+      doc.text(lbl, col2X, ry);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(val).slice(0, 32), col2X + 33, ry);
+    });
+
+    // Personality Overview
+    y = 120;
+    y = drawSectionHeading(y, 'Section 01', 'Career Personality Overview');
+    y = writeWrapped(report.personalityOverview, margin, y, contentW, 9.5, C.charcoal, 4.9);
+
+    // 6-Dimension Career DNA Bars
+    y += 6;
+    y = drawSectionHeading(y, 'Section 02', '6-Dimension Career DNA Breakdown');
+    const traitEntries = Object.entries(report.traitScores);
+    if (traitEntries.length > 0) {
+      traitEntries.forEach(([traitName, rawVal]) => {
+        const score = Math.max(0, Math.min(100, Number(rawVal) || 0));
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.8);
+        doc.setTextColor(...C.ink);
+        doc.text(this.cleanPdfText(traitName), margin, y);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...C.charcoal);
+        doc.text(`${score}%`, pageW - margin, y, { align: 'right' });
+
+        doc.setFillColor(232, 236, 244);
+        doc.roundedRect(margin, y + 2, contentW, 3.6, 1.5, 1.5, 'F');
+        doc.setFillColor(...C.darkBanner);
+        doc.roundedRect(margin, y + 2, Math.max(4, (contentW * score) / 100), 3.6, 1.5, 1.5, 'F');
+        y += 10.5;
+      });
+    } else {
+      y = writeWrapped('Complete the 12-question Career DNA Assessment on survey.html to unlock detailed 6-dimension trait bars.', margin, y, contentW);
+      y += 6;
+    }
+
+    // Strengths & Growth Areas two-column boxes
+    y += 4;
+    const halfW = (contentW - 6) / 2;
+    const boxH = Math.min(52, pageH - 22 - y);
+    if (boxH >= 32) {
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, halfW, boxH, 2.5, 2.5, 'FD');
+      doc.roundedRect(margin + halfW + 6, y, halfW, boxH, 2.5, 2.5, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.ink);
+      doc.text('PRIMARY STRENGTHS', margin + 4.5, y + 7);
+      doc.text('AREAS TO STRENGTHEN', margin + halfW + 10.5, y + 7);
+
+      let sy = y + 13.5;
+      report.strengths.slice(0, 3).forEach(s => {
+        sy = writeWrapped(`- ${s}`, margin + 4.5, sy, halfW - 9, 8.4, C.charcoal, 4.2) + 1.5;
+      });
+
+      let gy = y + 13.5;
+      report.areasToImprove.slice(0, 3).forEach(g => {
+        gy = writeWrapped(`- ${g}`, margin + halfW + 10.5, gy, halfW - 9, 8.1, C.charcoal, 4.1) + 1.2;
+      });
+    }
+
+    // Footer Page 1
+    doc.setDrawColor(...C.border);
+    doc.line(margin, pageH - 15, pageW - margin, pageH - 15);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...C.muted);
+    doc.text('UNLOST - Not lost. Just finding my way. | Indicative Educational Guidance', margin, pageH - 10);
+    doc.text(`Page 1 of ${totalPages}`, pageW - margin, pageH - 10, { align: 'right' });
+
+    // =========================================================================
+    // PAGE 2: TOP 3 RECOMMENDED CAREER PATHS
+    // =========================================================================
+    doc.addPage();
+    drawHeaderFooter(2, 'Top 3 Recommended Career Paths');
+    y = 26;
+    y = drawSectionHeading(y, 'Section 03', 'Your Top 3 Career Recommendations');
+
+    const recsToShow = report.recommendedCareers.length > 0
+      ? report.recommendedCareers
+      : [{
+          slot: 'Assessment Needed',
+          title: 'Complete Career DNA Assessment',
+          fitScore: 0,
+          matchReason: 'Take the 12-question Career DNA Assessment on UNLOST to generate genuine personalized career recommendations.',
+          degrees: ['Available after assessment'],
+          exams: ['Available after assessment'],
+          skills: ['Available after assessment'],
+          roadmapStages: ['Take survey.html to unlock your personalized roadmap'],
+          futureDemand: '',
+          industry: 'Guidance',
+        }];
+
+    recsToShow.forEach((rec, idx) => {
+      const cardTop = y;
+      const cardH = 74;
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...(idx === 0 ? C.gold : C.border));
+      doc.setLineWidth(idx === 0 ? 0.6 : 0.3);
+      doc.roundedRect(margin, cardTop, contentW, cardH, 2.5, 2.5, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.8);
+      doc.setTextColor(...C.gold);
+      doc.text(`${rec.slot.toUpperCase()}  |  ${rec.industry.toUpperCase()}`, margin + 5, cardTop + 7);
+
+      if (rec.fitScore > 0) {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...C.ink);
+        doc.text(`${rec.fitScore}% INDICATIVE FIT`, pageW - margin - 5, cardTop + 7.5, { align: 'right' });
+      }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(12.5);
+      doc.setTextColor(...C.ink);
+      doc.text(rec.title, margin + 5, cardTop + 14.5);
+
+      let cy = cardTop + 20.5;
+      cy = writeWrapped(`Why it fits: ${rec.matchReason}`, margin + 5, cy, contentW - 10, 8.6, C.charcoal, 4.2);
+      cy += 1.8;
+      cy = writeWrapped(`Required Qualifications: ${rec.degrees.slice(0, 2).join(' | ')}`, margin + 5, cy, contentW - 10, 8.3, C.ink, 4.1);
+      cy += 1.5;
+      cy = writeWrapped(`Entrance Exams: ${rec.exams.slice(0, 4).join(', ')}`, margin + 5, cy, contentW - 10, 8.3, C.charcoal, 4.1);
+      cy += 1.5;
+      cy = writeWrapped(`Core Skills: ${rec.skills.slice(0, 5).join(', ')}`, margin + 5, cy, contentW - 10, 8.3, C.charcoal, 4.1);
+      if (rec.futureDemand && cy < cardTop + cardH - 8) {
+        cy += 1.5;
+        writeWrapped(`Opportunities & Outlook: ${rec.futureDemand.slice(0, 185)}`, margin + 5, cy, contentW - 10, 8.0, C.muted, 3.9);
+      }
+
+      y += cardH + 6;
+    });
+
+    // =========================================================================
+    // PAGE 3: EDUCATIONAL PATHWAY & MATCHING COLLEGES
+    // =========================================================================
+    doc.addPage();
+    drawHeaderFooter(3, 'Educational Pathway & Verified Institutions');
+    y = 26;
+    const primaryRec = recsToShow[0];
+    y = drawSectionHeading(y, 'Section 04', `Educational Pathway: ${primaryRec.title}`);
+
+    primaryRec.roadmapStages.slice(0, 4).forEach((stage, idx) => {
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 16, 2, 2, 'FD');
+
+      doc.setFillColor(...C.darkBanner);
+      doc.roundedRect(margin + 3.5, y + 3.5, 18, 9, 1.5, 1.5, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(255, 255, 255);
+      doc.text(`STEP 0${idx + 1}`, margin + 12.5, y + 9.2, { align: 'center' });
+
+      writeWrapped(stage, margin + 25, y + 7, contentW - 29, 9, C.ink, 4.3, 'bold');
+      y += 19.5;
+    });
+
+    y += 5;
+    y = drawSectionHeading(y, 'Section 05', 'Verified Institutions to Research');
+    const colleges = this.getMatchingColleges(primaryRec);
+    if (colleges.length > 0) {
+      colleges.forEach(col => {
+        if (y > pageH - 38) return;
+        doc.setFillColor(...C.panel);
+        doc.setDrawColor(...C.border);
+        doc.roundedRect(margin, y, contentW, 25, 2, 2, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(...C.ink);
+        doc.text(this.cleanPdfText(col.name), margin + 4.5, y + 6.5);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(...C.muted);
+        doc.text(this.cleanPdfText(`${col.location} | ${col.institutionType}`).slice(0, 92), margin + 4.5, y + 11.5);
+
+        writeWrapped(
+          `Exams: ${(col.entranceExams || []).slice(0, 2).join(', ')} | Fees: ${col.feeInfo || 'Verify on official portal'}`,
+          margin + 4.5,
+          y + 16.5,
+          contentW - 9,
+          8,
+          C.charcoal,
+          3.8
+        );
+        y += 28;
+      });
+    } else {
+      writeWrapped('Explore 30+ verified colleges with fee bands, hostel info, and official portals in the UNLOST Colleges directory.', margin, y, contentW);
+    }
+
+    // =========================================================================
+    // PAGE 4: ENTRANCE EXAMS & SCHOLARSHIP / NON-ITR READINESS
+    // =========================================================================
+    doc.addPage();
+    drawHeaderFooter(4, 'Entrance Exams & Scholarship Strategy');
+    y = 26;
+    y = drawSectionHeading(y, 'Section 06', 'Relevant Entrance Exams & Official Portals');
+
+    const examNames = Array.from(new Set(recsToShow.flatMap(r => r.exams || []))).slice(0, 6);
+    const catalogExams = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.entranceExams))
+      ? window.UNLOST_DATA.entranceExams
+      : [];
+
+    const matchedExams = catalogExams.filter(ex =>
+      examNames.some(en => en.toLowerCase().includes((ex.name || '').split(' ')[0].toLowerCase()))
+    ).slice(0, 4);
+
+    const examsToRender = matchedExams.length > 0 ? matchedExams : catalogExams.slice(0, 4);
+    examsToRender.forEach(ex => {
+      if (y > 145) return;
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 22, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.8);
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(ex.name), margin + 4.5, y + 6.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(...C.muted);
+      doc.text(this.cleanPdfText(`Conducted by: ${ex.conductedBy || 'Official Body'} | Schedule: ${ex.datesNote || 'Check official portal'}`).slice(0, 95), margin + 4.5, y + 12);
+      doc.setTextColor(...C.charcoal);
+      doc.text(this.cleanPdfText(`Official Portal: ${ex.officialPortal || 'Verify directly online'}`), margin + 4.5, y + 17.5);
+      y += 25;
+    });
+
+    y = Math.max(y + 4, 152);
+    y = drawSectionHeading(y, 'Section 07', 'Scholarship & Non-ITR Financial Aid Strategy');
+    y = writeWrapped(
+      'Students from families without an Income Tax Return (ITR) remain eligible for major central, state, and private foundation scholarships using an official State Revenue / Tehsildar Income Certificate or notarized income declaration.',
+      margin,
+      y,
+      contentW,
+      9,
+      C.charcoal,
+      4.5
+    );
+    y += 4;
+
+    const scholarships = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.scholarships))
+      ? window.UNLOST_DATA.scholarships.slice(0, 4)
+      : [];
+    scholarships.forEach(sc => {
+      if (y > pageH - 28) return;
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 18, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(sc.name).slice(0, 74), margin + 4.5, y + 6);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(...C.charcoal);
+      doc.text(this.cleanPdfText(`Benefit: ${sc.amount} | Non-ITR: ${sc.nonItrAccepted ? 'Supported' : 'Verify requirements'}`).slice(0, 96), margin + 4.5, y + 11.5);
+      doc.setTextColor(...C.muted);
+      doc.text(this.cleanPdfText(`Official Portal: ${sc.officialUrl || 'scholarships.gov.in'}`), margin + 4.5, y + 15.8);
+      y += 20.5;
+    });
+
+    // =========================================================================
+    // PAGE 5: PERSONALIZED STUDY TIMETABLE & SKILL DEVELOPMENT TRACKS
+    // =========================================================================
+    doc.addPage();
+    drawHeaderFooter(5, 'Study Schedule & Core Skill Tracks');
+    y = 26;
+    y = drawSectionHeading(y, 'Section 08', `Daily Study Blueprint (${report.student.dailyStudyHours})`);
+
+    const studyBlocks = [
+      ['Morning (60-90 min)', 'High-Focus Deep Work', 'Core concepts, problem derivation, or primary stream theory without phone distractions.'],
+      ['Afternoon (60 min)', 'Active Problem Drills', 'Timed numerical exercises, writing drills, or past-paper practice aligned to target exams.'],
+      ['Evening (45-60 min)', 'Practical Skill Building', `Hands-on projects in ${(primaryRec.skills || []).slice(0, 2).join(' & ') || 'core career skills'} via the UNLOST Skills Hub.`],
+      ['Night (20-30 min)', 'Error Log & Recall', 'Review mistakes made today, summarize 3 key takeaways, and set tomorrow top priority.'],
+    ];
+
+    studyBlocks.forEach(([time, block, detail]) => {
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 20, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.gold);
+      doc.text(time, margin + 4.5, y + 6.5);
+      doc.setTextColor(...C.ink);
+      doc.setFontSize(9.5);
+      doc.text(block, margin + 44, y + 6.5);
+      writeWrapped(detail, margin + 4.5, y + 12.5, contentW - 9, 8.3, C.charcoal, 4.0);
+      y += 23;
+    });
+
+    y += 5;
+    y = drawSectionHeading(y, 'Section 09', 'Priority Skills & Free Learning Resources');
+    const skillsData = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.skills))
+      ? window.UNLOST_DATA.skills.slice(0, 4)
+      : [];
+
+    skillsData.forEach(sk => {
+      if (y > pageH - 28) return;
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 21, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.3);
+      doc.setTextColor(...C.ink);
+      doc.text(this.cleanPdfText(`${sk.title} (${sk.level})`).slice(0, 82), margin + 4.5, y + 6.5);
+      const firstRes = (sk.freeResources && sk.freeResources[0]) ? `${sk.freeResources[0].name} (${sk.freeResources[0].url})` : 'See UNLOST Skills Hub';
+      const firstProj = (sk.projects && sk.projects[0]) ? sk.projects[0] : 'Build a documented starter project';
+      writeWrapped(`Starter Resource: ${firstRes}`, margin + 4.5, y + 12, contentW - 9, 8, C.charcoal, 3.8);
+      writeWrapped(`Hands-On Project: ${firstProj}`, margin + 4.5, y + 17, contentW - 9, 8, C.muted, 3.8);
+      y += 24;
+    });
+
+    // =========================================================================
+    // PAGE 6: 90-DAY ACTION PLAN, VERIFICATION CHECKLIST & DISCLAIMER
+    // =========================================================================
+    doc.addPage();
+    drawHeaderFooter(6, '90-Day Action Plan & Ethical Guidance');
+    y = 26;
+    y = drawSectionHeading(y, 'Section 10', 'Actionable 90-Day Execution Plan');
+
+    report.actionableNextSteps.slice(0, 5).forEach((step, idx) => {
+      doc.setFillColor(...C.panel);
+      doc.setDrawColor(...C.border);
+      doc.roundedRect(margin, y, contentW, 21, 2, 2, 'FD');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.2);
+      doc.setTextColor(...C.gold);
+      doc.text(`ACTION 0${idx + 1}`, margin + 4.5, y + 6.5);
+      writeWrapped(step, margin + 4.5, y + 12, contentW - 9, 8.8, C.ink, 4.2);
+      y += 24;
+    });
+
+    y += 4;
+    y = drawSectionHeading(y, 'Section 11', 'Official Verification Portals');
+    const portals = [
+      'National Testing Agency (JEE Main, NEET UG, CUET UG): https://nta.ac.in',
+      'National Scholarship Portal (Govt. of India): https://scholarships.gov.in',
+      'JoSAA / CSAB Engineering Counseling: https://josaa.nic.in',
+      'NPTEL Free IIT/IISc University Courses: https://nptel.ac.in',
+      'UNLOST Student Platform: https://krishna0492.github.io/Beunlost-/',
+    ];
+    portals.forEach(p => {
+      y = writeWrapped(`- ${p}`, margin, y, contentW, 8.6, C.charcoal, 4.5) + 1;
+    });
+
+    // Ethical Disclaimer Box
+    y = Math.max(y + 8, 224);
+    doc.setFillColor(248, 245, 238);
+    doc.setDrawColor(...C.gold);
+    doc.setLineWidth(0.5);
+    doc.roundedRect(margin, y, contentW, 38, 2.5, 2.5, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(...C.ink);
+    doc.text('IMPORTANT GUIDANCE & VERIFICATION NOTICE', margin + 5, y + 7.5);
+    writeWrapped(report.disclaimer, margin + 5, y + 13.5, contentW - 10, 8.2, C.charcoal, 4.3);
+    writeWrapped(
+      'Optional account sync: Sign in to your UNLOST account anytime to keep your profile, bookmarks, and saved Career DNA reports synced across devices.',
+      margin + 5,
+      y + 29,
+      contentW - 10,
+      7.9,
+      C.muted,
+      4.0
+    );
+
+    doc.save(safeFileName);
+    if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
+      window.UnlostApp.showToast('Career DNA PDF Report downloaded!');
+    }
+    return true;
+  },
+
+  /**
+   * Backwards-compatible alias
+   */
+  downloadReportPDF(studentProfile, analysis) {
+    return this.generate6PageReport(studentProfile, analysis);
+  },
+
+  /**
+   * Clean offline fallback without window.open or window.alert popups
+   */
+  downloadStructuredTextFallback(report) {
+    const lines = [
+      'UNLOST — PERSONALIZED CAREER DNA REPORT',
+      'Not lost. Just finding my way.',
+      '========================================================================',
+      `Student: ${report.student.name}`,
+      `Stage: ${report.student.educationLevel} | Stream: ${report.student.stream}`,
+      `Location: ${report.student.location} | Generated: ${report.generatedDate}`,
+      '',
+      '1. CAREER PERSONALITY OVERVIEW',
+      report.personalityOverview,
+      '',
+      '2. TOP 3 RECOMMENDED CAREER PATHS',
+      ...report.recommendedCareers.flatMap((r, i) => [
+        `${i + 1}. ${r.title} (${r.slot} - ${r.fitScore}% Indicative Fit)`,
+        `   Why it fits: ${r.matchReason}`,
+        `   Qualifications: ${r.degrees.join(' | ')}`,
+        `   Entrance Exams: ${r.exams.join(', ')}`,
+        `   Core Skills: ${r.skills.join(', ')}`,
+        `   Pathway: ${r.roadmapStages.join(' -> ')}`,
+        '',
+      ]),
+      '3. ACTIONABLE 90-DAY NEXT STEPS',
+      ...report.actionableNextSteps.map((s, i) => `${i + 1}. ${s}`),
+      '',
+      'DISCLAIMER',
+      report.disclaimer,
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `UNLOST-Career-DNA-Report-${Date.now()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
+      window.UnlostApp.showToast('PDF library offline — downloaded formatted text report instead.');
+    }
   }
 };

@@ -55,12 +55,17 @@
       </div>
 
       <div class="charcoal-card" style="padding: 2.5rem 2rem;">
-        <div id="contact-success" style="display:none; padding:1rem; border-radius:var(--radius-md); background:rgba(16, 185, 129, 0.15); border:1px solid #10b981; color:#6ee7b7; margin-bottom:1.5rem;">
-          Thank you! Your message has been received. Our guidance team will get back to you shortly at your registered email address.
+        <div id="contact-success" style="display:none; padding:1.1rem; border-radius:var(--radius-md); background:rgba(16, 185, 129, 0.12); border:1px solid #10b981; color:#a7f3d0; margin-bottom:1.5rem; font-size:0.9rem; line-height:1.55;">
+          <strong style="color:#ffffff; display:block; margin-bottom:0.35rem;">Draft ready to send via your email app.</strong>
+          Because UNLOST is hosted statically on GitHub Pages, messages are delivered directly through your email client to <strong>beunlost.in@gmail.com</strong>.
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.85rem;">
+            <a id="contact-mailto-link" href="mailto:beunlost.in@gmail.com" class="btn btn-primary btn-sm">Open Email App →</a>
+            <button type="button" id="contact-copy-btn" class="btn btn-outline btn-sm">Copy Message Text</button>
+          </div>
         </div>
 
         <form id="contact-form">
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+          <div class="two-col-form" style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
             <div class="form-group">
               <label class="form-label" for="contact-name">Your Name</label>
               <input type="text" id="contact-name" class="form-input" required placeholder="e.g. Aarav Sharma">
@@ -111,7 +116,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -166,12 +171,37 @@
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script>
+    let lastFormattedDraft = '';
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
+      const name = (document.getElementById('contact-name').value || '').trim();
+      const email = (document.getElementById('contact-email').value || '').trim();
+      const subject = (document.getElementById('contact-subject').value || 'UNLOST Inquiry').trim();
+      const message = (document.getElementById('contact-message').value || '').trim();
+      const body = `Name: ${name}\nReply Email: ${email}\nTopic: ${subject}\n\nMessage:\n${message}`;
+      lastFormattedDraft = `To: beunlost.in@gmail.com\nSubject: [UNLOST] ${subject}\n\n${body}`;
+
+      const mailtoHref = `mailto:beunlost.in@gmail.com?subject=${encodeURIComponent('[UNLOST] ' + subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoLink = document.getElementById('contact-mailto-link');
+      if (mailtoLink) mailtoLink.setAttribute('href', mailtoHref);
+
       document.getElementById('contact-success').style.display = 'block';
-      document.getElementById('contact-form').reset();
-      window.UnlostApp.showToast('Message sent to UNLOST support');
+      if (window.UnlostApp) window.UnlostApp.showToast('Email draft ready for beunlost.in@gmail.com');
     });
+
+    const copyBtn = document.getElementById('contact-copy-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && lastFormattedDraft) {
+            await navigator.clipboard.writeText(lastFormattedDraft);
+            if (window.UnlostApp) window.UnlostApp.showToast('Message copied to clipboard');
+          }
+        } catch {
+          if (window.UnlostApp) window.UnlostApp.showToast('Use the Open Email App button to send directly');
+        }
+      });
+    }
   </script>
   <script src="./assets/js/newyear2027.js"></script>
 </body>

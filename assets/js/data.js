@@ -2701,21 +2701,22 @@ const UNLOST_DATA_STORE = {
     }
   });
 
-  // 5. Complete 10-Category Skills Hub
+  // 5. Complete 11-Category Skills Hub (Covers all core & emerging student domains)
   store.skills = [
     {
       id: 'sk-programming',
       title: 'Programming & Algorithmic Problem Solving',
       category: 'Programming',
       level: 'Beginner to Intermediate',
+      levelTier: 'Beginner',
       duration: '12–16 Weeks (6–8 hrs/week)',
       description: 'Learn how to think like a computer scientist using Python or C++ — variables, functions, recursion, data structures, and clean debugging.',
       whyItMatters: 'Programming is the universal literacy of technology, research, data analysis, and automation — regardless of whether your degree says B.Tech, B.Sc, or Economics.',
       beginnerRoadmap: [
-        'Weeks 1–4: Master Python syntax, loops, functions, files, and debugging basics.',
-        'Weeks 5–8: Learn core data structures (arrays, hash maps, stacks, queues, trees) and Git/GitHub.',
-        'Weeks 9–12: Solve 75–100 graded logic problems and write modular, tested CLI utilities.',
-        'Weeks 13–16: Build one non-trivial desktop/automation project with clean README documentation.'
+        'Weeks 1–4 (Beginner): Master Python syntax, loops, functions, files, and debugging basics.',
+        'Weeks 5–8 (Intermediate): Learn core data structures (arrays, hash maps, stacks, queues, trees) and Git/GitHub.',
+        'Weeks 9–12 (Intermediate): Solve 75–100 graded logic problems and write modular, tested CLI utilities.',
+        'Weeks 13–16 (Advanced): Build one non-trivial desktop/automation project with clean README documentation and unit tests.'
       ],
       freeResources: [
         { name: 'Harvard CS50x & CS50P (cs50.harvard.edu)', url: 'https://cs50.harvard.edu/python/' },
@@ -2725,39 +2726,19 @@ const UNLOST_DATA_STORE = {
       recommendedFor: ['Software Engineering', 'AI & ML', 'Data Science', 'Research']
     },
     {
-      id: 'sk-web-dev',
-      title: 'Modern Web Development (Frontend & Backend)',
-      category: 'Web Development',
-      level: 'Beginner to Intermediate',
-      duration: '14–18 Weeks (8 hrs/week)',
-      description: 'Build fast, responsive, accessible web applications using semantic HTML, CSS, JavaScript, React, REST APIs, and databases.',
-      whyItMatters: 'Shipping live web applications gives any student instant, verifiable proof of skill that employers, clients, and colleges can inspect in 30 seconds.',
-      beginnerRoadmap: [
-        'Weeks 1–4: Semantic HTML5, Flexbox/CSS Grid, responsive design, and clean typography.',
-        'Weeks 5–9: Core JavaScript (DOM, async/await, fetch APIs, state management).',
-        'Weeks 10–14: React components, routing, and building a Node/Express or Firebase backend.',
-        'Weeks 15–18: Deploy 2 live apps with authentication, error handling, and real user testing.'
-      ],
-      freeResources: [
-        { name: 'The Odin Project (Full-Stack Free Curriculum)', url: 'https://www.theodinproject.com' },
-        { name: 'MDN Web Docs & freeCodeCamp', url: 'https://developer.mozilla.org' }
-      ],
-      projects: ['College & Scholarship comparison web app', 'Markdown study notes workspace with local/cloud sync', 'Local small-business booking & catalog site'],
-      recommendedFor: ['Software Engineering', 'Product Design', 'Entrepreneurship']
-    },
-    {
       id: 'sk-ai',
       title: 'Artificial Intelligence & Applied Machine Learning',
       category: 'Artificial Intelligence',
-      level: 'Intermediate',
+      level: 'Intermediate to Advanced',
+      levelTier: 'Advanced',
       duration: '16–20 Weeks (8 hrs/week)',
       description: 'Understand how supervised models, neural networks, embeddings, and modern LLMs work — and how to evaluate them honestly.',
       whyItMatters: 'Moving from passive AI user to someone who understands datasets, evaluation metrics, and applied ML tooling sets you apart across every modern field.',
       beginnerRoadmap: [
-        'Weeks 1–4: Python NumPy, Pandas, Matplotlib, and basic probability/linear algebra intuition.',
-        'Weeks 5–9: Classical ML (regression, decision trees, clustering, cross-validation) with scikit-learn.',
-        'Weeks 10–14: Neural networks & PyTorch fundamentals using Fast.ai.',
-        'Weeks 15–20: Build and evaluate an applied ML or structured LLM tool with clear failure-mode analysis.'
+        'Weeks 1–4 (Beginner): Python NumPy, Pandas, Matplotlib, and basic probability/linear algebra intuition.',
+        'Weeks 5–9 (Intermediate): Classical ML (regression, decision trees, clustering, cross-validation) with scikit-learn.',
+        'Weeks 10–14 (Intermediate): Neural networks & PyTorch fundamentals using Fast.ai.',
+        'Weeks 15–20 (Advanced): Build and evaluate an applied ML or structured LLM tool with clear failure-mode analysis.'
       ],
       freeResources: [
         { name: 'Fast.ai Practical Deep Learning for Coders', url: 'https://course.fast.ai' },
@@ -2767,39 +2748,85 @@ const UNLOST_DATA_STORE = {
       recommendedFor: ['AI & ML', 'Data Science', 'Robotics', 'Research']
     },
     {
-      id: 'sk-math',
-      title: 'Applied Mathematics & Quantitative Intuition',
-      category: 'Mathematics',
-      level: 'All Levels',
-      duration: '10–14 Weeks (5 hrs/week)',
-      description: 'Build visual, intuitive command over linear algebra, probability, statistics, and discrete math — without rote formula memorization.',
-      whyItMatters: 'Quantitative clarity powers Computer Science, AI, Economics, Finance, Engineering, and scientific research — and heals math anxiety caused by rushed school teaching.',
+      id: 'sk-data-analytics',
+      title: 'Data Analytics, SQL & Evidence-Based Storytelling',
+      category: 'Data Analytics',
+      level: 'Beginner to Intermediate',
+      levelTier: 'Intermediate',
+      duration: '10–14 Weeks (6 hrs/week)',
+      description: 'Clean messy datasets, write analytical SQL queries, perform exploratory statistics in Python/Excel, and present honest visual dashboards.',
+      whyItMatters: 'Organizations across finance, policy, healthcare, e-commerce, and engineering rely on people who can turn raw numbers into verified decisions.',
       beginnerRoadmap: [
-        'Weeks 1–3: Visual Linear Algebra (vectors, transformations, matrices, eigenvalues).',
-        'Weeks 4–7: Probability, Bayes’ theorem, distributions, and statistical thinking.',
-        'Weeks 8–10: Discrete math (sets, logic, graphs, combinatorics) for CS & reasoning.',
-        'Weeks 11–14: Apply concepts to real datasets or simulations in Python/spreadsheets.'
+        'Weeks 1–3 (Beginner): Spreadsheet modeling (pivot tables, lookup formulas, data cleaning, chart clarity).',
+        'Weeks 4–7 (Intermediate): SQL foundations (SELECT, JOIN, GROUP BY, window functions) on real public datasets.',
+        'Weeks 8–10 (Intermediate): Python Pandas & exploratory data analysis with statistical sanity checks.',
+        'Weeks 11–14 (Advanced): Publish an interactive public dashboard + written findings memo highlighting data limitations.'
       ],
       freeResources: [
-        { name: '3Blue1Brown Visual Math Series', url: 'https://www.3blue1brown.com' },
-        { name: 'Khan Academy Statistics, Calculus & Linear Algebra', url: 'https://www.khanacademy.org/math' }
+        { name: 'Kaggle Learn — SQL, Pandas & Data Visualization (Free)', url: 'https://www.kaggle.com/learn' },
+        { name: 'Mode SQL Tutorial for Data Analysis', url: 'https://mode.com/sql-tutorial/' }
       ],
-      projects: ['Monte Carlo simulation of exam/investment scenarios', 'Visual explainer notebook on Bayes’ Theorem', 'Statistical audit of public weather or transit data'],
-      recommendedFor: ['Engineering', 'AI & ML', 'Economics', 'Finance', 'Physics']
+      projects: ['Indian state literacy & college fee comparison dashboard', 'Personal study-hours vs. mock-test score correlation tracker', 'Open government transit or climate dataset SQL audit'],
+      recommendedFor: ['Data Science', 'Business & Finance', 'Economics', 'Public Policy']
+    },
+    {
+      id: 'sk-web-dev',
+      title: 'Modern Web Development (Frontend & Backend)',
+      category: 'Web Development',
+      level: 'Beginner to Intermediate',
+      levelTier: 'Intermediate',
+      duration: '14–18 Weeks (8 hrs/week)',
+      description: 'Build fast, responsive, accessible web applications using semantic HTML, CSS, JavaScript, React, REST APIs, and databases.',
+      whyItMatters: 'Shipping live web applications gives any student instant, verifiable proof of skill that employers, clients, and colleges can inspect in 30 seconds.',
+      beginnerRoadmap: [
+        'Weeks 1–4 (Beginner): Semantic HTML5, Flexbox/CSS Grid, responsive design, and clean typography.',
+        'Weeks 5–9 (Intermediate): Core JavaScript (DOM, async/await, fetch APIs, state management).',
+        'Weeks 10–14 (Intermediate): React components, routing, and building a Node/Express or Supabase backend.',
+        'Weeks 15–18 (Advanced): Deploy 2 live apps with authentication, accessibility checks, and real user testing.'
+      ],
+      freeResources: [
+        { name: 'The Odin Project (Full-Stack Free Curriculum)', url: 'https://www.theodinproject.com' },
+        { name: 'MDN Web Docs & freeCodeCamp', url: 'https://developer.mozilla.org' }
+      ],
+      projects: ['College & Scholarship comparison web app', 'Markdown study notes workspace with local/cloud sync', 'Local small-business booking & catalog site'],
+      recommendedFor: ['Software Engineering', 'Product Design', 'Entrepreneurship']
+    },
+    {
+      id: 'sk-design',
+      title: 'UI/UX Design, Visual Hierarchy & Prototyping',
+      category: 'UI/UX Design',
+      level: 'Beginner to Intermediate',
+      levelTier: 'Beginner',
+      duration: '10–14 Weeks (6 hrs/week)',
+      description: 'Master typography, spacing, accessibility contrast, user flows, wireframing, and interactive prototyping using Figma.',
+      whyItMatters: 'Strong design judgment elevates everything from software interfaces and slide decks to architecture, startups, and communication.',
+      beginnerRoadmap: [
+        'Weeks 1–3 (Beginner): Study visual hierarchy, grid systems, spacing, and typography fundamentals.',
+        'Weeks 4–6 (Intermediate): Learn Figma auto-layout, reusable components, and WCAG color contrast.',
+        'Weeks 7–10 (Intermediate): Practice UX research — map real user pain points before opening Figma.',
+        'Weeks 11–14 (Advanced): Redesign a frustrating everyday app flow and document your reasoning as a case study.'
+      ],
+      freeResources: [
+        { name: 'Figma Learn — Official Design Basics (Free)', url: 'https://help.figma.com/hc/en-us/categories/360002051613' },
+        { name: 'Google Material Design & WCAG Accessibility Guidelines', url: 'https://m3.material.io' }
+      ],
+      projects: ['Accessible redesign of a public transit or exam portal', 'Complete monochrome design token system in Figma'],
+      recommendedFor: ['Product Design', 'Web Development', 'Architecture', 'Media']
     },
     {
       id: 'sk-communication',
       title: 'Clear Writing, Speaking & Interview Communication',
       category: 'Communication',
-      level: 'Essential (All Levels)',
+      level: 'Essential (Beginner to Advanced)',
+      levelTier: 'Beginner',
       duration: '8–10 Weeks (3–4 hrs/week)',
       description: 'Structure ideas clearly in emails, essays, presentations, and interviews so capable work never goes unnoticed.',
       whyItMatters: 'Thousands of skilled students lose internships, scholarships, and interviews not from lack of intelligence, but because they cannot articulate their thinking calmly.',
       beginnerRoadmap: [
-        'Weeks 1–2: Learn pyramid writing (lead with the point, back with 3 structured reasons, cut filler).',
-        'Weeks 3–5: Write 1 short 400-word essay or project breakdown every week and edit it ruthlessly.',
-        'Weeks 6–8: Practice 2-minute spoken explanations of technical/academic topics on camera.',
-        'Weeks 9–10: Conduct 4 structured mock interviews (admissions, scholarship, or internship).'
+        'Weeks 1–2 (Beginner): Learn pyramid writing (lead with the point, back with 3 structured reasons, cut filler).',
+        'Weeks 3–5 (Intermediate): Write 1 short 400-word essay or project breakdown every week and edit it ruthlessly.',
+        'Weeks 6–8 (Intermediate): Practice 2-minute spoken explanations of technical/academic topics on camera.',
+        'Weeks 9–10 (Advanced): Conduct 4 structured mock interviews (admissions, scholarship, or internship).'
       ],
       freeResources: [
         { name: 'Purdue OWL Academic & Professional Writing Lab', url: 'https://owl.purdue.edu' },
@@ -2810,17 +2837,18 @@ const UNLOST_DATA_STORE = {
     },
     {
       id: 'sk-problem-solving',
-      title: 'First-Principles Problem Solving & Structured Reasoning',
-      category: 'Problem-Solving',
-      level: 'All Levels',
+      title: 'Critical Thinking & First-Principles Problem Solving',
+      category: 'Critical Thinking',
+      level: 'All Levels (Beginner to Advanced)',
+      levelTier: 'Intermediate',
       duration: '8–12 Weeks (4 hrs/week)',
-      description: 'Break ambiguous real-world problems into testable root causes, weigh trade-offs calmly, and avoid logical fallacies.',
+      description: 'Break ambiguous real-world problems into testable root causes, weigh trade-offs calmly, and spot logical fallacies.',
       whyItMatters: 'Every top exam, engineering debug session, consulting case, and life decision rewards people who stay calm and decompose messy situations systematically.',
       beginnerRoadmap: [
-        'Weeks 1–3: Learn MECE issue trees (breaking any problem into non-overlapping parts).',
-        'Weeks 4–6: Practice guesstimation, Fermi estimation, and data sanity-checking.',
-        'Weeks 7–9: Study common cognitive biases (confirmation bias, sunk cost, herd thinking).',
-        'Weeks 10–12: Write 3 real-world decision memos (e.g., choosing a degree, diagnosing a school/local bottleneck).'
+        'Weeks 1–3 (Beginner): Learn MECE issue trees (breaking any problem into non-overlapping parts).',
+        'Weeks 4–6 (Intermediate): Practice guesstimation, Fermi estimation, and data sanity-checking.',
+        'Weeks 7–9 (Intermediate): Study common cognitive biases (confirmation bias, sunk cost, herd thinking).',
+        'Weeks 10–12 (Advanced): Write 3 real-world decision memos (e.g., choosing a degree, diagnosing a local bottleneck).'
       ],
       freeResources: [
         { name: 'Farnam Street Mental Models Library', url: 'https://fs.blog/mental-models/' },
@@ -2834,14 +2862,15 @@ const UNLOST_DATA_STORE = {
       title: 'Personal Finance, Budgeting & Economic Literacy',
       category: 'Financial Literacy',
       level: 'Beginner (Essential)',
+      levelTier: 'Beginner',
       duration: '6–8 Weeks (3 hrs/week)',
       description: 'Understand compounding, inflation, education loan math, taxes/ITR basics, emergency funds, and how to evaluate career/degree ROI.',
       whyItMatters: 'Students who understand loan interest, living budgets, and scholarship ROI avoid crippling debt traps and make calmer career choices.',
       beginnerRoadmap: [
-        'Weeks 1–2: Cash-flow budgeting, tracking expenses, and inflation vs. real returns.',
-        'Weeks 3–4: Simple vs. compound interest, education loan EMI math, and moratorium traps.',
-        'Weeks 5–6: Basics of Indian banking, PAN, ITR vs. non-ITR income certificates, and insurance.',
-        'Weeks 7–8: Long-term index investing concepts and reading basic financial statements.'
+        'Weeks 1–2 (Beginner): Cash-flow budgeting, tracking expenses, and inflation vs. real returns.',
+        'Weeks 3–4 (Beginner): Simple vs. compound interest, education loan EMI math, and moratorium traps.',
+        'Weeks 5–6 (Intermediate): Basics of Indian banking, PAN, ITR vs. non-ITR income certificates, and insurance.',
+        'Weeks 7–8 (Intermediate): Long-term index investing concepts and reading basic financial statements.'
       ],
       freeResources: [
         { name: 'Zerodha Varsity — Personal Finance & Markets (Free)', url: 'https://zerodha.com/varsity/' },
@@ -2854,15 +2883,16 @@ const UNLOST_DATA_STORE = {
       id: 'sk-entrepreneurship',
       title: 'Entrepreneurship, User Discovery & Unit Economics',
       category: 'Entrepreneurship',
-      level: 'Beginner to Intermediate',
+      level: 'Intermediate to Advanced',
+      levelTier: 'Advanced',
       duration: '10–12 Weeks (5 hrs/week)',
       description: 'Learn how real businesses validate customer pain, price value honestly, acquire first users, and measure profit vs. vanity metrics.',
       whyItMatters: 'Even if you never start a company, thinking like an owner makes you far more valuable in internships, product teams, and independent freelance work.',
       beginnerRoadmap: [
-        'Weeks 1–3: Conduct 15 honest user interviews without pitching your idea first.',
-        'Weeks 4–6: Map basic unit economics (customer acquisition cost, margins, breakeven).',
-        'Weeks 7–9: Launch a minimal working prototype or service offer to 5 real testers.',
-        'Weeks 10–12: Review real user feedback and document what worked vs. failed.'
+        'Weeks 1–3 (Beginner): Conduct 15 honest user interviews without pitching your idea first.',
+        'Weeks 4–6 (Intermediate): Map basic unit economics (customer acquisition cost, margins, breakeven).',
+        'Weeks 7–9 (Intermediate): Launch a minimal working prototype or service offer to 5 real testers.',
+        'Weeks 10–12 (Advanced): Review real user feedback and document what worked vs. failed.'
       ],
       freeResources: [
         { name: 'Y Combinator Startup School (Free)', url: 'https://www.startupschool.org' },
@@ -2872,18 +2902,41 @@ const UNLOST_DATA_STORE = {
       recommendedFor: ['Entrepreneurship', 'Management', 'Product Design', 'Engineering']
     },
     {
+      id: 'sk-math',
+      title: 'Applied Mathematics & Quantitative Intuition',
+      category: 'Mathematics',
+      level: 'All Levels (Beginner to Advanced)',
+      levelTier: 'Intermediate',
+      duration: '10–14 Weeks (5 hrs/week)',
+      description: 'Build visual, intuitive command over linear algebra, probability, statistics, and discrete math — without rote formula memorization.',
+      whyItMatters: 'Quantitative clarity powers Computer Science, AI, Economics, Finance, Engineering, and scientific research — and heals math anxiety caused by rushed school teaching.',
+      beginnerRoadmap: [
+        'Weeks 1–3 (Beginner): Visual Linear Algebra (vectors, transformations, matrices, eigenvalues).',
+        'Weeks 4–7 (Intermediate): Probability, Bayes’ theorem, distributions, and statistical thinking.',
+        'Weeks 8–10 (Intermediate): Discrete math (sets, logic, graphs, combinatorics) for CS & reasoning.',
+        'Weeks 11–14 (Advanced): Apply concepts to real datasets or simulations in Python/spreadsheets.'
+      ],
+      freeResources: [
+        { name: '3Blue1Brown Visual Math Series', url: 'https://www.3blue1brown.com' },
+        { name: 'Khan Academy Statistics, Calculus & Linear Algebra', url: 'https://www.khanacademy.org/math' }
+      ],
+      projects: ['Monte Carlo simulation of exam/investment scenarios', 'Visual explainer notebook on Bayes’ Theorem', 'Statistical audit of public weather or transit data'],
+      recommendedFor: ['Engineering', 'AI & ML', 'Economics', 'Finance', 'Physics']
+    },
+    {
       id: 'sk-research',
       title: 'Scientific & Academic Research Methods',
       category: 'Research',
-      level: 'Beginner to Intermediate',
+      level: 'Intermediate to Advanced',
+      levelTier: 'Advanced',
       duration: '10–12 Weeks (4–5 hrs/week)',
       description: 'Learn how to read peer-reviewed papers, synthesize literature, design unbiased surveys/experiments, and cite sources with academic integrity.',
       whyItMatters: 'Research literacy unlocks funded fellowships, undergraduate publications, strong university essays, and immunity to internet misinformation.',
       beginnerRoadmap: [
-        'Weeks 1–3: Learn how to search Google Scholar/arXiv and dissect a paper (abstract, method, limitations).',
-        'Weeks 4–6: Understand control groups, sampling bias, correlation vs. causation, and ethics.',
-        'Weeks 7–9: Practice proper citation management (Zotero) and clear structured synthesis.',
-        'Weeks 10–12: Write a 1,500-word literature review or original mini-study on a topic you care about.'
+        'Weeks 1–3 (Beginner): Learn how to search Google Scholar/arXiv and dissect a paper (abstract, method, limitations).',
+        'Weeks 4–6 (Intermediate): Understand control groups, sampling bias, correlation vs. causation, and ethics.',
+        'Weeks 7–9 (Intermediate): Practice proper citation management (Zotero) and clear structured synthesis.',
+        'Weeks 10–12 (Advanced): Write a 1,500-word literature review or original mini-study on a topic you care about.'
       ],
       freeResources: [
         { name: 'Understanding Research Methods (Free Audit — Univ. of London)', url: 'https://www.coursera.org' },
@@ -2891,27 +2944,6 @@ const UNLOST_DATA_STORE = {
       ],
       projects: ['Annotated 8-paper literature synthesis on a science or policy question', 'Original small-sample survey with transparent methodology & limitations'],
       recommendedFor: ['Science & Research', 'Psychology', 'Economics', 'Law', 'AI']
-    },
-    {
-      id: 'sk-design',
-      title: 'UI/UX Design, Visual Hierarchy & Prototyping',
-      category: 'Design',
-      level: 'Beginner to Intermediate',
-      duration: '10–14 Weeks (6 hrs/week)',
-      description: 'Master typography, spacing, accessibility contrast, user flows, wireframing, and interactive prototyping using Figma.',
-      whyItMatters: 'Strong design judgment elevates everything from software interfaces and slide decks to architecture, startups, and communication.',
-      beginnerRoadmap: [
-        'Weeks 1–3: Study visual hierarchy, grid systems, spacing, and typography fundamentals.',
-        'Weeks 4–6: Learn Figma auto-layout, components, and accessible color contrast.',
-        'Weeks 7–10: Practice UX research — map user pain points before opening Figma.',
-        'Weeks 11–14: Redesign a frustrating everyday app flow and document your reasoning as a case study.'
-      ],
-      freeResources: [
-        { name: 'Figma Learn — Official Design Basics (Free)', url: 'https://help.figma.com/hc/en-us/categories/360002051613' },
-        { name: 'Google Material Design & WCAG Accessibility Guidelines', url: 'https://m3.material.io' }
-      ],
-      projects: ['Accessible redesign of a public transit or exam portal', 'Complete monochrome design token system in Figma'],
-      recommendedFor: ['Product Design', 'Web Development', 'Architecture', 'Media']
     }
   ];
 })(UNLOST_DATA_STORE);

@@ -85,12 +85,12 @@
 
       <!-- Multi-Filter Bar -->
       <div class="charcoal-card" style="padding:1.25rem; margin-bottom:2rem;">
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:0.75rem;">
-          <div class="search-input-wrapper" style="grid-column: span 2; min-width:220px;">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="scholarship-search" class="search-input" placeholder="Search scholarship, provider, or course...">
-          </div>
+        <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="scholarship-search" class="search-input" placeholder="Search scholarship, provider, state, or course...">
+        </div>
 
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem;">
           <select id="sc-income-filter" class="filter-select" aria-label="Filter by family income">
             <option value="all">Any Family Income</option>
             <option value="2.5">My Family Income ≤ ₹2.5L</option>
@@ -101,9 +101,6 @@
 
           <select id="sc-state-filter" class="filter-select" aria-label="Filter by state">
             <option value="all">All States &amp; National</option>
-            <option value="All India">All India (National)</option>
-            <option value="Maharashtra">Maharashtra</option>
-            <option value="Jammu & Kashmir">Jammu &amp; Kashmir</option>
           </select>
 
           <select id="sc-type-filter" class="filter-select" aria-label="Filter by provider type">
@@ -118,6 +115,29 @@
             <option value="Merit">Pure Merit</option>
             <option value="Need-Based">Need-Based</option>
             <option value="Merit-cum-Means">Merit-cum-Means</option>
+          </select>
+
+          <select id="sc-academic-filter" class="filter-select" aria-label="Filter by academic requirement">
+            <option value="all">Any Academic Score</option>
+            <option value="open">Open / Standard Passing</option>
+            <option value="60">60%+ Board / Exam Eligible</option>
+            <option value="80">80%+ / Top Percentile Merit</option>
+          </select>
+
+          <select id="sc-category-filter" class="filter-select" aria-label="Filter by student category">
+            <option value="all">All Student Categories</option>
+            <option value="open">General / EWS / Open to All</option>
+            <option value="women">Women / Girl Students</option>
+            <option value="reserved">SC / ST / OBC / Minority</option>
+          </select>
+
+          <select id="sc-degree-filter" class="filter-select" aria-label="Filter by degree or course">
+            <option value="all">All Degrees &amp; Courses</option>
+            <option value="engineering">Engineering / Tech / CS</option>
+            <option value="medicine">Medicine / Healthcare</option>
+            <option value="science">Science / Research</option>
+            <option value="ug">General UG (BA / BCom / BSc / BBA)</option>
+            <option value="pg">Postgraduate / Master's</option>
           </select>
         </div>
 
@@ -134,7 +154,7 @@
       </div>
 
       <!-- Scholarships Grid -->
-      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;">
+      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
     </div>
@@ -150,7 +170,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -225,9 +245,54 @@
       const stateSelect = document.getElementById('sc-state-filter');
       const typeSelect = document.getElementById('sc-type-filter');
       const basisSelect = document.getElementById('sc-basis-filter');
+      const academicSelect = document.getElementById('sc-academic-filter');
+      const categorySelect = document.getElementById('sc-category-filter');
+      const degreeSelect = document.getElementById('sc-degree-filter');
       const nonItrChk = document.getElementById('sc-nonitr-filter');
       const resetBtn = document.getElementById('sc-reset-btn');
       if (!grid) return;
+
+      // Populate State dropdown dynamically from verified dataset
+      const uniqueStates = Array.from(new Set(scholarships.map(s => s.state || 'All India'))).sort((a, b) => {
+        if (a === 'All India') return -1;
+        if (b === 'All India') return 1;
+        return a.localeCompare(b);
+      });
+      uniqueStates.forEach(st => {
+        const opt = document.createElement('option');
+        opt.value = st;
+        opt.textContent = st === 'All India' ? 'All India (National)' : st;
+        stateSelect.appendChild(opt);
+      });
+
+      const matchesAcademic = (s, val) => {
+        if (val === 'all') return true;
+        const elig = String(s.eligibility || '').toLowerCase();
+        if (val === '80') return /80%|85%|90%|top 1%|top 20|merit|rank|jee|neet/.test(elig) || (s.basis || '').toLowerCase() === 'merit';
+        if (val === '60') return !/top 1%/.test(elig);
+        if (val === 'open') return !/80%|85%|90%|top 1%|top 20/.test(elig);
+        return true;
+      };
+
+      const matchesCategory = (s, val) => {
+        if (val === 'all') return true;
+        const hay = [s.name, s.eligibility, s.provider, s.nonItrNote].join(' ').toLowerCase();
+        if (val === 'women') return /girl|women|female|pragati|single girl/.test(hay);
+        if (val === 'reserved') return /sc|st|obc|minority|ebc|backward|reserved|post-matric/.test(hay);
+        if (val === 'open') return !/\bonly for (sc|st|minority|girl|women)\b/.test(hay);
+        return true;
+      };
+
+      const matchesDegree = (s, val) => {
+        if (val === 'all') return true;
+        const hay = [s.courses, s.eligibility, s.name].join(' ').toLowerCase();
+        if (val === 'engineering') return /b\.tech|b\.e\.|engineering|technical|computer|technology|all ug|any/.test(hay);
+        if (val === 'medicine') return /mbbs|medical|medicine|health|bds|all ug|any/.test(hay);
+        if (val === 'science') return /b\.sc|science|research|inspire|basic science|all ug|any/.test(hay);
+        if (val === 'ug') return /undergraduate|ug|b\.a\.|b\.com|b\.sc|bba|degree|all|any/.test(hay);
+        if (val === 'pg') return /postgraduate|pg|master|m\.tech|m\.sc|phd|higher education/.test(hay);
+        return true;
+      };
 
       const render = () => {
         const q = (searchInput.value || '').toLowerCase().trim();
@@ -235,6 +300,9 @@
         const st = stateSelect.value;
         const type = typeSelect.value;
         const basis = basisSelect.value;
+        const acad = academicSelect.value;
+        const cat = categorySelect.value;
+        const deg = degreeSelect.value;
         const onlyNonItr = nonItrChk.checked;
         const statuses = (window.UnlostApp && typeof window.UnlostApp.getScholarshipStatuses === 'function')
           ? window.UnlostApp.getScholarshipStatuses()
@@ -243,13 +311,12 @@
         const filtered = scholarships.filter(s => {
           const text = [s.name, s.provider, s.amount, s.eligibility, s.courses, s.state, s.nonItrNote].join(' ').toLowerCase();
           const matchQ = !q || text.includes(q);
-          // If student selects their income cap (e.g. <= 5L), show scholarships whose maxIncomeLakhs is >= student's bracket (or pure merit 99)
           const matchIncome = inc === 'all' || (s.maxIncomeLakhs || 99) >= parseFloat(inc);
           const matchState = st === 'all' || (s.state || 'All India') === st || (st !== 'All India' && (s.state || 'All India') === 'All India');
           const matchType = type === 'all' || (s.type || '').toLowerCase() === type.toLowerCase();
           const matchBasis = basis === 'all' || (s.basis || '').toLowerCase() === basis.toLowerCase();
           const matchNonItr = !onlyNonItr || Boolean(s.nonItrAccepted);
-          return matchQ && matchIncome && matchState && matchType && matchBasis && matchNonItr;
+          return matchQ && matchIncome && matchState && matchType && matchBasis && matchNonItr && matchesAcademic(s, acad) && matchesCategory(s, cat) && matchesDegree(s, deg);
         });
 
         countEl.textContent = `${filtered.length} OF ${scholarships.length} SCHEMES`;
@@ -332,13 +399,19 @@
       };
 
       window.updateScStatus = (id, status) => {
-        if (window.UnlostApp && typeof window.UnlostApp.setScholarshipStatus === 'function') {
-          window.UnlostApp.setScholarshipStatus(id, status);
-          if (status && !window.UnlostApp.isSaved('scholarships', id)) {
-            window.UnlostApp.toggleBookmark('scholarships', id);
+        if (!window.UnlostApp) return;
+        // Require sign-in before mutating status if workspace bookmarking is gated
+        if (status && !window.UnlostApp.isSaved('scholarships', id)) {
+          const saved = window.UnlostApp.toggleBookmark('scholarships', id);
+          if (!saved) {
+            render();
+            return;
           }
-          render();
         }
+        if (typeof window.UnlostApp.setScholarshipStatus === 'function') {
+          window.UnlostApp.setScholarshipStatus(id, status);
+        }
+        render();
       };
 
       resetBtn.addEventListener('click', () => {
@@ -347,11 +420,14 @@
         stateSelect.value = 'all';
         typeSelect.value = 'all';
         basisSelect.value = 'all';
+        academicSelect.value = 'all';
+        categorySelect.value = 'all';
+        degreeSelect.value = 'all';
         nonItrChk.checked = false;
         render();
       });
 
-      [searchInput, incomeSelect, stateSelect, typeSelect, basisSelect, nonItrChk].forEach(el => {
+      [searchInput, incomeSelect, stateSelect, typeSelect, basisSelect, academicSelect, categorySelect, degreeSelect, nonItrChk].forEach(el => {
         el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', render);
       });
 

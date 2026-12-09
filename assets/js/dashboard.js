@@ -134,6 +134,13 @@ window.UnlostDashboard = {
     const savedCareerIds = this.bookmarks.careers || [];
     const savedCareerItems = (window.UNLOST_DATA?.careers || []).filter(c => savedCareerIds.includes(c.id));
 
+    const academicChips = [
+      this.student.educationLevel,
+      this.student.stream,
+      this.student.state,
+      this.student.budgetPreference ? `Budget: ${this.student.budgetPreference}` : ''
+    ].filter(Boolean);
+
     container.innerHTML = `
       <div style="margin-bottom: 1rem;">
         <span class="tag tag-silver">Active Focus</span>
@@ -141,6 +148,11 @@ window.UnlostDashboard = {
         <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">
           ${this.student.stream ? `Aligned with your stream: <strong style="color:#ffffff;">${this.esc(this.student.stream)}</strong>` : 'Complete optional student onboarding anytime to tailor streams and eligibility.'}
         </p>
+        ${academicChips.length > 0 ? `
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.65rem;">
+            ${academicChips.map(chip => `<span class="tag" style="font-size:0.72rem;">${this.esc(chip)}</span>`).join('')}
+          </div>
+        ` : ''}
       </div>
       ${savedCareerItems.length > 0 ? `
         <div style="margin-bottom:0.85rem;">
@@ -359,6 +371,7 @@ window.UnlostDashboard = {
                 ${this.esc(g.text)}
               </span>
             </div>
+            <button type="button" class="btn btn-ghost btn-sm delete-goal-btn" data-gid="${this.esc(g.id)}" aria-label="Remove goal" style="padding:0.2rem 0.45rem; font-size:0.8rem; color:var(--text-dim);">✕</button>
           </li>
         `).join('')}
       </ul>
@@ -537,7 +550,7 @@ window.UnlostDashboard = {
       }
     });
 
-    // Delegate click for dynamically rendered Add Goal button
+    // Delegate click for dynamically rendered Add Goal & Delete Goal buttons
     document.addEventListener('click', (e) => {
       if (e.target && e.target.id === 'add-goal-btn') {
         const newGoalInput = document.getElementById('new-goal-input');
@@ -550,6 +563,17 @@ window.UnlostDashboard = {
         this.renderLearningGoals();
         this.syncProgress();
         window.UnlostApp.showToast('Learning goal saved');
+      }
+
+      const deleteBtn = e.target && e.target.closest ? e.target.closest('.delete-goal-btn') : null;
+      if (deleteBtn) {
+        const gid = deleteBtn.getAttribute('data-gid');
+        let goals = JSON.parse(localStorage.getItem('unlost_weekly_goals') || '[]');
+        goals = goals.filter(g => g.id !== gid);
+        localStorage.setItem('unlost_weekly_goals', JSON.stringify(goals));
+        this.renderLearningGoals();
+        this.syncProgress();
+        window.UnlostApp.showToast('Learning goal removed');
       }
     });
 
@@ -580,7 +604,7 @@ window.UnlostDashboard = {
       });
     }
 
-    // PDF Report Generator Download Triggers
+    // PDF Report Generator Download Triggers (uses real completed assessment or saved cloud report)
     const triggerReportDownload = () => {
       let surveyData = null;
       try {
@@ -588,49 +612,16 @@ window.UnlostDashboard = {
         if (raw) surveyData = JSON.parse(raw);
       } catch (e) {}
 
+      if (!surveyData && Array.isArray(this._savedReports) && this._savedReports[0]?.payload) {
+        surveyData = this._savedReports[0].payload;
+      }
+
       if (!surveyData) {
-        const activeCareer = (this.student?.careerGoals && this.student.careerGoals[0]) || 'Software Architect';
-        surveyData = {
-          answers: {
-            fullName: this.student?.fullName || 'Student',
-            currentClass: this.student?.stream || '12th Standard',
-            stream: this.student?.stream || 'Science (PCM)',
-            primaryMotivation: 'Mastering core technologies, technical depth, and solving complex problems.',
-            workEnvironment: 'Hybrid / Deep focus studio',
-            dailyStudyHours: '4-6 Hours'
-          },
-          recommendedCareers: [
-            {
-              id: 'software-engineer',
-              title: activeCareer,
-              fitScore: 94,
-              matchReason: 'Direct alignment with your analytical problem solving and quantitative aptitude.',
-              primarySkills: ['Systems Design', 'Algorithms', 'Full-stack Architecture', 'Data Structures'],
-              roadmapStages: [
-                'Phase 1: Foundations & Core Mathematics',
-                'Phase 2: Data Structures & Project Portfolio',
-                'Phase 3: Real-World Systems & Distributed Apps',
-                'Phase 4: Industry Leadership & System Architecture'
-              ]
-            },
-            {
-              id: 'ai-researcher',
-              title: 'AI / Machine Learning Engineer',
-              fitScore: 91,
-              matchReason: 'Exceptional mathematical interest and curiosity for automated intelligence models.',
-              primarySkills: ['Linear Algebra', 'PyTorch', 'Vector Embeddings', 'Model Fine-tuning'],
-              roadmapStages: ['Math Foundations', 'Core ML Algorithms', 'Deep Learning & Transformers', 'Production Deployment']
-            },
-            {
-              id: 'data-scientist',
-              title: 'Data & Quantitative Analyst',
-              fitScore: 87,
-              matchReason: 'High affinity for pattern recognition, statistical reasoning, and data analysis.',
-              primarySkills: ['Python', 'SQL', 'Statistical Modeling', 'Visualization'],
-              roadmapStages: ['Statistics Fundamentals', 'Data Wrangling', 'Predictive Modeling', 'Strategic Impact']
-            }
-          ]
-        };
+        if (window.UnlostApp) {
+          window.UnlostApp.showToast('Complete the Career DNA Assessment first to generate your personalized PDF report.');
+        }
+        window.location.href = './survey.html';
+        return;
       }
 
       if (window.UnlostReportGenerator) {

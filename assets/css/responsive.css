@@ -147,3 +147,23 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+@media (max-width: 560px) {
+  .btn-ny-nav {
+    display: none !important;
+  }
+
+  .nav-container {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .nav-actions {
+    gap: 0.5rem;
+  }
+
+  .unlost-logo {
+    flex-shrink: 0;
+  }
+}
+

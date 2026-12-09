@@ -173,9 +173,9 @@
 
         <div id="question-host"></div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem;">
           <button type="button" id="btn-prev" class="btn btn-outline">← Previous</button>
-          <div style="display:flex; gap:0.75rem;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
             <button type="button" id="btn-reset" class="btn btn-ghost btn-sm">Start Over</button>
             <button type="button" id="btn-next" class="btn btn-primary">Next Question →</button>
           </div>
@@ -199,7 +199,7 @@
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access platform with no login required. Your profile, saved bookmarks, and assessment progress stay privately in this browser's local storage and do not sync across devices.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -494,12 +494,19 @@
       function computeCareerDNA() {
         const traits = { tech: 0, science: 0, business: 0, creative: 0, people: 0, lawPolicy: 0 };
         const meta = { mathLevel: 'medium', studyYears: '3-4', budgetSensitivity: 'medium', backupStyle: 'skill-first' };
+        const rawResponses = [];
 
         QUESTIONS.forEach(q => {
           const idx = answers[q.id];
           if (idx === undefined) return;
           const opt = q.options[idx];
           if (!opt) return;
+          rawResponses.push({
+            questionId: q.id,
+            category: q.category,
+            selectedOptionIndex: idx,
+            selectedLabel: opt.label
+          });
           Object.entries(opt.weights || {}).forEach(([k, v]) => {
             traits[k] = (traits[k] || 0) + v;
           });
@@ -523,6 +530,24 @@
           'Law, Policy & Strategy': Math.min(98, Math.round((traits.lawPolicy / maxTrait) * 92 + 6))
         };
 
+        const sortedTraits = Object.entries(traitScores).sort((a, b) => b[1] - a[1]);
+        const primaryTraitName = sortedTraits[0][0];
+        const secondaryTraitName = sortedTraits[1][0];
+
+        const horizonText = meta.studyYears === '6+'
+          ? 'long-horizon academic specialization (6+ years)'
+          : meta.studyYears === '5-6'
+            ? 'focused postgraduate or integrated study (5–6 years)'
+            : 'practical 3–4 year degrees paired with hands-on portfolio building';
+
+        const budgetText = meta.budgetSensitivity === 'high'
+          ? 'Because affordability matters strongly to you, your plan prioritizes low-fee public institutions, skill-first entry routes, and early scholarship preparation.'
+          : meta.budgetSensitivity === 'low'
+            ? 'Your flexibility lets you prioritize research mentorship, institutional depth, and interdisciplinary exposure.'
+            : 'Balancing strong public colleges with merit-aided private institutions gives you the cleanest return on educational investment.';
+
+        const personalityOverview = `Your responses point to a ${primaryTraitName} & ${secondaryTraitName} profile. You are most energized when working at the intersection of ${primaryTraitName.toLowerCase()} and ${secondaryTraitName.toLowerCase()}, favoring ${horizonText}. ${budgetText}`;
+
         const careers = (window.UNLOST_DATA && window.UNLOST_DATA.careers) ? window.UNLOST_DATA.careers : [];
 
         // Score every career cleanly based on its dnaProfile weights
@@ -536,7 +561,6 @@
             maxPossible += maxTrait * w;
           });
 
-          // Penalize long-study paths slightly if student prefers 3-4 years
           if (meta.studyYears === '3-4' && (c.educationLevel || '').toLowerCase().includes('mbbs')) {
             raw *= 0.72;
           }
@@ -560,59 +584,77 @@
           s.career.isUnconventional
         ) || scored.find(s => s.career.id !== bestMatch.career.id && s.career.id !== alternative.career.id) || scored[2];
 
+        const buildRec = (entry, slot, scoreOverride, reason) => {
+          const c = entry.career;
+          return {
+            slot,
+            id: c.id,
+            title: c.title,
+            category: c.category,
+            industry: c.industry || c.category,
+            educationLevel: c.educationLevel || '',
+            fitScore: scoreOverride,
+            overview: c.overview || '',
+            matchReason: reason,
+            primarySkills: (c.importantSkills || []).slice(0, 6),
+            degrees: (c.requiredEducation || []).slice(0, 4),
+            exams: (c.entranceExams || []).slice(0, 4),
+            roadmapStages: (c.careerPathways || []).slice(0, 4),
+            opportunities: (c.whatTheyDo || []).slice(0, 3),
+            futureDemand: c.futureDemand || '',
+            salaryContext: c.salaryContext || '',
+            alternativePathways: (c.alternativePathways || []).slice(0, 2)
+          };
+        };
+
         const recs = [
-          {
-            slot: 'Best-Match Career',
-            id: bestMatch.career.id,
-            title: bestMatch.career.title,
-            category: bestMatch.career.category,
-            fitScore: bestMatch.score,
-            overview: bestMatch.career.overview,
-            matchReason: `Strongest alignment with your top Career DNA drivers and ${meta.studyYears}-year study horizon.`,
-            primarySkills: (bestMatch.career.importantSkills || []).slice(0, 5),
-            degrees: (bestMatch.career.requiredEducation || []).slice(0, 3),
-            exams: (bestMatch.career.entranceExams || []).slice(0, 3),
-            roadmapStages: (bestMatch.career.careerPathways || []).slice(0, 4)
-          },
-          {
-            slot: 'Alternative Career',
-            id: alternative.career.id,
-            title: alternative.career.title,
-            category: alternative.career.category,
-            fitScore: Math.min(alternative.score, bestMatch.score - 2),
-            overview: alternative.career.overview,
-            matchReason: `Combines your secondary strengths with a distinct industry trajectory and resilient backup options.`,
-            primarySkills: (alternative.career.importantSkills || []).slice(0, 5),
-            degrees: (alternative.career.requiredEducation || []).slice(0, 3),
-            exams: (alternative.career.entranceExams || []).slice(0, 3),
-            roadmapStages: (alternative.career.careerPathways || []).slice(0, 4)
-          },
-          {
-            slot: 'Unconventional Path',
-            id: unconventional.career.id,
-            title: unconventional.career.title,
-            category: unconventional.career.category,
-            fitScore: Math.min(unconventional.score, Math.max(64, bestMatch.score - 5)),
-            overview: unconventional.career.overview,
-            matchReason: `An interdisciplinary or fast-growing field that fits your natural curiosity beyond conventional herd choices.`,
-            primarySkills: (unconventional.career.importantSkills || []).slice(0, 5),
-            degrees: (unconventional.career.requiredEducation || []).slice(0, 3),
-            exams: (unconventional.career.entranceExams || []).slice(0, 3),
-            roadmapStages: (unconventional.career.careerPathways || []).slice(0, 4)
-          }
+          buildRec(
+            bestMatch,
+            'Best-Match Career',
+            bestMatch.score,
+            `Strongest match with your top driver (${primaryTraitName}: ${sortedTraits[0][1]}%) and your ${meta.studyYears}-year study timeline.`
+          ),
+          buildRec(
+            alternative,
+            'Alternative Career',
+            Math.min(alternative.score, bestMatch.score - 2),
+            `Leverages your secondary strength (${secondaryTraitName}: ${sortedTraits[1][1]}%) in a distinct industry with resilient backup routes.`
+          ),
+          buildRec(
+            unconventional,
+            'Unconventional Path',
+            Math.min(unconventional.score, Math.max(64, bestMatch.score - 5)),
+            `An interdisciplinary path aligned with your curiosity and ${meta.backupStyle === 'skill-first' ? 'skill-first execution preference' : 'broader academic interests'}.`
+          )
         ];
 
-        const sortedTraits = Object.entries(traitScores).sort((a, b) => b[1] - a[1]);
-        const strengths = sortedTraits.slice(0, 3).map(([name]) => name);
+        const strengths = sortedTraits.slice(0, 3).map(([name, sc]) => `${name} (${sc}%)`);
         const areasToImprove = [
-          meta.mathLevel === 'low' || meta.mathLevel === 'rebuilding' ? 'Structured quantitative reasoning & foundational problem drills' : 'Communicating complex technical ideas clearly in writing & interviews',
-          meta.budgetSensitivity === 'high' ? 'Early scholarship documentation & high-ROI skill portfolio building' : 'Hands-on public portfolio projects beyond classroom grades',
-          'Networking with working professionals and verifying real day-to-day workflows'
+          meta.mathLevel === 'low' || meta.mathLevel === 'rebuilding'
+            ? 'Structured quantitative reasoning & foundational problem drills'
+            : 'Communicating technical or analytical work clearly in writing & interviews',
+          meta.budgetSensitivity === 'high'
+            ? 'Early scholarship documentation (including State Revenue Income Certificate) & public-college shortlisting'
+            : 'Hands-on public portfolio projects beyond classroom grades',
+          'Speaking with working professionals or seniors to verify day-to-day realities before committing'
+        ];
+
+        const topExam = (recs[0].exams && recs[0].exams[0]) ? recs[0].exams[0] : 'CUET UG / relevant national exam';
+        const topSkill = (recs[0].primarySkills && recs[0].primarySkills[0]) ? recs[0].primarySkills[0] : 'core domain fundamentals';
+        const actionableNextSteps = [
+          `Days 1–14: Read full UNLOST profiles for ${recs[0].title} and ${recs[1].title}, comparing required degrees, daily work, and real challenges.`,
+          `Days 15–30: Shortlist 5–6 realistic colleges across public and aided tiers and verify ${topExam} eligibility and tentative dates on official portals.`,
+          `Days 31–60: Start a 5-hour/week Skills Hub routine focused on ${topSkill}, shipping one small verifiable project or written case study.`,
+          meta.budgetSensitivity === 'high'
+            ? 'Days 61–90: Apply for an official Revenue/Tehsildar Income Certificate if needed and bookmark 3–5 verified scholarships in the UNLOST Scholarship Finder.'
+            : 'Days 61–90: Complete one timed mock test or portfolio review, refine your top 3 choices in your Dashboard, and review progress weekly.'
         ];
 
         return {
           completedAt: new Date().toISOString(),
           studentProfile: student,
+          personalityOverview,
+          rawResponses,
           answers: {
             fullName: student.fullName || 'UNLOST Student',
             currentClass: student.educationLevel || 'Student',
@@ -620,11 +662,14 @@
             marks10: student.class10Marks || 'Not provided',
             marks12: student.class12Marks || 'Not applicable / Not provided',
             budget: student.educationBudget || 'Not specified',
-            dailyStudyHours: student.weeklyGoalHours ? `${Math.max(1, Math.round(student.weeklyGoalHours / 7))}–${Math.max(2, Math.round(student.weeklyGoalHours / 5))} Hours/day` : '2–3 Hours/day'
+            dailyStudyHours: student.weeklyGoalHours
+              ? `${Math.max(1, Math.round(student.weeklyGoalHours / 7))}–${Math.max(2, Math.round(student.weeklyGoalHours / 5))} Hours/day`
+              : '2–3 Hours/day'
           },
           traitScores,
           strengths,
           areasToImprove,
+          actionableNextSteps,
           meta,
           recommendedCareers: recs,
           disclaimer: 'Compatibility scores are indicative guidance derived from your responses to help you explore thoughtfully — not absolute predictions or guaranteed outcomes.'
@@ -637,10 +682,10 @@
         // Update student profile careerGoals with top 3 recs
         const prof = window.UnlostApp.getStudentProfile();
         prof.careerGoals = result.recommendedCareers.map(r => r.title);
-        prof.careerDnaSummary = result.strengths.join(', ');
+        prof.careerDnaSummary = (result.strengths || []).join(', ');
         window.UnlostApp.saveStudentProfile(prof);
 
-        // Save report to Supabase account automatically if logged in
+        // Save report & normalized assessment answers to Supabase automatically if logged in
         const isAuthed = Boolean(window.UnlostAuth && window.UnlostAuth.isAuthenticated());
         if (isAuthed && typeof window.UnlostAuth.saveReportToCloud === 'function') {
           const topTitles = result.recommendedCareers.map(r => r.title).slice(0, 3).join(', ');
@@ -656,15 +701,26 @@
         const resEl = document.getElementById('results-view');
         resEl.style.display = 'block';
 
+        const esc = window.UnlostApp.escapeHtml;
         const accountBannerHtml = isAuthed
-          ? `<div class="local-storage-notice" style="margin-bottom:1.5rem;"><strong>Saved to Your Account:</strong> This Career DNA report is linked to your personal UNLOST dashboard and synced across devices.</div>`
+          ? `<div class="local-storage-notice" style="margin-bottom:1.5rem;"><strong>Saved to Your Account:</strong> This Career DNA report and your responses are linked to your personal UNLOST dashboard and synced across devices.</div>`
           : `<div class="local-storage-notice" style="margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem;">
               <span><strong>Want to keep this report across devices?</strong> Log in or create a free UNLOST account to save your Career DNA results in your personal dashboard.</span>
               <div style="display:flex; gap:0.5rem;">
-                <a href="./login.html?redirect=survey.html" class="btn btn-ny-cta btn-sm">Login to Save</a>
-                <a href="./register.html?redirect=survey.html" class="btn btn-outline btn-sm">Create Account</a>
+                <a href="./login.html?redirect=survey.html%3Fview%3Dresults" class="btn btn-ny-cta btn-sm">Login to Save</a>
+                <a href="./register.html?redirect=survey.html%3Fview%3Dresults" class="btn btn-outline btn-sm">Create Account</a>
               </div>
             </div>`;
+
+        const overviewText = result.personalityOverview ||
+          `Your strongest dimensions are ${(result.strengths || []).slice(0, 2).join(' and ')}. Use these matches to compare real degrees, skills, and entrance pathways.`;
+        const nextSteps = Array.isArray(result.actionableNextSteps) && result.actionableNextSteps.length > 0
+          ? result.actionableNextSteps
+          : [
+              'Review full career profiles for your top 3 recommendations and compare daily realities.',
+              'Shortlist 5 realistic colleges and verify entrance exam dates on official portals.',
+              'Start a weekly Skills Hub track and log milestones in your UNLOST workspace.'
+            ];
 
         resEl.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; margin-bottom:2rem;">
@@ -672,11 +728,11 @@
               <span class="section-eyebrow">CAREER DNA REPORT GENERATED</span>
               <h1 class="section-title" style="margin-bottom:0.4rem;">Your Personalized Career DNA</h1>
               <p style="color:var(--text-muted); font-size:0.95rem;">
-                Built from your 6-dimension assessment${result.studentProfile.educationLevel ? ` &amp; ${window.UnlostApp.escapeHtml(result.studentProfile.educationLevel)} profile` : ''}.
+                Built from your 6-dimension assessment${result.studentProfile?.educationLevel ? ` &amp; ${esc(result.studentProfile.educationLevel)} profile` : ''}.
               </p>
             </div>
             <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-              <button type="button" id="download-dna-pdf" class="btn btn-primary">Download 17-Point PDF Report</button>
+              <button type="button" id="download-dna-pdf" class="btn btn-primary">Download 6-Page PDF Report</button>
               <a href="./dashboard.html" class="btn btn-outline">Open Dashboard</a>
               <button type="button" id="retake-dna-btn" class="btn btn-ghost btn-sm">Retake</button>
             </div>
@@ -684,31 +740,70 @@
 
           ${accountBannerHtml}
 
+          <!-- 1. Career Personality Overview -->
+          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(223,194,134,0.32);">
+            <span class="section-eyebrow" style="margin-bottom:0.45rem;">1 · CAREER PERSONALITY OVERVIEW</span>
+            <p style="color:var(--text-primary); font-size:0.98rem; line-height:1.72; margin:0;">
+              ${esc(overviewText)}
+            </p>
+          </section>
+
           <div class="disclaimer-box" style="margin-bottom:2rem;">
-            <strong>Indicative Guidance Notice:</strong> ${result.disclaimer}
+            <strong>Indicative Guidance Notice:</strong> ${esc(result.disclaimer)}
           </div>
 
-          <!-- 3 Primary Recommendations -->
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; margin-bottom:2.25rem;">
+          <!-- 2–8. Top 3 Career Recommendations with Full Details -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:1.5rem; margin-bottom:2.25rem;">
             ${result.recommendedCareers.map((rec, i) => `
-              <div class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${i === 0 ? 'border-color: rgba(255,255,255,0.35);' : ''}">
+              <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${i === 0 ? 'border-color: rgba(223,194,134,0.45);' : ''}">
                 <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
-                    <span class="rec-badge">${rec.slot}</span>
-                    <span class="mono" style="font-size:1.15rem; font-weight:700; color:#ffffff;">${rec.fitScore}% <span style="font-size:0.68rem; color:var(--text-dim);">INDICATIVE</span></span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.9rem;">
+                    <span class="rec-badge">${esc(rec.slot)}</span>
+                    <span class="mono" style="font-size:1.1rem; font-weight:700; color:#ffffff;">${rec.fitScore}% <span style="font-size:0.65rem; color:var(--text-dim);">FIT</span></span>
                   </div>
-                  <h2 class="card-title" style="font-size:1.3rem;">${window.UnlostApp.escapeHtml(rec.title)}</h2>
-                  <p style="color:var(--text-muted); font-size:0.88rem; line-height:1.55; margin-bottom:1rem;">${window.UnlostApp.escapeHtml(rec.matchReason)}</p>
-                  <div style="font-size:0.75rem; font-family:var(--font-mono); color:var(--silver-metallic); text-transform:uppercase; margin-bottom:0.4rem;">Core Skills</div>
-                  <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:1.25rem;">
-                    ${rec.primarySkills.slice(0, 4).map(s => `<span class="tag">${window.UnlostApp.escapeHtml(s)}</span>`).join('')}
+                  <h2 class="card-title" style="font-size:1.25rem;">${esc(rec.title)}</h2>
+                  <p style="color:var(--text-main); font-size:0.86rem; line-height:1.55; margin-bottom:0.85rem;">
+                    <strong style="color:var(--gold-light);">Why it fits:</strong> ${esc(rec.matchReason)}
+                  </p>
+
+                  <div style="padding:0.75rem; background:rgba(4,7,17,0.65); border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:0.85rem; font-size:0.82rem;">
+                    <div style="font-family:var(--font-mono); font-size:0.68rem; color:var(--silver-metallic); text-transform:uppercase; margin-bottom:0.3rem;">Required Qualifications</div>
+                    <div style="color:var(--text-main); line-height:1.5;">${esc((rec.degrees || []).slice(0, 2).join(' · ') || rec.educationLevel || 'Relevant Undergraduate Degree')}</div>
                   </div>
+
+                  <div style="margin-bottom:0.85rem;">
+                    <div style="font-size:0.72rem; font-family:var(--font-mono); color:var(--silver-metallic); text-transform:uppercase; margin-bottom:0.35rem;">Entrance Exams</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                      ${(rec.exams || ['CUET UG / Institutional Admissions']).slice(0, 3).map(ex => `<span class="tag tag-silver">${esc(ex)}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom:0.85rem;">
+                    <div style="font-size:0.72rem; font-family:var(--font-mono); color:var(--silver-metallic); text-transform:uppercase; margin-bottom:0.35rem;">Important Skills</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+                      ${(rec.primarySkills || []).slice(0, 4).map(s => `<span class="tag">${esc(s)}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <div style="margin-bottom:0.85rem;">
+                    <div style="font-size:0.72rem; font-family:var(--font-mono); color:var(--silver-metallic); text-transform:uppercase; margin-bottom:0.3rem;">Educational Pathway</div>
+                    <ul style="list-style:none; display:flex; flex-direction:column; gap:0.25rem; font-size:0.81rem; color:var(--text-muted);">
+                      ${(rec.roadmapStages || []).slice(0, 3).map(st => `<li>→ ${esc(st)}</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  ${rec.futureDemand || (rec.opportunities && rec.opportunities.length) ? `
+                    <div style="margin-bottom:1.1rem; padding-top:0.65rem; border-top:1px solid var(--border-subtle); font-size:0.81rem; color:var(--text-muted); line-height:1.5;">
+                      <strong style="color:#ffffff;">Career Opportunities (${esc(rec.industry || rec.category || 'Industry')}):</strong>
+                      ${esc(rec.futureDemand || rec.opportunities[0] || '')}
+                    </div>
+                  ` : ''}
                 </div>
                 <div style="border-top:1px solid var(--border-subtle); padding-top:1rem; display:flex; gap:0.5rem;">
                   <a href="./career-details.html?id=${encodeURIComponent(rec.id)}" class="btn btn-primary btn-sm" style="flex:1;">Full Career Profile</a>
-                  <button type="button" class="btn btn-outline btn-sm save-rec-btn" data-cid="${rec.id}">Save</button>
+                  <button type="button" class="btn btn-outline btn-sm save-rec-btn" data-cid="${esc(rec.id)}">Save</button>
                 </div>
-              </div>
+              </article>
             `).join('')}
           </div>
 
@@ -716,10 +811,10 @@
           <div class="two-col-detail" style="display:grid; grid-template-columns: 1.15fr 0.85fr; gap:1.5rem; margin-bottom:2rem;">
             <div class="charcoal-card">
               <h3 class="card-title" style="margin-bottom:1.25rem;">Career DNA Dimension Breakdown</h3>
-              ${Object.entries(result.traitScores).map(([label, score]) => `
+              ${Object.entries(result.traitScores || {}).map(([label, score]) => `
                 <div class="trait-bar-row">
                   <div class="trait-bar-head">
-                    <span style="color:#ffffff; font-weight:500;">${label}</span>
+                    <span style="color:#ffffff; font-weight:500;">${esc(label)}</span>
                     <span class="mono" style="color:var(--silver-metallic);">${score}%</span>
                   </div>
                   <div class="trait-bar-track">
@@ -733,13 +828,13 @@
               <div>
                 <h3 class="card-title">Primary Strengths</h3>
                 <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; margin-top:0.6rem;">
-                  ${result.strengths.map(s => `<li style="font-size:0.9rem; color:var(--text-main);">— ${window.UnlostApp.escapeHtml(s)}</li>`).join('')}
+                  ${(result.strengths || []).map(s => `<li style="font-size:0.9rem; color:var(--text-main);">— ${esc(s)}</li>`).join('')}
                 </ul>
               </div>
               <div style="border-top:1px solid var(--border-subtle); padding-top:1.1rem;">
                 <h3 class="card-title">Areas to Strengthen</h3>
                 <ul style="list-style:none; display:flex; flex-direction:column; gap:0.5rem; margin-top:0.6rem;">
-                  ${result.areasToImprove.map(a => `<li style="font-size:0.88rem; color:var(--text-muted);">— ${window.UnlostApp.escapeHtml(a)}</li>`).join('')}
+                  ${(result.areasToImprove || []).map(a => `<li style="font-size:0.88rem; color:var(--text-muted);">— ${esc(a)}</li>`).join('')}
                 </ul>
               </div>
               <div style="border-top:1px solid var(--border-subtle); padding-top:1.1rem;">
@@ -749,6 +844,20 @@
               </div>
             </div>
           </div>
+
+          <!-- 9. Actionable Next Steps -->
+          <section class="charcoal-card" style="margin-bottom:1.5rem;">
+            <span class="section-eyebrow" style="margin-bottom:0.4rem;">ACTIONABLE 90-DAY NEXT STEPS</span>
+            <h3 class="card-title" style="margin-bottom:1rem;">Your Immediate Execution Plan</h3>
+            <ol style="list-style:none; display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:1rem; padding:0; margin:0;">
+              ${nextSteps.map((step, idx) => `
+                <li style="padding:1rem; background:rgba(4,7,17,0.68); border:1px solid var(--border-subtle); border-radius:10px; font-size:0.88rem; color:var(--text-main); line-height:1.55;">
+                  <div class="mono" style="font-size:0.72rem; color:var(--gold-champagne); margin-bottom:0.35rem;">STEP 0${idx + 1}</div>
+                  ${esc(step)}
+                </li>
+              `).join('')}
+            </ol>
+          </section>
         `;
 
         resEl.querySelectorAll('.save-rec-btn').forEach(btn => {
@@ -762,7 +871,7 @@
 
         document.getElementById('download-dna-pdf').addEventListener('click', () => {
           if (window.UnlostReportGenerator && typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
-            window.UnlostApp.showToast('Generating your complete UNLOST Career Report PDF...');
+            window.UnlostApp.showToast('Generating your personalized 6-page UNLOST Career Report PDF...');
             window.UnlostReportGenerator.generate6PageReport(result);
           } else {
             window.UnlostApp.showToast('PDF engine loading — please click again in a moment.');
