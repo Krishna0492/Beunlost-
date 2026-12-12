@@ -1000,5 +1000,60 @@ export function calculateCareerDnaProgress(currentStep: number, totalSteps: numb
   return Math.round((clamped / totalSteps) * 100);
 }
 
+export type AuthMascotMood = 'idle' | 'tracking' | 'covering' | 'peeking' | 'happy' | 'concerned';
+
+/**
+ * Pure state machine for the interactive student companion on Login/Signup pages.
+ */
+export function resolveAuthMascotState(input: {
+  focusedField: 'none' | 'text' | 'password';
+  passwordVisible: boolean;
+  hasError?: boolean;
+  isSuccessOrReady?: boolean;
+  textLength?: number;
+}): { mood: AuthMascotMood; gazeOffsetX: number } {
+  if (input.hasError) {
+    return { mood: 'concerned', gazeOffsetX: 0 };
+  }
+  if (input.focusedField === 'password') {
+    return input.passwordVisible
+      ? { mood: 'peeking', gazeOffsetX: 3.5 }
+      : { mood: 'covering', gazeOffsetX: 0 };
+  }
+  if (input.focusedField === 'text') {
+    const progress = Math.max(0, Math.min(1, (input.textLength || 0) / 26));
+    const gazeOffsetX = Number((-4 + progress * 8.5).toFixed(2));
+    return { mood: 'tracking', gazeOffsetX };
+  }
+  if (input.isSuccessOrReady) {
+    return { mood: 'happy', gazeOffsetX: 0 };
+  }
+  return { mood: 'idle', gazeOffsetX: 0 };
+}
+
+export interface SubjectExplorerSummary {
+  key: string;
+  title: string;
+  careerCount: number;
+  primaryExam: string;
+}
+
+const SUBJECT_SUMMARIES: Record<string, SubjectExplorerSummary> = {
+  physics: { key: 'physics', title: 'Physics', careerCount: 3, primaryExam: 'JEE Main & JEE Advanced' },
+  chemistry: { key: 'chemistry', title: 'Chemistry', careerCount: 3, primaryExam: 'JEE Main & IAT' },
+  mathematics: { key: 'mathematics', title: 'Mathematics', careerCount: 3, primaryExam: 'ISI / CMI / JEE' },
+  'computer-science': { key: 'computer-science', title: 'Computer Science', careerCount: 3, primaryExam: 'JEE Main & BITSAT' },
+  biology: { key: 'biology', title: 'Biology', careerCount: 3, primaryExam: 'NEET UG' },
+  commerce: { key: 'commerce', title: 'Commerce', careerCount: 3, primaryExam: 'CUET UG & CA Foundation' },
+  humanities: { key: 'humanities', title: 'Humanities', careerCount: 3, primaryExam: 'CLAT & CUET UG' },
+  engineering: { key: 'engineering', title: 'Engineering', careerCount: 3, primaryExam: 'JEE Main & Advanced' },
+};
+
+export function getSubjectExplorerSummary(subjectKey: string): SubjectExplorerSummary | null {
+  const clean = String(subjectKey || '').trim().toLowerCase();
+  return SUBJECT_SUMMARIES[clean] || null;
+}
+
+
 
 

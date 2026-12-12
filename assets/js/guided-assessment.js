@@ -690,14 +690,14 @@
 
       const rings = [0.33, 0.66, 1].map(r => {
         const pts = entries.map((_, i) => polar(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        return `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>`;
+        return `<polygon points="${pts}" fill="none" stroke="rgba(23,37,84,0.16)" stroke-width="1"/>`;
       }).join('');
 
       const axes = entries.map(([label, val], i) => {
         const [x2, y2] = polar(i, 1);
         const [lx, ly] = polar(i, 1.24);
         return `
-          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(23,37,84,0.16)" stroke-width="1"/>
           <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#e5e7eb" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="middle">${esc(label)} (${val})</text>
         `;
       }).join('');
@@ -708,10 +708,10 @@
         <svg viewBox="0 0 280 270" width="280" height="270" style="max-width:100%; height:auto;" role="img" aria-label="Career DNA 6-Axis Radar Chart">
           ${rings}
           ${axes}
-          <polygon points="${dataPts}" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="2"/>
+          <polygon points="${dataPts}" fill="rgba(71,120,245,0.22)" stroke="#4778F5" stroke-width="2"/>
           ${entries.map(([_, val], i) => {
             const [px, py] = polar(i, Math.max(0.15, Math.min(1, val / 100)));
-            return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>`;
+            return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#172554" stroke="#000000" stroke-width="1.2"/>`;
           }).join('')}
         </svg>
       `;
@@ -728,7 +728,7 @@
         <div class="wizard-resume-banner" role="region" aria-label="Saved assessment draft">
           <div>
             <div style="font-size:0.74rem; font-family:var(--font-mono); letter-spacing:0.08em; color:var(--silver-light);">SAVED DRAFT RESTORED</div>
-            <div style="font-size:0.9rem; color:#ffffff; margin-top:0.15rem;">
+            <div style="font-size:0.9rem; color: var(--navy-deep); margin-top:0.15rem;">
               Resumed your 12-Step Career DNA Assessment at <strong>Step ${step} of 12</strong>.
             </div>
           </div>
@@ -782,7 +782,7 @@
       root.innerHTML = `
         ${resumeHtml}
         ${stepperHtml}
-        <div id="wizard-error-box" role="alert" style="display:none; padding:0.85rem 1rem; margin-bottom:1.25rem; border-radius:10px; border:1px solid rgba(255,255,255,0.45); background:rgba(255,255,255,0.08); color:#ffffff; font-size:0.88rem; font-weight:500;"></div>
+        <div id="wizard-error-box" role="alert" style="display:none; padding:0.85rem 1rem; margin-bottom:1.25rem; border-radius:10px; border: 1px solid var(--border-subtle); background: #fff9f0; color: var(--navy-deep); font-size:0.88rem; font-weight:500;"></div>
         <div class="charcoal-card" style="padding: 1.75rem;">
           ${bodyHtml}
         </div>
@@ -897,7 +897,7 @@
       const scaleRow = (key, label, val) => `
         <div class="trait-row">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <span style="font-size:0.9rem; font-weight:600; color:#ffffff;">${esc(label)}</span>
+            <span style="font-size:0.9rem; font-weight:600; color: var(--navy-deep);">${esc(label)}</span>
             <span class="mono" style="font-size:0.78rem; color:var(--silver-light);">${val} / 5</span>
           </div>
           <div class="comfort-scale">
@@ -1010,7 +1010,7 @@
             const chosen = this.draft.scenarios[sc.id];
             return `
               <div>
-                <div style="font-size:0.95rem; font-weight:600; color:#ffffff; margin-bottom:0.7rem; line-height:1.5;">${esc(sc.prompt)}</div>
+                <div style="font-size:0.95rem; font-weight:600; color: var(--navy-deep); margin-bottom:0.7rem; line-height:1.5;">${esc(sc.prompt)}</div>
                 <div style="display:flex; flex-direction:column; gap:0.55rem;">
                   ${sc.options.map(opt => {
                     const isSel = chosen === opt.key;
@@ -1044,7 +1044,7 @@
               <div class="trait-row">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
                   <div>
-                    <div style="font-size:0.92rem; font-weight:600; color:#ffffff;">${esc(tr.label)}</div>
+                    <div style="font-size:0.92rem; font-weight:600; color: var(--navy-deep);">${esc(tr.label)}</div>
                     <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.15rem;">${esc(tr.desc)}</div>
                   </div>
                   <span class="mono" style="font-size:0.8rem; color:var(--silver-light); white-space:nowrap;">${val} / 5</span>
@@ -1298,23 +1298,23 @@
             ${this.renderRadarSvg(res.traitScores)}
           </div>
           <div style="display:flex; flex-direction:column; gap:0.95rem;">
-            <div style="padding:1.1rem; background:rgba(10,10,10,0.85); border:1px solid var(--border-subtle); border-radius:10px;">
+            <div style="padding:1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
               <div class="detail-subhead">Dimension Scores (Indicative)</div>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">
                 ${traits.map(([k, v]) => `
                   <div>
                     <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.2rem;">
-                      <span style="color:#ffffff;">${esc(k)}</span>
+                      <span style="color: var(--navy-deep);">${esc(k)}</span>
                       <span class="mono" style="color:var(--silver-light);">${v}%</span>
                     </div>
-                    <div style="height:5px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+                    <div style="height:5px; background: #fff9f0; border-radius:999px; overflow:hidden;">
                       <div style="height:100%; width:${v}%; background:#ffffff; border-radius:999px;"></div>
                     </div>
                   </div>
                 `).join('')}
               </div>
             </div>
-            <div style="padding:1.1rem; background:rgba(10,10,10,0.85); border:1px solid var(--border-subtle); border-radius:10px;">
+            <div style="padding:1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
               <div class="detail-subhead">Key Strengths &amp; Focus Areas</div>
               <ul class="clean-list">
                 ${(res.strengths || []).slice(0, 2).map(s => `<li>${esc(s)}</li>`).join('')}
@@ -1329,15 +1329,15 @@
           <div class="detail-subhead">Your 3 Suggested Career Directions (With Transparent Rationale)</div>
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:1.15rem;">
             ${top3.map((rec, idx) => `
-              <article style="padding:1.25rem; background:rgba(10,10,10,0.88); border:1px solid ${idx === 0 ? 'rgba(255,255,255,0.52)' : 'var(--border-subtle)'}; border-radius:12px; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
+              <article style="padding:1.25rem; background: #fff9f0; border:1px solid ${idx === 0 ? 'rgba(255,255,255,0.52)' : 'var(--border-subtle)'}; border-radius:12px; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
                     <span class="mono" style="font-size:0.68rem; color:var(--silver-light); text-transform:uppercase;">${esc(rec.slot)}</span>
                     <span class="tag tag-silver">${rec.fitScore}% Fit</span>
                   </div>
-                  <h3 style="font-size:1.15rem; color:#ffffff; margin-bottom:0.45rem;">${esc(rec.title)}</h3>
+                  <h3 style="font-size:1.15rem; color: var(--navy-deep); margin-bottom:0.45rem;">${esc(rec.title)}</h3>
                   <p style="font-size:0.85rem; color:var(--text-primary); line-height:1.55; margin-bottom:0.75rem;">
-                    <strong style="color:#ffffff;">Why this fits you:</strong> ${esc(rec.matchReason)}
+                    <strong style="color: var(--navy-deep);">Why this fits you:</strong> ${esc(rec.matchReason)}
                   </p>
                   <div style="font-size:0.8rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
                     <div><strong style="color:var(--silver-light);">Subjects:</strong> ${esc((rec.schoolSubjects || []).slice(0, 4).join(', ') || 'Stream Dependent')}</div>
@@ -1355,7 +1355,7 @@
         </div>
 
         <!-- Personalised Educational Pathway -->
-        <div style="padding:1.35rem; background:rgba(10,10,10,0.88); border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:1.75rem;">
+        <div style="padding:1.35rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:1.75rem;">
           <div class="detail-subhead">Your Personalised Educational Pathway (${esc(top3[0]?.title || 'Primary Direction')})</div>
           <ol class="clean-ol">
             ${(res.personalisedPathway || []).map(stepText => `<li>${esc(stepText)}</li>`).join('')}

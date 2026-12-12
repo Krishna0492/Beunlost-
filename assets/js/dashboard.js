@@ -216,9 +216,9 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div style="margin-bottom: 1rem;">
         <span class="tag tag-silver">Active Focus</span>
-        <h4 style="color:#ffffff; font-size:1.1rem; margin-top:0.45rem; font-weight:700;">${careers.map(c => this.esc(c)).join(' &middot; ')}</h4>
+        <h4 style="color: var(--navy-deep); font-size:1.1rem; margin-top:0.45rem; font-weight:700;">${careers.map(c => this.esc(c)).join(' &middot; ')}</h4>
         <p style="color:var(--text-muted); font-size:0.85rem; margin-top:0.3rem;">
-          ${this.student.stream ? `Aligned with your stream: <strong style="color:#ffffff;">${this.esc(this.student.stream)}</strong>` : 'Complete optional student onboarding anytime to tailor streams and eligibility.'}
+          ${this.student.stream ? `Aligned with your stream: <strong style="color: var(--navy-deep);">${this.esc(this.student.stream)}</strong>` : 'Complete optional student onboarding anytime to tailor streams and eligibility.'}
         </p>
         ${academicChips.length > 0 ? `
           <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.65rem;">
@@ -256,7 +256,7 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
         <div style="min-width:0;">
-          <h4 style="color:#fff; font-size:1rem; font-weight:600;">${this.esc(activeRoadmap.title)}</h4>
+          <h4 style="color: var(--navy-deep); font-size:1rem; font-weight:600;">${this.esc(activeRoadmap.title)}</h4>
           <span style="color:var(--text-muted); font-size:0.8rem;">Current: ${this.esc(activeRoadmap.milestones[completed < total ? completed : total - 1].title)}</span>
         </div>
         <span class="tag tag-silver">${percent}% Complete</span>
@@ -341,7 +341,7 @@ window.UnlostDashboard = {
         ${colleges.map(c => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${this.esc(c.name)}</div>
+              <div style="color: var(--navy-deep); font-weight:600;">${this.esc(c.name)}</div>
               <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(c.location)}</div>
             </div>
             <a href="./college-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Details</a>
@@ -375,7 +375,7 @@ window.UnlostDashboard = {
         ${exams.map(e => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${this.esc(e.name)}</div>
+              <div style="color: var(--navy-deep); font-weight:600;">${this.esc(e.name)}</div>
               <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(e.datesNote)}</div>
             </div>
             <a href="./exam-details.html?id=${encodeURIComponent(e.id)}" class="btn btn-ghost btn-sm" style="padding:0.25rem 0.5rem;">Syllabus</a>
@@ -409,7 +409,7 @@ window.UnlostDashboard = {
         ${scholarships.map(s => `
           <li class="interactive-item">
             <div>
-              <div style="color:#ffffff; font-weight:600;">${this.esc(s.name)}</div>
+              <div style="color: var(--navy-deep); font-weight:600;">${this.esc(s.name)}</div>
               <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(s.amount)}</div>
             </div>
             <span class="tag tag-silver">Saved</span>
@@ -497,7 +497,7 @@ window.UnlostDashboard = {
           return `
             <li class="interactive-item" style="flex-wrap:wrap; gap:0.75rem;">
               <div>
-                <div style="color:#ffffff; font-weight:600;">${this.esc(r.title)}</div>
+                <div style="color: var(--navy-deep); font-weight:600;">${this.esc(r.title)}</div>
                 <div style="color:var(--text-muted); font-size:0.8rem;">${this.esc(r.summary || 'Saved career report')} &bull; ${this.esc(dateLabel)}</div>
               </div>
               <button type="button" class="btn btn-outline btn-sm saved-report-pdf-btn" data-report-idx="${idx}">Download PDF</button>
@@ -537,21 +537,21 @@ window.UnlostDashboard = {
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:#ffffff; margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">${this.isAuthed ? 'Signed in with Supabase Authentication' : 'Local Student Workspace Active'}</div>
+            <div style="color: var(--navy-deep);">${this.isAuthed ? 'Signed in with Supabase Authentication' : 'Local Student Workspace Active'}</div>
             <div style="color:var(--text-dim); font-size:0.75rem;">${this.isAuthed ? 'Cloud sync enabled' : 'Sign in anytime for cross-device sync'}</div>
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-light); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">${totalSaved} saved item${totalSaved === 1 ? '' : 's'} in your workspace</div>
+            <div style="color: var(--navy-deep);">${totalSaved} saved item${totalSaved === 1 ? '' : 's'} in your workspace</div>
             <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./saved-items.html" style="text-decoration:underline;">View all saved items</a></div>
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-metallic); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">${this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)} Career DNA report${(this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)) === 1 ? '' : 's'} available</div>
+            <div style="color: var(--navy-deep);">${this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)} Career DNA report${(this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)) === 1 ? '' : 's'} available</div>
             <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or update 12-Step Career DNA</a></div>
           </div>
         </div>
@@ -566,12 +566,12 @@ window.UnlostDashboard = {
 
     container.innerHTML = `
       <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; margin-bottom:0.75rem;">
-        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">1. Complete Your Career DNA Assessment</div>
+        <div style="font-weight:600; color: var(--navy-deep); font-size:0.9rem;">1. Complete Your Career DNA Assessment</div>
         <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Generate personalized career matches and save the 6-page report directly to your account.</div>
         <a href="./survey.html" class="btn btn-metallic btn-sm">Start Assessment</a>
       </div>
       <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem;">
-        <div style="font-weight:600; color:#ffffff; font-size:0.9rem;">2. Optional Student Onboarding</div>
+        <div style="font-weight:600; color: var(--navy-deep); font-size:0.9rem;">2. Optional Student Onboarding</div>
         <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.5rem;">Add your stream, state, or scholarship preferences whenever you want tailored guidance.</div>
         <a href="./onboarding.html" class="btn btn-outline btn-sm">Open Optional Onboarding</a>
       </div>

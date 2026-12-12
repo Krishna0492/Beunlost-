@@ -20,6 +20,8 @@ import {
   filterScholarshipsDirectory,
   validateCareerDnaStep,
   calculateCareerDnaProgress,
+  resolveAuthMascotState,
+  getSubjectExplorerSummary,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -285,6 +287,31 @@ test('calculateCareerDnaProgress computes accurate clamped progress percentages 
   assert.equal(calculateCareerDnaProgress(12, 12), 100);
   assert.equal(calculateCareerDnaProgress(15, 12), 100);
 });
+
+test('resolveAuthMascotState transitions cleanly across idle, tracking, covering, peeking, happy, and concerned moods', () => {
+  assert.equal(resolveAuthMascotState({ focusedField: 'none', passwordVisible: false }).mood, 'idle');
+
+  const trackStart = resolveAuthMascotState({ focusedField: 'text', passwordVisible: false, textLength: 0 });
+  const trackEnd = resolveAuthMascotState({ focusedField: 'text', passwordVisible: false, textLength: 26 });
+  assert.equal(trackStart.mood, 'tracking');
+  assert.ok(trackEnd.gazeOffsetX > trackStart.gazeOffsetX);
+
+  assert.equal(resolveAuthMascotState({ focusedField: 'password', passwordVisible: false }).mood, 'covering');
+  assert.equal(resolveAuthMascotState({ focusedField: 'password', passwordVisible: true }).mood, 'peeking');
+  assert.equal(resolveAuthMascotState({ focusedField: 'none', passwordVisible: false, isSuccessOrReady: true }).mood, 'happy');
+  assert.equal(resolveAuthMascotState({ focusedField: 'password', passwordVisible: false, hasError: true }).mood, 'concerned');
+});
+
+test('getSubjectExplorerSummary resolves all 8 interactive subjects and handles unknown keys safely', () => {
+  const keys = ['physics', 'chemistry', 'mathematics', 'computer-science', 'biology', 'commerce', 'humanities', 'engineering'];
+  for (const key of keys) {
+    const info = getSubjectExplorerSummary(key);
+    assert.ok(info !== null);
+    assert.equal(info?.careerCount, 3);
+  }
+  assert.equal(getSubjectExplorerSummary('unknown-subject'), null);
+});
+
 
 
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
   <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
-  <title>Login — UNLOST 2027</title>
+  <title>Login — UNLOST</title>
   <meta name="description" content="Log in to UNLOST to access your personal student dashboard, synced career recommendations, shortlisted colleges, scholarships, and saved reports.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
@@ -22,42 +22,50 @@
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
-            <li><a href="./career-explorer.html" class="nav-link">Careers</a></li>
-            <li><a href="./survey.html" class="nav-link">Assessment</a></li>
-            <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
+            <li><a href="./colleges.html" class="nav-link">Explore Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
           </ul>
         </nav>
       </div>
       <div class="nav-actions">
         <div class="nav-auth-slot">
-          <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
+          <a href="./login.html" class="btn btn-outline btn-nav-auth active">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Workspace</a>
+        <a href="./survey.html" class="btn btn-primary btn-ny-nav">Get Started</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main class="auth-shell">
-    <div class="auth-card-wrapper">
+    <div class="auth-split-container">
+      <!-- Interactive Character Visual Panel -->
+      <aside class="auth-mascot-stage" aria-label="Interactive student companion">
+        <div class="auth-stage-top">
+          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="auth-stage-badge">STUDENT PORTAL</span>
+        </div>
+
+        <div id="auth-mascot-mount" class="auth-mascot-mount" data-mood="idle"></div>
+
+        <div class="auth-mascot-caption">
+          <span id="auth-mascot-status" class="auth-mascot-status">Ready when you are</span>
+          <p id="auth-mascot-hint" class="auth-mascot-hint">Sign in to sync your Career DNA reports, college shortlists, and roadmap milestones.</p>
+        </div>
+      </aside>
+
+      <!-- Crisp Login Form Panel -->
       <div class="auth-glass-card">
         <div class="auth-card-header">
-          <div class="auth-brand-eyebrow">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img auth-brand-logo-img">
-            <span class="auth-eyebrow-sep" aria-hidden="true"></span>
-            <span class="mono">STUDENT ACCOUNT</span>
-          </div>
+          <div class="auth-brand-eyebrow">STUDENT ACCOUNT</div>
           <h1 class="auth-title">Welcome Back to UNLOST</h1>
           <p class="auth-quote">&ldquo;Your journey towards finding your direction continues here.&rdquo;</p>
         </div>
 
-        <!-- Honest setup notice shown only when Supabase env vars are not configured -->
         <div id="auth-config-notice" class="auth-setup-notice" role="note" hidden>
           <strong>Supabase Setup Required:</strong> Live sign-in requires configuring <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in your environment (or GitHub Actions secrets) and running <code>supabase/schema.sql</code> in Supabase. You can still browse all careers, colleges, scholarships, and assessments publicly without an account.
         </div>
@@ -109,7 +117,7 @@
             </button>
           </div>
 
-          <button type="submit" id="login-submit-btn" class="btn btn-ny-cta auth-primary-btn">
+          <button type="submit" id="login-submit-btn" class="btn btn-primary auth-primary-btn">
             LOGIN
           </button>
         </form>
@@ -145,5 +153,6 @@
   <script type="module" src="/src/auth-pages.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/newyear2027.js"></script>
+  <script src="./assets/js/auth-mascot.js"></script>
 </body>
 </html>

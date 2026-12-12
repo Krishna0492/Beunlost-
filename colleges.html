@@ -22,13 +22,10 @@
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
-            <li><a href="./career-explorer.html" class="nav-link">Careers</a></li>
-            <li><a href="./survey.html" class="nav-link">Assessment</a></li>
-            <li><a href="./colleges.html" class="nav-link active">Colleges</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
+            <li><a href="./colleges.html" class="nav-link active">Explore Colleges</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
+            <li><a href="./about.html" class="nav-link">About</a></li>
           </ul>
         </nav>
       </div>
@@ -36,9 +33,9 @@
         <div class="nav-auth-slot">
           <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Workspace</a>
+        <a href="./survey.html" class="btn btn-primary btn-ny-nav">Get Started</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
       </div>
     </div>
@@ -116,11 +113,11 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
           <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;">
             <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
-              <input type="checkbox" id="filter-hostel" style="accent-color:#ffffff; width:15px; height:15px;">
+              <input type="checkbox" id="filter-hostel" style="accent-color: var(--navy-deep); width:15px; height:15px;">
               Hostel Available
             </label>
             <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
-              <input type="checkbox" id="filter-aid" style="accent-color:#ffffff; width:15px; height:15px;">
+              <input type="checkbox" id="filter-aid" style="accent-color: var(--navy-deep); width:15px; height:15px;">
               Financial Aid / Scholarships Listed
             </label>
           </div>
@@ -132,11 +129,11 @@
       </div>
 
       <!-- Interactive Comparison Drawer -->
-      <section id="compare-section" class="charcoal-card" style="display:none; margin-bottom:2rem; border-color:rgba(255,255,255,0.3);">
+      <section id="compare-section" class="charcoal-card" style="display:none; margin-bottom:2rem; border-color: rgba(71, 120, 245, 0.28);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
           <div>
             <span class="section-eyebrow" style="margin-bottom:0.25rem;">SIDE-BY-SIDE COMPARISON</span>
-            <h2 style="font-size:1.15rem; color:#ffffff;">Comparing <span id="compare-count" class="mono">0</span> of 3 Institutions</h2>
+            <h2 style="font-size:1.15rem; color: var(--navy-deep);">Comparing <span id="compare-count" class="mono">0</span> of 3 Institutions</h2>
           </div>
           <button id="clear-compare-btn" class="btn btn-outline btn-sm" type="button">Clear Comparison</button>
         </div>
@@ -157,53 +154,51 @@
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
             <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
           </a>
-          <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
-          <p class="ny-footer-wish">Structured Indian student career discovery, verified pathways, and honest educational guidance.</p>
-          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Explore freely anytime, or sign in to sync your profile, shortlists, and Career DNA reports across devices.</p>
+          <p class="ny-footer-motto">Not lost. Just finding my way.</p>
+          <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
+          <p class="ny-footer-local">Open-access exploration with optional free UNLOST accounts to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
         </div>
 
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
-            <li><a href="./index.html">Home</a></li>
-            <li><a href="./career-explorer.html">Explore Careers</a></li>
-            <li><a href="./survey.html">12-Step Career DNA</a></li>
-            <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
+            <li><a href="./career-explorer.html">Careers</a></li>
+            <li><a href="./index.html#explore-subjects">Subjects</a></li>
+            <li><a href="./colleges.html">Colleges</a></li>
+            <li><a href="./skill-development.html">Courses &amp; Skills</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
-            <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
 
         <div class="ny-footer-col">
-          <h4>Resources</h4>
+          <h4>Plan</h4>
           <ul class="ny-footer-links">
-            <li><a href="./colleges.html">College Explorer</a></li>
-            <li><a href="./scholarships.html">Scholarship Finder</a></li>
-            <li><a href="./dashboard.html">Student Workspace</a></li>
-            <li><a href="./aptitude-test.html">Aptitude Test</a></li>
-            <li><a href="./guidance.html">Student Guidance</a></li>
+            <li><a href="./roadmaps.html">Career Roadmaps</a></li>
+            <li><a href="./guidance.html">Admission Guidance</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./scholarships.html#need-based">Financial Aid</a></li>
+            <li><a href="./survey.html">Career DNA Assessment</a></li>
           </ul>
         </div>
 
         <div class="ny-footer-col">
-          <h4>Connect &amp; Legal</h4>
+          <h4>About</h4>
           <ul class="ny-footer-links">
             <li><a href="./about.html">About UNLOST</a></li>
-            <li><a href="./contact.html">Contact Support</a></li>
+            <li><a href="./index.html#how-it-works">How It Works</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
-            <li><a href="https://instagram.com/beunlost.in" target="_blank" rel="noopener noreferrer">@beunlost.in</a></li>
-            <li><a href="./privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Use</a></li>
           </ul>
         </div>
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
+        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
-          <a href="./settings.html">Local Data Settings</a>
+          <a href="./settings.html">Data Settings</a>
         </div>
       </div>
     </div>
@@ -407,7 +402,7 @@
           const offerings = (c.engineeringBranches && c.engineeringBranches.length > 0) ? c.engineeringBranches : (c.courses || []);
 
           return `
-            <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${isCompared ? 'border-color:rgba(255,255,255,0.45);' : ''}">
+            <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${isCompared ? 'border-color: rgba(71, 120, 245, 0.28);' : ''}">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.75rem;">
                   <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
@@ -415,7 +410,7 @@
                     <span class="tag mono">${esc(c.academicYear || '2025–2026')}</span>
                   </div>
                   <button onclick="toggleSaveCollege('${esc(c.id)}', this)" class="btn btn-ghost btn-icon" title="Save to Shortlist" aria-label="Save college">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                   </button>
                 </div>
 
@@ -426,11 +421,11 @@
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.9rem; font-size:0.78rem;">
                   <div style="padding:0.55rem 0.7rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
                     <span style="color:var(--text-dim); display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;">Tuition Band</span>
-                    <span style="color:#ffffff; font-weight:600;">${esc(TUITION_LABELS[c.tuitionBand] || 'Verify Portal')}</span>
+                    <span style="color: var(--navy-deep); font-weight:600;">${esc(TUITION_LABELS[c.tuitionBand] || 'Verify Portal')}</span>
                   </div>
                   <div style="padding:0.55rem 0.7rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm);">
                     <span style="color:var(--text-dim); display:block; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.06em;">Hostel &amp; Aid</span>
-                    <span style="color:#ffffff; font-weight:600;">${c.hostelAvailable ? 'Hostel' : 'Day'} · ${c.financialAidAvailable ? 'Aid Info' : 'Standard'}</span>
+                    <span style="color: var(--navy-deep); font-weight:600;">${c.hostelAvailable ? 'Hostel' : 'Day'} · ${c.financialAidAvailable ? 'Aid Info' : 'Standard'}</span>
                   </div>
                 </div>
 
@@ -460,7 +455,7 @@
           ? window.UnlostApp.toggleBookmark('colleges', id)
           : false;
         const svg = btn ? btn.querySelector('svg') : null;
-        if (svg) svg.setAttribute('fill', isNowSaved ? 'white' : 'none');
+        if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
       };
 
       window.toggleCompareCollege = (id) => {

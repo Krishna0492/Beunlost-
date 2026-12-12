@@ -1,258 +1,64 @@
 /**
- * UNLOST — Monochromatic Atmosphere, Auto-Keyed Logo Transparency
- * & Semicircular Frosted-Glass Hero Orbit Physics (rAF Scroll Parallax + Sway)
- * Fully respects prefers-reduced-motion and pauses when tab is hidden.
+ * UNLOST — Visual Polish, Sticky Navigation Shadow, Auto-Keyed Logo Transparency
+ * & Smooth Scroll-Reveal Observer
+ * Fully respects prefers-reduced-motion.
  */
 
 (function () {
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const isCoarsePointer =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(hover: none), (pointer: coarse)').matches;
-
-  function initCountdown() {
-    const containers = document.querySelectorAll('[data-ny2027-countdown]');
-    if (!containers.length) return;
-
-    const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  function initStickyNavShadow() {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
 
     const update = () => {
-      const now = Date.now();
-      const diff = targetTime - now;
-
-      containers.forEach((root) => {
-        const labelEl = root.querySelector('[data-cd-label]');
-        const daysEl = root.querySelector('[data-cd-days]');
-        const hoursEl = root.querySelector('[data-cd-hours]');
-        const minsEl = root.querySelector('[data-cd-mins]');
-        const secsEl = root.querySelector('[data-cd-secs]');
-
-        if (diff <= 0) {
-          if (labelEl) labelEl.textContent = 'WELCOME TO 2027 — A NEW DIRECTION BEGINS';
-          if (daysEl) daysEl.textContent = '20';
-          if (hoursEl) hoursEl.textContent = '27';
-          if (minsEl) minsEl.textContent = '00';
-          if (secsEl) secsEl.textContent = '00';
-          return;
-        }
-
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-
-        if (labelEl) labelEl.textContent = 'COUNTDOWN TO NEW YEAR 2027';
-        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
-        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
-        if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
-        if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
-      });
-    };
-
-    update();
-    window.setInterval(update, 1000);
-  }
-
-  /**
-   * Minimalist Monochrome Dust Canvas (Pure White & Neutral Grey Only)
-   */
-  function initCanvasAtmosphere() {
-    if (prefersReducedMotion) return;
-
-    let canvas = document.getElementById('ny2027-canvas');
-    if (!canvas) {
-      canvas = document.createElement('canvas');
-      canvas.id = 'ny2027-canvas';
-      canvas.setAttribute('aria-hidden', 'true');
-      document.body.prepend(canvas);
-    }
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    const isMobile = width < 768;
-    const particleCount = isMobile ? 20 : 38;
-    const dust = Array.from({ length: particleCount }, (_, i) => {
-      const isBright = i % 3 === 0;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: isBright ? 0.9 + Math.random() * 1.1 : 0.65 + Math.random() * 0.9,
-        vy: -(0.05 + Math.random() * 0.14),
-        vx: (Math.random() - 0.5) * 0.12,
-        alpha: 0.12 + Math.random() * 0.28,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.007 + Math.random() * 0.012,
-        shade: isBright ? '255, 255, 255' : '185, 185, 185'
-      };
-    });
-
-    let rafId = null;
-    let paused = false;
-
-    window.UnlostAtmosphere = {
-      pulse() {
-        // Monochrome calm atmosphere — no colorful bursts
-      }
-    };
-
-    function tick() {
-      if (paused) return;
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < dust.length; i++) {
-        const p = dust[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.phase += p.speed;
-
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-
-        const twinkle = 0.55 + 0.45 * Math.sin(p.phase);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.shade}, ${(p.alpha * twinkle).toFixed(3)})`;
-        ctx.fill();
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        paused = true;
-        if (rafId) window.cancelAnimationFrame(rafId);
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (y > 12) {
+        nav.classList.add('is-scrolled');
       } else {
-        paused = false;
-        rafId = window.requestAnimationFrame(tick);
+        nav.classList.remove('is-scrolled');
       }
-    });
+    };
 
-    rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('scroll', update, { passive: true });
+    update();
   }
 
-  /**
-   * Semicircular Frosted-Glass Hero Orbit Physics:
-   * - Smooth requestAnimationFrame scroll parallax shifting orbit depth
-   * - Subtle desktop pointer parallax on the orbital layer
-   * - Touch-friendly tap tooltip interaction on mobile
-   */
-  function initHeroOrbitPhysics() {
-    const stage = document.getElementById('unlost-hero-orbit');
-    if (!stage) return;
+  function initScrollReveal() {
+    const els = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+    if (!els.length) return;
 
-    const parallaxLayer = stage.querySelector('.orbit-parallax-layer');
-    const slots = Array.from(stage.querySelectorAll('.orbit-badge-slot'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
 
-    // Mobile / touch tap interaction: first tap reveals tooltip cleanly, second tap follows link
-    if (isCoarsePointer && slots.length) {
-      slots.forEach((slot) => {
-        const link = slot.querySelector('.orbit-glass-badge');
-        if (!link) return;
-        link.addEventListener('click', (e) => {
-          if (!slot.classList.contains('is-active')) {
-            e.preventDefault();
-            slots.forEach((s) => s.classList.remove('is-active'));
-            slot.classList.add('is-active');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
           }
         });
-      });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
 
-      document.addEventListener('click', (e) => {
-        if (!stage.contains(e.target)) {
-          slots.forEach((s) => s.classList.remove('is-active'));
+    els.forEach((el) => observer.observe(el));
+
+    // Failsafe so above-the-fold or fast-scrolled sections are never stuck
+    window.setTimeout(() => {
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          el.classList.add('is-revealed');
         }
       });
-    }
-
-    if (prefersReducedMotion) return;
-
-    // Smooth rAF scroll parallax
-    let targetParallax = 0;
-    let currentParallax = 0;
-    let scrollRafId = null;
-
-    function animateScrollParallax() {
-      const delta = targetParallax - currentParallax;
-      if (Math.abs(delta) < 0.08) {
-        currentParallax = targetParallax;
-        stage.style.setProperty('--orbit-parallax-y', `${currentParallax.toFixed(2)}px`);
-        scrollRafId = null;
-        return;
-      }
-      currentParallax += delta * 0.14;
-      stage.style.setProperty('--orbit-parallax-y', `${currentParallax.toFixed(2)}px`);
-      scrollRafId = window.requestAnimationFrame(animateScrollParallax);
-    }
-
-    function onScroll() {
-      const y = window.scrollY || window.pageYOffset || 0;
-      const clamped = Math.min(Math.max(y, 0), 600);
-      targetParallax = clamped * 0.11;
-      if (!scrollRafId) {
-        scrollRafId = window.requestAnimationFrame(animateScrollParallax);
-      }
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Subtle pointer parallax on desktop fine pointers
-    if (!isCoarsePointer && parallaxLayer) {
-      let ptrRaf = null;
-      const heroSection = stage.closest('.mono-hero') || stage;
-
-      heroSection.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch') return;
-        const rect = heroSection.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-
-        if (ptrRaf) window.cancelAnimationFrame(ptrRaf);
-        ptrRaf = window.requestAnimationFrame(() => {
-          parallaxLayer.style.setProperty('--orbit-ptr-x', `${(nx * -10).toFixed(2)}px`);
-          parallaxLayer.style.setProperty('--orbit-ptr-y', `${(ny * -7).toFixed(2)}px`);
-        });
-      });
-
-      heroSection.addEventListener('pointerleave', () => {
-        if (ptrRaf) window.cancelAnimationFrame(ptrRaf);
-        parallaxLayer.style.setProperty('--orbit-ptr-x', '0px');
-        parallaxLayer.style.setProperty('--orbit-ptr-y', '0px');
-      });
-    }
+    }, 350);
   }
 
   /**
    * Auto-Key White Background of Unlost Wordmark PNG to True Alpha Transparency
-   * Ensures crisp white wordmark in dark mode (and black in light mode) with zero box artifact.
+   * Renders crisp dark ink on light surfaces and pure white inside dark navy surfaces.
    */
   function initUnlostLogoTransparency() {
     const logos = Array.from(document.querySelectorAll('img.unlost-logo-img'));
@@ -304,9 +110,10 @@
             const idx = (y * w + x) * 4;
             const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
             const alpha = lum >= 248 ? 0 : Math.min(255, Math.round((255 - lum) * 1.15));
-            data[idx] = 0;
-            data[idx + 1] = 0;
-            data[idx + 2] = 0;
+            // Tint logo pixels cleanly to Deep Navy (#172554) on light surfaces
+            data[idx] = 23;
+            data[idx + 1] = 37;
+            data[idx + 2] = 84;
             data[idx + 3] = alpha;
 
             if (alpha > 12) {
@@ -337,7 +144,7 @@
         cachedTransparentUrl = outCanvas.toDataURL('image/png');
         applyToAll(cachedTransparentUrl);
       } catch (_err) {
-        // Fallback silently to CSS invert + screen blend mode
+        // Fallback silently to CSS blend modes
       }
     }
 
@@ -349,16 +156,19 @@
     }
   }
 
-  function bootAtmosphere() {
+  window.UnlostAtmosphere = {
+    pulse() {}
+  };
+
+  function boot() {
+    initStickyNavShadow();
+    initScrollReveal();
     initUnlostLogoTransparency();
-    initHeroOrbitPhysics();
-    initCountdown();
-    initCanvasAtmosphere();
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bootAtmosphere);
+    document.addEventListener('DOMContentLoaded', boot);
   } else {
-    bootAtmosphere();
+    boot();
   }
 })();
