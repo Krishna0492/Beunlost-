@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
   <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
-  <title>Student Workspace Dashboard — UNLOST 2027</title>
-  <meta name="description" content="Open-access student career guidance workspace, roadmaps, bookmarks, goals, and personalised 15-page PDF report archive.">
+  <title>Student Workspace Dashboard — UNLOST</title>
+  <meta name="description" content="Open-access student career guidance workspace, roadmaps, shortlists, goals, and personalised Career DNA PDF report archive.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/dashboard.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
@@ -24,7 +24,6 @@
       <div class="sidebar-brand">
         <a href="./index.html" class="unlost-logo">
           <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="unlost-logo-year">2027</span>
         </a>
         <button type="button" id="sidebar-close" class="sidebar-close-btn" aria-label="Close Sidebar Navigation">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -57,11 +56,11 @@
         <div class="sidebar-section-title">Discovery &amp; Planning</div>
         <a href="./survey.html" class="sidebar-item">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-          Career Assessment
+          12-Step Career DNA
         </a>
         <a href="./guidance.html" class="sidebar-item">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          8-Step Guidance
+          Student Guidance
         </a>
         <a href="./career-explorer.html" class="sidebar-item">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
@@ -129,10 +128,10 @@
         </div>
 
         <div class="topbar-actions">
-          <button id="topbar-download-pdf-btn" class="btn btn-primary btn-sm" title="Complete 8-Step Career Discovery to unlock your 15-page personalised PDF report">
+          <button id="topbar-download-pdf-btn" class="btn btn-primary btn-sm" title="Complete 12-Step Career DNA Assessment to unlock your personalised PDF report">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-            <span class="topbar-pdf-full">Unlock 15-Page Report</span>
-            <span class="topbar-pdf-short">8-Step Guide</span>
+            <span class="topbar-pdf-full">Unlock Personalised Report</span>
+            <span class="topbar-pdf-short">12-Step DNA</span>
           </button>
           <a href="./profile.html" id="topbar-profile-btn" class="btn btn-outline btn-sm">Profile</a>
           <a href="./login.html?redirect=dashboard.html" id="topbar-login-btn" class="btn btn-ny-cta btn-sm" hidden>Login</a>
@@ -150,7 +149,7 @@
             General exploration across UNLOST is always open without an account. Sign in to unlock your personal dashboard, synced career recommendations, college &amp; scholarship shortlists, and previously generated reports.
           </p>
           <div class="dashboard-auth-gate-features">
-            <div class="dashboard-auth-gate-feature">Saved 8-Step Career Discovery assessments &amp; 15-page personalised PDF reports</div>
+            <div class="dashboard-auth-gate-feature">Saved 12-Step Career DNA Assessments &amp; personalised PDF reports</div>
             <div class="dashboard-auth-gate-feature">Synced college, exam &amp; scholarship shortlists across devices</div>
             <div class="dashboard-auth-gate-feature">Personal roadmap milestones &amp; weekly learning goals</div>
             <div class="dashboard-auth-gate-feature">Private per-student storage protected by Row Level Security</div>
@@ -168,31 +167,31 @@
         <!-- AUTHENTICATED WORKSPACE CONTENT -->
         <div id="dashboard-workspace-content">
         <div class="welcome-banner" data-dash-animate>
-          <h1 class="welcome-title" id="dashboard-greeting">YOUR 2027 WORKSPACE, EXPLORER.</h1>
-          <p class="welcome-subtitle" id="dashboard-welcome-sub">New Year. New Possibilities. Your career recommendations, saved colleges, scholarships, and reports stay synced to your account.</p>
+          <h1 class="welcome-title" id="dashboard-greeting">YOUR STUDENT WORKSPACE.</h1>
+          <p class="welcome-subtitle" id="dashboard-welcome-sub">Track your 12-Step Career DNA direction, shortlisted colleges, scholarships, roadmap milestones, and weekly learning goals in one place.</p>
         </div>
 
         <div class="local-storage-notice dashboard-sync-banner" id="dashboard-sync-notice" data-dash-animate>
-          <strong>Account Sync Active:</strong> Your profile, saved items, assessment reports, and progress are linked privately to your UNLOST account and protected by Supabase Row Level Security.
+          <strong>Local Workspace Mode:</strong> All exploration, shortlists, roadmap progress, and Career DNA reports work immediately on this device. Sign in anytime to sync across devices.
         </div>
 
         <!-- NEXT ACTION BANNER -->
         <div id="next-action-hero" class="charcoal-card next-action-hero" data-dash-animate>
           <div class="next-action-copy">
             <div class="next-action-meta">
-              <span class="tag tag-silver" style="font-size:0.7rem;" id="next-action-badge">GUIDED DISCOVERY FIRST</span>
-              <span style="font-size:0.8rem; color:var(--text-dim);">15-Page Personalised Dossier</span>
+              <span class="tag tag-silver" style="font-size:0.7rem;" id="next-action-badge">CAREER DNA ASSESSMENT</span>
+              <span style="font-size:0.8rem; color:var(--text-dim);">Personalised PDF Report</span>
             </div>
             <div id="next-action-title" style="font-weight:700; color:#ffffff; font-size:1.05rem;">
-              Complete the 8-Step Guided Career Discovery to Unlock Your 15-Page PDF
+              Complete the 12-Step Career DNA Assessment to Generate Your PDF Report
             </div>
             <div id="next-action-desc" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.2rem;">
-              Share your academics, real-world scenarios, and thinking style so your report contains genuine personalised matches, exams, colleges, and a 90-day study plan.
+              Share your academics, subject strengths, real-world scenarios, values, and preferences with Save &amp; Resume.
             </div>
           </div>
           <div class="next-action-actions">
-            <a href="./survey.html" class="btn btn-outline btn-sm">8-Step Discovery</a>
-            <button id="hero-download-pdf-btn" class="btn btn-primary btn-sm">Start Discovery to Unlock</button>
+            <a href="./survey.html" class="btn btn-outline btn-sm">12-Step Assessment</a>
+            <button id="hero-download-pdf-btn" class="btn btn-primary btn-sm">Start 12-Step Assessment</button>
           </div>
         </div>
 
@@ -363,7 +362,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
             <div>
               <div style="font-family:var(--font-display); font-size:1.05rem; color:#ffffff;">UNLOST — Not lost. Just finding my way.</div>
-              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Here's to discovering new possibilities in 2027.</div>
+              <div style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">Structured Indian student career discovery and honest educational guidance.</div>
             </div>
             <div style="display:flex; gap:1rem; flex-wrap:wrap; font-size:0.84rem;">
               <a href="mailto:beunlost.in@gmail.com" style="color:var(--silver-metallic);">beunlost.in@gmail.com</a>

@@ -18,17 +18,17 @@
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
           <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
-            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Careers</a></li>
+            <li><a href="./survey.html" class="nav-link">Assessment</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
-            <li><a href="./skill-development.html" class="nav-link active">Skills Hub</a></li>
-            <li><a href="./about.html" class="nav-link">About UNLOST</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./skill-development.html" class="nav-link active">Skills</a></li>
           </ul>
         </nav>
       </div>
@@ -36,7 +36,7 @@
         <div class="nav-auth-slot">
           <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Workspace</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -98,13 +98,12 @@
     <div class="container">
       <div class="ny-footer-grid">
         <div>
-          <a href="./index.html" class="unlost-logo">
+          <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
             <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-            <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
-          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
+          <p class="ny-footer-wish">Structured Indian student career discovery, verified pathways, and honest educational guidance.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Explore freely anytime, or sign in to sync your profile, shortlists, and Career DNA reports across devices.</p>
         </div>
 
         <div class="ny-footer-col">
@@ -112,7 +111,7 @@
           <ul class="ny-footer-links">
             <li><a href="./index.html">Home</a></li>
             <li><a href="./career-explorer.html">Explore Careers</a></li>
-            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./survey.html">12-Step Career DNA</a></li>
             <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
             <li><a href="./skill-development.html">Skills Hub</a></li>
@@ -122,11 +121,11 @@
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
-            <li><a href="./colleges.html">Colleges</a></li>
-            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./colleges.html">College Explorer</a></li>
+            <li><a href="./scholarships.html">Scholarship Finder</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="./aptitude-test.html">Aptitude Test</a></li>
-            <li><a href="./guidance.html">8-Step Guidance</a></li>
+            <li><a href="./guidance.html">Student Guidance</a></li>
           </ul>
         </div>
 
@@ -241,28 +240,53 @@
                   </div>
                 ` : ''}
 
+                ${(s.learningObjectives && s.learningObjectives.length) ? `
+                  <div style="margin-bottom:0.85rem;">
+                    <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.35rem;">Learning Objectives</div>
+                    <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.25rem; font-size:0.82rem; color:var(--text-muted); line-height:1.45;">
+                      ${s.learningObjectives.map(obj => `<li>— ${esc(obj)}</li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+
                 ${(s.beginnerRoadmap && s.beginnerRoadmap.length) ? `
-                  <details style="margin-bottom:0.95rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:0.7rem 0.9rem; background:rgba(255,255,255,0.02);">
-                    <summary style="cursor:pointer; font-size:0.82rem; font-weight:600; color:#ffffff;">Beginner-to-Advanced Roadmap, Free Resources &amp; Projects</summary>
-                    <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.85rem;">
+                  <details style="margin-bottom:0.95rem; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:0.75rem 0.9rem; background:rgba(255,255,255,0.02);">
+                    <summary style="cursor:pointer; font-size:0.82rem; font-weight:600; color:#ffffff;">Roadmap, Free &amp; Optional Paid Resources, Exercises &amp; Projects</summary>
+                    <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.9rem;">
                       <div>
-                        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Structured Learning Path (${esc(s.duration || 'Self-paced')})</div>
-                        <ul style="list-style:none; display:flex; flex-direction:column; gap:0.35rem; font-size:0.83rem; color:var(--text-muted); line-height:1.5;">
+                        <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Structured Path (${esc(s.duration || 'Self-paced')})</div>
+                        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.35rem; font-size:0.83rem; color:var(--text-muted); line-height:1.5;">
                           ${s.beginnerRoadmap.map(step => `<li>— ${esc(step)}</li>`).join('')}
                         </ul>
                       </div>
                       ${(s.freeResources && s.freeResources.length) ? `
                         <div>
-                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Verified Free Resources</div>
+                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:#ffffff; margin-bottom:0.4rem;">Verified Free Resources (FREE)</div>
                           <div style="display:flex; flex-direction:column; gap:0.35rem;">
-                            ${s.freeResources.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.83rem; color:#ffffff; text-decoration:underline;">${esc(r.name)} ↗</a>`).join('')}
+                            ${s.freeResources.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.83rem; color:#ffffff; text-decoration:underline;">[Free] ${esc(r.name)} ↗</a>`).join('')}
                           </div>
+                        </div>
+                      ` : ''}
+                      ${(s.paidResources && s.paidResources.length) ? `
+                        <div>
+                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Optional Paid Resources (PAID — Not Mandatory)</div>
+                          <div style="display:flex; flex-direction:column; gap:0.35rem;">
+                            ${s.paidResources.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; color:var(--silver-light); text-decoration:underline;">[Paid · Optional] ${esc(r.name)} ↗</a>`).join('')}
+                          </div>
+                        </div>
+                      ` : ''}
+                      ${(s.exercises && s.exercises.length) ? `
+                        <div>
+                          <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Practical Exercises</div>
+                          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.3rem; font-size:0.83rem; color:var(--text-muted);">
+                            ${s.exercises.map(ex => `<li>• ${esc(ex)}</li>`).join('')}
+                          </ul>
                         </div>
                       ` : ''}
                       ${(s.projects && s.projects.length) ? `
                         <div>
                           <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--silver-metallic); margin-bottom:0.4rem;">Practical Portfolio Projects</div>
-                          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.3rem; font-size:0.83rem; color:var(--text-muted);">
+                          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.3rem; font-size:0.83rem; color:var(--text-muted);">
                             ${s.projects.map(p => `<li>• ${esc(p)}</li>`).join('')}
                           </ul>
                         </div>

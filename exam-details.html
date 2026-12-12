@@ -19,17 +19,17 @@
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
           <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
-            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./survey.html" class="nav-link">Career Assessment</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link active">Exams</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Careers</a></li>
+            <li><a href="./survey.html" class="nav-link">Assessment</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link active">Exams</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
           </ul>
         </nav>
       </div>
@@ -37,7 +37,7 @@
         <div class="nav-auth-slot">
           <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Workspace</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -55,35 +55,37 @@
     <div class="container">
       <div class="ny-footer-grid">
         <div>
-          <a href="./index.html" class="unlost-logo">
+          <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
             <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-            <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
-          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
+          <p class="ny-footer-wish">Structured Indian student career discovery, verified pathways, and honest educational guidance.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Explore freely anytime, or sign in to sync your profile, shortlists, and Career DNA reports across devices.</p>
         </div>
+
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
             <li><a href="./index.html">Home</a></li>
             <li><a href="./career-explorer.html">Explore Careers</a></li>
-            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./survey.html">12-Step Career DNA</a></li>
             <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
             <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
+
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
-            <li><a href="./colleges.html">Colleges</a></li>
-            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./colleges.html">College Explorer</a></li>
+            <li><a href="./scholarships.html">Scholarship Finder</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="./aptitude-test.html">Aptitude Test</a></li>
-            <li><a href="./guidance.html">8-Step Guidance</a></li>
+            <li><a href="./guidance.html">Student Guidance</a></li>
           </ul>
         </div>
+
         <div class="ny-footer-col">
           <h4>Connect &amp; Legal</h4>
           <ul class="ny-footer-links">
@@ -96,6 +98,7 @@
           </ul>
         </div>
       </div>
+
       <div class="ny-footer-bottom">
         <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
@@ -163,7 +166,7 @@
               </div>
               <h1 class="section-title" style="margin-bottom:0.55rem;">${esc(exam.name)}</h1>
               <p class="section-subtitle" style="margin-bottom:0.6rem;">${esc(exam.overview)}</p>
-              <div style="font-size:0.86rem; color:var(--gold-light);">
+              <div style="font-size:0.86rem; color:#ffffff;">
                 <strong>Conducting Authority:</strong> ${esc(exam.governingBody)}
               </div>
             </div>
@@ -179,21 +182,21 @@
           </div>
 
           <!-- Information Verification Legend (Confirmed vs Previous-Year vs Tentative) -->
-          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(223,194,134,0.34);">
-            <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; color:var(--gold-champagne); margin-bottom:0.85rem;">
+          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(255, 255, 255, 0.34);">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; color:var(--silver-light); margin-bottom:0.85rem;">
               VERIFICATION TRANSPARENCY &middot; LAST VERIFIED: ${esc(exam.lastVerified || 'December 2026')}
             </div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.9rem;">
-              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:8px;">
+              <div style="padding:0.85rem; background:rgba(10, 10, 10, 0.72); border:1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-size:0.75rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">Confirmed Core Framework</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.confirmed || exam.examPattern)}</p>
               </div>
-              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:8px;">
+              <div style="padding:0.85rem; background:rgba(10, 10, 10, 0.72); border:1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-size:0.75rem; font-weight:700; color:var(--silver-light); margin-bottom:0.3rem;">Previous-Year Brochure Reference</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.previousYear || 'Refer to official past brochure for baseline fees and cutoffs.')}</p>
               </div>
-              <div style="padding:0.85rem; background:rgba(4,7,17,0.72); border:1px solid rgba(223,194,134,0.28); border-radius:8px;">
-                <div style="font-size:0.75rem; font-weight:700; color:var(--gold-light); margin-bottom:0.3rem;">Tentative 2027 Cycle (Verify Officially)</div>
+              <div style="padding:0.85rem; background:rgba(10, 10, 10, 0.72); border:1px solid rgba(255, 255, 255, 0.28); border-radius:8px;">
+                <div style="font-size:0.75rem; font-weight:700; color:#ffffff; margin-bottom:0.3rem;">Tentative 2027 Cycle (Verify Officially)</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.tentative || exam.datesNote)}</p>
               </div>
             </div>
@@ -293,7 +296,7 @@
                         <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">${esc(s.summary)}</p>
                         <div style="display:flex; flex-direction:column; gap:0.85rem;">
                           ${(s.chapters || []).map(ch => `
-                            <div style="padding:1rem 1.1rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:10px;">
+                            <div style="padding:1rem 1.1rem; background:rgba(10, 10, 10, 0.72); border:1px solid var(--border-subtle); border-radius:10px;">
                               <div style="font-weight:700; color:#ffffff; font-size:0.95rem; margin-bottom:0.4rem;">${esc(ch.unit)}</div>
                               <p style="font-size:0.86rem; color:var(--text-main); line-height:1.65; margin:0;">${esc(ch.topics)}</p>
                             </div>
@@ -369,7 +372,7 @@
                   </ul>
                 </div>
 
-                <div style="padding:1rem; background:rgba(4,7,17,0.72); border:1px solid var(--border-subtle); border-radius:10px;">
+                <div style="padding:1rem; background:rgba(10, 10, 10, 0.72); border:1px solid var(--border-subtle); border-radius:10px;">
                   <div class="spec-label">Application Fees &amp; Category Concessions (Previous-Year Reference)</div>
                   <p style="font-size:0.88rem; color:var(--text-main); line-height:1.6; margin:0.35rem 0 0;">${esc(exam.applicationFees || 'Verify exact current-year fees on the official portal.')}</p>
                 </div>
@@ -419,7 +422,7 @@
 
             <!-- RIGHT SIDEBAR -->
             <aside style="display:flex; flex-direction:column; gap:1.5rem; min-width:0;">
-              <section class="charcoal-card" style="border-color: rgba(223,194,134,0.32);">
+              <section class="charcoal-card" style="border-color: rgba(255, 255, 255, 0.32);">
                 <h3 class="card-title">Important Dates &amp; Cycle</h3>
                 <p style="color:var(--text-main); font-size:0.88rem; line-height:1.65; margin-top:0.75rem;">
                   ${esc(exam.datesNote)}
@@ -448,7 +451,7 @@
                 <h3 class="card-title">Next Exploration Steps</h3>
                 <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem;">
                   <a href="./colleges.html" class="btn btn-outline btn-sm" style="justify-content:center;">Explore Participating Colleges</a>
-                  <a href="./survey.html" class="btn btn-outline btn-sm" style="justify-content:center;">Check Career Fit (8-Step Guide)</a>
+                  <a href="./survey.html" class="btn btn-outline btn-sm" style="justify-content:center;">Check Career Fit (12-Step DNA)</a>
                   <a href="./roadmaps.html" class="btn btn-ghost btn-sm" style="justify-content:center;">View Study Roadmaps →</a>
                 </div>
               </section>
@@ -458,7 +461,7 @@
                   <h3 class="card-title">Related Examinations</h3>
                   <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem;">
                     ${relatedExams.map(re => `
-                      <a href="./exam-details.html?id=${encodeURIComponent(re.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(4,7,17,0.72); display:block;">
+                      <a href="./exam-details.html?id=${encodeURIComponent(re.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(10, 10, 10, 0.72); display:block;">
                         <div style="font-size:0.9rem; font-weight:600; color:#ffffff;">${esc(re.name)}</div>
                         <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem;">${esc(re.level)}</div>
                       </a>

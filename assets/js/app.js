@@ -112,14 +112,6 @@ window.UnlostApp = {
 
   toggleBookmark(type, id) {
     const isAuthed = Boolean(window.UnlostAuth && window.UnlostAuth.isAuthenticated());
-    if (!isAuthed) {
-      this.showAuthPrompt(
-        'Sign in to save your shortlist',
-        'Browsing is always open. Log in or create a free UNLOST account to save personalized careers, colleges, and scholarships across devices.'
-      );
-      return false;
-    }
-
     const b = this.getBookmarks();
     if (!Array.isArray(b[type])) b[type] = [];
 
@@ -132,10 +124,14 @@ window.UnlostApp = {
     } else {
       b[type].push(id);
       isNowSaved = true;
-      this.showToast('Saved to your UNLOST account');
+      this.showToast(
+        isAuthed
+          ? 'Saved & synced to your UNLOST account'
+          : 'Saved locally · Sign in anytime to sync across devices'
+      );
     }
     this.saveBookmarks(b);
-    if (window.UnlostAuth && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
+    if (isAuthed && window.UnlostAuth && typeof window.UnlostAuth.saveWorkspaceItemsToCloud === 'function') {
       void window.UnlostAuth.saveWorkspaceItemsToCloud();
     }
     return isNowSaved;
@@ -317,14 +313,14 @@ window.UnlostApp = {
       toast.style.position = 'fixed';
       toast.style.bottom = '24px';
       toast.style.right = '24px';
-      toast.style.background = 'rgba(11, 17, 34, 0.96)';
-      toast.style.color = '#f8fafc';
-      toast.style.border = '1px solid rgba(223, 194, 134, 0.45)';
+      toast.style.background = 'rgba(10, 10, 10, 0.96)';
+      toast.style.color = '#ffffff';
+      toast.style.border = '1px solid rgba(255, 255, 255, 0.28)';
       toast.style.borderRadius = '10px';
       toast.style.padding = '12px 18px';
       toast.style.fontSize = '0.88rem';
       toast.style.zIndex = '9999';
-      toast.style.boxShadow = '0 14px 36px rgba(0,0,0,0.65)';
+      toast.style.boxShadow = '0 14px 36px rgba(0, 0, 0, 0.72)';
       toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
       toast.style.transform = 'translateY(10px)';
       toast.style.opacity = '0';

@@ -236,13 +236,13 @@ window.UnlostReportGenerator = {
     const totalPages = 6;
 
     const C = {
-      ink: [14, 17, 26],
-      charcoal: [28, 34, 48],
-      muted: [92, 102, 118],
-      border: [214, 220, 230],
-      panel: [246, 248, 252],
-      darkBanner: [10, 14, 28],
-      gold: [179, 146, 82],
+      ink: [12, 12, 12],
+      charcoal: [38, 38, 42],
+      muted: [100, 104, 112],
+      border: [212, 214, 218],
+      panel: [247, 247, 248],
+      darkBanner: [10, 10, 10],
+      gold: [78, 82, 90],
       white: [255, 255, 255],
     };
 
@@ -252,14 +252,14 @@ window.UnlostReportGenerator = {
       doc.rect(0, 0, pageW, 18, 'F');
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(215, 222, 234);
+      doc.setTextColor(195, 198, 204);
       doc.text('UN', margin, 11.5);
       doc.setTextColor(255, 255, 255);
       doc.text('LOST', margin + 6.5, 11.5);
 
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8);
-      doc.setTextColor(196, 174, 128);
+      doc.setTextColor(185, 188, 194);
       doc.text(this.cleanPdfText(subtitle).toUpperCase(), pageW - margin, 11.5, { align: 'right' });
 
       // Bottom footer
@@ -315,8 +315,8 @@ window.UnlostReportGenerator = {
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.setTextColor(215, 194, 140);
-    doc.text('NOT LOST. JUST FINDING MY WAY.  |  2027 CAREER GUIDANCE DOSSIER', margin, 34);
+    doc.setTextColor(190, 194, 200);
+    doc.text('NOT LOST. JUST FINDING MY WAY.  |  12-STEP CAREER DNA DOSSIER', margin, 34);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
@@ -325,7 +325,7 @@ window.UnlostReportGenerator = {
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.setTextColor(190, 200, 218);
+    doc.setTextColor(195, 198, 204);
     doc.text(`Prepared for: ${report.student.name}   |   Generated: ${report.generatedDate}`, margin, 56);
 
     // Student Profile Grid Box
@@ -587,6 +587,8 @@ window.UnlostReportGenerator = {
     const examsToRender = matchedExams.length > 0 ? matchedExams : catalogExams.slice(0, 4);
     examsToRender.forEach(ex => {
       if (y > 145) return;
+      const authority = ex.governingBody || ex.conductedBy || 'Official Conducting Authority';
+      const portal = ex.officialUrl || ex.officialPortal || 'Verify directly on official portal';
       doc.setFillColor(...C.panel);
       doc.setDrawColor(...C.border);
       doc.roundedRect(margin, y, contentW, 22, 2, 2, 'FD');
@@ -597,9 +599,9 @@ window.UnlostReportGenerator = {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.2);
       doc.setTextColor(...C.muted);
-      doc.text(this.cleanPdfText(`Conducted by: ${ex.conductedBy || 'Official Body'} | Schedule: ${ex.datesNote || 'Check official portal'}`).slice(0, 95), margin + 4.5, y + 12);
+      doc.text(this.cleanPdfText(`Authority: ${authority} | Schedule: ${ex.datesNote || 'Check official portal'}`).slice(0, 96), margin + 4.5, y + 12);
       doc.setTextColor(...C.charcoal);
-      doc.text(this.cleanPdfText(`Official Portal: ${ex.officialPortal || 'Verify directly online'}`), margin + 4.5, y + 17.5);
+      doc.text(this.cleanPdfText(`Official Portal: ${portal} | Verified: ${ex.lastVerified || '2026'}`).slice(0, 96), margin + 4.5, y + 17.5);
       y += 25;
     });
 

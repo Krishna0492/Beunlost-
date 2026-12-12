@@ -30,46 +30,46 @@ window.UnlostDashboard = {
 
     const gateEl = document.getElementById('dashboard-auth-gate');
     const workspaceEl = document.getElementById('dashboard-workspace-content');
-    const gateConfigNote = document.getElementById('dashboard-gate-config-note');
+    const syncBanner = document.getElementById('dashboard-sync-notice');
     const topbarPdfBtn = document.getElementById('topbar-download-pdf-btn');
     const topbarProfileBtn = document.getElementById('topbar-profile-btn');
     const topbarLoginBtn = document.getElementById('topbar-login-btn');
     const topbarLogoutBtn = document.getElementById('topbar-logout-btn');
 
-    if (!isAuthed) {
-      if (gateEl) gateEl.hidden = false;
-      if (workspaceEl) workspaceEl.hidden = true;
-      if (gateConfigNote) {
-        gateConfigNote.hidden = Boolean(auth && auth.isConfigured());
-      }
-      if (topbarPdfBtn) topbarPdfBtn.hidden = true;
-      if (topbarProfileBtn) topbarProfileBtn.hidden = true;
-      if (topbarLoginBtn) topbarLoginBtn.hidden = false;
-      if (topbarLogoutBtn) topbarLogoutBtn.hidden = true;
-
-      const avatarNameEl = document.getElementById('sidebar-student-name');
-      const avatarSubEl = document.getElementById('sidebar-student-stream');
-      const initialsEl = document.getElementById('sidebar-avatar-initials');
-      if (avatarNameEl) avatarNameEl.textContent = 'Guest Explorer';
-      if (avatarSubEl) avatarSubEl.textContent = 'Sign in to sync workspace';
-      if (initialsEl) initialsEl.textContent = 'UN';
-      return;
-    }
-
+    // Public-first workspace: never block students from their local workspace
     if (gateEl) gateEl.hidden = true;
     if (workspaceEl) workspaceEl.hidden = false;
     if (topbarPdfBtn) topbarPdfBtn.hidden = false;
     if (topbarProfileBtn) topbarProfileBtn.hidden = false;
-    if (topbarLoginBtn) topbarLoginBtn.hidden = true;
-    if (topbarLogoutBtn) topbarLogoutBtn.hidden = false;
+    if (topbarLoginBtn) topbarLoginBtn.hidden = isAuthed;
+    if (topbarLogoutBtn) topbarLogoutBtn.hidden = !isAuthed;
 
+    this.isAuthed = isAuthed;
     this.student = window.UnlostApp.getStudentProfile();
-    if ((!this.student.fullName || !this.student.fullName.trim()) && auth) {
+    if (isAuthed && (!this.student.fullName || !this.student.fullName.trim()) && auth) {
       this.student.fullName = auth.getDisplayName();
     }
     this.bookmarks = window.UnlostApp.getBookmarks();
 
-    if (auth && typeof auth.fetchSavedReports === 'function') {
+    if (syncBanner) {
+      if (isAuthed) {
+        syncBanner.innerHTML = '<strong>Account Sync Active:</strong> Your profile, shortlists, 12-Step Career DNA reports, and progress are synced privately to your UNLOST account with Supabase Row Level Security.';
+      } else {
+        syncBanner.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem;">
+            <div>
+              <strong>Local Workspace Mode:</strong> All exploration, shortlists, roadmap progress, and Career DNA reports work immediately on this device. Sign in anytime only if you want to sync across devices.
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a href="./login.html?redirect=dashboard.html" class="btn btn-outline btn-sm">Login to Sync</a>
+              <a href="./register.html?redirect=dashboard.html" class="btn btn-primary btn-sm">Create Account</a>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    if (isAuthed && auth && typeof auth.fetchSavedReports === 'function') {
       this._savedReports = await auth.fetchSavedReports();
     } else {
       this._savedReports = [];
@@ -165,19 +165,19 @@ window.UnlostDashboard = {
     const heroBtn = document.getElementById('hero-download-pdf-btn');
 
     if (unlocked) {
-      if (topFull) topFull.textContent = 'Download 15-Page PDF Report';
-      if (topShort) topShort.textContent = '15p PDF';
-      if (heroBadge) heroBadge.textContent = 'REPORT UNLOCKED';
-      if (heroTitle) heroTitle.textContent = 'Download your personalised 15-Page Career Guidance Report (PDF)';
-      if (heroDesc) heroDesc.textContent = 'Includes Career DNA radar chart, Top 3 matches, entrance exam links, matched colleges, 90-day plan, and scholarship checklist.';
-      if (heroBtn) heroBtn.textContent = 'Download 15-Page PDF';
+      if (topFull) topFull.textContent = 'Download Career PDF Report';
+      if (topShort) topShort.textContent = 'PDF Report';
+      if (heroBadge) heroBadge.textContent = 'CAREER DNA READY';
+      if (heroTitle) heroTitle.textContent = 'Download your personalised Career DNA Guidance Report (PDF)';
+      if (heroDesc) heroDesc.textContent = 'Includes your 12-Step Career DNA breakdown, Top 3 matches with explanations, entrance exams, matched colleges, scholarships, and 90-day action plan.';
+      if (heroBtn) heroBtn.textContent = 'Download PDF Report';
     } else {
-      if (topFull) topFull.textContent = 'Unlock 15-Page Report';
-      if (topShort) topShort.textContent = '8-Step Guide';
-      if (heroBadge) heroBadge.textContent = 'GUIDED DISCOVERY FIRST';
-      if (heroTitle) heroTitle.textContent = 'Complete the 8-Step Guided Career Discovery to Unlock Your 15-Page PDF';
-      if (heroDesc) heroDesc.textContent = 'Share your academics, real-world scenarios, and thinking style so your report contains genuine personalised matches and roadmaps.';
-      if (heroBtn) heroBtn.textContent = 'Start Discovery to Unlock';
+      if (topFull) topFull.textContent = 'Start 12-Step Assessment';
+      if (topShort) topShort.textContent = '12-Step DNA';
+      if (heroBadge) heroBadge.textContent = 'CAREER DNA ASSESSMENT';
+      if (heroTitle) heroTitle.textContent = 'Complete the 12-Step Career DNA Assessment to Generate Your PDF Report';
+      if (heroDesc) heroDesc.textContent = 'Share your academics, subject strengths, real-world scenarios, values, and preferences with automatic Save & Resume.';
+      if (heroBtn) heroBtn.textContent = 'Start 12-Step Assessment';
     }
   },
 
@@ -535,24 +535,24 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div style="display:flex; flex-direction:column; gap:0.85rem; font-size:0.85rem;">
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
-          <div style="width:8px; height:8px; border-radius:50%; background:var(--accent-green); margin-top:6px;"></div>
+          <div style="width:8px; height:8px; border-radius:50%; background:#ffffff; margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">Signed in with Supabase Authentication</div>
-            <div style="color:var(--text-dim); font-size:0.75rem;">Active session</div>
+            <div style="color:#ffffff;">${this.isAuthed ? 'Signed in with Supabase Authentication' : 'Local Student Workspace Active'}</div>
+            <div style="color:var(--text-dim); font-size:0.75rem;">${this.isAuthed ? 'Cloud sync enabled' : 'Sign in anytime for cross-device sync'}</div>
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
-          <div style="width:8px; height:8px; border-radius:50%; background:var(--gold-champagne); margin-top:6px;"></div>
+          <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-light); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">${totalSaved} saved item${totalSaved === 1 ? '' : 's'} synced across your workspace</div>
+            <div style="color:#ffffff;">${totalSaved} saved item${totalSaved === 1 ? '' : 's'} in your workspace</div>
             <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./saved-items.html" style="text-decoration:underline;">View all saved items</a></div>
           </div>
         </div>
         <div style="display:flex; gap:0.75rem; align-items:flex-start;">
           <div style="width:8px; height:8px; border-radius:50%; background:var(--silver-metallic); margin-top:6px;"></div>
           <div>
-            <div style="color:#ffffff;">${this._savedReports.length} archived Career DNA report${this._savedReports.length === 1 ? '' : 's'}</div>
-            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or retake Career Assessment</a></div>
+            <div style="color:#ffffff;">${this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)} Career DNA report${(this._savedReports.length || (this.hasUnlockedReport() ? 1 : 0)) === 1 ? '' : 's'} available</div>
+            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or update 12-Step Career DNA</a></div>
           </div>
         </div>
       </div>
@@ -698,18 +698,18 @@ window.UnlostDashboard = {
 
       if (!surveyData) {
         if (window.UnlostApp) {
-          window.UnlostApp.showToast('Complete the 8-Step Guided Career Discovery to unlock your personalised 15-page PDF report.');
+          window.UnlostApp.showToast('Complete the 12-Step Career DNA Assessment to generate your personalised PDF report.');
         }
         window.location.href = './survey.html';
         return;
       }
 
       if (window.UnlostReportGenerator) {
-        window.UnlostApp.showToast('Generating your personalised 15-page PDF report...');
-        if (typeof window.UnlostReportGenerator.generateFullReport === 'function') {
-          window.UnlostReportGenerator.generateFullReport(surveyData, surveyData.analysis);
-        } else if (typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
+        window.UnlostApp.showToast('Generating your personalised Career DNA PDF report...');
+        if (typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
           window.UnlostReportGenerator.generate6PageReport(surveyData, surveyData.analysis);
+        } else if (typeof window.UnlostReportGenerator.generateFullReport === 'function') {
+          window.UnlostReportGenerator.generateFullReport(surveyData, surveyData.analysis);
         } else if (typeof window.UnlostReportGenerator.downloadReportPDF === 'function') {
           window.UnlostReportGenerator.downloadReportPDF(surveyData, surveyData.analysis);
         }

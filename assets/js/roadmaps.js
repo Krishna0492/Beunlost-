@@ -163,9 +163,9 @@ window.UnlostRoadmaps = {
       if (matchedStageRm) {
         banner.style.display = 'block';
         banner.innerHTML = `
-          <div class="charcoal-card" style="border-color: rgba(223,194,134,0.45); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div class="charcoal-card" style="border-color: rgba(255, 255, 255, 0.45); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
             <div>
-              <div class="card-meta-line" style="color:var(--gold-champagne); margin-bottom:0.4rem;">MATCHED TO YOUR PROFILE &middot; ${this.esc(studentStage)}</div>
+              <div class="card-meta-line" style="color:var(--silver-light); margin-bottom:0.4rem;">MATCHED TO YOUR PROFILE &middot; ${this.esc(studentStage)}</div>
               <h2 style="font-size:1.15rem; color:#ffffff; margin-bottom:0.25rem;">${this.esc(matchedStageRm.title)}</h2>
               <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">${this.esc(matchedStageRm.overview)}</p>
             </div>
@@ -193,14 +193,14 @@ window.UnlostRoadmaps = {
       const isCurrentStage = matchedStageRm && matchedStageRm.id === rm.id;
 
       return `
-        <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; ${isCurrentStage ? 'border-color:rgba(223,194,134,0.52);' : ''}">
+        <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; ${isCurrentStage ? 'border-color:rgba(255, 255, 255, 0.52);' : ''}">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.75rem;">
               <div class="card-meta-line">
                 <span>${rm.isStageRoadmap ? this.esc(rm.stage) : 'Career Blueprint'}</span>
                 <span aria-hidden="true">&middot;</span>
                 <span>${total} Phases</span>
-                ${isCurrentStage ? `<span aria-hidden="true">&middot;</span><span style="color:var(--gold-light);">Your Stage</span>` : ''}
+                ${isCurrentStage ? `<span aria-hidden="true">&middot;</span><span style="color:#ffffff;">Your Stage</span>` : ''}
               </div>
               <button type="button" onclick="window.UnlostRoadmaps.toggleSave('${this.esc(rm.id)}', this)" class="btn btn-ghost btn-icon" aria-label="Save roadmap">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
@@ -296,14 +296,14 @@ window.UnlostRoadmaps = {
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? 'white' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               ${isSaved ? 'Saved' : 'Save Roadmap'}
             </button>
-            <a href="./survey.html" class="btn btn-primary btn-sm">Personalise via 8-Step Guide →</a>
+            <a href="./survey.html" class="btn btn-primary btn-sm">Personalise via 12-Step Career DNA →</a>
           </div>
         </div>
 
         <div class="charcoal-card" style="margin-top:1.75rem; padding:1.2rem 1.45rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
             <span style="font-weight:600; color:#ffffff;">Milestones Completed: ${doneCount} of ${total}</span>
-            <span class="mono" style="font-size:0.84rem; color:var(--gold-light); font-weight:700;">${percent}%</span>
+            <span class="mono" style="font-size:0.84rem; color:#ffffff; font-weight:700;">${percent}%</span>
           </div>
           <div class="progress-track" style="height:8px;">
             <div class="progress-fill" style="width: ${percent}%;"></div>
@@ -312,7 +312,7 @@ window.UnlostRoadmaps = {
       </div>
 
       <!-- Structured Roadmap Architecture Overview -->
-      <section class="charcoal-card" style="margin-bottom: 2rem; border-color: rgba(223,194,134,0.32);">
+      <section class="charcoal-card" style="margin-bottom: 2rem; border-color: rgba(255, 255, 255, 0.32);">
         <h2 class="card-title" style="margin-bottom:1rem;">Complete Roadmap Blueprint</h2>
         <div class="spec-grid">
           <div class="spec-item">
@@ -326,7 +326,7 @@ window.UnlostRoadmaps = {
           <div class="spec-item">
             <div class="spec-label">Target Entrance Exams</div>
             <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.25rem;">
-              ${bp.linkedExams.map(ex => `<a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="color:var(--gold-light); font-size:0.86rem; font-weight:600;">${this.esc(ex.name)} (31-Section Guide) →</a>`).join('')}
+              ${bp.linkedExams.map(ex => `<a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="color:#ffffff; font-size:0.86rem; font-weight:600;">${this.esc(ex.name)} (31-Section Guide) →</a>`).join('')}
             </div>
           </div>
           <div class="spec-item">
@@ -357,7 +357,7 @@ window.UnlostRoadmaps = {
         ${rm.milestones.map((m, idx) => {
           const isDone = completed.includes(m.id);
           return `
-            <article class="charcoal-card" style="border-left: 3px solid ${isDone ? '#dfc286' : 'rgba(192,197,206,0.35)'};">
+            <article class="charcoal-card" style="border-left: 3px solid ${isDone ? '#e5e5e5' : 'rgba(192,197,206,0.35)'};">
               <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
                 <div>
                   <div class="card-meta-line" style="margin-bottom:0.35rem;">
@@ -369,9 +369,9 @@ window.UnlostRoadmaps = {
                   </div>
                   <h2 style="color:#ffffff; font-size:1.14rem; font-weight:700;">${this.esc(m.title)}</h2>
                 </div>
-                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; background:rgba(6,7,11,0.8); padding:0.42rem 0.85rem; border-radius:var(--radius-sm); border:1px solid ${isDone ? '#dfc286' : 'var(--border-subtle)'};">
-                  <input type="checkbox" class="milestone-toggle" data-id="${this.esc(m.id)}" ${isDone ? 'checked' : ''} style="accent-color:#dfc286; width:15px; height:15px;">
-                  <span style="font-size:0.82rem; font-weight:600; color:${isDone ? '#efe0bc' : 'var(--text-muted)'};">${isDone ? 'Completed' : 'Mark Complete'}</span>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; background:rgba(10, 10, 10, 0.8); padding:0.42rem 0.85rem; border-radius:var(--radius-sm); border:1px solid ${isDone ? '#e5e5e5' : 'var(--border-subtle)'};">
+                  <input type="checkbox" class="milestone-toggle" data-id="${this.esc(m.id)}" ${isDone ? 'checked' : ''} style="accent-color:#e5e5e5; width:15px; height:15px;">
+                  <span style="font-size:0.82rem; font-weight:600; color:${isDone ? '#ffffff' : 'var(--text-muted)'};">${isDone ? 'Completed' : 'Mark Complete'}</span>
                 </label>
               </div>
 

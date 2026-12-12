@@ -18,6 +18,8 @@ import {
   sanitizePdfAscii,
   filterCollegesDirectory,
   filterScholarshipsDirectory,
+  validateCareerDnaStep,
+  calculateCareerDnaProgress,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -263,6 +265,27 @@ test('filterScholarshipsDirectory filters by income, state, category, degree, an
   assert.deepEqual(filterScholarshipsDirectory(schemes, { state: 'Maharashtra', degree: 'engineering' }).map(s => s.id), ['pragati', 'mahadbt']);
   assert.deepEqual(filterScholarshipsDirectory(schemes, { onlyNonItr: true }).map(s => s.id), ['pragati', 'mahadbt']);
 });
+
+test('validateCareerDnaStep validates required fields on Steps 1, 2, 5, 6, 9 and allows skipping optional Step 11', () => {
+  assert.equal(validateCareerDnaStep(1, { name: '', stage: 'Class 12' }).valid, false);
+  assert.equal(validateCareerDnaStep(1, { name: 'Aarav', stage: 'Class 12' }).valid, true);
+  assert.equal(validateCareerDnaStep(2, { stream: '' }).valid, false);
+  assert.equal(validateCareerDnaStep(2, { stream: 'Science (PCM)' }).valid, true);
+  assert.equal(validateCareerDnaStep(5, { scenarios: { s1: 'tech', s2: 'tech' } }).valid, false);
+  assert.equal(validateCareerDnaStep(5, { scenarios: { s1: 'tech', s2: 'tech', s3: 'research' } }).valid, true);
+  assert.equal(validateCareerDnaStep(6, { scenarios: { s4: 'design', s5: 'law', s6: 'business' } }).valid, true);
+  assert.equal(validateCareerDnaStep(9, { fields: [] }).valid, false);
+  assert.equal(validateCareerDnaStep(9, { fields: ['Technology & Engineering'] }).valid, true);
+  assert.equal(validateCareerDnaStep(11, {}).valid, true);
+});
+
+test('calculateCareerDnaProgress computes accurate clamped progress percentages across 12 steps', () => {
+  assert.equal(calculateCareerDnaProgress(1, 12), 8);
+  assert.equal(calculateCareerDnaProgress(6, 12), 50);
+  assert.equal(calculateCareerDnaProgress(12, 12), 100);
+  assert.equal(calculateCareerDnaProgress(15, 12), 100);
+});
+
 
 
 

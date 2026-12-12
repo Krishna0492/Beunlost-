@@ -951,4 +951,54 @@ export function filterScholarshipsDirectory(
   });
 }
 
+export interface CareerDnaStepDraft {
+  name?: string;
+  stage?: string;
+  stream?: string;
+  scenarios?: Record<string, string>;
+  fields?: string[];
+}
+
+/**
+ * Validates required inputs for a given step in the 12-Step Career DNA Assessment
+ */
+export function validateCareerDnaStep(step: number, draft: CareerDnaStepDraft): { valid: boolean; error?: string } {
+  if (step === 1) {
+    if (!draft.name || draft.name.trim().length < 2) {
+      return { valid: false, error: 'Please enter your name (at least 2 characters) so we can personalise your report.' };
+    }
+    if (!draft.stage) {
+      return { valid: false, error: 'Please select your current academic stage.' };
+    }
+  }
+  if (step === 2 && !draft.stream) {
+    return { valid: false, error: 'Please select your current or planned academic stream.' };
+  }
+  if (step === 5) {
+    const s = draft.scenarios || {};
+    if (!s.s1 || !s.s2 || !s.s3) {
+      return { valid: false, error: 'Please answer all 3 scenarios on this page to continue.' };
+    }
+  }
+  if (step === 6) {
+    const s = draft.scenarios || {};
+    if (!s.s4 || !s.s5 || !s.s6) {
+      return { valid: false, error: 'Please answer all 3 scenarios on this page to continue.' };
+    }
+  }
+  if (step === 9 && (!Array.isArray(draft.fields) || draft.fields.length === 0)) {
+    return { valid: false, error: 'Please select at least 1 career field you are curious about.' };
+  }
+  return { valid: true };
+}
+
+/**
+ * Computes normalized completion percentage for the 12-Step Career DNA Assessment
+ */
+export function calculateCareerDnaProgress(currentStep: number, totalSteps: number = 12): number {
+  const clamped = Math.max(1, Math.min(totalSteps, Math.round(currentStep)));
+  return Math.round((clamped / totalSteps) * 100);
+}
+
+
 

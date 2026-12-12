@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
   <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
-  <title>8-Step Guided Career Discovery — UNLOST</title>
-  <meta name="description" content="Complete UNLOST's 8-step guided career discovery flow—academics, scenario-based interests, 10 thinking traits, preferences, and optional financial planning—to unlock your personalised 15-page PDF report.">
+  <title>12-Step Career DNA Assessment — UNLOST</title>
+  <meta name="description" content="Complete the 12-Step UNLOST Career DNA Assessment with Save & Resume, personalised educational pathways, 3 tailored career suggestions, and a downloadable PDF report.">
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/upgrade3d.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
 
@@ -20,17 +19,17 @@
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
           <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="unlost-logo-year">2027</span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="./index.html" class="nav-link">Home</a></li>
-            <li><a href="./career-explorer.html" class="nav-link">Explore Careers</a></li>
-            <li><a href="./survey.html" class="nav-link active">Career Assessment</a></li>
-            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
-            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
+            <li><a href="./career-explorer.html" class="nav-link">Careers</a></li>
+            <li><a href="./survey.html" class="nav-link active">Assessment</a></li>
             <li><a href="./colleges.html" class="nav-link">Colleges</a></li>
+            <li><a href="./entrance-exams.html" class="nav-link">Exams</a></li>
             <li><a href="./scholarships.html" class="nav-link">Scholarships</a></li>
+            <li><a href="./roadmaps.html" class="nav-link">Roadmaps</a></li>
+            <li><a href="./skill-development.html" class="nav-link">Skills</a></li>
           </ul>
         </nav>
       </div>
@@ -38,7 +37,7 @@
         <div class="nav-auth-slot">
           <a href="./login.html" class="btn btn-outline btn-nav-auth">Login</a>
         </div>
-        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Start Your 2027 Journey</a>
+        <a href="./dashboard.html" class="btn btn-ny-cta btn-ny-nav">Workspace</a>
         <button class="menu-toggle" aria-label="Toggle Navigation" aria-expanded="false">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -47,23 +46,30 @@
   </header>
 
   <main style="padding: 3.25rem 0 6rem;">
-    <div class="container">
+    <div class="container" style="max-width: 980px;">
       <nav class="unlost-breadcrumb" aria-label="Breadcrumb">
         <a href="./index.html">Home</a>
         <span aria-hidden="true">/</span>
-        <span class="crumb-current">8-Step Guided Career Discovery</span>
+        <span class="crumb-current">12-Step Career DNA Assessment</span>
       </nav>
 
       <div class="section-header" style="margin-bottom: 1.75rem;">
-        <span class="section-eyebrow">GUIDED CAREER DISCOVERY &amp; REPORT UNLOCK</span>
-        <h1 class="section-title">Discover your direction before downloading a report.</h1>
+        <span class="section-eyebrow">12-STEP CAREER DNA ASSESSMENT &middot; SAVE &amp; RESUME ENABLED</span>
+        <h1 class="section-title">Discover Your Direction With Honest Clarity.</h1>
         <p class="section-subtitle">
-          Walk through 8 structured steps — from your real academic subjects and scenario-based interests to thinking style and optional budget planning — to generate tailored career matches and unlock your personalised 15-page PDF guidance dossier.
+          Walk through 12 focused steps covering your academics, subject strengths, real-world scenarios, thinking style, values, mobility, and budget. Receive 3 tailored career suggestions with transparent explanations, personalised educational pathways, and a downloadable PDF report.
         </p>
       </div>
 
-      <div id="guided-assessment-root">
-        <!-- Rendered by assets/js/guided-assessment.js -->
+      <div class="disclaimer-box" style="margin-bottom: 1.75rem;">
+        <strong>Indicative Self-Reflection Notice:</strong> This assessment is a structured educational reflection tool—not a clinical, psychometric, or scientific diagnosis. Your progress saves automatically in your browser (and syncs when signed in) so you can pause and resume anytime.
+      </div>
+
+      <!-- 12-Step Assessment Wizard Mount -->
+      <div id="guided-assessment-root" aria-live="polite">
+        <div class="charcoal-card" style="text-align:center; padding:3rem;">
+          <p style="color:var(--text-muted);">Loading your 12-Step Career DNA Assessment...</p>
+        </div>
       </div>
     </div>
   </main>
@@ -72,35 +78,37 @@
     <div class="container">
       <div class="ny-footer-grid">
         <div>
-          <a href="./index.html" class="unlost-logo">
+          <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
             <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-            <span class="unlost-logo-year">2027</span>
           </a>
           <p class="ny-footer-motto">UNLOST — Not lost. Just finding my way.</p>
-          <p class="ny-footer-wish">Here's to discovering new possibilities in 2027.</p>
-          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Browse freely anytime, or sign in to sync your profile, bookmarks, and Career DNA reports securely across devices.</p>
+          <p class="ny-footer-wish">Structured Indian student career discovery, verified pathways, and honest educational guidance.</p>
+          <p class="ny-footer-local">Open-access exploration with optional UNLOST accounts. Explore freely anytime, or sign in to sync your profile, shortlists, and Career DNA reports across devices.</p>
         </div>
+
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
             <li><a href="./index.html">Home</a></li>
             <li><a href="./career-explorer.html">Explore Careers</a></li>
-            <li><a href="./survey.html">Career Assessment</a></li>
+            <li><a href="./survey.html">12-Step Career DNA</a></li>
             <li><a href="./roadmaps.html">Educational Roadmaps</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
             <li><a href="./skill-development.html">Skills Hub</a></li>
           </ul>
         </div>
+
         <div class="ny-footer-col">
           <h4>Resources</h4>
           <ul class="ny-footer-links">
-            <li><a href="./colleges.html">Colleges</a></li>
-            <li><a href="./scholarships.html">Scholarships</a></li>
+            <li><a href="./colleges.html">College Explorer</a></li>
+            <li><a href="./scholarships.html">Scholarship Finder</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="./aptitude-test.html">Aptitude Test</a></li>
-            <li><a href="./guidance.html">8-Step Guidance</a></li>
+            <li><a href="./guidance.html">Student Guidance</a></li>
           </ul>
         </div>
+
         <div class="ny-footer-col">
           <h4>Connect &amp; Legal</h4>
           <ul class="ny-footer-links">
@@ -125,6 +133,7 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="./assets/js/data.js"></script>
   <script src="./assets/js/exams-data.js"></script>
   <script src="./assets/js/career-enrichment.js"></script>
