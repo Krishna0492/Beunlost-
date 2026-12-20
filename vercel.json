@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"VITE_BASE=/ npm run build","cleanUrls":false,"framework":"vite","outputDirectory":"dist","trailingSlash":false}
