@@ -463,7 +463,7 @@
             <div class="college-carousel" data-college-carousel style="margin: -1.5rem -1.5rem 1.15rem -1.5rem; width: calc(100% + 3rem); height: 174px; border-bottom: 1px solid var(--border-subtle);" aria-label="${esc(college.name)} campus photos">
               ${slides.map((s, si) => `
                 <div class="college-carousel-slide ${si === 0 ? 'is-active' : ''}" data-caption="${s.caption}" aria-hidden="${si !== 0}">
-                  <img src="${s.src}" alt="${esc(s.alt || s.caption)}" loading="lazy" referrerpolicy="no-referrer">
+                  <img src="${s.src}" alt="${esc(s.alt || s.caption)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 </div>
               `).join('')}
               <div class="college-carousel-scrim" aria-hidden="true"></div>

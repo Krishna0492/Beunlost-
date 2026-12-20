@@ -551,6 +551,96 @@ html.auth-checking::before {
   .icon-chip { width: 52px; height: 52px; }
 }
 
+/* ============================================================
+   Mobile performance mode (<=768px or coarse pointer)
+   Same liquid-glass look, far less GPU work: the morphing
+   fixed aurora blobs, ~30 backdrop-filter surfaces, infinite
+   float/photo animations and background-attachment:fixed were
+   repainting the whole screen on every scroll frame on phones.
+   Cards use a slightly more opaque glass fill instead of live
+   backdrop blur; only the small sticky nav keeps real blur.
+   ============================================================ */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  body {
+    background-attachment: scroll;
+    background:
+      radial-gradient(560px 380px at 8% -6%, rgba(56, 132, 255, 0.50), transparent 62%),
+      radial-gradient(520px 360px at 96% 2%, rgba(190, 90, 255, 0.40), transparent 62%),
+      radial-gradient(560px 440px at 50% 112%, rgba(20, 210, 180, 0.32), transparent 64%),
+      linear-gradient(165deg, #0b1230 0%, #070b20 46%, #050816 100%);
+  }
+  /* Static, cheaper aurora: one soft blob, no morph animation */
+  body::before {
+    animation: none;
+    filter: blur(48px) saturate(150%);
+    opacity: 0.5;
+    will-change: auto;
+  }
+  body::after { display: none; }
+
+  /* No live backdrop blur on scrolling surfaces */
+  .charcoal-card, .glass-card, .career-visual-card, .college-visual-card,
+  .preview-card, .opportunity-card, .how-step-card, .sc-step-card,
+  .dash-card, .auth-glass-card, .auth-polar-card, .final-cta-card,
+  .hero-main-frame, .disclaimer-box, .faq-item, .subject-tile,
+  .roadmap-accordion-card, .pdf-lock-card, .pdf-unlock-card,
+  .compare-modal-sheet, .subject-modal-sheet, .unlost-save-prompt,
+  .sidebar-item, .quick-action-btn, .hero-schematic-node,
+  .hero-trust-metric, .comparison-table-wrap, .iit-card, .glass-panel,
+  .dashboard-sidebar, .dashboard-topbar, .site-footer,
+  .tag, .filter-select, .search-input,
+  .form-input, .form-select, .form-textarea, .auth-input,
+  .btn-outline, .btn-ghost, .icon-chip, .college-carousel-btn,
+  .section-eyebrow, .hero-kicker {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  /* Slightly more opaque fill so glass still reads as glass */
+  .charcoal-card, .glass-card, .career-visual-card, .college-visual-card,
+  .preview-card, .opportunity-card, .how-step-card, .sc-step-card,
+  .dash-card, .auth-glass-card, .auth-polar-card, .final-cta-card,
+  .hero-main-frame, .disclaimer-box, .faq-item, .subject-tile,
+  .roadmap-accordion-card, .pdf-lock-card, .pdf-unlock-card,
+  .hero-trust-metric, .iit-card, .glass-panel {
+    background: linear-gradient(150deg, rgba(38,52,96,0.72) 0%, rgba(18,26,54,0.78) 48%, rgba(14,20,44,0.82) 100%) !important;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.38), inset 0 1px 0 rgba(255,255,255,0.32);
+  }
+  .site-footer { background: rgba(8, 12, 30, 0.72) !important; }
+  .icon-chip { box-shadow: 0 8px 20px rgba(2,6,23,0.35), inset 0 1px 0 rgba(255,255,255,0.65); }
+
+  /* Keep real glass only on the small sticky nav + its dropdown */
+  .site-nav, .nav-links {
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+
+  /* Kill infinite / expensive animations while scrolling */
+  .glass-float, .iit-card img { animation: none !important; }
+  .iit-card img { transform: none; }
+  .glass-rise { animation-duration: 0.55s; }
+  @keyframes glass-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal-on-scroll, .scroll-reveal { transition-duration: 0.45s; filter: none !important; }
+  .hero-headline-main { text-shadow: none; }
+  .unlost-logo-img { filter: none !important; }
+
+  /* No hover lift/sheen work on touch */
+  .charcoal-card:hover, .career-visual-card:hover, .college-visual-card:hover,
+  .preview-card:hover, .opportunity-card:hover, .how-step-card:hover,
+  .dash-card:hover, .subject-tile:hover, .iit-card:hover, .teaser-card:hover,
+  .btn:hover { transform: none; box-shadow: 0 10px 28px rgba(2,6,23,0.38), inset 0 1px 0 rgba(255,255,255,0.32); }
+  .teaser-card::after, .iit-card::after, .career-visual-card::after,
+  .college-visual-card::after, .charcoal-card::after, .preview-card::after,
+  .opportunity-card::after, .dash-card::after { display: none; }
+
+  /* Skip rendering off-screen cards until near the viewport */
+  .iit-card { content-visibility: auto; contain-intrinsic-size: auto 440px; }
+  .teaser-card { content-visibility: auto; contain-intrinsic-size: auto 300px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

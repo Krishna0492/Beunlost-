@@ -15,12 +15,23 @@
     const nav = document.querySelector('.site-nav');
     if (!nav) return;
 
+    let scrolled = null;
+    let ticking = false;
     const update = () => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      nav.classList.toggle('is-scrolled', y > 12);
+      ticking = false;
+      const next = (window.scrollY || window.pageYOffset || 0) > 12;
+      if (next !== scrolled) {
+        scrolled = next;
+        nav.classList.toggle('is-scrolled', next);
+      }
     };
 
-    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
     update();
   }
 
