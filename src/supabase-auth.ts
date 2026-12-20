@@ -106,8 +106,8 @@ function notifyAuthChanged(): void {
 }
 
 /**
- * Updates the small Login button (logged out) or Dashboard + Logout buttons (logged in)
- * inside .nav-actions across every site page while keeping the existing New Year 2027 layout intact.
+ * Updates the single auth option inside .nav-actions across every site page:
+ * Login when signed out, Logout when signed in (liquid-glass pill toggle).
  */
 function updateGlobalNavAuthControls(): void {
   const navActionsList = document.querySelectorAll('.nav-actions');
@@ -125,12 +125,6 @@ function updateGlobalNavAuthControls(): void {
     slot.textContent = '';
 
     if (authenticated) {
-      const dashLink = document.createElement('a');
-      dashLink.href = './dashboard.html';
-      dashLink.className = 'btn btn-outline btn-nav-auth';
-      dashLink.textContent = 'Dashboard';
-      dashLink.setAttribute('aria-label', 'Open Student Dashboard');
-
       const logoutBtn = document.createElement('button');
       logoutBtn.type = 'button';
       logoutBtn.className = 'btn btn-ghost btn-nav-auth btn-nav-logout';
@@ -142,7 +136,6 @@ function updateGlobalNavAuthControls(): void {
         await UnlostAuth.signOut();
       });
 
-      slot.appendChild(dashLink);
       slot.appendChild(logoutBtn);
     } else {
       const loginLink = document.createElement('a');
@@ -159,14 +152,6 @@ function updateGlobalNavAuthControls(): void {
     navUl.querySelectorAll('.mobile-auth-nav-item').forEach((el) => el.remove());
 
     if (authenticated) {
-      const dashLi = document.createElement('li');
-      dashLi.className = 'mobile-auth-nav-item';
-      const dashA = document.createElement('a');
-      dashA.href = './dashboard.html';
-      dashA.className = 'nav-link';
-      dashA.textContent = 'Dashboard';
-      dashLi.appendChild(dashA);
-
       const outLi = document.createElement('li');
       outLi.className = 'mobile-auth-nav-item';
       const outBtn = document.createElement('button');
@@ -178,7 +163,6 @@ function updateGlobalNavAuthControls(): void {
       });
       outLi.appendChild(outBtn);
 
-      navUl.appendChild(dashLi);
       navUl.appendChild(outLi);
     } else {
       const loginLi = document.createElement('li');
@@ -186,7 +170,7 @@ function updateGlobalNavAuthControls(): void {
       const loginA = document.createElement('a');
       loginA.href = './login.html';
       loginA.className = 'nav-link';
-      loginA.textContent = 'Login / Create Account';
+      loginA.textContent = 'Login';
       loginLi.appendChild(loginA);
       navUl.appendChild(loginLi);
     }

@@ -113,7 +113,7 @@
         '</a>' +
         '<div class="iit-card-body">' +
           '<span class="iit-card-name">' + esc(iit.name) + '</span>' +
-          '<span class="iit-card-place">' + esc(iit.place) + '</span>' +
+          '<span class="iit-card-place"><span class="iit-place-pin" aria-hidden="true">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>' + '</span>' + esc(iit.place) + '</span>' +
           '<a class="teaser-lock" href="' + href + '">View college →</a>' +
           '<span class="iit-card-credit">Photo: <a href="' + esc(iit.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
             esc(iit.credit) + '</a>, <a href="' + esc(iit.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' +
