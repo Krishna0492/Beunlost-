@@ -8,9 +8,11 @@
   <title>College Discovery &amp; Comparison — UNLOST</title>
   <meta name="description" content="Discover and compare verified Indian and international-branch universities including IITs, NITs, IIITs, Ashoka, FLAME, Plaksha, UOW India, VIT Pune, PCCOE, DU, and Christ University.">
   <script src="./assets/js/theme-init.js"></script>
+  <script src="./assets/js/auth-guard.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <link rel="stylesheet" href="./assets/css/glass.css">
 </head>
 <body>
 
@@ -49,6 +51,17 @@
         <h1 class="section-title">Compare universities on degrees, net cost, and real fit.</h1>
         <p class="section-subtitle">Explore public institutions, autonomous engineering colleges, liberal arts &amp; tech universities, and international campuses without sponsored rankings or brochure bias.</p>
       </div>
+
+
+      <!-- IIT campus showcase: real Wikimedia Commons photos, credited on each card -->
+      <section aria-label="IIT campuses" style="margin-bottom:2.5rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">REAL CAMPUSES</span>
+          <h2 class="section-title" style="font-size:1.6rem;">The IITs, as they actually look.</h2>
+          <p class="section-subtitle">Real campus photographs from Wikimedia Commons — tap a college for degrees, fees and admissions.</p>
+        </div>
+        <div class="iit-grid" data-iit-showcase></div>
+      </section>
 
       <div class="disclaimer-box" style="margin-bottom: 2rem;">
         <strong>Verification Notice (2025–2026):</strong> Tuition estimates, entrance exams, hostel availability, and aid policies are compiled from public institutional disclosures for planning purposes. Always verify final cutoffs, fee schedules, and deadlines directly on the official university admission portal linked on each card.
@@ -157,14 +170,14 @@
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
-          <p class="ny-footer-local">Open-access exploration with optional free UNLOST accounts to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
+          <p class="ny-footer-local">Create a free UNLOST account to explore careers and colleges, and to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
         </div>
 
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
             <li><a href="./career-explorer.html">Careers</a></li>
-            <li><a href="./index.html#explore-subjects">Subjects</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
             <li><a href="./colleges.html">Colleges</a></li>
             <li><a href="./skill-development.html">Courses &amp; Skills</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
@@ -186,7 +199,7 @@
           <h4>About</h4>
           <ul class="ny-footer-links">
             <li><a href="./about.html">About UNLOST</a></li>
-            <li><a href="./index.html#how-it-works">How It Works</a></li>
+            <li><a href="./index.html#iit-campuses">IIT Campuses</a></li>
             <li><a href="./contact.html">Contact</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
@@ -195,7 +208,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery platform.</div>
+        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
@@ -442,12 +455,15 @@
           else if (/nid|design|spa|architecture/.test(allText)) poolIdx = 3;
           else if (/ashoka|iim|srcc|management|entrepreneur/.test(allText)) poolIdx = 4;
 
-          const slides = SLIDE_POOLS[poolIdx];
+          const realPhoto = (window.UNLOST_IIT_PHOTOS || {})[college.id];
+          const slides = realPhoto
+            ? [realPhoto].concat(SLIDE_POOLS[poolIdx].slice(0, 3))
+            : SLIDE_POOLS[poolIdx];
           return `
             <div class="college-carousel" data-college-carousel style="margin: -1.5rem -1.5rem 1.15rem -1.5rem; width: calc(100% + 3rem); height: 174px; border-bottom: 1px solid var(--border-subtle);" aria-label="${esc(college.name)} campus photos">
               ${slides.map((s, si) => `
                 <div class="college-carousel-slide ${si === 0 ? 'is-active' : ''}" data-caption="${s.caption}" aria-hidden="${si !== 0}">
-                  <img src="${s.src}" alt="${esc(college.name)} — ${s.caption}" loading="lazy" referrerpolicy="no-referrer">
+                  <img src="${s.src}" alt="${esc(s.alt || s.caption)}" loading="lazy" referrerpolicy="no-referrer">
                 </div>
               `).join('')}
               <div class="college-carousel-scrim" aria-hidden="true"></div>
@@ -578,5 +594,6 @@
     }
   </script>
   <script src="./assets/js/newyear2027.js"></script>
+  <script src="./assets/js/iit-showcase.js"></script>
 </body>
 </html>

@@ -10,9 +10,11 @@
   <meta property="og:title" content="UNLOST - Student Career Discovery &amp; Guidance Platform">
   <meta property="og:description" content="Visual career discovery, Indian colleges, entrance exams, interactive roadmaps, and scholarships built for students.">
   <script src="./assets/js/theme-init.js"></script>
+  <script src="./assets/js/auth-guard.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
+  <link rel="stylesheet" href="./assets/css/glass.css">
 </head>
 <body class="unlost-home-page">
 
@@ -46,996 +48,107 @@
   </header>
 
   <main>
-    <!-- ================================================================
-         SECTION B: VISUALLY RICH HERO SECTION
-         ================================================================ -->
-    <section class="hero-visual-section" aria-label="UNLOST Hero">
+    <!-- Minimal landing: hero + teaser. Full features unlock after login. -->
+    <section class="landing-hero" aria-label="UNLOST Hero">
       <div class="container">
-        <div class="hero-split">
-          <div class="hero-copy-col">
-            <div class="hero-kicker">
-              <span class="hero-kicker-bar" aria-hidden="true"></span>
-              <span>NOT LOST. JUST FINDING MY WAY.</span>
-            </div>
-
-            <h1 class="hero-headline-main">
-              Your future shouldn&apos;t be a <span class="hero-accent-word">guessing game.</span>
-            </h1>
-
-            <p class="hero-subcopy">
-              Visualise real careers, compare Indian universities, decode entrance exams, and follow interactive step-by-step roadmaps built for students who want clarity—not confusion.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="./survey.html" class="btn btn-primary btn-lg">Discover My Path &rarr;</a>
-              <a href="./career-explorer.html" class="btn btn-outline btn-lg">Explore Careers</a>
-            </div>
-
-            <div class="hero-trust-strip" aria-label="Platform highlights">
-              <div class="hero-trust-metric">
-                <strong>28+ Careers</strong>
-                <span>Honest roles &amp; trade-offs</span>
-              </div>
-              <div class="hero-trust-metric">
-                <strong>30 Universities</strong>
-                <span>IITs, IISc, NITs &amp; central univs</span>
-              </div>
-              <div class="hero-trust-metric">
-                <strong>12-Step DNA</strong>
-                <span>Roadmap-backed PDF guide</span>
-              </div>
-            </div>
+        <div class="hero-kicker glass-rise" style="justify-content:center;">
+          <span class="hero-kicker-bar" aria-hidden="true"></span>
+          <span>NOT LOST. JUST FINDING MY WAY.</span>
+        </div>
+        <h1 class="hero-headline-main glass-rise glass-rise-1">
+          Your future shouldn&apos;t be a <span class="hero-accent-word">guessing game.</span>
+        </h1>
+        <p class="hero-subcopy glass-rise glass-rise-2">
+          Explore real careers, compare Indian colleges like the IITs, decode entrance
+          exams, and follow a step-by-step roadmap — built for students who want
+          clarity, not confusion.
+        </p>
+        <div class="landing-cta-row glass-rise glass-rise-3">
+          <a href="./register.html" class="btn btn-primary btn-lg">Create free account &rarr;</a>
+          <a href="./login.html" class="btn btn-outline btn-lg">Login</a>
+        </div>
+        <p class="glass-rise glass-rise-3" style="margin-top:1rem; color:var(--text-main); font-size:0.9rem;">
+          Login first to unlock careers, colleges, roadmaps, scholarships and your dashboard.
+        </p>
+        <div class="landing-stats glass-rise glass-rise-4" aria-label="Platform highlights">
+          <div class="hero-trust-metric glass-float">
+            <strong>28+ Careers</strong>
+            <span>Honest roles &amp; trade-offs</span>
           </div>
-
-          <div class="hero-visual-stage" aria-label="UNLOST structured pathway schematic">
-            <div class="hero-main-frame" style="aspect-ratio:auto; min-height:368px;">
-              <div class="hero-schematic-canvas">
-                <div class="hero-schematic-grid" aria-hidden="true"></div>
-                <div class="hero-schematic-header">
-                  <span>UNLOST PATHWAY ENGINE</span>
-                  <span>01 &rarr; 04</span>
-                </div>
-
-                <div class="hero-schematic-stages">
-                  <a href="./survey.html" class="hero-schematic-node">
-                    <strong>01 · Self-Discovery</strong>
-                    <span>12-Step Career DNA, strengths, dislikes &amp; study realism</span>
-                  </a>
-                  <a href="./entrance-exams.html" class="hero-schematic-node">
-                    <strong>02 · Exam Eligibility</strong>
-                    <span>JEE, NEET, CUET, CLAT, UCEED, IAT &amp; syllabus clarity</span>
-                  </a>
-                  <a href="./colleges.html" class="hero-schematic-node">
-                    <strong>03 · College &amp; Cost Fit</strong>
-                    <span>Public &amp; private fees, scholarships &amp; document readiness</span>
-                  </a>
-                  <a href="./roadmaps.html" class="hero-schematic-node">
-                    <strong>04 · Action Roadmap</strong>
-                    <span>Class 10 to internships checklist + personal PDF dossier</span>
-                  </a>
-                </div>
-
-                <div class="hero-schematic-footer">
-                  <span>Zero guaranteed-salary claims · Verify live dates on official portals</span>
-                  <a href="./roadmaps.html" style="color:#ffffff; font-weight:700;">Roadmaps &rarr;</a>
-                </div>
-              </div>
-            </div>
+          <div class="hero-trust-metric glass-float" style="animation-delay:1.2s;">
+            <strong>30 Universities</strong>
+            <span>IITs, IISc, NITs &amp; central univs</span>
+          </div>
+          <div class="hero-trust-metric glass-float" style="animation-delay:2.4s;">
+            <strong>12-Step DNA</strong>
+            <span>Roadmap-backed PDF guide</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         SECTION C: CAREER EXPLORATION — "Discover what you could become."
-         ================================================================ -->
-    <section class="unlost-band unlost-band-white" id="explore-careers">
+    <section class="landing-section" aria-label="What you unlock after login">
       <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">CAREER DISCOVERY</span>
-            <h2 class="section-title">Discover what you could become.</h2>
-            <p class="section-subtitle">
-              Look inside nine real-world careers—what people actually build, the skills that matter, and the degrees that get you there.
-            </p>
-          </div>
-          <a href="./career-explorer.html" class="btn btn-outline">View All 28+ Careers &rarr;</a>
+        <div class="section-header" style="text-align:center;">
+          <span class="section-eyebrow">INSIDE UNLOST</span>
+          <h2 class="section-title">A small preview. The rest is yours after login.</h2>
         </div>
-
-        <div class="career-showcase-grid reveal-on-scroll">
-          <!-- 1. Software Engineer -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-tech.jpg" alt="Software and engineering workspace with code screens and hardware prototypes" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Technology &amp; Software</span>
-              <h3 class="career-card-title">Software Engineer</h3>
-              <p class="career-card-desc">Design and build apps, cloud platforms, and scalable digital products used around the world.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Algorithms, Full-Stack Dev, System Design</div>
-              <a href="./career-details.html?id=software-engineer" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 2. Electronics Engineer -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-electronics.jpg" alt="Electronics engineering bench with microchips, printed circuit boards, and oscilloscopes" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Hardware &amp; Circuits</span>
-              <h3 class="career-card-title">Electronics Engineer</h3>
-              <p class="career-card-desc">Engineer microchips, embedded sensors, 5G networks, and smart hardware powering modern devices.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> VLSI, Embedded C, Signal Processing</div>
-              <a href="./career-details.html?id=ece-engineer" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 3. Data Scientist -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-data-science.jpg" alt="Data science studio desk with predictive analytics visualizations and statistical models" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Mathematics &amp; Analytics</span>
-              <h3 class="career-card-title">Data Scientist</h3>
-              <p class="career-card-desc">Uncover patterns inside complex datasets to forecast trends and guide high-stakes product decisions.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Python, Statistics, SQL, ML Modeling</div>
-              <a href="./career-details.html?id=data-scientist" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 4. AI Engineer -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-ai-engineer.jpg" alt="AI engineering and robotics laboratory with neural network monitors and robotic arm prototype" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Artificial Intelligence</span>
-              <h3 class="career-card-title">AI Engineer</h3>
-              <p class="career-card-desc">Train neural networks, vision systems, and intelligent agents that solve real-world human problems.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Deep Learning, Linear Algebra, PyTorch</div>
-              <a href="./career-details.html?id=ai-ml-specialist" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 5. Research Scientist -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-science.jpg" alt="Modern research laboratory with microscope and scientific glassware" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Pure &amp; Applied Science</span>
-              <h3 class="career-card-title">Research Scientist</h3>
-              <p class="career-card-desc">Push the boundaries of physics, quantum materials, space science, and clean energy discovery.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Experimental Design, Simulation, Research</div>
-              <a href="./career-details.html?id=physics-researcher" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 6. Doctor -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-doctor.jpg" alt="Modern clinical healthcare desk with stethoscope, medical tablet, and diagnostic references" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Medicine &amp; Healthcare</span>
-              <h3 class="career-card-title">Doctor</h3>
-              <p class="career-card-desc">Diagnose illness, care for patients directly, and specialize in surgery, pediatrics, or internal medicine.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Clinical Reasoning, Biology, Empathy</div>
-              <a href="./career-details.html?id=general-physician" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 7. Architect -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-design.jpg" alt="Architecture and product design studio desk with scale models and blueprints" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Architecture &amp; Spaces</span>
-              <h3 class="career-card-title">Architect</h3>
-              <p class="career-card-desc">Shape climate-resilient homes, civic spaces, campuses, and sustainable urban neighborhoods.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Spatial Design, CAD/BIM, Sustainability</div>
-              <a href="./career-details.html?id=architecture-urban" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 8. Entrepreneur -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-entrepreneur.jpg" alt="Startup studio table with product roadmap notebooks, laptops, and venture sketches" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Ventures &amp; Leadership</span>
-              <h3 class="career-card-title">Entrepreneur</h3>
-              <p class="career-card-desc">Identify overlooked problems, build products from scratch, and lead teams to scale new businesses.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> Product Strategy, Finance, Execution</div>
-              <a href="./career-details.html?id=entrepreneurship" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 9. Designer -->
-          <article class="career-visual-card">
-            <div class="career-card-media">
-              <img src="./assets/images/career-product-designer.jpg" alt="UI/UX and creative product designer workstation with color swatches, tablet stylus, and prototypes" loading="lazy" referrerpolicy="no-referrer">
-            </div>
-            <div class="career-card-body">
-              <span class="career-card-cat" style="color: var(--silver-metallic);">Creative &amp; Product UI/UX</span>
-              <h3 class="career-card-title">Designer</h3>
-              <p class="career-card-desc">Craft intuitive interfaces, brand systems, and physical products that make technology delightful.</p>
-              <div class="career-card-skills"><strong>Key Skills:</strong> UI/UX, Prototyping, Visual Systems</div>
-              <a href="./career-details.html?id=product-designer" class="btn btn-outline btn-sm">Explore Career &rarr;</a>
-            </div>
-          </article>
+        <div class="teaser-grid">
+          <a class="teaser-card glass-panel" href="./career-explorer.html">
+            <span class="teaser-icon" aria-hidden="true">🧭</span>
+            <h3>Explore Careers</h3>
+            <p>See what people actually build, the skills that matter, and the degrees that get you there.</p>
+            <span class="teaser-lock">🔒 Login to explore</span>
+          </a>
+          <a class="teaser-card glass-panel" href="./colleges.html">
+            <span class="teaser-icon" aria-hidden="true">🏛️</span>
+            <h3>Compare Colleges</h3>
+            <p>IITs, NITs and more — compare degrees, real fees, hostels and fit, side by side.</p>
+            <span class="teaser-lock">🔒 Login to compare</span>
+          </a>
+          <a class="teaser-card glass-panel" href="./roadmaps.html">
+            <span class="teaser-icon" aria-hidden="true">🗺️</span>
+            <h3>Action Roadmaps</h3>
+            <p>Class 10 to internships, as a checklist you can actually follow and track.</p>
+            <span class="teaser-lock">🔒 Login for roadmaps</span>
+          </a>
+          <a class="teaser-card glass-panel" href="./scholarships.html">
+            <span class="teaser-icon" aria-hidden="true">🎓</span>
+            <h3>Scholarships</h3>
+            <p>Find aid and fee waivers you may qualify for, before you rule a college out.</p>
+            <span class="teaser-lock">🔒 Login for scholarships</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ================================================================
-         SECTION D: EXPLORE BY SUBJECT (INTERACTIVE VISUAL GALLERY)
-         ================================================================ -->
-    <section class="unlost-band unlost-band-cream" id="explore-subjects">
+    <section class="landing-section" id="iit-campuses" aria-label="IIT campuses">
       <div class="container">
-        <div class="section-header text-center reveal-on-scroll">
-          <span class="section-eyebrow">EXPLORE BY SUBJECT</span>
-          <h2 class="section-title">Start with the subject you enjoy most.</h2>
-          <p class="section-subtitle">
-            Click any subject below to see the degrees, entrance exams, and real careers it unlocks—no guesswork required.
+        <div class="section-header" style="text-align:center;">
+          <span class="section-eyebrow">REAL CAMPUSES</span>
+          <h2 class="section-title">Dream colleges, real photos.</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">
+            Actual IIT campuses — tap any college to see degrees, fees and admissions after login.
           </p>
         </div>
-
-        <div class="subject-gallery-grid reveal-on-scroll">
-          <button type="button" class="subject-tile" data-subject="physics">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2"></circle><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)"></ellipse></svg>
-            </span>
-            <span class="subject-tile-title">Physics</span>
-            <span class="subject-tile-sub">Aerospace, semiconductors, quantum research &amp; energy.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="chemistry">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"></path><path d="M10 3v5.4L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 8.4V3"></path><path d="M7.5 15h9"></path></svg>
-            </span>
-            <span class="subject-tile-title">Chemistry</span>
-            <span class="subject-tile-sub">Materials science, pharma, batteries &amp; chemical engineering.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="mathematics">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 5.5V4H6l6.2 8L6 20h12v-1.5"></path></svg>
-            </span>
-            <span class="subject-tile-title">Mathematics</span>
-            <span class="subject-tile-sub">Quantitative finance, data science, cryptography &amp; ISI/CMI.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="computer-science">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="8 7 3 12 8 17"></polyline><polyline points="16 7 21 12 16 17"></polyline><line x1="14" y1="5" x2="10" y2="19"></line></svg>
-            </span>
-            <span class="subject-tile-title">Computer Science</span>
-            <span class="subject-tile-sub">Software architecture, AI systems, cloud &amp; cybersecurity.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="biology">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4.5-3.2-7-6.8-7-10.5A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 7 4.5c0 3.7-2.5 7.3-7 10.5z"></path><path d="M12 10v6"></path><path d="M9 13h6"></path></svg>
-            </span>
-            <span class="subject-tile-title">Biology</span>
-            <span class="subject-tile-sub">Clinical medicine, neurosurgery, genomics &amp; bioinformatics.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="commerce">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-            </span>
-            <span class="subject-tile-title">Commerce</span>
-            <span class="subject-tile-sub">Chartered accountancy, economics, finance &amp; startups.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="humanities">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-            </span>
-            <span class="subject-tile-title">Humanities</span>
-            <span class="subject-tile-sub">Law, civil services, psychology, media &amp; product design.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-
-          <button type="button" class="subject-tile" data-subject="engineering">
-            <span class="subject-tile-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg>
-            </span>
-            <span class="subject-tile-title">Engineering</span>
-            <span class="subject-tile-sub">Robotics, electronics, architecture &amp; core infrastructure.</span>
-            <span class="subject-tile-cta">View pathways &rarr;</span>
-          </button>
-        </div>
+        <div class="iit-grid" data-iit-showcase></div>
       </div>
     </section>
 
-    <!-- ================================================================
-         SECTION E: COLLEGE DISCOVERY — "Find the place where your future begins."
-         ================================================================ -->
-    <section class="unlost-band unlost-band-white" id="explore-colleges">
-      <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">INDIAN UNIVERSITIES &amp; INSTITUTES</span>
-            <h2 class="section-title">Find the place where your future begins.</h2>
-            <p class="section-subtitle">
-              Explore verified Indian institutions with real admission pathways, core programmes, and side-by-side comparison tools.
-            </p>
-          </div>
-          <a href="./colleges.html" class="btn btn-outline">Explore All 30 Colleges &rarr;</a>
-        </div>
-
-        <div class="college-showcase-grid reveal-on-scroll">
-          <!-- 1. IIT Bombay -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="IIT Bombay campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Institute of Eminence</span>
-              <div class="college-carousel-slide is-active" data-caption="Powai Campus Courtyard" aria-hidden="false">
-                <img src="./assets/images/campus-indian.jpg" alt="IIT Bombay green campus courtyard and academic arches" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Central Library Atrium" aria-hidden="true">
-                <img src="./assets/images/campus-library-modern.jpg" alt="IIT Bombay sunlit central library atrium and study desks" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Robotics &amp; VLSI Lab" aria-hidden="true">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="IIT Bombay engineering and robotics innovation laboratory" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Lecture Commons" aria-hidden="true">
-                <img src="./assets/images/campus-lecture-auditorium.jpg" alt="IIT Bombay modern architectural lecture amphitheater" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous IIT Bombay photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next IIT Bombay photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Powai Campus Courtyard</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="IIT Bombay gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">Mumbai, Maharashtra</span>
-              <h3 class="college-card-name">IIT Bombay</h3>
-              <p class="college-card-progs">B.Tech CSE, Electrical, Aerospace, B.Des (IDC), B.S. Physics &amp; Economics via JEE Advanced / UCEED.</p>
-              <a href="./college-details.html?id=iit-bombay" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 2. IISc Bengaluru -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="IISc Bengaluru campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Premier Research</span>
-              <div class="college-carousel-slide is-active" data-caption="Wooded Academic Quad" aria-hidden="false">
-                <img src="./assets/images/campus-student-quad.jpg" alt="IISc Bengaluru sunlit campus quad with trees and students" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Research &amp; Prototyping Lab" aria-hidden="true">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="IISc Bengaluru contemporary research and engineering laboratory" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="J.R.D. Tata Library Commons" aria-hidden="true">
-                <img src="./assets/images/campus-library-modern.jpg" alt="IISc Bengaluru central research library atrium" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Seminar Amphitheater" aria-hidden="true">
-                <img src="./assets/images/campus-lecture-auditorium.jpg" alt="IISc Bengaluru seminar hall and lecture commons" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous IISc Bengaluru photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next IISc Bengaluru photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Wooded Academic Quad</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="IISc Bengaluru gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">Bengaluru, Karnataka</span>
-              <h3 class="college-card-name">IISc Bengaluru</h3>
-              <p class="college-card-progs">4-Year B.S. (Research) in Physics, Math, Biology &amp; B.Tech Mathematics &amp; Computing.</p>
-              <a href="./college-details.html?id=iisc-bangalore" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 3. IIT Delhi -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="IIT Delhi campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Engineering &amp; Tech</span>
-              <div class="college-carousel-slide is-active" data-caption="Innovation &amp; Robotics Lab" aria-hidden="false">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="IIT Delhi engineering, robotics, and machine learning facility" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Hauz Khas Courtyard" aria-hidden="true">
-                <img src="./assets/images/campus-student-quad.jpg" alt="IIT Delhi campus sandstone architecture and student quad" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Central Library Study Hall" aria-hidden="true">
-                <img src="./assets/images/campus-library-modern.jpg" alt="IIT Delhi central library reading atrium" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Lecture Hall Complex" aria-hidden="true">
-                <img src="./assets/images/campus-lecture-auditorium.jpg" alt="IIT Delhi terraced lecture amphitheater" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous IIT Delhi photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next IIT Delhi photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Innovation &amp; Robotics Lab</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="IIT Delhi gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">New Delhi</span>
-              <h3 class="college-card-name">IIT Delhi</h3>
-              <p class="college-card-progs">B.Tech CSE, Math &amp; Computing, Engineering Physics, Energy Engineering &amp; B.Des.</p>
-              <a href="./college-details.html?id=iit-delhi" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 4. NIT Trichy -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="NIT Trichy campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Top National NIT</span>
-              <div class="college-carousel-slide is-active" data-caption="Orion Lecture Commons" aria-hidden="false">
-                <img src="./assets/images/campus-lecture-auditorium.jpg" alt="NIT Trichy lecture complex and seminar hall" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Trichy Campus Avenue" aria-hidden="true">
-                <img src="./assets/images/campus-indian.jpg" alt="NIT Trichy residential campus avenue" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Central Library Atrium" aria-hidden="true">
-                <img src="./assets/images/campus-library-modern.jpg" alt="NIT Trichy central library and reading commons" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Hardware &amp; ECE Lab" aria-hidden="true">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="NIT Trichy ECE hardware and prototyping lab" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous NIT Trichy photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next NIT Trichy photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Orion Lecture Commons</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="NIT Trichy gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">Tiruchirappalli, Tamil Nadu</span>
-              <h3 class="college-card-name">NIT Trichy</h3>
-              <p class="college-card-progs">B.Tech CSE, ECE, Mechanical, Instrumentation &amp; B.Arch admitted through JEE Main + JoSAA.</p>
-              <a href="./college-details.html?id=nit-trichy" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 5. BITS Pilani -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="BITS Pilani campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Zero Reservation Merit</span>
-              <div class="college-carousel-slide is-active" data-caption="Central Library Atrium" aria-hidden="false">
-                <img src="./assets/images/campus-library-modern.jpg" alt="BITS Pilani sunlit central library atrium" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Pilani Heritage Quad" aria-hidden="true">
-                <img src="./assets/images/campus-student-quad.jpg" alt="BITS Pilani academic campus courtyard" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Practice School &amp; Lab" aria-hidden="true">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="BITS Pilani engineering and prototyping lab" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Seminar Amphitheater" aria-hidden="true">
-                <img src="./assets/images/campus-lecture-auditorium.jpg" alt="BITS Pilani architectural seminar hall" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous BITS Pilani photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next BITS Pilani photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Central Library Atrium</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="BITS Pilani gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">Pilani, Goa &amp; Hyderabad</span>
-              <h3 class="college-card-name">BITS Pilani</h3>
-              <p class="college-card-progs">Flexible B.E. &amp; Dual-Degree M.Sc. programmes with Practice School industry internships via BITSAT.</p>
-              <a href="./college-details.html?id=bits-pilani" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-
-          <!-- 6. VIT Vellore -->
-          <article class="college-visual-card">
-            <div class="college-carousel" data-college-carousel aria-label="VIT Vellore campus gallery">
-              <span class="college-landmark-badge" style="z-index: 4;">Multidisciplinary Tech</span>
-              <div class="college-carousel-slide is-active" data-caption="Vellore Green Campus" aria-hidden="false">
-                <img src="./assets/images/campus-indian.jpg" alt="VIT Vellore green campus courtyard and buildings" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Student Life Quad" aria-hidden="true">
-                <img src="./assets/images/campus-student-quad.jpg" alt="VIT Vellore sunlit student quad and walkways" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Tech Innovation Lab" aria-hidden="true">
-                <img src="./assets/images/campus-innovation-lab.jpg" alt="VIT Vellore engineering and computing innovation lab" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-slide" data-caption="Periyar Library Atrium" aria-hidden="true">
-                <img src="./assets/images/campus-library-modern.jpg" alt="VIT Vellore central library study atrium" loading="lazy" referrerpolicy="no-referrer">
-              </div>
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous VIT Vellore photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next VIT Vellore photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">Vellore Green Campus</span>
-                <div class="college-carousel-dots" role="tablist" aria-label="VIT Vellore gallery slides">
-                  <button type="button" class="college-carousel-dot is-active" aria-label="Slide 1" aria-selected="true"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 2" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 3" aria-selected="false"></button>
-                  <button type="button" class="college-carousel-dot" aria-label="Slide 4" aria-selected="false"></button>
-                </div>
-              </div>
-            </div>
-            <div class="college-card-body">
-              <span class="college-card-loc">Vellore, Tamil Nadu</span>
-              <h3 class="college-card-name">VIT Vellore</h3>
-              <p class="college-card-progs">FFCS flexible credit system across CSE, AI/ML, Electronics, Biotech &amp; Design via VITEEE.</p>
-              <a href="./college-details.html?id=vit-vellore" class="btn btn-outline btn-sm">Explore College &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION F: HOW UNLOST WORKS — VISUAL 4-STEP TIMELINE
-         ================================================================ -->
-    <section class="unlost-band unlost-band-cream" id="how-it-works">
-      <div class="container">
-        <div class="section-header text-center reveal-on-scroll">
-          <span class="section-eyebrow">HOW UNLOST WORKS</span>
-          <h2 class="section-title">From uncertain to unmistakable in four clear steps.</h2>
-          <p class="section-subtitle">
-            Skip the endless tabs and coaching pressure. Follow a structured visual flow designed around how students actually decide.
-          </p>
-        </div>
-
-        <div class="how-timeline reveal-on-scroll">
-          <article class="how-step-card">
-            <div class="how-step-top">
-              <span class="how-step-num">01</span>
-              <svg class="how-step-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="26" fill="rgba(255,255,255,0.05)" stroke="rgba(226,230,238,0.2)"/>
-                <circle cx="32" cy="32" r="14" stroke="#E2E6EE" stroke-width="2.5"/>
-                <polygon points="32,22 36,32 32,42 28,32" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <h3 class="how-step-title">Discover yourself</h3>
-            <p class="how-step-desc">Take the 12-Step Career DNA Assessment to uncover strengths, dislikes, study habits, and honest trade-offs.</p>
-            <a href="./survey.html" class="subject-tile-cta">Start Assessment &rarr;</a>
-          </article>
-
-          <article class="how-step-card">
-            <div class="how-step-top">
-              <span class="how-step-num">02</span>
-              <svg class="how-step-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="26" fill="rgba(255,255,255,0.05)" stroke="rgba(226,230,238,0.2)"/>
-                <circle cx="29" cy="29" r="11" stroke="#E2E6EE" stroke-width="2.5"/>
-                <line x1="37" y1="37" x2="46" y2="46" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 class="how-step-title">Explore opportunities</h3>
-            <p class="how-step-desc">Browse 28+ careers by domain or subject, inspect entrance exams, and check mandatory scholarship records.</p>
-            <a href="./career-explorer.html" class="subject-tile-cta">Browse Careers &rarr;</a>
-          </article>
-
-          <article class="how-step-card">
-            <div class="how-step-top">
-              <span class="how-step-num">03</span>
-              <svg class="how-step-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="26" fill="rgba(255,255,255,0.05)" stroke="rgba(226,230,238,0.2)"/>
-                <rect x="16" y="22" width="13" height="22" rx="4" fill="#C8CFD9"/>
-                <rect x="35" y="18" width="13" height="26" rx="4" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <h3 class="how-step-title">Compare your options</h3>
-            <p class="how-step-desc">Compare colleges, courses, fees, and public vs. private pathways side by side before committing years of study.</p>
-            <a href="./colleges.html" class="subject-tile-cta">Compare Colleges &rarr;</a>
-          </article>
-
-          <article class="how-step-card">
-            <div class="how-step-top">
-              <span class="how-step-num">04</span>
-              <svg class="how-step-illus" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <circle cx="32" cy="32" r="26" fill="rgba(255,255,255,0.05)" stroke="rgba(226,230,238,0.2)"/>
-                <path d="M18 42L28 32L35 37L46 22" stroke="#E2E6EE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="46" cy="22" r="4" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <h3 class="how-step-title">Review roadmap &amp; export</h3>
-            <p class="how-step-desc">Inspect your detailed step-by-step career roadmap from Class 10 through internships, then unlock your personal PDF dossier.</p>
-            <a href="./roadmaps.html" class="subject-tile-cta">Open Roadmaps &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G: SCHOLARSHIPS & OPPORTUNITIES
-         ================================================================ -->
-    <section class="unlost-band unlost-band-white" id="scholarships-opportunities">
-      <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">SCHOLARSHIPS &amp; OPPORTUNITIES</span>
-            <h2 class="section-title">Money shouldn&apos;t decide your ambition.</h2>
-            <p class="section-subtitle">
-              Explore central government schemes, institutional aid, interactive document readiness checks, and national entrance exams.
-            </p>
-          </div>
-          <a href="./scholarships.html" class="btn btn-outline">Open Scholarship Finder &rarr;</a>
-        </div>
-
-        <div class="opportunity-grid reveal-on-scroll">
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
-            </span>
-            <h3 class="opportunity-title">Government Scholarships</h3>
-            <p class="opportunity-desc">NSP Central Sector, INSPIRE SHE, AICTE Pragati, and state MahaDBT fee-reimbursement schemes.</p>
-            <a href="./scholarships.html" class="subject-tile-cta">Explore Gov Schemes &rarr;</a>
-          </article>
-
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-            </span>
-            <h3 class="opportunity-title">Private University Scholarships</h3>
-            <p class="opportunity-desc">Up to 100% tuition and hostel waivers at Ashoka, Plaksha, BITS, and top private foundations.</p>
-            <a href="./scholarships.html" class="subject-tile-cta">See Institutional Aid &rarr;</a>
-          </article>
-
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </span>
-            <h3 class="opportunity-title">Merit-Based Financial Aid</h3>
-            <p class="opportunity-desc">Reliance Foundation, Aditya Birla, and Kotak Kanya scholarships rewarding academic excellence.</p>
-            <a href="./scholarships.html" class="subject-tile-cta">Check Merit Awards &rarr;</a>
-          </article>
-
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-            </span>
-            <h3 class="opportunity-title">Need-Based Financial Aid</h3>
-            <p class="opportunity-desc">Check mandatory documents first and discover matched FFE, HDFC ECSS, and university fee waivers.</p>
-            <a href="./scholarships.html#need-based" class="subject-tile-cta">Check Readiness &rarr;</a>
-          </article>
-
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-            </span>
-            <h3 class="opportunity-title">Entrance Examinations</h3>
-            <p class="opportunity-desc">Complete syllabus tabs, eligibility rules, and dates for JEE, NEET, CUET, CLAT, UCEED, and GATE.</p>
-            <a href="./entrance-exams.html" class="subject-tile-cta">Explore Exams &rarr;</a>
-          </article>
-
-          <article class="opportunity-card">
-            <span class="opportunity-icon-wrap" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-            </span>
-            <h3 class="opportunity-title">Admission Guidance</h3>
-            <p class="opportunity-desc">Practical 8-step student handbook for choosing streams, planning backup colleges, and building skills.</p>
-            <a href="./guidance.html" class="subject-tile-cta">Read Student Guide &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G2: ROADMAPS PREVIEW
-         ================================================================ -->
-    <section class="unlost-band unlost-band-cream" id="roadmaps-preview">
-      <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">CHRONOLOGICAL BLUEPRINTS</span>
-            <h2 class="section-title">Step-by-step career roadmaps.</h2>
-            <p class="section-subtitle">See how Class 10 subjects connect to Class 12 streams, entrance exams, degrees, skills, and internships before generating your PDF dossier.</p>
-          </div>
-          <a href="./roadmaps.html" class="btn btn-outline">View All Roadmaps &rarr;</a>
-        </div>
-
-        <div class="preview-3-grid reveal-on-scroll">
-          <article class="preview-card">
-            <span class="preview-card-kicker">ROADMAP · TECHNOLOGY</span>
-            <h3 class="preview-card-title">Software &amp; AI Systems</h3>
-            <p class="preview-card-text">PCM / CS fundamentals, JEE Main &amp; BITSAT options, open-source project building, and backup state-university tracks.</p>
-            <a href="./roadmap-details.html?id=software-engineer" class="subject-tile-cta">Inspect Blueprint &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">ROADMAP · HEALTHCARE</span>
-            <h3 class="preview-card-title">Clinical Medicine (MBBS)</h3>
-            <p class="preview-card-text">PCB NCERT mastery, NEET UG eligibility rules, AIIMS/state counselling sequence, internship &amp; PG residency path.</p>
-            <a href="./roadmap-details.html?id=medical-doctor" class="subject-tile-cta">Inspect Blueprint &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">ROADMAP · PURE SCIENCE</span>
-            <h3 class="preview-card-title">Pure Science &amp; Research</h3>
-            <p class="preview-card-text">IAT (IISER), NEST, and IISc B.S. (Research) admissions, summer fellowships, and doctoral fellowships in India or abroad.</p>
-            <a href="./roadmap-details.html?id=research-scientist" class="subject-tile-cta">Inspect Blueprint &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G3: ENTRANCE EXAMS PREVIEW
-         ================================================================ -->
-    <section class="unlost-band unlost-band-white" id="exams-preview">
-      <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">VERIFIED EXAM DIRECTORY</span>
-            <h2 class="section-title">Entrance exams without guesswork.</h2>
-            <p class="section-subtitle">Inspect eligibility rules, paper patterns, subject weightage, and backup alternatives across 30+ Indian exams.</p>
-          </div>
-          <a href="./entrance-exams.html" class="btn btn-outline">Open Exam Hub &rarr;</a>
-        </div>
-
-        <div class="preview-4-grid reveal-on-scroll">
-          <article class="preview-card">
-            <span class="preview-card-kicker">ENGINEERING · NTA / IIT</span>
-            <h3 class="preview-card-title">JEE Main &amp; Advanced</h3>
-            <p class="preview-card-text">Gateway to NITs, IIITs, CFTIs, and IITs with full PCM syllabus breakdown and 75% board criteria clarity.</p>
-            <a href="./exam-details.html?id=jee-advanced" class="subject-tile-cta">Inspect Syllabus &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">MEDICAL · NTA</span>
-            <h3 class="preview-card-title">NEET UG</h3>
-            <p class="preview-card-text">Mandatory single-window entrance for MBBS, BDS, and AYUSH seats across AIIMS, central, and state colleges.</p>
-            <a href="./exam-details.html?id=neet-ug" class="subject-tile-cta">Inspect Eligibility &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">CENTRAL UNIVERSITIES</span>
-            <h3 class="preview-card-title">CUET UG</h3>
-            <p class="preview-card-text">Standardized admission path for DU, BHU, JNU, and 250+ universities across Arts, Commerce, Law, and Science.</p>
-            <a href="./exam-details.html?id=cuet-ug" class="subject-tile-cta">Inspect Pattern &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">LAW &amp; DESIGN</span>
-            <h3 class="preview-card-title">CLAT &amp; UCEED</h3>
-            <p class="preview-card-text">Direct non-engineering pathways to National Law Universities (5-year LL.B) and IIT B.Des studios.</p>
-            <a href="./exam-details.html?id=clat" class="subject-tile-cta">Inspect Details &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G4: SKILLS HUB PREVIEW
-         ================================================================ -->
-    <section class="unlost-band unlost-band-cream" id="skills-preview">
-      <div class="container">
-        <div class="section-header-split reveal-on-scroll">
-          <div>
-            <span class="section-eyebrow">PRACTICAL PROOF OF WORK</span>
-            <h2 class="section-title">Build skills beyond your marksheet.</h2>
-            <p class="section-subtitle">Beginner-to-advanced skill tracks with curated free resources (NPTEL, MIT OCW, official docs) and practical projects.</p>
-          </div>
-          <a href="./skill-development.html" class="btn btn-outline">Explore 11 Skill Tracks &rarr;</a>
-        </div>
-
-        <div class="preview-4-grid reveal-on-scroll">
-          <article class="preview-card">
-            <span class="preview-card-kicker">TECH · FREE TRACK</span>
-            <h3 class="preview-card-title">Programming &amp; Web</h3>
-            <p class="preview-card-text">Build structured logic in Python or JavaScript and ship clean, deployed web utilities with version control.</p>
-            <a href="./skill-development.html" class="subject-tile-cta">View Track &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">ANALYTICS · FREE TRACK</span>
-            <h3 class="preview-card-title">Data &amp; Applied AI</h3>
-            <p class="preview-card-text">Learn statistics, SQL querying, and honest model evaluation using real public datasets.</p>
-            <a href="./skill-development.html" class="subject-tile-cta">View Track &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">DESIGN &amp; WRITING</span>
-            <h3 class="preview-card-title">UI/UX &amp; Communication</h3>
-            <p class="preview-card-text">Practice clear technical writing, structured case studies, and accessible interface prototyping.</p>
-            <a href="./skill-development.html" class="subject-tile-cta">View Track &rarr;</a>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">FINANCE &amp; RESEARCH</span>
-            <h3 class="preview-card-title">Financial Literacy &amp; Research</h3>
-            <p class="preview-card-text">Understand budgets, compounding, college ROI evaluation, and reproducible literature review habits.</p>
-            <a href="./skill-development.html" class="subject-tile-cta">View Track &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G5: WHY UNLOST EXISTS
-         ================================================================ -->
-    <section class="unlost-band unlost-band-white" id="why-unlost">
-      <div class="container">
-        <div class="section-header text-center reveal-on-scroll">
-          <span class="section-eyebrow">WHY UNLOST EXISTS</span>
-          <h2 class="section-title">Honest student guidance, zero coaching hype.</h2>
-          <p class="section-subtitle">Students in India deserve clear, unhurried tools that respect their strengths, boundaries, and family finances.</p>
-        </div>
-
-        <div class="preview-3-grid reveal-on-scroll">
-          <article class="preview-card">
-            <span class="preview-card-kicker">01 · TRANSPARENCY</span>
-            <h3 class="preview-card-title">Verified Facts vs. Guidance</h3>
-            <p class="preview-card-text">Exam rules and institution names are factual reference data; salary factors and career matches are always marked as General Guidance with zero false promises.</p>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">02 · ACCESSIBILITY</span>
-            <h3 class="preview-card-title">Built for Financial Reality</h3>
-            <p class="preview-card-text">Every pathway highlights affordable public universities, realistic fee bands, and document readiness checklists without making upfront financial assumptions.</p>
-          </article>
-
-          <article class="preview-card">
-            <span class="preview-card-kicker">03 · NO ACCOUNT WALL</h3>
-            <h3 class="preview-card-title">Open Exploration First</h3>
-            <p class="preview-card-text">Browse careers, take the 12-Step Career DNA Assessment, review roadmaps, and shortlist colleges freely—sign in only if you want cross-device cloud sync.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION G6: INTERACTIVE FAQ ACCORDION
-         ================================================================ -->
-    <section class="unlost-band unlost-band-cream" id="faq">
-      <div class="container">
-        <div class="section-header text-center reveal-on-scroll">
-          <span class="section-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-          <h2 class="section-title">Questions students ask before deciding.</h2>
-        </div>
-
-        <div class="faq-list reveal-on-scroll" id="home-faq-list">
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Do I need to pay or create an account to explore UNLOST?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-answer">No. UNLOST is completely free and open-access. You can explore careers, colleges, exams, scholarships, skills, and take the 12-Step Career DNA Assessment immediately. Creating a free account is only needed if you want to sync shortlists, assessments, and roadmap checklists across devices.</div>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Why must I review a career roadmap before downloading my Career DNA PDF?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-answer">A career match score alone is not enough for a multi-year life decision. Inspecting your matched roadmap ensures you have checked real school subjects, entrance exams, trade-offs, and backup routes before exporting your personal PDF dossier.</div>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Are the career recommendations and compensation notes guaranteed?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-answer">No. Career DNA results, fit scores, and progression context are structured General Guidance to help you reflect—not clinical diagnoses or guarantees of admission, scholarships, or salary. Always verify official rules, cutoffs, and deadlines directly on exam and university portals.</div>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What if I am unsure about competitive exams like JEE or NEET, or prefer backup paths?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-answer">Every UNLOST career profile and roadmap explicitly lists alternative pathways—including CUET UG central universities, IISER IAT, state honors degrees, design/law entrances, and skill-based routes—so one exam never defines your worth.</div>
-            </div>
-          </article>
-
-          <article class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>How does the Scholarships document readiness check work?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-answer">On the Scholarships page, we show the standard mandatory documents first and ask four simple yes/no readiness questions. Only if a document (such as family income proof) is missing do we surface the official next steps to prepare it properly.</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         SECTION H: FINAL CALL TO ACTION
-         ================================================================ -->
-    <section class="final-cta-section">
-      <div class="container">
-        <div class="final-cta-card reveal-on-scroll">
-          <div class="final-cta-copy">
-            <span class="final-cta-eyebrow">BEGIN WITH CLARITY</span>
-            <h2 class="final-cta-title">Stop wondering.<br>Start exploring.</h2>
-            <p class="final-cta-sub">
-              Take the free 12-Step Career DNA Assessment, review your step-by-step roadmap, and unlock your personalised PDF dossier.
-            </p>
-            <div class="final-cta-actions">
-              <a href="./survey.html" class="btn btn-primary btn-lg">Discover My Path &rarr;</a>
-              <a href="./dashboard.html" class="btn btn-outline btn-lg">Open Workspace</a>
-            </div>
-          </div>
-          <div class="final-cta-media">
-            <img src="./assets/images/cta-horizon.jpg" alt="Student looking across an open horizon toward university campuses and future opportunities" loading="lazy" style="filter: grayscale(100%) contrast(1.06) brightness(0.84);">
-          </div>
+    <section class="landing-section" aria-label="Get started">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">Ready to find your way?</h2>
+        <p class="section-subtitle" style="margin-inline:auto;">
+          Create your free account, take the Career DNA survey, and get a roadmap built around you.
+        </p>
+        <div class="landing-cta-row">
+          <a href="./register.html" class="btn btn-primary btn-lg">Get Started &rarr;</a>
+          <a href="./about.html" class="btn btn-outline btn-lg">About UNLOST</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- INTERACTIVE SUBJECT EXPLORER MODAL -->
-  <div id="subject-explorer-modal" class="subject-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="subject-modal-title" aria-hidden="true">
-    <div class="subject-modal-sheet">
-      <div class="subject-modal-header">
-        <div>
-          <span class="section-eyebrow" style="margin-bottom: 0.3rem;">SUBJECT PATHWAY EXPLORER</span>
-          <h3 id="subject-modal-title" class="section-title" style="font-size: 1.75rem; margin-bottom: 0.35rem;">Subject Pathways</h3>
-          <p id="subject-modal-tagline" style="font-size: 0.94rem; color: var(--text-muted); line-height: 1.55;"></p>
-        </div>
-        <button type="button" id="subject-modal-close" class="subject-modal-close" aria-label="Close subject explorer">&times;</button>
-      </div>
-
-      <div class="subject-modal-grid">
-        <div class="subject-modal-panel">
-          <h4>Related Degrees</h4>
-          <ul id="subject-modal-degrees" class="clean-list"></ul>
-        </div>
-        <div class="subject-modal-panel">
-          <h4>Key Entrance Exams</h4>
-          <ul id="subject-modal-exams" class="clean-list"></ul>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 1.4rem;">
-        <div class="detail-subhead">Top Careers to Explore</div>
-        <div id="subject-modal-careers" style="display: grid; gap: 0.55rem;"></div>
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
-        <a id="subject-modal-explore-link" href="./career-explorer.html" class="btn btn-primary">Explore All Matching Careers &rarr;</a>
-      </div>
-    </div>
-  </div>
 
   <!-- ORGANIZED DEEP NAVY FOOTER -->
   <footer class="site-footer">
@@ -1047,14 +160,14 @@
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
-          <p class="ny-footer-local">Open-access exploration with optional free UNLOST accounts to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
+          <p class="ny-footer-local">Create a free UNLOST account to explore careers and colleges, and to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
         </div>
 
         <div class="ny-footer-col">
           <h4>Explore</h4>
           <ul class="ny-footer-links">
             <li><a href="./career-explorer.html">Careers</a></li>
-            <li><a href="./index.html#explore-subjects">Subjects</a></li>
+            <li><a href="./scholarships.html">Scholarships</a></li>
             <li><a href="./colleges.html">Colleges</a></li>
             <li><a href="./skill-development.html">Courses &amp; Skills</a></li>
             <li><a href="./entrance-exams.html">Entrance Exams</a></li>
@@ -1076,7 +189,7 @@
           <h4>About</h4>
           <ul class="ny-footer-links">
             <li><a href="./about.html">About UNLOST</a></li>
-            <li><a href="./index.html#how-it-works">How It Works</a></li>
+            <li><a href="./index.html#iit-campuses">IIT Campuses</a></li>
             <li><a href="./contact.html">Contact</a></li>
             <li><a href="./dashboard.html">Student Workspace</a></li>
             <li><a href="mailto:beunlost.in@gmail.com">beunlost.in@gmail.com</a></li>
@@ -1085,7 +198,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Open-access student career discovery platform.</div>
+        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
@@ -1095,10 +208,9 @@
     </div>
   </footer>
 
-  <script src="./assets/js/data.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script src="./assets/js/newyear2027.js"></script>
-  <script src="./assets/js/home-interactive.js"></script>
+  <script src="./assets/js/iit-showcase.js"></script>
 </body>
 </html>
