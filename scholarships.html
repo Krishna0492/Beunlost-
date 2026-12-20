@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Scholarships &amp; Financial Aid — UNLOST</title>
-  <meta name="description" content="Discover government, private, and institutional scholarships filtered by family income, state, degree, and non-ITR income documentation support.">
+  <meta name="description" content="Discover government, private, and institutional scholarships for Indian students with an interactive eligibility and document readiness check.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -17,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -41,46 +42,101 @@
     </div>
   </header>
 
-  <main style="padding: 4.5rem 0 6rem;">
+  <main style="padding: 4rem 0 6rem;">
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">FINANCIAL AID &amp; SCHOLARSHIP DISCOVERY</span>
         <h1 class="section-title">Fund your education with real, verifiable support.</h1>
-        <p class="section-subtitle">Filter government, private CSR, and university need-based aid by family income, state, type, and merit/need basis — with dedicated guidance for families who do not file Income Tax Returns (ITR).</p>
+        <p class="section-subtitle">Check your mandatory application documents, confirm your readiness in seconds, and filter central, state, private, and university scholarships tailored to your goals.</p>
       </div>
 
-      <!-- Dedicated Non-ITR Income Proof Guidance Card -->
-      <section class="charcoal-card" style="margin-bottom:2rem; border-color: rgba(71, 120, 245, 0.28);">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.25rem;">
-          <div style="max-width:780px;">
-            <span class="tag tag-silver" style="margin-bottom:0.6rem;">NON-ITR HOUSEHOLD GUIDE</span>
-            <h2 style="font-size:1.18rem; color: var(--navy-deep); margin-bottom:0.5rem;">Family doesn't file ITR? You are NOT automatically disqualified.</h2>
-            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.65; margin-bottom:0.85rem;">
-              Most Indian families in farming, small shops, daily-wage work, or below taxable thresholds do not file ITR. Government portals (NSP, MahaDBT, state portals) and many private/university aid offices accept alternative official income proof:
-            </p>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem; margin-bottom:0.9rem;">
-              <div style="padding:0.75rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.84rem; color:var(--text-main);">
-                <strong style="color: var(--navy-deep); display:block; margin-bottom:0.2rem;">1. Tehsildar / Revenue Income Certificate</strong>
-                Issued online via your State e-District / Aaple Sarkar / MahaOnline portal — standard proof for NSP, MahaDBT EBC, AICTE Pragati &amp; FFE.
-              </div>
-              <div style="padding:0.75rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.84rem; color:var(--text-main);">
-                <strong style="color: var(--navy-deep); display:block; margin-bottom:0.2rem;">2. SDM / Gram Panchayat / Ward Proof</strong>
-                Accepted by select CSR trusts (e.g., HDFC Parivartan) alongside a notarized self-declaration affidavit where state certificates are pending.
-              </div>
-              <div style="padding:0.75rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.84rem; color:var(--text-main);">
-                <strong style="color: var(--navy-deep); display:block; margin-bottom:0.2rem;">3. University Aid Office Review</strong>
-                Universities like Ashoka &amp; Plaksha review 12-month bank statements, occupation letters, and written financial-circumstance statements directly.
-              </div>
+      <!-- STEP 1 & STEP 2: MANDATORY DOCUMENTS OVERVIEW + INTERACTIVE READINESS CHECK -->
+      <section class="sc-readiness-shell" aria-label="Scholarship Document Checklist and Readiness Check">
+        <!-- Step 1: Mandatory Documents Overview First -->
+        <div class="sc-step-card">
+          <span class="sc-step-kicker">Step 01 · Mandatory Checklist</span>
+          <h2 class="card-title" style="font-size:1.3rem;">Documents Normally Required to Apply</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
+            Most national, state, and private scholarship portals ask for these six core records before verification.
+          </p>
+
+          <div class="sc-doc-grid">
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">01</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Previous Class Marksheets</strong>Class 10, 12, or latest semester grade card</div>
             </div>
-            <div class="disclaimer-box">
-              <strong>Important Disclaimer:</strong> Accepted income proofs vary by scheme, state, and academic year. Always confirm the exact document checklist on the official scholarship portal before submitting. UNLOST cannot guarantee scholarship eligibility or award approval.
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">02</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Student ID / Aadhaar</strong>Photo ID with linked mobile number</div>
+            </div>
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">03</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Aadhaar-Seeded Bank Account</strong>Active DBT-enabled account in student's name</div>
+            </div>
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">04</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Bonafide / Admission Proof</strong>Fee receipt or signed institute letter</div>
+            </div>
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">05</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Family Income Proof / ITR</strong>Latest financial-year income verification</div>
+            </div>
+            <div class="sc-doc-item">
+              <span class="sc-doc-icon">06</span>
+              <div><strong style="color:var(--navy-deep); display:block;">Category Certificate</strong>If applying under SC/ST/OBC/EWS/State quota</div>
             </div>
           </div>
-          <div>
-            <a href="./guidance.html" class="btn btn-outline btn-sm">Open 8-Step Guidance →</a>
+        </div>
+
+        <!-- Step 2: Interactive Readiness Questionnaire -->
+        <div class="sc-step-card">
+          <span class="sc-step-kicker">Step 02 · Interactive Readiness Check</span>
+          <h2 class="card-title" style="font-size:1.3rem;">Quick Application Readiness Check</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.55;">
+            Answer these four quick prompts to unlock matched portals—or targeted fixes only if something is missing.
+          </p>
+
+          <div class="sc-quiz-list" id="sc-readiness-quiz">
+            <div class="sc-quiz-row" data-q="marksheets">
+              <span class="sc-quiz-question">Do you have your latest marksheets &amp; school/college ID?</span>
+              <div class="sc-yn-group" role="group" aria-label="Marksheets and ID readiness">
+                <button type="button" class="sc-yn-btn" data-q="marksheets" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="sc-yn-btn" data-q="marksheets" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </div>
+
+            <div class="sc-quiz-row" data-q="bank">
+              <span class="sc-quiz-question">Do you have an active bank account in your name?</span>
+              <div class="sc-yn-group" role="group" aria-label="Active bank account readiness">
+                <button type="button" class="sc-yn-btn" data-q="bank" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="sc-yn-btn" data-q="bank" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </div>
+
+            <div class="sc-quiz-row" data-q="income">
+              <span class="sc-quiz-question">Does your family have a valid Income Proof or ITR?</span>
+              <div class="sc-yn-group" role="group" aria-label="Family income proof or ITR readiness">
+                <button type="button" class="sc-yn-btn" data-q="income" data-val="yes" aria-pressed="false">Yes</button>
+                <button type="button" class="sc-yn-btn" data-q="income" data-val="no" aria-pressed="false">No</button>
+              </div>
+            </div>
+
+            <div class="sc-quiz-row sc-quiz-row--stacked">
+              <span class="sc-quiz-question">Are you applying under a merit, need-based, or category scheme?</span>
+              <div class="sc-scheme-pills" id="sc-scheme-pills" role="group" aria-label="Preferred scholarship scheme">
+                <button type="button" class="sc-scheme-pill is-active" data-scheme="all" aria-pressed="true">All Schemes</button>
+                <button type="button" class="sc-scheme-pill" data-scheme="Merit" aria-pressed="false">Merit</button>
+                <button type="button" class="sc-scheme-pill" data-scheme="Need-Based" aria-pressed="false">Need-Based</button>
+                <button type="button" class="sc-scheme-pill" data-scheme="Merit-cum-Means" aria-pressed="false">Merit-cum-Means</button>
+                <button type="button" class="sc-scheme-pill" data-scheme="reserved" aria-pressed="false">Category / State</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- STEP 3: CONDITIONAL RESULT PANEL (Hidden until answered — Zero Upfront Clutter) -->
+      <section id="sc-conditional-panel" aria-live="polite" hidden></section>
 
       <!-- Multi-Filter Bar -->
       <div class="charcoal-card" style="padding:1.25rem; margin-bottom:2rem;">
@@ -92,10 +148,10 @@
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem;">
           <select id="sc-income-filter" class="filter-select" aria-label="Filter by family income">
             <option value="all">Any Family Income</option>
-            <option value="2.5">My Family Income ≤ ₹2.5L</option>
-            <option value="5">My Family Income ≤ ₹5L</option>
-            <option value="8">My Family Income ≤ ₹8L</option>
-            <option value="15">My Family Income ≤ ₹15L</option>
+            <option value="2.5">My Family Income &le; ₹2.5L</option>
+            <option value="5">My Family Income &le; ₹5L</option>
+            <option value="8">My Family Income &le; ₹8L</option>
+            <option value="15">My Family Income &le; ₹15L</option>
           </select>
 
           <select id="sc-state-filter" class="filter-select" aria-label="Filter by state">
@@ -141,10 +197,9 @@
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
-          <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
-            <input type="checkbox" id="sc-nonitr-filter" style="accent-color: var(--navy-deep); width:15px; height:15px;">
-            Only show schemes with Non-ITR / Alternative Income Proof guidance
-          </label>
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            Verify final deadlines &amp; official guidelines directly on each conducting portal.
+          </div>
           <div style="display:flex; align-items:center; gap:0.85rem;">
             <span id="scholarships-count" class="mono" style="font-size:0.78rem; color:var(--silver-metallic);">Loading...</span>
             <button id="sc-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
@@ -153,7 +208,7 @@
       </div>
 
       <!-- Scholarships Grid -->
-      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
+      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
     </div>
@@ -164,7 +219,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -243,9 +298,17 @@
       const academicSelect = document.getElementById('sc-academic-filter');
       const categorySelect = document.getElementById('sc-category-filter');
       const degreeSelect = document.getElementById('sc-degree-filter');
-      const nonItrChk = document.getElementById('sc-nonitr-filter');
       const resetBtn = document.getElementById('sc-reset-btn');
+      const conditionalPanel = document.getElementById('sc-conditional-panel');
       if (!grid) return;
+
+      // Interactive Readiness State (null = unanswered, 'yes' | 'no')
+      const readiness = {
+        marksheets: null,
+        bank: null,
+        income: null,
+        scheme: 'all'
+      };
 
       // Populate State dropdown dynamically from verified dataset
       const uniqueStates = Array.from(new Set(scholarships.map(s => s.state || 'All India'))).sort((a, b) => {
@@ -289,7 +352,7 @@
         return true;
       };
 
-      const render = () => {
+      function getFilteredList() {
         const q = (searchInput.value || '').toLowerCase().trim();
         const inc = incomeSelect.value;
         const st = stateSelect.value;
@@ -298,22 +361,137 @@
         const acad = academicSelect.value;
         const cat = categorySelect.value;
         const deg = degreeSelect.value;
-        const onlyNonItr = nonItrChk.checked;
-        const statuses = (window.UnlostApp && typeof window.UnlostApp.getScholarshipStatuses === 'function')
-          ? window.UnlostApp.getScholarshipStatuses()
-          : {};
+        const onlyAltIncome = readiness.income === 'no';
 
-        const filtered = scholarships.filter(s => {
-          const text = [s.name, s.provider, s.amount, s.eligibility, s.courses, s.state, s.nonItrNote].join(' ').toLowerCase();
+        return scholarships.filter(s => {
+          const text = [s.name, s.provider, s.amount, s.eligibility, s.courses, s.state].join(' ').toLowerCase();
           const matchQ = !q || text.includes(q);
           const matchIncome = inc === 'all' || (s.maxIncomeLakhs || 99) >= parseFloat(inc);
           const matchState = st === 'all' || (s.state || 'All India') === st || (st !== 'All India' && (s.state || 'All India') === 'All India');
           const matchType = type === 'all' || (s.type || '').toLowerCase() === type.toLowerCase();
           const matchBasis = basis === 'all' || (s.basis || '').toLowerCase() === basis.toLowerCase();
-          const matchNonItr = !onlyNonItr || Boolean(s.nonItrAccepted);
-          return matchQ && matchIncome && matchState && matchType && matchBasis && matchNonItr && matchesAcademic(s, acad) && matchesCategory(s, cat) && matchesDegree(s, deg);
+          const matchAlt = !onlyAltIncome || Boolean(s.nonItrAccepted !== false);
+          return matchQ && matchIncome && matchState && matchType && matchBasis && matchAlt && matchesAcademic(s, acad) && matchesCategory(s, cat) && matchesDegree(s, deg);
         });
+      }
 
+      function renderConditionalGuidance(filteredList) {
+        if (!conditionalPanel) return;
+
+        const missingItems = [];
+        if (readiness.marksheets === 'no') missingItems.push('marksheets');
+        if (readiness.bank === 'no') missingItems.push('bank');
+        if (readiness.income === 'no') missingItems.push('income');
+
+        const allAnsweredYes =
+          readiness.marksheets === 'yes' &&
+          readiness.bank === 'yes' &&
+          readiness.income === 'yes';
+
+        if (!allAnsweredYes && missingItems.length === 0) {
+          conditionalPanel.hidden = true;
+          conditionalPanel.innerHTML = '';
+          return;
+        }
+
+        conditionalPanel.hidden = false;
+
+        if (allAnsweredYes) {
+          const topMatches = filteredList.slice(0, 3);
+          conditionalPanel.innerHTML = `
+            <div class="sc-result-panel sc-status-allset" data-readiness-state="all-set">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem;">
+                <div>
+                  <span class="tag tag-success" style="margin-bottom:0.55rem;">READY TO APPLY · ${filteredList.length} MATCHING SCHEMES</span>
+                  <h3>You're All Set to Apply!</h3>
+                  <p style="font-size:0.9rem; color:var(--text-main); max-width:680px; line-height:1.55;">
+                    Your mandatory documents are in place. Jump straight into your matching scholarship portals below and check current academic-year deadlines.
+                  </p>
+                </div>
+                <a href="#scholarships-grid" class="btn btn-primary btn-sm">Browse All ${filteredList.length} Matches &darr;</a>
+              </div>
+              ${topMatches.length ? `
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.8rem; margin-top:1.1rem;">
+                  ${topMatches.map(s => `
+                    <div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:14px; padding:0.9rem 1rem;">
+                      <div style="font-size:0.72rem; font-family:var(--font-mono); color:var(--silver-light); font-weight:700; margin-bottom:0.2rem;">${esc(s.basis || 'Scholarship')} &middot; ${esc(s.applicationPeriod)}</div>
+                      <div style="font-weight:700; color:var(--navy-deep); font-size:0.92rem; margin-bottom:0.25rem;">${esc(s.name)}</div>
+                      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.65rem;">${esc(s.amount)}</div>
+                      <a href="${esc(s.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:100%;">Open Official Portal &nearr;</a>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+          return;
+        }
+
+        // Tailored Missing-Document Solution Panel — strictly for items marked "No"
+        const stepBlocks = [];
+        let stepCounter = 1;
+
+        if (missingItems.includes('income')) {
+          stepBlocks.push({
+            num: String(stepCounter++).padStart(2, '0'),
+            title: 'Get a Tehsildar / SDM Income Certificate',
+            body: 'If your family does not file ITR, apply online through your State e-District, Aaple Sarkar, or MahaOnline portal for an official Revenue Income Certificate (typically issued in 7–15 days).'
+          });
+          stepBlocks.push({
+            num: String(stepCounter++).padStart(2, '0'),
+            title: 'Use Employer Salary Slips or Institutional Review',
+            body: 'Salaried households can submit Form 16 or 3-month salary slips. Private universities like Ashoka & Plaksha also evaluate 12-month bank statements directly.'
+          });
+          stepBlocks.push({
+            num: String(stepCounter++).padStart(2, '0'),
+            title: 'Filtered to Alternative-Proof Friendly Schemes',
+            body: 'We have filtered the directory below to schemes like NSP, MahaDBT, AICTE Pragati, FFE, and CSR trusts that accept valid State Income Certificates.'
+          });
+        }
+
+        if (missingItems.includes('bank')) {
+          stepBlocks.push({
+            num: String(stepCounter++).padStart(2, '0'),
+            title: 'Open a Student Savings Account & Enable DBT',
+            body: 'Open a zero-balance savings account in your own name at any scheduled bank (SBI, India Post Payments Bank, etc.) and request Aadhaar Seeding + NPCI DBT mapping at the branch.'
+          });
+        }
+
+        if (missingItems.includes('marksheets')) {
+          stepBlocks.push({
+            num: String(stepCounter++).padStart(2, '0'),
+            title: 'Fetch Verified Marksheets & Bonafide Letter',
+            body: 'Download digitally verified Class 10/12 marksheets from DigiLocker (accepted on NSP) and collect a signed Bonafide Certificate on institute letterhead from your school or college office.'
+          });
+        }
+
+        conditionalPanel.innerHTML = `
+          <div class="sc-result-panel sc-missing-solution" data-readiness-state="missing-docs">
+            <span class="tag tag-silver" style="margin-bottom:0.55rem;">ACTIONABLE FIX FOR YOUR MISSING DOCUMENT${missingItems.length > 1 ? 'S' : ''}</span>
+            <h3>Missing Document? Here's Your Solution</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.55;">
+              You are not automatically disqualified. Follow these step-by-step actions for the exact item${missingItems.length > 1 ? 's' : ''} you marked "No":
+            </p>
+            <div class="sc-solution-steps">
+              ${stepBlocks.map(st => `
+                <div class="sc-solution-step">
+                  <span class="sc-solution-step-num">STEP ${st.num}</span>
+                  <strong style="display:block; color:var(--navy-deep); margin-bottom:0.25rem;">${st.title}</strong>
+                  ${st.body}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const render = () => {
+        const statuses = (window.UnlostApp && typeof window.UnlostApp.getScholarshipStatuses === 'function')
+          ? window.UnlostApp.getScholarshipStatuses()
+          : {};
+
+        const filtered = getFilteredList();
+        renderConditionalGuidance(filtered);
         countEl.textContent = `${filtered.length} OF ${scholarships.length} SCHEMES`;
 
         if (!filtered.length) {
@@ -325,6 +503,8 @@
           `;
           return;
         }
+
+        const showAltIncomeBadge = readiness.income === 'no';
 
         grid.innerHTML = filtered.map(s => {
           const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function')
@@ -343,35 +523,30 @@
                     <span class="tag">${esc(s.state || 'All India')}</span>
                   </div>
                   <button onclick="toggleSaveScholarship('${esc(s.id)}', this)" class="btn btn-ghost btn-icon" aria-label="Save scholarship">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                   </button>
                 </div>
 
-                <h2 class="card-title" style="font-size:1.12rem; margin-bottom:0.35rem;">${esc(s.name)}</h2>
+                <h2 class="card-title" style="font-size:1.12rem; margin-bottom:0.3rem;">${esc(s.name)}</h2>
                 <div style="font-size:0.8rem; color:var(--text-dim); margin-bottom:0.75rem;">${esc(s.provider)}</div>
 
-                <div style="padding:0.7rem 0.85rem; background:var(--bg-pitch); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); margin-bottom:0.85rem;">
-                  <div style="font-size:0.95rem; font-weight:700; color: var(--navy-deep); margin-bottom:0.2rem;">${esc(s.amount)}</div>
-                  <div style="font-size:0.76rem; color:var(--silver-metallic);">${esc(incomeCapLabel)} · ${esc(s.applicationPeriod)}</div>
+                <div style="padding:0.72rem 0.9rem; background:var(--bg-tint); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); margin-bottom:0.85rem;">
+                  <div style="font-size:0.95rem; font-weight:700; color:var(--navy-deep); margin-bottom:0.2rem;">${esc(s.amount)}</div>
+                  <div class="mono" style="font-size:0.74rem; color:var(--text-muted);">${esc(incomeCapLabel)} &middot; ${esc(s.applicationPeriod)}</div>
                 </div>
 
                 <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55; margin-bottom:0.85rem;">
-                  <strong style="color: var(--navy-deep);">Eligibility:</strong> ${esc(s.eligibility)}
+                  <strong style="color:var(--navy-deep);">Eligibility:</strong> ${esc(s.eligibility)}
                 </p>
 
-                ${s.nonItrNote ? `
-                  <div style="font-size:0.8rem; color:var(--silver-metallic); padding:0.6rem 0.75rem; background: #fff9f0; border-left:2px solid var(--silver-metallic); margin-bottom:0.75rem; line-height:1.5;">
-                    <strong style="color: var(--navy-deep);">Income / Non-ITR Docs:</strong> ${esc(s.nonItrNote)}
+                ${showAltIncomeBadge && s.nonItrNote ? `
+                  <div style="font-size:0.8rem; color:var(--text-main); padding:0.65rem 0.8rem; background:rgba(255, 255, 255, 0.05); border:1px solid var(--border-light); border-radius:10px; margin-bottom:0.75rem; line-height:1.45;">
+                    <strong style="color:var(--silver-light);">Alternative Income Proof:</strong> ${esc(s.nonItrNote)}
                   </div>
                 ` : ''}
 
-                ${s.renewalRequirements ? `
-                  <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem; line-height:1.5;">
-                    <strong style="color:var(--silver-light);">Renewal:</strong> ${esc(s.renewalRequirements)}
-                  </div>
-                ` : ''}
-                <div style="font-size:0.72rem; color:var(--text-dim); margin-bottom:0.85rem;">
-                  Last verified: ${esc(s.lastVerified || 'December 2026')} &middot; Verify live deadlines officially
+                <div style="font-size:0.74rem; color:var(--text-dim); margin-bottom:0.85rem;">
+                  Last verified: ${esc(s.lastVerified || 'December 2026')} &middot; Confirm live dates officially
                 </div>
               </div>
 
@@ -388,7 +563,7 @@
                 </div>
                 <div style="display:flex; gap:0.5rem;">
                   <a href="./scholarship-details.html?id=${encodeURIComponent(s.id)}" class="btn btn-primary btn-sm" style="flex:1;">Full Details</a>
-                  <a href="${esc(s.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Portal ↗</a>
+                  <a href="${esc(s.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Portal &nearr;</a>
                 </div>
               </div>
             </article>
@@ -396,10 +571,49 @@
         }).join('');
       };
 
+      // Bind Interactive Readiness Yes/No buttons
+      document.querySelectorAll('.sc-yn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-q');
+          const val = btn.getAttribute('data-val');
+          readiness[q] = val;
+
+          document.querySelectorAll(`.sc-yn-btn[data-q="${q}"]`).forEach(sibling => {
+            const sVal = sibling.getAttribute('data-val');
+            const isSelected = sVal === val;
+            sibling.setAttribute('aria-pressed', String(isSelected));
+            sibling.classList.toggle('is-yes-active', isSelected && sVal === 'yes');
+            sibling.classList.toggle('is-no-active', isSelected && sVal === 'no');
+          });
+          render();
+        });
+      });
+
+      // Bind Interactive Scheme Type pills
+      document.querySelectorAll('.sc-scheme-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const scheme = pill.getAttribute('data-scheme') || 'all';
+          readiness.scheme = scheme;
+          document.querySelectorAll('.sc-scheme-pill').forEach(p => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-pressed', String(active));
+          });
+          if (scheme === 'reserved') {
+            basisSelect.value = 'all';
+            categorySelect.value = 'reserved';
+          } else {
+            categorySelect.value = 'all';
+            basisSelect.value = scheme;
+          }
+          render();
+        });
+      });
+
       window.toggleSaveScholarship = (id, btn) => {
         const isNowSaved = window.UnlostApp.toggleBookmark('scholarships', id);
         const svg = btn ? btn.querySelector('svg') : null;
-        if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+        if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
       };
 
       window.updateScStatus = (id, status) => {
@@ -422,15 +636,33 @@
         academicSelect.value = 'all';
         categorySelect.value = 'all';
         degreeSelect.value = 'all';
-        nonItrChk.checked = false;
+        readiness.marksheets = null;
+        readiness.bank = null;
+        readiness.income = null;
+        readiness.scheme = 'all';
+        document.querySelectorAll('.sc-yn-btn').forEach(b => {
+          b.classList.remove('is-yes-active', 'is-no-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        document.querySelectorAll('.sc-scheme-pill').forEach(p => {
+          const isAll = p.getAttribute('data-scheme') === 'all';
+          p.classList.toggle('is-active', isAll);
+          p.setAttribute('aria-pressed', String(isAll));
+        });
         render();
       });
 
-      [searchInput, incomeSelect, stateSelect, typeSelect, basisSelect, academicSelect, categorySelect, degreeSelect, nonItrChk].forEach(el => {
+      [searchInput, incomeSelect, stateSelect, typeSelect, basisSelect, academicSelect, categorySelect, degreeSelect].forEach(el => {
         el.addEventListener(el.tagName === 'INPUT' && el.type === 'text' ? 'input' : 'change', render);
       });
 
-      render();
+      if (window.location.hash === '#need-based') {
+        const needPill = document.querySelector('.sc-scheme-pill[data-scheme="Need-Based"]');
+        if (needPill) needPill.click();
+        else render();
+      } else {
+        render();
+      }
     }
 
     if (document.readyState === 'loading') {

@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Entrance Examination Complete Guide — UNLOST</title>
   <meta name="description" content="Complete 31-section entrance examination profile: eligibility, chapter-wise syllabus, paper pattern, marking scheme, fees, counselling, and official portal.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -18,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -53,7 +54,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -167,7 +168,7 @@
             </div>
             <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
               <button type="button" onclick="toggleSaveExam('${esc(exam.id)}', this)" class="btn btn-outline btn-sm" id="save-exam-detail-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                 <span>${isSaved ? 'Saved to Tracker' : 'Save Exam'}</span>
               </button>
               <a href="${esc(exam.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -177,20 +178,20 @@
           </div>
 
           <!-- Information Verification Legend (Confirmed vs Previous-Year vs Tentative) -->
-          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(71, 120, 245, 0.28);">
+          <section class="charcoal-card" style="margin-bottom:1.75rem; border-color: rgba(226, 230, 238, 0.28);">
             <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.12em; color:var(--silver-light); margin-bottom:0.85rem;">
               VERIFICATION TRANSPARENCY &middot; LAST VERIFIED: ${esc(exam.lastVerified || 'December 2026')}
             </div>
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:0.9rem;">
-              <div style="padding:0.85rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px;">
+              <div style="padding:0.85rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-size:0.75rem; font-weight:700; color: var(--navy-deep); margin-bottom:0.3rem;">Confirmed Core Framework</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.confirmed || exam.examPattern)}</p>
               </div>
-              <div style="padding:0.85rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px;">
+              <div style="padding:0.85rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-size:0.75rem; font-weight:700; color:var(--silver-light); margin-bottom:0.3rem;">Previous-Year Brochure Reference</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.previousYear || 'Refer to official past brochure for baseline fees and cutoffs.')}</p>
               </div>
-              <div style="padding:0.85rem; background: #fff9f0; border: 1px solid var(--border-subtle); border-radius:8px;">
+              <div style="padding:0.85rem; background: var(--bg-tint); border: 1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-size:0.75rem; font-weight:700; color: var(--navy-deep); margin-bottom:0.3rem;">Tentative 2027 Cycle (Verify Officially)</div>
                 <p style="font-size:0.83rem; color:var(--text-muted); line-height:1.55; margin:0;">${esc(vs.tentative || exam.datesNote)}</p>
               </div>
@@ -291,7 +292,7 @@
                         <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.6;">${esc(s.summary)}</p>
                         <div style="display:flex; flex-direction:column; gap:0.85rem;">
                           ${(s.chapters || []).map(ch => `
-                            <div style="padding:1rem 1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
+                            <div style="padding:1rem 1.1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px;">
                               <div style="font-weight:700; color: var(--navy-deep); font-size:0.95rem; margin-bottom:0.4rem;">${esc(ch.unit)}</div>
                               <p style="font-size:0.86rem; color:var(--text-main); line-height:1.65; margin:0;">${esc(ch.topics)}</p>
                             </div>
@@ -367,7 +368,7 @@
                   </ul>
                 </div>
 
-                <div style="padding:1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
+                <div style="padding:1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px;">
                   <div class="spec-label">Application Fees &amp; Category Concessions (Previous-Year Reference)</div>
                   <p style="font-size:0.88rem; color:var(--text-main); line-height:1.6; margin:0.35rem 0 0;">${esc(exam.applicationFees || 'Verify exact current-year fees on the official portal.')}</p>
                 </div>
@@ -417,7 +418,7 @@
 
             <!-- RIGHT SIDEBAR -->
             <aside style="display:flex; flex-direction:column; gap:1.5rem; min-width:0;">
-              <section class="charcoal-card" style="border-color: rgba(71, 120, 245, 0.28);">
+              <section class="charcoal-card" style="border-color: rgba(226, 230, 238, 0.28);">
                 <h3 class="card-title">Important Dates &amp; Cycle</h3>
                 <p style="color:var(--text-main); font-size:0.88rem; line-height:1.65; margin-top:0.75rem;">
                   ${esc(exam.datesNote)}
@@ -456,7 +457,7 @@
                   <h3 class="card-title">Related Examinations</h3>
                   <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.85rem;">
                     ${relatedExams.map(re => `
-                      <a href="./exam-details.html?id=${encodeURIComponent(re.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background: #fff9f0; display:block;">
+                      <a href="./exam-details.html?id=${encodeURIComponent(re.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background: var(--bg-tint); display:block;">
                         <div style="font-size:0.9rem; font-weight:600; color: var(--navy-deep);">${esc(re.name)}</div>
                         <div style="font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem;">${esc(re.level)}</div>
                       </a>
@@ -487,7 +488,7 @@
           const isNowSaved = window.UnlostApp.toggleBookmark('exams', eid);
           const svg = btn.querySelector('svg');
           const span = btn.querySelector('span');
-          if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+          if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
           if (span) span.textContent = isNowSaved ? 'Saved to Tracker' : 'Save Exam';
         };
       }

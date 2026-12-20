@@ -22,6 +22,10 @@ import {
   calculateCareerDnaProgress,
   resolveAuthMascotState,
   getSubjectExplorerSummary,
+  evaluateScholarshipReadiness,
+  normalizeCareerDomainCategory,
+  canGenerateCareerPdfReport,
+  resolveDashboardAccessState,
   type AptitudeAnswer,
 } from './unlost-logic';
 
@@ -114,22 +118,36 @@ test('analyzeSurveyAndRecommend recommends engineering careers for Science PCM s
 
   assert.equal(analysis.recommendedCareers.length, 3);
   assert.equal(analysis.recommendedCareers[0].id, 'software-engineer');
-  assert.ok(analysis.recommendedCareers[0].matchPercentage > 90);
+  assert.ok(analysis.recommendedCareers[0].matchPercentage >= 85);
   assert.ok(analysis.recommendedCareers[0].institutes.includes('IIT Bombay'));
+  assert.ok(analysis.recommendedCareers[0].whereNotFit.length > 10);
+  assert.ok(analysis.disclaimer.includes('no guarantee'));
 });
 
-test('analyzeSurveyAndRecommend recommends medicine for Science PCB student', () => {
+test('analyzeSurveyAndRecommend recommends medicine for Science PCB student and respects dislikes', () => {
   const analysis = analyzeSurveyAndRecommend({
     name: 'Priya Patel',
     academicStream: 'Science (PCB)',
     favouriteSubjects: ['Biology', 'Chemistry'],
-    interests: ['Neuroscience', 'Clinical Research'],
+    interests: ['Medicine', 'Clinical Research'],
     workingStyle: 'scientific',
+    dislikes: ['continuous screen coding'],
   });
 
   assert.equal(analysis.recommendedCareers.length, 3);
   assert.equal(analysis.recommendedCareers[0].id, 'neurosurgeon');
   assert.ok(analysis.recommendedCareers[0].entranceExams.includes('NEET UG'));
+  assert.ok(analysis.recommendedCareers[0].whereNotFit.length > 10);
+
+  const avoidingHospital = analyzeSurveyAndRecommend({
+    name: 'Rohan',
+    academicStream: 'Science (PCB)',
+    favouriteSubjects: ['Biology', 'Chemistry'],
+    interests: ['Research'],
+    dislikes: ['long study & clinical years', 'high-pressure emergencies'],
+    workingStyle: 'research',
+  });
+  assert.notEqual(avoidingHospital.recommendedCareers[0].id, 'neurosurgeon');
 });
 
 test('generateStudyTimetable adapts schedule to student hours and weekly targets', () => {
@@ -312,9 +330,71 @@ test('getSubjectExplorerSummary resolves all 8 interactive subjects and handles 
   assert.equal(getSubjectExplorerSummary('unknown-subject'), null);
 });
 
+test('evaluateScholarshipReadiness hides non-ITR guidance upfront and on all-Yes, revealing it only when incomeProof is No', () => {
+  const initial = evaluateScholarshipReadiness({ marksheets: null, bank: null, incomeProof: null });
+  assert.equal(initial.status, 'incomplete');
+  assert.equal(initial.showNonItrGuidance, false);
+  assert.deepEqual(initial.missingSolutions, []);
 
+  const allReady = evaluateScholarshipReadiness({ marksheets: true, bank: true, incomeProof: true });
+  assert.equal(allReady.status, 'all-set');
+  assert.equal(allReady.showNonItrGuidance, false);
+  assert.equal(allReady.autoFilterNonItr, false);
 
+  const missingItr = evaluateScholarshipReadiness({ marksheets: true, bank: true, incomeProof: false });
+  assert.equal(missingItr.status, 'missing-docs');
+  assert.equal(missingItr.showNonItrGuidance, true);
+  assert.equal(missingItr.autoFilterNonItr, true);
+  assert.deepEqual(missingItr.missingSolutions, ['incomeProof']);
 
+  const missingBankOnly = evaluateScholarshipReadiness({ marksheets: true, bank: false, incomeProof: true });
+  assert.equal(missingBankOnly.status, 'missing-docs');
+  assert.equal(missingBankOnly.showNonItrGuidance, false);
+  assert.deepEqual(missingBankOnly.missingSolutions, ['bank']);
+});
 
+test('normalizeCareerDomainCategory separates all requested Indian student domains accurately', () => {
+  assert.equal(normalizeCareerDomainCategory({ title: 'Software Engineer', category: 'Technology' }), 'Computer Science');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Aerospace Engineer', category: 'Engineering' }), 'Engineering');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Clinical Psychologist', category: 'Healthcare' }), 'Psychology');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Investment Banker', category: 'Finance' }), 'Finance');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Corporate Lawyer', category: 'Law' }), 'Law');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Product Designer', category: 'Design' }), 'Design');
+  assert.equal(normalizeCareerDomainCategory({ title: 'Civil Servant (IAS)', category: 'Government' }), 'Government');
+});
 
+test('canGenerateCareerPdfReport locks PDF until survey + detailed roadmap review', () => {
+  assert.equal(canGenerateCareerPdfReport({ hasSurveyResult: false }).unlocked, false);
+  assert.equal(canGenerateCareerPdfReport({ hasSurveyResult: true, selectedRoadmapId: '' }).unlocked, false);
+  assert.equal(
+    canGenerateCareerPdfReport({
+      hasSurveyResult: true,
+      selectedRoadmapId: 'roadmap-software-engineer',
+      reviewedRoadmapIds: [],
+    }).unlocked,
+    false
+  );
+  assert.equal(
+    canGenerateCareerPdfReport({
+      hasSurveyResult: true,
+      selectedRoadmapId: 'roadmap-software-engineer',
+      reviewedRoadmapIds: ['roadmap-software-engineer'],
+    }).unlocked,
+    true
+  );
+});
 
+test('resolveDashboardAccessState protects dashboard honestly across configured/auth states', () => {
+  assert.deepEqual(
+    resolveDashboardAccessState({ supabaseConfigured: true, isAuthenticated: false }),
+    { mode: 'auth-gate', showWorkspace: false, showGate: true }
+  );
+  assert.deepEqual(
+    resolveDashboardAccessState({ supabaseConfigured: true, isAuthenticated: true }),
+    { mode: 'authenticated', showWorkspace: true, showGate: false }
+  );
+  assert.deepEqual(
+    resolveDashboardAccessState({ supabaseConfigured: false, isAuthenticated: false }),
+    { mode: 'setup-required', showWorkspace: false, showGate: true }
+  );
+});

@@ -1,21 +1,23 @@
 /**
- * UNLOST — Visual Polish, Sticky Navigation Shadow, Auto-Keyed Logo Transparency
- * & Smooth Scroll-Reveal Observer
- * Fully respects prefers-reduced-motion.
+ * UNLOST — Obsidian Motion, Multi-Photo Carousels, Wordmark Normalization & Scroll Reveal
  */
 
 (function () {
+  function enforceDarkTheme() {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.classList.add('dark');
+    try {
+      localStorage.setItem('unlost_theme', 'dark');
+    } catch (_e) {}
+  }
+
   function initStickyNavShadow() {
     const nav = document.querySelector('.site-nav');
     if (!nav) return;
 
     const update = () => {
       const y = window.scrollY || window.pageYOffset || 0;
-      if (y > 12) {
-        nav.classList.add('is-scrolled');
-      } else {
-        nav.classList.remove('is-scrolled');
-      }
+      nav.classList.toggle('is-scrolled', y > 12);
     };
 
     window.addEventListener('scroll', update, { passive: true });
@@ -23,11 +25,11 @@
   }
 
   function initScrollReveal() {
-    const els = Array.from(document.querySelectorAll('.reveal-on-scroll'));
+    const els = Array.from(document.querySelectorAll('.reveal-on-scroll, .scroll-reveal'));
     if (!els.length) return;
 
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-revealed'));
+      els.forEach((el) => el.classList.add('is-revealed', 'revealed'));
       return;
     }
 
@@ -35,135 +37,112 @@
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
+            entry.target.classList.add('is-revealed', 'revealed');
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
 
     els.forEach((el) => observer.observe(el));
 
-    // Failsafe so above-the-fold or fast-scrolled sections are never stuck
     window.setTimeout(() => {
       els.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 120) {
-          el.classList.add('is-revealed');
+        if (rect.top < window.innerHeight + 160) {
+          el.classList.add('is-revealed', 'revealed');
         }
       });
     }, 350);
   }
 
-  /**
-   * Auto-Key White Background of Unlost Wordmark PNG to True Alpha Transparency
-   * Renders crisp dark ink on light surfaces and pure white inside dark navy surfaces.
-   */
-  function initUnlostLogoTransparency() {
-    const logos = Array.from(document.querySelectorAll('img.unlost-logo-img'));
-    if (!logos.length) return;
+  function initCollegeCarousels(rootEl) {
+    const scope = rootEl || document;
+    const carousels = Array.from(scope.querySelectorAll('[data-college-carousel]'));
 
-    let cachedTransparentUrl = null;
+    carousels.forEach((carousel) => {
+      if (carousel.getAttribute('data-carousel-bound') === 'true') return;
+      carousel.setAttribute('data-carousel-bound', 'true');
 
-    function applyToAll(dataUrl) {
-      logos.forEach((img) => {
-        if (dataUrl) img.src = dataUrl;
-        img.classList.add('is-keyed');
+      const slides = Array.from(carousel.querySelectorAll('.college-carousel-slide'));
+      const dots = Array.from(carousel.querySelectorAll('.college-carousel-dot'));
+      const prevBtn = carousel.querySelector('.college-carousel-prev');
+      const nextBtn = carousel.querySelector('.college-carousel-next');
+      const captionEl = carousel.querySelector('.college-carousel-caption');
+      if (slides.length <= 1) return;
+
+      let activeIdx = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
+
+      function goTo(idx) {
+        const total = slides.length;
+        activeIdx = ((idx % total) + total) % total;
+        slides.forEach((s, i) => {
+          s.classList.toggle('is-active', i === activeIdx);
+          s.setAttribute('aria-hidden', String(i !== activeIdx));
+        });
+        dots.forEach((d, i) => {
+          d.classList.toggle('is-active', i === activeIdx);
+          d.setAttribute('aria-selected', String(i === activeIdx));
+        });
+        const label = slides[activeIdx].getAttribute('data-caption');
+        if (captionEl && label) captionEl.textContent = label;
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(activeIdx - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(activeIdx + 1);
+        });
+      }
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          goTo(i);
+        });
       });
-    }
 
-    function processLogoImage(sourceImg) {
-      if (cachedTransparentUrl) {
-        applyToAll(cachedTransparentUrl);
-        return;
-      }
-      if (!sourceImg.naturalWidth || !sourceImg.naturalHeight) return;
-
-      try {
-        const w = sourceImg.naturalWidth;
-        const h = sourceImg.naturalHeight;
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        if (!ctx) return;
-
-        ctx.drawImage(sourceImg, 0, 0);
-        const corner = ctx.getImageData(Math.min(2, w - 1), Math.min(2, h - 1), 1, 1).data;
-        const hasWhiteBg = corner[3] > 240 && corner[0] > 235 && corner[1] > 235 && corner[2] > 235;
-
-        if (!hasWhiteBg) {
-          applyToAll(null);
-          return;
-        }
-
-        const imageData = ctx.getImageData(0, 0, w, h);
-        const data = imageData.data;
-        let minX = w;
-        let minY = h;
-        let maxX = 0;
-        let maxY = 0;
-
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
-            const alpha = lum >= 248 ? 0 : Math.min(255, Math.round((255 - lum) * 1.15));
-            // Tint logo pixels cleanly to Deep Navy (#172554) on light surfaces
-            data[idx] = 23;
-            data[idx + 1] = 37;
-            data[idx + 2] = 84;
-            data[idx + 3] = alpha;
-
-            if (alpha > 12) {
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-              if (y > maxY) maxY = y;
-            }
-          }
-        }
-
-        if (maxX <= minX || maxY <= minY) return;
-        ctx.putImageData(imageData, 0, 0);
-
-        const pad = Math.max(4, Math.round((maxY - minY) * 0.06));
-        const cropX = Math.max(0, minX - pad);
-        const cropY = Math.max(0, minY - pad);
-        const cropW = Math.min(w - cropX, maxX - minX + 1 + pad * 2);
-        const cropH = Math.min(h - cropY, maxY - minY + 1 + pad * 2);
-
-        const outCanvas = document.createElement('canvas');
-        outCanvas.width = cropW;
-        outCanvas.height = cropH;
-        const outCtx = outCanvas.getContext('2d');
-        if (!outCtx) return;
-
-        outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
-        cachedTransparentUrl = outCanvas.toDataURL('image/png');
-        applyToAll(cachedTransparentUrl);
-      } catch (_err) {
-        // Fallback silently to CSS blend modes
-      }
-    }
-
-    const primary = logos[0];
-    if (primary.complete && primary.naturalWidth > 0) {
-      processLogoImage(primary);
-    } else {
-      primary.addEventListener('load', () => processLogoImage(primary), { once: true });
-    }
+      goTo(activeIdx);
+    });
   }
 
+  function ensureWordmarks() {
+    document.querySelectorAll('.unlost-logo').forEach((anchor) => {
+      if (anchor.querySelector('.unlost-wordmark')) return;
+      anchor.innerHTML =
+        '<span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>';
+    });
+  }
+
+  window.UnlostTheme = {
+    get: () => 'dark',
+    set: enforceDarkTheme,
+    toggle: enforceDarkTheme,
+  };
+
+  window.UnlostCarousels = {
+    init: initCollegeCarousels,
+  };
+
   window.UnlostAtmosphere = {
-    pulse() {}
+    pulse() {},
   };
 
   function boot() {
+    enforceDarkTheme();
+    ensureWordmarks();
     initStickyNavShadow();
     initScrollReveal();
-    initUnlostLogoTransparency();
+    initCollegeCarousels(document);
   }
 
   if (document.readyState === 'loading') {

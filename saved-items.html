@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Saved Items & Bookmarks — UNLOST</title>
   <meta name="description" content="Your bookmarked careers, colleges, entrance exams, and scholarships.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -21,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -76,7 +74,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -187,10 +185,27 @@
           return;
         }
 
+        const getItemThumb = (item) => {
+          if (item.itemType === 'colleges') return './assets/images/campus-student-quad.jpg';
+          if (item.itemType === 'exams') return './assets/images/campus-library-modern.jpg';
+          if (item.itemType === 'roadmaps') return './assets/images/career-dna-report-art.jpg';
+          if (item.itemType === 'scholarships') return './assets/images/career-entrepreneur.jpg';
+          const h = `${item.title || ''} ${item.category || ''}`.toLowerCase();
+          if (/ai|ml|robot/.test(h)) return './assets/images/career-ai-engineer.jpg';
+          if (/data|stat/.test(h)) return './assets/images/career-data-science.jpg';
+          if (/doc|med|bio/.test(h)) return './assets/images/career-doctor.jpg';
+          if (/design|ux|ui/.test(h)) return './assets/images/career-product-designer.jpg';
+          if (/elec|ece|hard/.test(h)) return './assets/images/career-electronics.jpg';
+          return './assets/images/career-tech.jpg';
+        };
+
         grid.innerHTML = items.map(item => `
-          <div class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;">
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+              <div style="margin:-1.5rem -1.5rem 1rem -1.5rem; width:calc(100% + 3rem); height:138px; overflow:hidden; background:var(--bg-tint); border-bottom:1px solid var(--border-subtle);">
+                <img src="${getItemThumb(item)}" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" referrerpolicy="no-referrer">
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.65rem;">
                 <span class="tag tag-silver">${item.category || item.itemType}</span>
                 <button onclick="removeBookmark('${item.itemType}', '${item.id}')" class="btn btn-ghost btn-sm" style="color:#ef4444;" title="Remove from saved">
                   Remove

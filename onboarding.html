@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Student Onboarding — UNLOST</title>
   <meta name="description" content="Personalize your UNLOST student workspace with your education level, academic background, and financial preferences.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -29,7 +30,7 @@
     .conditional-block {
       display: none;
       padding: 1rem 1.15rem;
-      background: #fff9f0;
+      background: var(--bg-tint);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       margin-bottom: 1.25rem;
@@ -43,7 +44,7 @@
     }
     .level-card {
       padding: 1rem;
-      background: #fff9f0;
+      background: var(--bg-tint);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       cursor: pointer;
@@ -53,7 +54,7 @@
     .level-card:hover { border-color: var(--silver-dark); }
     .level-card.selected {
       border-color: var(--navy-deep);
-      background: #fff9f0;
+      background: var(--bg-tint);
     }
     .level-card-title { font-size: 0.92rem; font-weight: 700; color: var(--navy-deep); margin-bottom: 0.2rem; }
     .level-card-sub { font-size: 0.76rem; color: var(--text-muted); }
@@ -65,7 +66,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -392,7 +393,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>

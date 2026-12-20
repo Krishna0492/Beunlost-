@@ -1,196 +1,139 @@
 /**
- * UNLOST — Interactive Auth Student Companion Mascot
- * Responds in real time to email/text focus & typing, password privacy gestures,
- * show/hide password toggle, validation success, and error banners.
+ * UNLOST — Monochrome Focus Compass & Privacy Shield Auth Emblem
+ * Geometric obsidian/silver companion mounted above auth cards.
+ * States:
+ *  - idle: poised compass reticle
+ *  - tracking: subtly rotates compass needle along email input length
+ *  - covering: raises metallic privacy shield over reticle when password is hidden
+ *  - peeking: lowers shield opacity so reticle verifies revealed password
+ *  - happy: crisp checkmark confirmation pulse when fields validate
+ *  - concerned: restrained diagonal alert stroke when error banner is active
  */
 
 (function () {
-  const MOUTH_PATHS = {
-    idle: 'M134 156 Q150 168 166 156',
-    tracking: 'M136 157 Q150 166 164 157',
-    covering: 'M140 159 Q150 163 160 159',
-    peeking: 'M139 156 Q150 166 161 156',
-    happy: 'M131 153 Q150 173 169 153',
-    concerned: 'M137 164 Q150 155 163 164'
+  const MOOD_LABELS = {
+    idle: 'Ready to sign in',
+    tracking: 'Verifying email format',
+    covering: 'Password shielded · Private',
+    peeking: 'Password visible · Check spelling',
+    happy: 'Credentials ready',
+    concerned: 'Check highlighted field'
   };
 
-  const MOOD_COPY = {
-    idle: {
-      title: 'Ready when you are',
-      hint: 'Sign in to sync your Career DNA reports, college shortlists, and roadmap milestones.'
-    },
-    tracking: {
-      title: 'Following along',
-      hint: 'Keeping an eye on your email so we can pull up your workspace cleanly.'
-    },
-    covering: {
-      title: 'Privacy mode on',
-      hint: 'Eyes covered while you type your password. Your account stays completely private.'
-    },
-    peeking: {
-      title: 'Quick double-check',
-      hint: 'Password is visible so you can verify spelling before signing in.'
-    },
-    happy: {
-      title: 'All set to continue',
-      hint: 'Everything looks good — let us head into your UNLOST journey.'
-    },
-    concerned: {
-      title: 'Quick fix needed',
-      hint: 'Check the highlighted message so we can get you signed in smoothly.'
-    }
-  };
-
-  function buildMascotSvg() {
+  function buildAuthEmblemSvg() {
     return `
-      <svg class="auth-mascot-svg" viewBox="0 0 300 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg class="unlost-auth-emblem" viewBox="0 0 160 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="unlostGlow" cx="50%" cy="45%" r="52%">
-            <stop offset="0%" stop-color="#4778F5" stop-opacity="0.34"/>
-            <stop offset="100%" stop-color="#4778F5" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="hoodieGrad" x1="80" y1="185" x2="220" y2="255" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#4778F5"/>
-            <stop offset="100%" stop-color="#2553C9"/>
+          <linearGradient id="unlostSilverRing" x1="20" y1="10" x2="140" y2="106" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="55%" stop-color="#C8CFD9"/>
+            <stop offset="100%" stop-color="#6B7280"/>
           </linearGradient>
-          <linearGradient id="skinGrad" x1="110" y1="75" x2="195" y2="188" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFE4CC"/>
-            <stop offset="100%" stop-color="#F6C59E"/>
-          </linearGradient>
-          <linearGradient id="hairGrad" x1="95" y1="45" x2="205" y2="115" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1E293B"/>
-            <stop offset="100%" stop-color="#0F172A"/>
+          <linearGradient id="unlostObsidianCore" x1="80" y1="18" x2="80" y2="98" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#171A22"/>
+            <stop offset="100%" stop-color="#07080B"/>
           </linearGradient>
         </defs>
 
-        <!-- Soft Aura & Floating Study Motifs -->
-        <circle cx="150" cy="136" r="112" fill="url(#unlostGlow)"/>
-        <circle cx="48" cy="72" r="7" fill="#8BDCC5" opacity="0.85"/>
-        <rect x="240" y="64" width="14" height="14" rx="4" transform="rotate(18 240 64)" fill="#FF9B85" opacity="0.85"/>
-        <circle cx="248" cy="166" r="6" fill="#A78BFA" opacity="0.85"/>
+        <!-- Outer Architectural Compass Housing -->
+        <circle cx="80" cy="58" r="44" fill="url(#unlostObsidianCore)" stroke="url(#unlostSilverRing)" stroke-width="1.6"/>
+        <circle cx="80" cy="58" r="35" stroke="rgba(226,230,238,0.18)" stroke-width="1" stroke-dasharray="3 4"/>
 
-        <!-- Torso / Student Hoodie -->
-        <path d="M74 252 C74 206 105 186 150 186 C195 186 226 206 226 252 Z" fill="url(#hoodieGrad)"/>
-        <path d="M122 188 Q150 208 178 188 L170 212 Q150 222 130 212 Z" fill="#172554" opacity="0.45"/>
-        <line x1="138" y1="205" x2="136" y2="232" stroke="#FFF9F0" stroke-width="3" stroke-linecap="round"/>
-        <line x1="162" y1="205" x2="164" y2="232" stroke="#FFF9F0" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="136" cy="234" r="3.2" fill="#8BDCC5"/>
-        <circle cx="164" cy="234" r="3.2" fill="#8BDCC5"/>
+        <!-- Cardinal Precision Ticks -->
+        <line x1="80" y1="10" x2="80" y2="18" stroke="#E2E6EE" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="80" y1="98" x2="80" y2="106" stroke="rgba(226,230,238,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="32" y1="58" x2="40" y2="58" stroke="rgba(226,230,238,0.45)" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="120" y1="58" x2="128" y2="58" stroke="rgba(226,230,238,0.45)" stroke-width="1.2" stroke-linecap="round"/>
 
-        <!-- Neck -->
-        <rect x="136" y="168" width="28" height="24" rx="12" fill="#EBB489"/>
-
-        <!-- Head Group (Tilts gently while tracking) -->
-        <g class="mascot-head-group" id="mascot-head-group">
-          <!-- Ears -->
-          <circle cx="94" cy="134" r="14" fill="#F6C59E"/>
-          <circle cx="206" cy="134" r="14" fill="#F6C59E"/>
-          <circle cx="94" cy="134" r="7" fill="#E7AC80"/>
-          <circle cx="206" cy="134" r="7" fill="#E7AC80"/>
-
-          <!-- Face Base -->
-          <rect x="96" y="72" width="108" height="110" rx="52" fill="url(#skinGrad)"/>
-
-          <!-- Soft Hair Cap -->
-          <path d="M92 122 C90 76 115 50 152 50 C188 50 210 74 208 122 C201 98 188 86 170 86 C158 86 150 94 134 94 C114 94 100 104 92 122 Z" fill="url(#hairGrad)"/>
-          <path d="M126 56 Q148 44 176 58" stroke="#4778F5" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-
-          <!-- Eyebrows -->
-          <g class="mascot-eyebrows" id="mascot-eyebrows">
-            <path d="M114 111 Q125 105 136 110" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-            <path d="M164 110 Q175 105 186 111" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-          </g>
-
-          <!-- Eye Whites -->
-          <ellipse cx="126" cy="129" rx="13.5" ry="14.5" fill="#FFFFFF"/>
-          <ellipse cx="174" cy="129" rx="13.5" ry="14.5" fill="#FFFFFF"/>
-
-          <!-- Articulated Pupils -->
-          <g class="mascot-pupils" id="mascot-pupils">
-            <circle cx="126" cy="130" r="6.8" fill="#172554"/>
-            <circle cx="128.5" cy="127.5" r="2.3" fill="#FFFFFF"/>
-            <circle cx="174" cy="130" r="6.8" fill="#172554"/>
-            <circle cx="176.5" cy="127.5" r="2.3" fill="#FFFFFF"/>
-          </g>
-
-          <!-- Eyelids (closed smoothly in privacy mode) -->
-          <ellipse class="mascot-eyelid" cx="126" cy="129" rx="14.5" ry="15.5" fill="#F6C59E"/>
-          <ellipse class="mascot-eyelid" cx="174" cy="129" rx="14.5" ry="15.5" fill="#F6C59E"/>
-
-          <!-- Subtle Cheeks -->
-          <ellipse cx="111" cy="147" rx="9" ry="5" fill="#FF9B85" opacity="0.45"/>
-          <ellipse cx="189" cy="147" rx="9" ry="5" fill="#FF9B85" opacity="0.45"/>
-
-          <!-- Minimal Nose -->
-          <path d="M150 135 Q154 142 149 144" stroke="#D99B70" stroke-width="2.5" stroke-linecap="round"/>
-
-          <!-- Expressive Mouth -->
-          <path id="mascot-mouth" d="${MOUTH_PATHS.idle}" stroke="#172554" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <!-- Tracking Compass Needle Orbit -->
+        <g class="emblem-orbit" id="emblem-orbit">
+          <polygon points="80,27 86,58 80,64 74,58" fill="#FFFFFF"/>
+          <polygon points="80,89 85,58 80,52 75,58" fill="rgba(200,207,217,0.38)"/>
+          <circle cx="80" cy="58" r="4.2" fill="#060608" stroke="#FFFFFF" stroke-width="1.6"/>
         </g>
 
-        <!-- Articulated Left Hand (raises over left eye when password focused) -->
-        <g class="mascot-hand-left" id="mascot-hand-left">
-          <rect x="64" y="206" width="46" height="44" rx="22" fill="#F6C59E" stroke="#E0A579" stroke-width="2"/>
-          <path d="M77 212 V226 M87 209 V226 M97 212 V226" stroke="#DF9F73" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Privacy Shield Overlay (Activates for Password Input) -->
+        <g class="emblem-shield" id="emblem-shield" style="opacity:0; transform:scale(0.88); transform-origin:80px 58px; transition:opacity 0.24s ease, transform 0.24s ease;">
+          <path d="M80 31 L101 40 V57 C101 71 91.5 81.5 80 86 C68.5 81.5 59 71 59 57 V40 L80 31 Z" fill="#101218" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+          <rect x="73" y="55" width="14" height="11" rx="2.5" fill="none" stroke="#E2E6EE" stroke-width="1.6"/>
+          <path d="M76 55 V51 A4 4 0 0 1 84 51 V55" fill="none" stroke="#E2E6EE" stroke-width="1.6" stroke-linecap="round"/>
         </g>
 
-        <!-- Articulated Right Hand (raises over right eye when password focused) -->
-        <g class="mascot-hand-right" id="mascot-hand-right">
-          <rect x="190" y="206" width="46" height="44" rx="22" fill="#F6C59E" stroke="#E0A579" stroke-width="2"/>
-          <path d="M203 212 V226 M213 209 V226 M223 212 V226" stroke="#DF9F73" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Validation State Badge (Bottom Right Rim) -->
+        <g id="emblem-badge" style="opacity:0; transition:opacity 0.2s ease;">
+          <circle cx="113" cy="86" r="10" fill="#0D0F14" stroke="#E2E6EE" stroke-width="1.4"/>
+          <path id="emblem-badge-path" d="M108.5 86 L111.8 89.2 L117.5 83" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </g>
       </svg>
     `;
   }
 
-  function initAuthMascot() {
+  function initAuthEmblem() {
     const mount = document.getElementById('auth-mascot-mount');
     if (!mount) return;
 
-    mount.innerHTML = buildMascotSvg();
+    mount.innerHTML = buildAuthEmblemSvg();
 
-    const statusEl = document.getElementById('auth-mascot-status');
-    const hintEl = document.getElementById('auth-mascot-hint');
-    const headGroup = document.getElementById('mascot-head-group');
-    const pupilsGroup = document.getElementById('mascot-pupils');
-    const mouthEl = document.getElementById('mascot-mouth');
+    const statusPill = document.getElementById('auth-mascot-status');
+    const orbitEl = document.getElementById('emblem-orbit');
+    const shieldEl = document.getElementById('emblem-shield');
+    const badgeEl = document.getElementById('emblem-badge');
+    const badgePath = document.getElementById('emblem-badge-path');
     const form = document.querySelector('.auth-form');
     const banner = document.getElementById('auth-status-banner');
 
-    let activeField = null;
     let currentMood = 'idle';
 
-    function setGaze(dx, dy, headTilt) {
-      if (pupilsGroup) {
-        pupilsGroup.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-      }
-      if (headGroup) {
-        headGroup.style.transform = `rotate(${headTilt.toFixed(1)}deg)`;
+    function setOrbit(angleDeg) {
+      if (orbitEl) {
+        orbitEl.style.transform = `rotate(${angleDeg.toFixed(1)}deg)`;
       }
     }
 
     function setMood(mood, options) {
-      const safeMood = MOOD_COPY[mood] ? mood : 'idle';
+      const safeMood = MOOD_LABELS[mood] ? mood : 'idle';
       currentMood = safeMood;
       mount.setAttribute('data-mood', safeMood);
 
-      if (mouthEl && MOUTH_PATHS[safeMood]) {
-        mouthEl.setAttribute('d', MOUTH_PATHS[safeMood]);
+      if (statusPill) {
+        statusPill.textContent = MOOD_LABELS[safeMood];
       }
 
-      if (statusEl) statusEl.textContent = MOOD_COPY[safeMood].title;
-      if (hintEl) hintEl.textContent = MOOD_COPY[safeMood].hint;
+      if (shieldEl) {
+        if (safeMood === 'covering') {
+          shieldEl.style.opacity = '1';
+          shieldEl.style.transform = 'scale(1)';
+        } else if (safeMood === 'peeking') {
+          shieldEl.style.opacity = '0.35';
+          shieldEl.style.transform = 'scale(0.95)';
+        } else {
+          shieldEl.style.opacity = '0';
+          shieldEl.style.transform = 'scale(0.88)';
+        }
+      }
 
-      if (safeMood === 'idle' || safeMood === 'covering' || safeMood === 'happy' || safeMood === 'concerned') {
-        setGaze(0, 0, 0);
+      if (badgeEl && badgePath) {
+        if (safeMood === 'happy') {
+          badgeEl.style.opacity = '1';
+          badgePath.setAttribute('d', 'M108.5 86 L111.8 89.2 L117.5 83');
+        } else if (safeMood === 'concerned') {
+          badgeEl.style.opacity = '1';
+          badgePath.setAttribute('d', 'M113 81.5 V86.8 M113 89.8 V90.4');
+        } else {
+          badgeEl.style.opacity = '0';
+        }
+      }
+
+      if (safeMood === 'tracking') {
+        const rawProgress = options && typeof options.progress === 'number' ? options.progress : 0;
+        const clamped = Math.max(0, Math.min(1, rawProgress));
+        setOrbit(-28 + clamped * 56);
       } else if (safeMood === 'peeking') {
-        setGaze(3.5, 1.5, 1.8);
-      } else if (safeMood === 'tracking' && options && typeof options.progress === 'number') {
-        const clamped = Math.max(0, Math.min(1, options.progress));
-        const dx = -4 + clamped * 8.5;
-        const dy = 2.6;
-        const tilt = -2.2 + clamped * 4.4;
-        setGaze(dx, dy, tilt);
+        setOrbit(18);
+      } else if (safeMood === 'concerned') {
+        setOrbit(-16);
+      } else {
+        setOrbit(0);
       }
     }
 
@@ -227,11 +170,10 @@
 
     inputs.forEach((input) => {
       input.addEventListener('focus', () => {
-        activeField = input;
         if (isPasswordInput(input)) {
           syncPasswordField(input);
         } else {
-          const progress = Math.min(input.value.length / 26, 1);
+          const progress = Math.min(input.value.length / 28, 1);
           setMood('tracking', { progress });
         }
       });
@@ -240,7 +182,7 @@
         if (isPasswordInput(input)) {
           syncPasswordField(input);
         } else {
-          const progress = Math.min(input.value.length / 26, 1);
+          const progress = Math.min(input.value.length / 28, 1);
           setMood('tracking', { progress });
         }
       });
@@ -249,7 +191,6 @@
         window.setTimeout(() => {
           const stillInForm = form && form.contains(document.activeElement);
           if (!stillInForm) {
-            activeField = null;
             if (banner && !banner.hidden && banner.classList.contains('auth-banner-error')) {
               setMood('concerned');
             } else if (checkFormReady()) {
@@ -258,25 +199,31 @@
               setMood('idle');
             }
           }
-        }, 60);
+        }, 65);
       });
     });
 
-    // React cleanly to Show/Hide Password toggle clicks
     document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const targetId = btn.getAttribute('data-toggle-password');
         const input = targetId ? document.getElementById(targetId) : null;
         if (!input) return;
-        // Wait a tick for src/auth-pages.ts to update input.type
         window.setTimeout(() => {
-          activeField = input;
           syncPasswordField(input);
-        }, 10);
+        }, 12);
       });
     });
 
-    // Observe error / success status banners from src/auth-pages.ts
+    if (form) {
+      form.addEventListener('submit', () => {
+        if (checkFormReady()) {
+          setMood('happy');
+        } else {
+          setMood('concerned');
+        }
+      });
+    }
+
     if (banner && 'MutationObserver' in window) {
       const observer = new MutationObserver(() => {
         if (banner.hidden) return;
@@ -289,7 +236,6 @@
       observer.observe(banner, { attributes: true, attributeFilter: ['class', 'hidden'] });
     }
 
-    // Expose deterministic state helper for testing
     window.UnlostAuthMascot = {
       getMood: () => currentMood,
       setMood
@@ -299,8 +245,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAuthMascot);
+    document.addEventListener('DOMContentLoaded', initAuthEmblem);
   } else {
-    initAuthMascot();
+    initAuthEmblem();
   }
 })();

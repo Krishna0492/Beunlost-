@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Student Workspace Dashboard — UNLOST</title>
   <meta name="description" content="Open-access student career guidance workspace, roadmaps, shortlists, goals, and personalised Career DNA PDF report archive.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/dashboard.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
@@ -23,7 +24,7 @@
     <aside class="dashboard-sidebar">
       <div class="sidebar-brand">
         <a href="./index.html" class="unlost-logo">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <button type="button" id="sidebar-close" class="sidebar-close-btn" aria-label="Close Sidebar Navigation">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -166,10 +167,46 @@
 
         <!-- AUTHENTICATED WORKSPACE CONTENT -->
         <div id="dashboard-workspace-content">
-        <div class="welcome-banner" data-dash-animate>
-          <h1 class="welcome-title" id="dashboard-greeting">YOUR STUDENT WORKSPACE.</h1>
-          <p class="welcome-subtitle" id="dashboard-welcome-sub">Track your 12-Step Career DNA direction, shortlisted colleges, scholarships, roadmap milestones, and weekly learning goals in one place.</p>
-        </div>
+        <section class="dash-visual-hero" data-dash-animate aria-label="Student Dashboard Welcome Banner">
+          <div class="dash-hero-copy">
+            <div class="dash-hero-kicker">
+              <span>STUDENT DIRECTION STUDIO</span>
+            </div>
+            <h1 class="welcome-title" id="dashboard-greeting">YOUR STUDENT WORKSPACE.</h1>
+            <p class="welcome-subtitle" id="dashboard-welcome-sub">Track your 12-Step Career DNA direction, shortlisted colleges, scholarships, roadmap milestones, and weekly learning goals in one place.</p>
+            <div class="dash-hero-metrics" aria-label="Workspace progress summary">
+              <div class="dash-hero-stat">
+                <strong id="dash-kpi-roadmap">20%</strong>
+                <span>Roadmap progress</span>
+              </div>
+              <div class="dash-hero-stat">
+                <strong id="dash-kpi-skills">1/8</strong>
+                <span>Skills mastered</span>
+              </div>
+              <div class="dash-hero-stat">
+                <strong id="dash-kpi-saved">0</strong>
+                <span>Saved items</span>
+              </div>
+              <div class="dash-hero-stat">
+                <strong id="dash-kpi-goals">0/3</strong>
+                <span>Weekly goals</span>
+              </div>
+            </div>
+          </div>
+          <div class="dash-hero-media">
+            <img src="./assets/images/dashboard-welcome-banner.jpg" alt="Illustrated student workspace horizon with compass and modern campus skyline" referrerpolicy="no-referrer">
+            <div class="dash-hero-ring-badge" aria-label="Overall career readiness progress">
+              <svg class="dash-progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="ring-track" cx="22" cy="22" r="17"></circle>
+                <circle id="dash-hero-ring-fill" class="ring-fill" cx="22" cy="22" r="17" stroke-dasharray="106.81" stroke-dashoffset="85"></circle>
+              </svg>
+              <div>
+                <div id="dash-hero-ring-pct" style="font-family:var(--font-mono); font-size:0.95rem; font-weight:700; line-height:1.1;">20%</div>
+                <div style="font-size:0.68rem; color:rgba(226,232,240,0.82);">Journey Pulse</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div class="local-storage-notice dashboard-sync-banner" id="dashboard-sync-notice" data-dash-animate>
           <strong>Local Workspace Mode:</strong> All exploration, shortlists, roadmap progress, and Career DNA reports work immediately on this device. Sign in anytime to sync across devices.
@@ -177,6 +214,9 @@
 
         <!-- NEXT ACTION BANNER -->
         <div id="next-action-hero" class="charcoal-card next-action-hero" data-dash-animate>
+          <div class="next-action-thumb">
+            <img src="./assets/images/career-dna-report-art.jpg" alt="Career DNA compass and academic blueprint visual" referrerpolicy="no-referrer">
+          </div>
           <div class="next-action-copy">
             <div class="next-action-meta">
               <span class="tag tag-silver" style="font-size:0.7rem;" id="next-action-badge">CAREER DNA ASSESSMENT</span>
@@ -363,7 +403,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>

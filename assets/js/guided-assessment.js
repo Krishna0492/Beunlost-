@@ -133,6 +133,17 @@
     'Entrepreneurship & Leadership'
   ];
 
+  const DISLIKE_OPTIONS = [
+    { key: 'continuous screen coding', label: 'Continuous screen coding / debugging' },
+    { key: 'heavy math & formulas', label: 'Heavy abstract math & proofs' },
+    { key: 'heavy memorization', label: 'Heavy rote memorization' },
+    { key: 'high-pressure emergencies', label: 'High-pressure clinical emergencies' },
+    { key: 'sales & persuasion', label: 'Sales targets & persuasion' },
+    { key: 'long uncertain exam prep', label: 'Multi-year ultra-low-odds exam prep' },
+    { key: 'heavy reading & writing', label: 'Dense legal / policy paperwork' },
+    { key: 'desk-bound analytical work', label: 'Purely desk-bound solitary work' }
+  ];
+
   function esc(str) {
     if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') {
       return window.UnlostApp.escapeHtml(str);
@@ -206,6 +217,7 @@
       values: {
         preferredField: 'Technology & Engineering',
         coreValues: ['Technical Mastery & Building', 'Financial Independence & Growth'],
+        dislikes: [],
         workEnvironment: 'Hybrid Product / R&D Studio',
         sectorPreference: 'Open to both Private & Government'
       },
@@ -214,7 +226,7 @@
         pgWillingness: 'Yes — Open to M.Tech / MS / MBA / PhD if needed',
         relocationOpenness: 'Open anywhere in India',
         studyAbroad: 'Maybe later for Postgraduate / Research',
-        salaryExpectation: 'Balanced Growth (INR 6–15 LPA starting, strong 5-yr upside)'
+        salaryExpectation: 'Balanced Early Stability & Long-Term Growth'
       },
       budget: {
         skipped: false,
@@ -268,7 +280,11 @@
           learning: { ...base.learning, ...(parsed.learning || {}) },
           scenarios: { ...base.scenarios, ...(parsed.scenarios || {}) },
           traits: { ...base.traits, ...(parsed.traits || {}) },
-          values: { ...base.values, ...(parsed.values || {}) },
+          values: {
+            ...base.values,
+            ...(parsed.values || {}),
+            dislikes: Array.isArray(parsed.values && parsed.values.dislikes) ? parsed.values.dislikes : []
+          },
           mobility: { ...base.mobility, ...(parsed.mobility || {}) },
           budget: { ...base.budget, ...(parsed.budget || {}) },
           completedSteps: Array.isArray(parsed.completedSteps) ? parsed.completedSteps : []
@@ -422,6 +438,68 @@
       const hasBio = (d.academics.subjects || []).some(s => s.toLowerCase().includes('bio'));
       const hasMath = (d.academics.subjects || []).some(s => s.toLowerCase().includes('math'));
       const valuesText = (d.values.coreValues || []).join(' ').toLowerCase();
+      const dislikesList = Array.isArray(d.values.dislikes) ? d.values.dislikes.map(x => String(x).toLowerCase()) : [];
+
+      const resolveRoadmapIdForCareer = (careerId, eduLevel) => {
+        const roadmaps = (window.UNLOST_DATA && window.UNLOST_DATA.roadmaps) || [];
+        const direct = roadmaps.find(r => !r.isStageRoadmap && r.careerId === careerId);
+        if (direct) return direct.id;
+        const idLower = String(careerId || '').toLowerCase();
+        if (idLower.includes('medical') || idLower.includes('doctor')) {
+          const phys = roadmaps.find(r => r.id === 'roadmap-physician');
+          if (phys) return phys.id;
+        }
+        if (idLower.includes('software') || idLower.includes('ai') || idLower.includes('data') || idLower.includes('cyber') || idLower.includes('robot')) {
+          const sw = roadmaps.find(r => r.id === 'roadmap-software');
+          if (sw) return sw.id;
+        }
+        if (idLower.includes('design') || idLower.includes('archit')) {
+          const pd = roadmaps.find(r => r.id === 'roadmap-product-design');
+          if (pd) return pd.id;
+        }
+        if (idLower.includes('law')) {
+          const lw = roadmaps.find(r => r.id === 'roadmap-law');
+          if (lw) return lw.id;
+        }
+        if (idLower.includes('civil') || idLower.includes('ias') || idLower.includes('policy')) {
+          const cs = roadmaps.find(r => r.id === 'roadmap-civil-services');
+          if (cs) return cs.id;
+        }
+        const stageStr = String(eduLevel || '').toLowerCase();
+        if (stageStr.includes('9') || stageStr.includes('10')) return 'stage-after-10';
+        if (stageStr.includes('11')) return 'stage-class-11';
+        if (stageStr.includes('12')) return 'stage-class-12';
+        if (stageStr.includes('undergrad')) return 'stage-undergraduate';
+        if (stageStr.includes('grad')) return 'stage-after-grad';
+        return 'stage-after-12';
+      };
+
+      const buildWhereNotFit = (career, conflictNotes) => {
+        const titleLower = String(career.title || '').toLowerCase();
+        const catLower = String(career.category || '').toLowerCase();
+        const customTradeoffs = [];
+        if (titleLower.includes('doctor') || titleLower.includes('physician') || titleLower.includes('neuro') || catLower.includes('health')) {
+          customTradeoffs.push('Requires 8–12+ years of study/residency, irregular clinical shifts, and composure in emergencies.');
+        } else if (titleLower.includes('software') || titleLower.includes('ai') || titleLower.includes('data') || titleLower.includes('cyber') || catLower.includes('computer')) {
+          customTradeoffs.push('Involves long daily screen hours, debugging edge cases, and continuous re-skilling as tools change.');
+        } else if (titleLower.includes('law') || titleLower.includes('civil') || titleLower.includes('ias')) {
+          customTradeoffs.push('Demands heavy statutory/policy reading, high competitive bottlenecks, and slow early autonomy.');
+        } else if (titleLower.includes('design') || titleLower.includes('archit') || titleLower.includes('media')) {
+          customTradeoffs.push('Subjective critique cycles and portfolio-led hiring can feel ambiguous if you prefer fixed textbook answers.');
+        } else if (catLower.includes('finance') || catLower.includes('business') || titleLower.includes('bank') || titleLower.includes('chartered')) {
+          customTradeoffs.push('Includes deadline sprints, heavy spreadsheet/compliance focus, and strict professional licensing exams.');
+        } else if (catLower.includes('research') || catLower.includes('science') || titleLower.includes('scientist')) {
+          customTradeoffs.push('Longer academic runway (often M.Sc./Ph.D.) with slower early commercial pay compared to applied tech.');
+        } else if (career.challenges && career.challenges.length) {
+          customTradeoffs.push(career.challenges[0]);
+        } else {
+          customTradeoffs.push('Requires sustained deliberate practice beyond classroom coursework to stand out.');
+        }
+        if (conflictNotes.length > 0) {
+          customTradeoffs.push(`Note on your preferences: touches ${conflictNotes.join(', ')}.`);
+        }
+        return customTradeoffs.join(' ');
+      };
 
       const scored = careers.map(raw => {
         const c = window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(raw) : raw;
@@ -431,19 +509,19 @@
         const subjectsText = (c.schoolSubjects || []).join(' ').toLowerCase();
 
         // Preferred field match
-        if (prefFieldLower.includes('tech') && (cat.includes('tech') || cat.includes('engineering'))) score += 16;
+        if (prefFieldLower.includes('tech') && (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer'))) score += 16;
         if (prefFieldLower.includes('science') && (cat.includes('science') || cat.includes('research'))) score += 16;
         if (prefFieldLower.includes('medicine') && (title.includes('doctor') || title.includes('neuro') || title.includes('bio') || cat.includes('health'))) score += 18;
         if (prefFieldLower.includes('business') && (cat.includes('business') || cat.includes('finance') || cat.includes('econ'))) score += 16;
-        if (prefFieldLower.includes('design') && (title.includes('design') || title.includes('archit') || title.includes('media'))) score += 17;
-        if (prefFieldLower.includes('law') && (title.includes('law') || title.includes('civil') || title.includes('policy'))) score += 17;
+        if (prefFieldLower.includes('design') && (title.includes('design') || title.includes('archit') || title.includes('media') || cat.includes('design'))) score += 17;
+        if (prefFieldLower.includes('law') && (title.includes('law') || title.includes('civil') || title.includes('policy') || cat.includes('law') || cat.includes('government'))) score += 17;
 
         // Values alignment
         if (valuesText.includes('research') && (cat.includes('science') || cat.includes('research'))) score += 5;
-        if (valuesText.includes('technical') && (cat.includes('tech') || cat.includes('engineering'))) score += 5;
+        if (valuesText.includes('technical') && (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer'))) score += 5;
         if (valuesText.includes('creative') && (title.includes('design') || title.includes('archit') || title.includes('media'))) score += 6;
         if (valuesText.includes('public') && (title.includes('civil') || title.includes('law') || title.includes('policy'))) score += 6;
-        if (valuesText.includes('healthcare') && (title.includes('doctor') || title.includes('neuro') || title.includes('psych'))) score += 6;
+        if (valuesText.includes('healthcare') && (title.includes('doctor') || title.includes('neuro') || title.includes('psych') || cat.includes('health'))) score += 6;
 
         // Stream & subject realism
         if (title.includes('doctor') || title.includes('neuro') || title.includes('physician')) {
@@ -457,16 +535,51 @@
         if (subjectsText.includes(enjoyedLower) && enjoyedLower.length > 2) score += 7;
 
         // Scenario vector alignment
-        if (cat.includes('tech') || cat.includes('engineering')) score += (interestVec.tech + interestVec.systems) * 0.13;
+        if (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer')) score += (interestVec.tech + interestVec.systems) * 0.13;
         if (cat.includes('science') || cat.includes('research')) score += (interestVec.science + interestVec.research) * 0.14;
         if (cat.includes('business') || cat.includes('finance')) score += (interestVec.business + interestVec.leadership) * 0.14;
         if (title.includes('design') || title.includes('archit') || title.includes('media')) score += interestVec.creative * 0.18;
         if (title.includes('law') || title.includes('civil') || title.includes('psych')) score += (interestVec.people + interestVec.leadership) * 0.13;
 
+        // Dislikes & Avoidances penalty
+        const conflictNotes = [];
+        if (dislikesList.includes('continuous screen coding') && (title.includes('software') || title.includes('ai') || title.includes('data') || title.includes('cyber') || title.includes('web') || cat.includes('computer'))) {
+          score -= 16;
+          conflictNotes.push('daily screen coding');
+        }
+        if (dislikesList.includes('heavy math & formulas') && (c.mathIntensity === 'high' || title.includes('data') || title.includes('quant') || title.includes('actuar') || title.includes('astro'))) {
+          score -= 15;
+          conflictNotes.push('heavy quantitative math');
+        }
+        if (dislikesList.includes('heavy memorization') && (title.includes('doctor') || title.includes('physician') || title.includes('neuro') || title.includes('law') || title.includes('civil'))) {
+          score -= 14;
+          conflictNotes.push('dense syllabus memorization');
+        }
+        if (dislikesList.includes('high-pressure emergencies') && (title.includes('doctor') || title.includes('physician') || title.includes('neuro') || cat.includes('health'))) {
+          score -= 20;
+          conflictNotes.push('clinical emergency pressure');
+        }
+        if (dislikesList.includes('sales & persuasion') && (title.includes('entrepreneur') || title.includes('product manager') || cat.includes('business'))) {
+          score -= 15;
+          conflictNotes.push('stakeholder pitching & sales');
+        }
+        if (dislikesList.includes('long uncertain exam prep') && (title.includes('civil') || title.includes('ias') || title.includes('doctor') || title.includes('neuro') || title.includes('chartered'))) {
+          score -= 16;
+          conflictNotes.push('multi-year competitive exams');
+        }
+        if (dislikesList.includes('heavy reading & writing') && (title.includes('law') || title.includes('civil') || title.includes('journal') || cat.includes('humanities'))) {
+          score -= 15;
+          conflictNotes.push('extensive legal/policy reading');
+        }
+        if (dislikesList.includes('desk-bound analytical work') && (title.includes('software') || title.includes('data') || title.includes('accountant') || title.includes('bank') || cat.includes('finance'))) {
+          score -= 14;
+          conflictNotes.push('desk-bound analytical work');
+        }
+
         score += (t.analytical + t.problemSolving + t.practicalExecution) * 0.55;
         if (!d.budget.skipped && d.budget.annualBudget && d.budget.annualBudget.includes('Under') && c.affordablePathway !== false) score += 3;
 
-        const fitScore = Math.max(62, Math.min(95, Math.round(score)));
+        const fitScore = Math.max(45, Math.min(95, Math.round(score)));
 
         const reasons = [];
         if (d.strengths.enjoyedSubject) reasons.push(`connects with your interest in ${d.strengths.enjoyedSubject}`);
@@ -478,7 +591,9 @@
         return {
           career: c,
           fitScore,
-          matchReason: `Suggested because it ${reasons.slice(0, 3).join(', ')}.`
+          matchReason: `Suggested because it ${reasons.slice(0, 3).join(', ')}.`,
+          whereNotFit: buildWhereNotFit(c, conflictNotes),
+          bestRoadmapId: resolveRoadmapIdForCareer(c.id, d.basics.educationLevel)
         };
       });
 
@@ -496,6 +611,8 @@
         industry: entry.career.industry || entry.career.category,
         fitScore: entry.fitScore,
         matchReason: entry.matchReason,
+        whereNotFit: entry.whereNotFit,
+        bestRoadmapId: entry.bestRoadmapId,
         overview: entry.career.overview,
         educationLevel: entry.career.educationLevel,
         degrees: entry.career.requiredEducation || [entry.career.educationLevel || 'Relevant Undergraduate Degree'],
@@ -586,6 +703,8 @@
         strengths: strengths.slice(0, 4),
         areasToImprove: areasToImprove.slice(0, 4),
         improvements: areasToImprove.slice(0, 4),
+        avoidedFactors: dislikesList,
+        recommendedRoadmapId: top3[0]?.bestRoadmapId || 'stage-after-12',
         recommendedCareers: top3,
         personalisedPathway: primaryPathway,
         actionableNextSteps: [
@@ -690,14 +809,14 @@
 
       const rings = [0.33, 0.66, 1].map(r => {
         const pts = entries.map((_, i) => polar(i, r).map(v => v.toFixed(1)).join(',')).join(' ');
-        return `<polygon points="${pts}" fill="none" stroke="rgba(23,37,84,0.16)" stroke-width="1"/>`;
+        return `<polygon points="${pts}" fill="none" stroke="rgba(226,230,238,0.18)" stroke-width="1"/>`;
       }).join('');
 
       const axes = entries.map(([label, val], i) => {
         const [x2, y2] = polar(i, 1);
         const [lx, ly] = polar(i, 1.24);
         return `
-          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(23,37,84,0.16)" stroke-width="1"/>
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(226,230,238,0.18)" stroke-width="1"/>
           <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#e5e7eb" font-size="10" font-weight="600" text-anchor="middle" dominant-baseline="middle">${esc(label)} (${val})</text>
         `;
       }).join('');
@@ -708,10 +827,10 @@
         <svg viewBox="0 0 280 270" width="280" height="270" style="max-width:100%; height:auto;" role="img" aria-label="Career DNA 6-Axis Radar Chart">
           ${rings}
           ${axes}
-          <polygon points="${dataPts}" fill="rgba(71,120,245,0.22)" stroke="#4778F5" stroke-width="2"/>
+          <polygon points="${dataPts}" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="2"/>
           ${entries.map(([_, val], i) => {
             const [px, py] = polar(i, Math.max(0.15, Math.min(1, val / 100)));
-            return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#172554" stroke="#000000" stroke-width="1.2"/>`;
+            return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#e2e6ee" stroke="#060608" stroke-width="1.2"/>`;
           }).join('')}
         </svg>
       `;
@@ -782,7 +901,7 @@
       root.innerHTML = `
         ${resumeHtml}
         ${stepperHtml}
-        <div id="wizard-error-box" role="alert" style="display:none; padding:0.85rem 1rem; margin-bottom:1.25rem; border-radius:10px; border: 1px solid var(--border-subtle); background: #fff9f0; color: var(--navy-deep); font-size:0.88rem; font-weight:500;"></div>
+        <div id="wizard-error-box" role="alert" style="display:none; padding:0.85rem 1rem; margin-bottom:1.25rem; border-radius:10px; border: 1px solid var(--border-subtle); background: var(--bg-tint); color: var(--navy-deep); font-size:0.88rem; font-weight:500;"></div>
         <div class="charcoal-card" style="padding: 1.75rem;">
           ${bodyHtml}
         </div>
@@ -1114,12 +1233,23 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" style="margin-bottom:1.35rem;">
           <label class="form-label">Select Your Top Career Values * (choose 1–3)</label>
           <div class="subject-check-grid" style="margin-top:0.5rem;">
             ${CORE_VALUES.map(val => {
               const sel = (v.coreValues || []).includes(val);
               return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-value-chip="${esc(val)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(val)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What Do You Want to Avoid? (Optional — Dislikes &amp; Dealbreakers)</label>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin:0.2rem 0 0.55rem;">Select work styles you dislike so UNLOST lowers conflicting options instead of forcing generic matches.</p>
+          <div class="subject-check-grid">
+            ${DISLIKE_OPTIONS.map(opt => {
+              const sel = (v.dislikes || []).includes(opt.key);
+              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-dislike-chip="${esc(opt.key)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(opt.label)}</button>`;
             }).join('')}
           </div>
         </div>
@@ -1182,10 +1312,10 @@
             </select>
           </div>
           <div class="form-group" style="grid-column: 1 / -1;">
-            <label class="form-label" for="ga-salary">Long-Term Financial Expectation</label>
+            <label class="form-label" for="ga-salary">Long-Term Financial Priority</label>
             <select id="ga-salary" class="form-select">
               ${[
-                'Balanced Growth (INR 6–15 LPA starting, strong 5-yr upside)',
+                'Balanced Early Stability & Long-Term Growth',
                 'High Early Compensation (competitive tech / finance / consulting focus)',
                 'Stability & Purpose First (public service, research, medicine, teaching)'
               ].map(opt => `<option value="${esc(opt)}" ${m.salaryExpectation === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
@@ -1250,6 +1380,10 @@
           </div>
         </div>
 
+        <div class="disclaimer-box" style="margin-top:1.35rem; background:rgba(255,255,255,0.03); border-color:var(--border-subtle);">
+          <strong>Why We Ask &amp; Privacy Note:</strong> Budget and ITR answers are 100% optional, never affect career fit scores, and stay locally in your browser unless you sign in. We ask only to highlight affordable public universities and verified scholarship pathways.
+        </div>
+
         ${this.renderNavFooter(
           11,
           'Generate My Career DNA Results →',
@@ -1263,10 +1397,22 @@
       this.goToStep(12);
     },
 
+    isPdfUnlocked(res) {
+      const reviewed = (window.UnlostApp && typeof window.UnlostApp.getReviewedRoadmaps === 'function')
+        ? window.UnlostApp.getReviewedRoadmaps()
+        : [];
+      if (!reviewed.length) return false;
+      const topIds = (res?.recommendedCareers || []).map(r => r.bestRoadmapId).filter(Boolean);
+      return topIds.some(id => reviewed.includes(id)) || reviewed.length > 0;
+    },
+
     renderStep12() {
       const res = this.latestResult || this.computeAssessmentResult();
       const top3 = res.recommendedCareers || [];
       const traits = Object.entries(res.traitScores || {});
+      const pdfUnlocked = this.isPdfUnlocked(res);
+      const primaryRoadmapId = top3[0]?.bestRoadmapId || 'stage-after-12';
+      const primaryRoadmapHref = `./roadmap-details.html?id=${encodeURIComponent(primaryRoadmapId)}`;
 
       return `
         <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 12 OF 12 &middot; COMPLETED</div>
@@ -1280,12 +1426,19 @@
             </p>
           </div>
           <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-            <button type="button" id="download-career-dna-pdf-btn" class="btn btn-primary" onclick="window.UnlostGuidedAssessment.downloadPdf()">
-              Download Personalised PDF Report
-            </button>
+            ${pdfUnlocked
+              ? `<button type="button" id="download-career-dna-pdf-btn" class="btn btn-primary" onclick="window.UnlostGuidedAssessment.downloadPdf()">Download Personalised PDF Report</button>`
+              : `<a href="${primaryRoadmapHref}" id="review-roadmap-unlock-btn" class="btn btn-primary">Review Matched Roadmap to Unlock PDF &rarr;</a>`
+            }
             <a href="./dashboard.html" class="btn btn-outline">Open Workspace</a>
           </div>
         </div>
+
+        ${!pdfUnlocked ? `
+          <div class="disclaimer-box" style="margin-bottom:1.1rem; border-color:rgba(226,230,238,0.34); background:rgba(255,255,255,0.05);">
+            <strong>Roadmap Review Required Before PDF Export:</strong> Open any matched roadmap below, check its step-by-step milestones, and click <em>Mark Roadmap Reviewed</em> to unlock your 6-page PDF Career Dossier.
+          </div>
+        ` : ''}
 
         <div class="disclaimer-box" style="margin-bottom:1.6rem;">
           <strong>Important Reflection Notice:</strong> ${esc(res.disclaimer)}
@@ -1298,7 +1451,7 @@
             ${this.renderRadarSvg(res.traitScores)}
           </div>
           <div style="display:flex; flex-direction:column; gap:0.95rem;">
-            <div style="padding:1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
+            <div style="padding:1.1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px;">
               <div class="detail-subhead">Dimension Scores (Indicative)</div>
               <div style="display:flex; flex-direction:column; gap:0.55rem;">
                 ${traits.map(([k, v]) => `
@@ -1307,14 +1460,14 @@
                       <span style="color: var(--navy-deep);">${esc(k)}</span>
                       <span class="mono" style="color:var(--silver-light);">${v}%</span>
                     </div>
-                    <div style="height:5px; background: #fff9f0; border-radius:999px; overflow:hidden;">
+                    <div style="height:5px; background: var(--bg-tint); border-radius:999px; overflow:hidden;">
                       <div style="height:100%; width:${v}%; background:#ffffff; border-radius:999px;"></div>
                     </div>
                   </div>
                 `).join('')}
               </div>
             </div>
-            <div style="padding:1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
+            <div style="padding:1.1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px;">
               <div class="detail-subhead">Key Strengths &amp; Focus Areas</div>
               <ul class="clean-list">
                 ${(res.strengths || []).slice(0, 2).map(s => `<li>${esc(s)}</li>`).join('')}
@@ -1326,18 +1479,23 @@
 
         <!-- Top 3 Tailored Career Suggestions -->
         <div style="margin-bottom:1.75rem;">
-          <div class="detail-subhead">Your 3 Suggested Career Directions (With Transparent Rationale)</div>
+          <div class="detail-subhead">Your 3 Suggested Career Directions (Fit &amp; Trade-Offs)</div>
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:1.15rem;">
-            ${top3.map((rec, idx) => `
-              <article style="padding:1.25rem; background: #fff9f0; border:1px solid ${idx === 0 ? 'rgba(255,255,255,0.52)' : 'var(--border-subtle)'}; border-radius:12px; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
+            ${top3.map((rec, idx) => {
+              const rmHref = `./roadmap-details.html?id=${encodeURIComponent(rec.bestRoadmapId || primaryRoadmapId)}`;
+              return `
+              <article style="padding:1.25rem; background: var(--bg-tint); border:1px solid ${idx === 0 ? 'rgba(255,255,255,0.52)' : 'var(--border-subtle)'}; border-radius:12px; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
                 <div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
                     <span class="mono" style="font-size:0.68rem; color:var(--silver-light); text-transform:uppercase;">${esc(rec.slot)}</span>
                     <span class="tag tag-silver">${rec.fitScore}% Fit</span>
                   </div>
                   <h3 style="font-size:1.15rem; color: var(--navy-deep); margin-bottom:0.45rem;">${esc(rec.title)}</h3>
-                  <p style="font-size:0.85rem; color:var(--text-primary); line-height:1.55; margin-bottom:0.75rem;">
+                  <p style="font-size:0.85rem; color:var(--text-primary); line-height:1.55; margin-bottom:0.55rem;">
                     <strong style="color: var(--navy-deep);">Why this fits you:</strong> ${esc(rec.matchReason)}
+                  </p>
+                  <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.75rem; padding:0.55rem 0.7rem; border-radius:8px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+                    <strong style="color:var(--silver-light);">Where it may not fit / Trade-offs:</strong> ${esc(rec.whereNotFit || 'Requires sustained effort and official verification.')}
                   </p>
                   <div style="font-size:0.8rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.35rem;">
                     <div><strong style="color:var(--silver-light);">Subjects:</strong> ${esc((rec.schoolSubjects || []).slice(0, 4).join(', ') || 'Stream Dependent')}</div>
@@ -1345,17 +1503,21 @@
                     <div><strong style="color:var(--silver-light);">Key Exams:</strong> ${esc((rec.entranceExams || []).slice(0, 3).join(', ') || 'CUET UG / Merit')}</div>
                   </div>
                 </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
-                  <a href="./career-details.html?id=${encodeURIComponent(rec.id)}" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Full Career Guide</a>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="window.UnlostGuidedAssessment.saveCareer('${esc(rec.id)}', this)">Save</button>
+                <div style="display:flex; flex-direction:column; gap:0.45rem; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
+                  <a href="${rmHref}" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;">Inspect Roadmap &amp; Unlock PDF &rarr;</a>
+                  <div style="display:flex; gap:0.5rem;">
+                    <a href="./career-details.html?id=${encodeURIComponent(rec.id)}" class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">Career Guide</a>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="window.UnlostGuidedAssessment.saveCareer('${esc(rec.id)}', this)">Save</button>
+                  </div>
                 </div>
               </article>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
 
         <!-- Personalised Educational Pathway -->
-        <div style="padding:1.35rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:1.75rem;">
+        <div style="padding:1.35rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:1.75rem;">
           <div class="detail-subhead">Your Personalised Educational Pathway (${esc(top3[0]?.title || 'Primary Direction')})</div>
           <ol class="clean-ol">
             ${(res.personalisedPathway || []).map(stepText => `<li>${esc(stepText)}</li>`).join('')}
@@ -1370,7 +1532,10 @@
           </div>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
             <a href="./colleges.html" class="btn btn-outline btn-sm">Explore Matching Colleges</a>
-            <button type="button" class="btn btn-primary" onclick="window.UnlostGuidedAssessment.downloadPdf()">Download Personalised PDF Report</button>
+            ${pdfUnlocked
+              ? `<button type="button" class="btn btn-primary" onclick="window.UnlostGuidedAssessment.downloadPdf()">Download Personalised PDF Report</button>`
+              : `<a href="${primaryRoadmapHref}" class="btn btn-primary">Review Roadmap to Unlock PDF &rarr;</a>`
+            }
           </div>
         </div>
       `;
@@ -1386,6 +1551,14 @@
     downloadPdf() {
       const res = this.latestResult || this.computeAssessmentResult();
       this.persistCompletedResult(res);
+      if (!this.isPdfUnlocked(res)) {
+        const targetId = res.recommendedRoadmapId || res.recommendedCareers?.[0]?.bestRoadmapId || 'stage-after-12';
+        if (window.UnlostApp) {
+          window.UnlostApp.showToast('Please inspect and mark a matched roadmap reviewed first to unlock your PDF.');
+        }
+        window.location.href = `./roadmap-details.html?id=${encodeURIComponent(targetId)}`;
+        return;
+      }
       if (window.UnlostReportGenerator && typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
         if (window.UnlostApp) window.UnlostApp.showToast('Generating your personalised Career DNA PDF report...');
         window.UnlostReportGenerator.generate6PageReport(res);
@@ -1487,6 +1660,18 @@
             list.push(val);
           }
           this.draft.values.coreValues = list;
+          this.saveDraft(false);
+          this.render();
+        });
+      });
+      document.querySelectorAll('[data-dislike-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dislike-chip');
+          let list = Array.isArray(this.draft.values.dislikes) ? [...this.draft.values.dislikes] : [];
+          const idx = list.indexOf(key);
+          if (idx > -1) list.splice(idx, 1);
+          else list.push(key);
+          this.draft.values.dislikes = list;
           this.saveDraft(false);
           this.render();
         });

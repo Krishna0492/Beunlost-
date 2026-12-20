@@ -229,47 +229,47 @@
       practical: ['Shipping Real End-to-End Projects', 'Time & Priority Execution Without Hand-Holding', 'Learning Directly from Documentation & Feedback']
     };
 
-    // E. Realistic Salary & Opportunities
+    // E. Realistic Compensation & Market Mobility (General Guidance — no promised LPA figures)
     const salaryTiers = isMed
       ? {
-          entry: 'INR 7–14 LPA (Junior Resident / Medical Officer; stipend during PG residency)',
-          mid: 'INR 18–40 LPA (Post-MD/MS Specialist or Senior Resident in tier-1/tier-2 hospitals)',
-          experienced: 'INR 45 LPA – 1.5 Cr+ (Super-specialists, senior consultants, independent surgical/clinical practice)',
-          indianMarket: 'Strong nationwide demand across public hospitals, private chains, and tier-2/3 cities where specialists remain scarce.',
+          entry: 'General Guidance: Resident stipend or junior medical officer pay scales per Central/State pay commissions or hospital norms; confirm official stipend schedules.',
+          mid: 'General Guidance: Progression grows substantially after MD/MS specialization, clinical residency hours, and hospital tier.',
+          experienced: 'General Guidance: Senior consultants, super-specialists, and independent practitioners build autonomy over 10+ years.',
+          indianMarket: 'Consistent demand across public hospitals, private healthcare networks, and tier-2/3 cities where specialists remain scarce.',
           international: 'High global mobility after clearing licensing exams (USMLE, PLAB/UKMLA, AMC) with significant preparation investment.',
           sectorSplit: 'Both Government (AIIMS, Central/State Health Services, AFMC) and Private/Independent Practice.'
         }
       : isTech
         ? {
-            entry: 'INR 4.5–12 LPA typical across India (INR 15–30+ LPA at top product/R&D firms; wide tier dispersion)',
-            mid: 'INR 15–35 LPA (3–7 years with proven production ownership and specialization)',
-            experienced: 'INR 40 LPA – 1.2 Cr+ (Staff/Principal Engineers, Architects, Engineering Leads)',
+            entry: 'General Guidance: Starting pay varies widely across service firms, product startups, and R&D teams; verify real median outcomes on official placement cells.',
+            mid: 'General Guidance: Compensation typically rises with verifiable system design ownership, production reliability, and domain specialization.',
+            experienced: 'General Guidance: Principal engineers, architects, and technical leads command strong leverage tied to measurable impact.',
             indianMarket: 'Bengaluru, Hyderabad, Pune, NCR, Chennai & remote roles; strong preference for demonstrable project depth over degree name alone.',
-            international: 'High remote and relocation mobility across North America, Europe, Singapore, and Japan for deep specialists.',
+            international: 'Strong remote and global mobility for deep systems, security, and applied engineering specialists.',
             sectorSplit: 'Predominantly Private Product & R&D companies, plus Government PSUs (ISRO, DRDO, BARC, C-DAC) via GATE.'
           }
         : isSci
           ? {
-              entry: 'INR 4.5–10 LPA (Research fellowships, PhD stipends, or junior R&D analyst roles)',
-              mid: 'INR 12–26 LPA (Scientist-C/D, Assistant Professor, or industrial R&D lead)',
-              experienced: 'INR 28–75+ LPA (Principal Scientist, Tenured Faculty, R&D Director, or Quant/Biotech Lead)',
+              entry: 'General Guidance: Early years typically follow standardized JRF/SRF/PhD fellowships or junior lab analyst bands; check CSIR/UGC/DST stipend notifications.',
+              mid: 'General Guidance: Scientist-C/D, Assistant Professor, or industrial R&D roles grow alongside peer-reviewed publications and patents.',
+              experienced: 'General Guidance: Principal Scientists, Tenured Faculty, and R&D Directors lead national labs or specialized deep-tech divisions.',
               indianMarket: 'Central institutes (IISc, IISERs, CSIR, ISRO, DAE), pharma/biotech hubs, and deep-tech startups.',
               international: 'Very strong global PhD, postdoc, and industrial R&D pathways in Europe, US, Japan, and Singapore.',
               sectorSplit: 'Balanced between Government Research Institutes/Universities and Private R&D / Deep-Tech.'
             }
           : isBiz
             ? {
-                entry: 'INR 5–14 LPA (Analyst roles; INR 18–30+ LPA post-top MBA/CA rankers)',
-                mid: 'INR 16–38 LPA (Associate, Engagement Manager, Senior Financial/Policy Analyst)',
-                experienced: 'INR 45 LPA – 1.5 Cr+ (VP, Partner, CFO, Chief Economist, Founder)',
+                entry: 'General Guidance: Entry roles depend heavily on internship track record, analytical rigor, and college/credential tier rather than degree title alone.',
+                mid: 'General Guidance: Progression tracks measurable revenue/analytical ownership, CA/CFA/MBA milestones, and sector depth.',
+                experienced: 'General Guidance: Partners, CFOs, Policy Leads, and Founders tie earnings directly to organizational scale and performance.',
                 indianMarket: 'Mumbai, Bengaluru, NCR, GIFT City, Hyderabad; high weight on analytical rigor, internships, and credentials.',
-                international: 'Strong global finance/consulting mobility (London, Singapore, Dubai, New York) with CFA/MBA/track record.',
+                international: 'Global finance and strategy mobility via recognized credentials (CA, CFA, global MBA) and verifiable work.',
                 sectorSplit: 'Major Private sector plus prestigious Public institutions (RBI, SEBI, IES, NITI Aayog).'
               }
             : {
-                entry: 'INR 4–10 LPA typical entry range (higher at premier law firms, product design teams, or Pay Level-10 civil services)',
-                mid: 'INR 12–28 LPA (5–8 years with strong specialization, portfolio, or institutional seniority)',
-                experienced: 'INR 30 LPA – 1 Cr+ (Partners, Design Directors, Senior Counsel, Senior Administrators)',
+                entry: 'General Guidance: Entry compensation differs sharply between Pay-Commission government roles, boutique studios, chambers, and corporate teams.',
+                mid: 'General Guidance: Mid-career progression rewards specialized portfolios, client/case ownership, and institutional credibility.',
+                experienced: 'General Guidance: Senior partners, design directors, counsel, and senior administrators achieve high autonomy over time.',
                 indianMarket: 'Growing demand for high-clarity specialists in metros and national institutions; lower-tier supply is crowded.',
                 international: 'Selective global mobility via international master’s degrees, global studios, or multilateral organizations.',
                 sectorSplit: isLawGov

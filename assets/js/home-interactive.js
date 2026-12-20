@@ -8,8 +8,6 @@
     physics: {
       title: 'Physics',
       tagline: 'Understand how matter, energy, space, and modern technology work from first principles.',
-      accent: '#2553c9',
-      bg: '#eef4ff',
       degrees: ['B.S. / B.Sc. (Hons) Physics', 'B.Tech Engineering Physics', 'Integrated M.Sc. Physics (IISER / NISER)', 'B.Tech Aerospace / Mechanical'],
       exams: ['JEE Main & JEE Advanced', 'IAT (IISER Aptitude Test)', 'NEST (NISER / CEBS)', 'CUET UG'],
       careers: [
@@ -22,8 +20,6 @@
     chemistry: {
       title: 'Chemistry',
       tagline: 'Design next-generation batteries, clean materials, pharmaceuticals, and sustainable industrial processes.',
-      accent: '#0f766e',
-      bg: '#ecfdf6',
       degrees: ['B.Sc. / B.S. Chemistry', 'B.Tech Chemical Engineering', 'B.Tech Materials Science & Metallurgy', 'B.Pharm / Pharmaceutical Sciences'],
       exams: ['JEE Main & JEE Advanced', 'IAT (IISER)', 'NEET UG (for Biotech/Med)', 'CUET UG'],
       careers: [
@@ -36,8 +32,6 @@
     mathematics: {
       title: 'Mathematics',
       tagline: 'Turn logic, probability, and quantitative modeling into breakthroughs in AI, finance, and computing.',
-      accent: '#6d44d9',
-      bg: '#f5f2ff',
       degrees: ['B.Stat / B.Math (ISI)', 'B.Sc. (Hons) Mathematics & Computing', 'B.Tech Mathematics & Computing', 'B.S. Data Science & Economics'],
       exams: ['ISI Admission Test', 'CMI Entrance Exam', 'JEE Main & JEE Advanced', 'CUET UG'],
       careers: [
@@ -50,8 +44,6 @@
     'computer-science': {
       title: 'Computer Science',
       tagline: 'Build intelligent software, cloud systems, AI models, and secure digital infrastructure used by millions.',
-      accent: '#2553c9',
-      bg: '#eef4ff',
       degrees: ['B.Tech Computer Science & Engineering (CSE)', 'B.Tech Artificial Intelligence & Data Science', 'B.S. Computer Science (IISc / Plaksha)', 'BCA + MCA / Cloud Systems'],
       exams: ['JEE Main & JEE Advanced', 'BITSAT', 'UGEE (IIIT Hyderabad)', 'MHT-CET / VITEEE'],
       careers: [
@@ -64,8 +56,6 @@
     biology: {
       title: 'Biology',
       tagline: 'Advance human healthcare, clinical medicine, genomics, neuroscience, and computational biology.',
-      accent: '#0f766e',
-      bg: '#ecfdf6',
       degrees: ['MBBS (Bachelor of Medicine & Surgery)', 'B.S. Biological Sciences (IISc / IISER)', 'B.Tech Biotechnology & Bioinformatics', 'BDS / B.Sc. Clinical Research'],
       exams: ['NEET UG', 'IAT (IISER Aptitude Test)', 'CUET UG', 'GAT-B (Postgraduate)'],
       careers: [
@@ -78,8 +68,6 @@
     commerce: {
       title: 'Commerce',
       tagline: 'Master financial markets, corporate strategy, accounting, public economics, and venture building.',
-      accent: '#c24127',
-      bg: '#fff2ee',
       degrees: ['B.Com (Hons) / B.A. (Hons) Economics', 'Chartered Accountancy (ICAI CA)', 'BBA / IPM (IIM Indore / Rohtak)', 'B.Sc. Finance & Quantitative Economics'],
       exams: ['CUET UG', 'CA Foundation (ICAI)', 'IPMAT', 'CAT (MBA)'],
       careers: [
@@ -92,8 +80,6 @@
     humanities: {
       title: 'Humanities',
       tagline: 'Shape constitutional law, public governance, behavioral psychology, journalism, and visual storytelling.',
-      accent: '#6d44d9',
-      bg: '#f5f2ff',
       degrees: ['B.A. LL.B (Hons) — 5-Year Integrated Law', 'B.A. (Hons) Psychology / Political Science', 'B.Des Communication & Product Design', 'B.A. Liberal Studies & Public Policy'],
       exams: ['CLAT & AILET', 'CUET UG', 'UCEED / NID DAT', 'UPSC CSE (Post-Graduation)'],
       careers: [
@@ -106,8 +92,6 @@
     engineering: {
       title: 'Engineering',
       tagline: 'Combine physics, math, electronics, and design to build hardware, robotics, chips, and cities.',
-      accent: '#2553c9',
-      bg: '#eef4ff',
       degrees: ['B.Tech Electronics & Communication (ECE)', 'B.Tech Mechanical & Robotics Engineering', 'B.Arch Architecture & Urban Planning', 'B.Tech Electrical / Semiconductor Systems'],
       exams: ['JEE Main & JEE Advanced', 'BITSAT', 'NATA / JEE Paper 2 (B.Arch)', 'GATE (M.Tech / PSU)'],
       careers: [
@@ -203,9 +187,39 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSubjectExplorer);
-  } else {
+  function initFaqAccordion() {
+    const items = Array.from(document.querySelectorAll('#home-faq-list .faq-item'));
+    if (!items.length) return;
+    items.forEach((item, idx) => {
+      const trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
+      if (idx === 0) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          const t = other.querySelector('.faq-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  function bootHomeInteractive() {
     initSubjectExplorer();
+    initFaqAccordion();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHomeInteractive);
+  } else {
+    bootHomeInteractive();
   }
 })();

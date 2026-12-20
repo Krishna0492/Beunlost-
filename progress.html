@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Progress Tracker — UNLOST</title>
   <meta name="description" content="Every small step counts. Track completed milestones, learned skills, and weekly targets.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -21,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -103,14 +101,18 @@
             <h2 class="card-title">Personal Achievements</h2>
             <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:1rem;">
               <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
-                <span style="font-size:1.25rem;">🎯</span>
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid var(--border-subtle); color:#ffffff; flex-shrink:0;" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle></svg>
+                </span>
                 <div>
                   <div style="color: var(--navy-deep); font-weight:600; font-size:0.9rem;">Direction Discovered</div>
-                  <div style="color:var(--text-muted); font-size:0.78rem;">Completed initial student profile & onboarding</div>
+                  <div style="color:var(--text-muted); font-size:0.78rem;">Completed initial student profile &amp; onboarding</div>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:0.75rem; padding:0.75rem; background:var(--bg-pitch); border-radius:var(--radius-md); border:1px solid var(--border-subtle);">
-                <span style="font-size:1.25rem;">⚡</span>
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid var(--border-subtle); color:#ffffff; flex-shrink:0;" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </span>
                 <div>
                   <div style="color: var(--navy-deep); font-weight:600; font-size:0.9rem;">First Milestone Conquered</div>
                   <div style="color:var(--text-muted); font-size:0.78rem;">Started foundational career roadmap</div>
@@ -129,7 +131,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>

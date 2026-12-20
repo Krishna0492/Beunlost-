@@ -16,12 +16,26 @@ window.UnlostCareers = {
       .replace(/"/g, '&quot;');
   },
 
-  normalizeCategory(rawCat) {
-    const c = String(rawCat || '').toLowerCase();
-    if (c.includes('technology') || c.includes('engineering')) return 'Technology & Engineering';
-    if (c.includes('science') || c.includes('research') || c.includes('medicine') || c.includes('health')) return 'Science & Research';
-    if (c.includes('business') || c.includes('finance') || c.includes('economics') || c.includes('management')) return 'Business & Finance';
-    return 'Other Fields';
+  normalizeCategory(rawCat, item) {
+    const title = (item && item.title ? item.title : '').toLowerCase();
+    const cat = String(rawCat || (item && item.category) || '').toLowerCase();
+    const ind = (item && item.industry ? item.industry : '').toLowerCase();
+    const text = `${title} ${cat} ${ind}`;
+
+    if (/(software|data scientist|\bai\b|\bml\b|cybersecurity|cloud|web dev|computer)/.test(text)) return 'Computer Science';
+    if (/(entrepreneur|founder|startup)/.test(text)) return 'Entrepreneurship';
+    if (/(psycholog|counsel|therap)/.test(text)) return 'Psychology';
+    if (/(surgeon|doctor|mbbs|medical|healthcare|clinical|pharmac)/.test(text)) return 'Healthcare';
+    if (/(bank|finance|accountant|actuar|quant|\bca\b)/.test(text)) return 'Finance';
+    if (/(lawyer|legal|advocate|judic)/.test(text)) return 'Law';
+    if (/(design|architect|\bux\b|\bui\b)/.test(text)) return 'Design';
+    if (/(civil servant|\bias\b|\bips\b|government|public policy|diplomat)/.test(text)) return 'Government';
+    if (/(journal|media|film|content|communicat)/.test(text)) return 'Media';
+    if (/(research|scientist|bioinform|biotech|astrophys|chemist)/.test(text)) return 'Research';
+    if (/(business|product manager|management|consult|econom)/.test(text)) return 'Business';
+    if (/(humanit|sociolog|histor|teacher|professor)/.test(text)) return 'Humanities';
+    if (/(engineer|robotics|aerospace|vlsi|semiconductor)/.test(text)) return 'Engineering';
+    return 'Research';
   },
 
   getData() {
@@ -37,6 +51,19 @@ window.UnlostCareers = {
       return window.UnlostGlassIcons.renderBadge(key, career.title);
     }
     return '';
+  },
+
+  getCareerImage(career) {
+    const hay = `${career.id || ''} ${career.title || ''} ${career.category || ''} ${career.industry || ''}`.toLowerCase();
+    if (/ai|ml|machine learning|robotics|deep learning/.test(hay)) return './assets/images/career-ai-engineer.jpg';
+    if (/data|analytics|quant|statistic|actuar/.test(hay)) return './assets/images/career-data-science.jpg';
+    if (/ece|electronics|vlsi|embedded|semiconductor|hardware|electrical|aerospace|mechanical/.test(hay)) return './assets/images/career-electronics.jpg';
+    if (/doctor|physician|medicine|mbbs|surgeon|health|pharma|clinical|biotech|psycholog/.test(hay)) return './assets/images/career-doctor.jpg';
+    if (/product design|ux|ui|graphic|fashion|creative|media|film/.test(hay)) return './assets/images/career-product-designer.jpg';
+    if (/architect|urban|interior|civil/.test(hay)) return './assets/images/career-design.jpg';
+    if (/entrepreneur|startup|business|finance|ca |chartered|bank|management|consult|econom|law|ias|upsc|policy/.test(hay)) return './assets/images/career-entrepreneur.jpg';
+    if (/research|physics|chemistry|science|space|astrophysics|marine|environment/.test(hay)) return './assets/images/career-science.jpg';
+    return './assets/images/career-tech.jpg';
   },
 
   initExplorer() {
@@ -153,13 +180,13 @@ window.UnlostCareers = {
       .map(c => window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(c) : c);
 
     const rows = [
-      { label: 'Category & Field', fn: c => `${this.normalizeCategory(c.category)} — ${c.industry || ''}` },
+      { label: 'Domain & Industry', fn: c => `${this.normalizeCategory(c.category, c)} — ${c.industry || ''}` },
       { label: 'Entry Degree', fn: c => c.educationLevel || 'Relevant UG Degree' },
       { label: 'School Subjects', fn: c => (c.schoolSubjects || []).join(', ') },
       { label: 'Math Intensity', fn: c => (c.mathIntensity || 'Medium').toUpperCase() },
       { label: 'Key Entrance Exams', fn: c => (c.linkedExams || []).map(e => e.name).join(', ') || (c.entranceExams || []).slice(0, 3).join(', ') },
-      { label: 'Entry-Level Pay', fn: c => c.salaryTiers ? c.salaryTiers.entry : (c.salaryContext || 'Varies by employer') },
-      { label: 'Mid-Career Pay', fn: c => c.salaryTiers ? c.salaryTiers.mid : 'Depends on specialization' },
+      { label: 'Entry Progression (General Guidance)', fn: c => c.salaryTiers ? c.salaryTiers.entry : (c.salaryContext || 'Varies by employer and location') },
+      { label: 'Mid-Career Progression', fn: c => c.salaryTiers ? c.salaryTiers.mid : 'Depends on specialization and proof of work' },
       { label: 'Work Environment', fn: c => c.workEnvironment || 'Office / Hybrid / Specialized' },
       { label: 'Top Skills Required', fn: c => (c.importantSkills || []).slice(0, 4).join(', ') },
       { label: 'Honest Challenges', fn: c => (c.challenges || []).slice(0, 2).join(' • ') },
@@ -206,7 +233,7 @@ window.UnlostCareers = {
         </div>
 
         <div class="disclaimer-box" style="margin-top:1rem; font-size:0.8rem;">
-          Indicative ranges only. Actual salaries, competition, and timelines depend on specialization, college tier, portfolio execution, and economic cycles.
+          General orientation only — actual compensation, competition, and timelines depend on specialization, college tier, portfolio execution, and economic cycles.
         </div>
       </div>
     `;
@@ -244,31 +271,32 @@ window.UnlostCareers = {
         ? window.UnlostApp.isSaved('careers', c.id)
         : false;
       const isCompared = this.compareIds.includes(c.id);
-      const group = this.normalizeCategory(c.category);
+      const group = this.normalizeCategory(c.category, c);
+
+      const thumbUrl = this.getCareerImage(c);
 
       return `
-        <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; ${isCompared ? 'border-color: rgba(71, 120, 245, 0.28);' : ''}">
+        <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; ${isCompared ? 'border-color: #ffffff;' : ''}">
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; margin-bottom:0.9rem;">
-              <div style="display:flex; align-items:center; gap:0.75rem; min-width:0;">
-                ${this.renderGlassIcon(c)}
-                <div class="card-meta-line" style="min-width:0;">
-                  <span>${this.esc(group)}</span>
-                  ${c.mathIntensity ? `<span aria-hidden="true">&middot;</span><span>Math: ${this.esc(c.mathIntensity)}</span>` : ''}
-                </div>
-              </div>
-              <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(c.id)}', this)" class="btn btn-ghost btn-icon" title="${isSaved ? 'Remove bookmark' : 'Save career'}" aria-label="Save ${this.esc(c.title)}">
-                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            <div style="position:relative; margin: -1.5rem -1.5rem 1.05rem -1.5rem; width: calc(100% + 3rem); height: 158px; overflow:hidden; background:var(--bg-tint); border-bottom:1px solid var(--border-subtle);">
+              <img src="${thumbUrl}" alt="${this.esc(c.title)} visual preview" loading="lazy" referrerpolicy="no-referrer" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);">
+              <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(c.id)}', this)" class="btn btn-icon" style="position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:999px; background:rgba(16,22,41,0.72); border:1px solid rgba(255,255,255,0.22); color:#ffffff; backdrop-filter:blur(6px);" title="${isSaved ? 'Remove bookmark' : 'Save career'}" aria-label="Save ${this.esc(c.title)}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               </button>
+            </div>
+
+            <div class="card-meta-line" style="margin-bottom:0.45rem;">
+              <span>${this.esc(group)}</span>
+              ${c.mathIntensity ? `<span aria-hidden="true">&middot;</span><span>Math: ${this.esc(c.mathIntensity)}</span>` : ''}
             </div>
 
             <h2 class="card-title" style="font-size:1.16rem; margin-bottom:0.45rem;">${this.esc(c.title)}</h2>
             <p class="card-desc" style="font-size:0.89rem; line-height:1.58; margin-bottom:1rem;">${this.esc(c.overview)}</p>
 
-            <div style="font-size:0.8rem; color:var(--text-muted); padding:0.72rem 0.85rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:1rem; display:flex; flex-direction:column; gap:0.4rem;">
+            <div style="font-size:0.8rem; color:var(--text-muted); padding:0.72rem 0.85rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:1rem; display:flex; flex-direction:column; gap:0.4rem;">
               <div>
                 <span style="color:var(--silver-metallic); text-transform:uppercase; font-size:0.66rem; letter-spacing:0.07em; font-weight:700;">Entry Degree: </span>
-                <span style="color: var(--navy-deep);">${this.esc(c.educationLevel)}</span>
+                <span style="color: var(--navy-deep); font-weight:600;">${this.esc(c.educationLevel)}</span>
               </div>
               <div>
                 <span style="color:var(--silver-metallic); text-transform:uppercase; font-size:0.66rem; letter-spacing:0.07em; font-weight:700;">Core Skills: </span>
@@ -279,7 +307,7 @@ window.UnlostCareers = {
 
           <div style="display:flex; gap:0.5rem; border-top:1px solid var(--border-subtle); padding-top:0.95rem;">
             <a href="./career-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm" style="flex:1; justify-content:center;">Full A–H Guide</a>
-            <button type="button" onclick="window.UnlostCareers.toggleCompare('${this.esc(c.id)}')" class="btn btn-outline btn-sm" style="${isCompared ? 'border-color:rgba(255, 255, 255, 0.7); color: var(--navy-deep);' : ''}">
+            <button type="button" onclick="window.UnlostCareers.toggleCompare('${this.esc(c.id)}')" class="btn btn-outline btn-sm" style="${isCompared ? 'border-color: #ffffff; color: #ffffff;' : ''}">
               ${isCompared ? 'Selected ✓' : 'Compare'}
             </button>
           </div>
@@ -313,7 +341,7 @@ window.UnlostCareers = {
       ].join(' ').toLowerCase();
 
       const matchesQuery = !q || haystack.includes(q);
-      const matchesCat = cat === 'all' || this.normalizeCategory(c.category) === cat;
+      const matchesCat = cat === 'all' || this.normalizeCategory(c.category, c).toLowerCase() === cat.toLowerCase();
 
       let matchesPath = true;
       if (pathType === 'affordable') matchesPath = c.affordablePathway !== false;
@@ -361,7 +389,7 @@ window.UnlostCareers = {
       ? window.UnlostApp.toggleBookmark('careers', id)
       : false;
     const svg = btn ? btn.querySelector('svg') : null;
-    if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+    if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
 
     const saveBtnText = document.getElementById('save-career-btn');
     if (saveBtnText) {
@@ -396,7 +424,7 @@ window.UnlostCareers = {
       ? window.UnlostApp.isSaved('careers', career.id)
       : false;
     const related = data.careers.filter(c => (career.relatedCareerIds || []).includes(c.id));
-    const group = this.normalizeCategory(career.category);
+    const group = this.normalizeCategory(career.category, career);
     const skills = career.categorizedSkills || {};
     const salary = career.salaryTiers || {};
     const chall = career.challengeDetails || {};
@@ -405,7 +433,8 @@ window.UnlostCareers = {
     const linkedColleges = career.linkedColleges || [];
     const linkedScholarships = career.linkedScholarships || [];
 
-    const matchingRoadmap = (data.roadmaps || []).find(r => !r.isStageRoadmap && r.careerId === career.id);
+    const matchingRoadmap = (data.roadmaps || []).find(r => !r.isStageRoadmap && r.careerId === career.id)
+      || (data.roadmaps || []).find(r => !r.isStageRoadmap && (career.id === 'general-physician' || career.id === 'neurosurgeon') && r.careerId === 'medical-doctor');
     const roadmapHref = matchingRoadmap
       ? `./roadmap-details.html?id=${encodeURIComponent(matchingRoadmap.id)}`
       : `./roadmaps.html`;
@@ -438,7 +467,7 @@ window.UnlostCareers = {
         </div>
         <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
           <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(career.id)}', this)" class="btn btn-outline btn-sm" id="save-career-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
             ${isSaved ? 'Saved to Dashboard' : 'Save Career'}
           </button>
           <a href="${roadmapHref}" class="btn btn-outline btn-sm">View Roadmap</a>
@@ -526,7 +555,7 @@ window.UnlostCareers = {
             <h2 class="card-title">C. Complete Educational Roadmap (Class 10 to Career Entry)</h2>
             <div style="display:flex; flex-direction:column; gap:0.85rem; margin-top:1rem;">
               ${(career.roadmapByStage || []).map((st, idx) => `
-                <div style="padding:1rem 1.1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:10px;">
+                <div style="padding:1rem 1.1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:10px;">
                   <div style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.09em; color:var(--silver-light); margin-bottom:0.3rem;">STAGE 0${idx + 1}</div>
                   <div style="font-size:0.96rem; font-weight:700; color: var(--navy-deep); margin-bottom:0.35rem;">${this.esc(st.stage)}</div>
                   <p style="font-size:0.88rem; color:var(--text-primary); line-height:1.6; margin:0;">${this.esc(st.detail)}</p>
@@ -536,7 +565,7 @@ window.UnlostCareers = {
 
             <div style="margin-top:1.25rem;">
               <div class="detail-subhead">Core University Subjects &amp; Curriculum Areas</div>
-              <div class="spec-val" style="padding:0.85rem 1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px;">
+              <div class="spec-val" style="padding:0.85rem 1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px;">
                 ${this.esc((career.relevantCourses || ['Foundational Degree Courses']).join('  ·  '))}
               </div>
             </div>
@@ -573,20 +602,23 @@ window.UnlostCareers = {
             </div>
           </section>
 
-          <!-- SECTION E: Realistic Salary & Opportunities -->
+          <!-- SECTION E: Realistic Compensation & Opportunities -->
           <section id="sec-e" class="charcoal-card">
-            <h2 class="card-title">E. Realistic Salary Progression &amp; Market Opportunities</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h2 class="card-title" style="margin:0;">E. Career Progression, Mobility &amp; Market Reality</h2>
+              <span class="tag tag-silver" style="font-size:0.68rem;">General Guidance</span>
+            </div>
             <div class="spec-grid" style="margin-top:1rem;">
               <div class="spec-item">
-                <div class="spec-label">Entry-Level Indicative Range</div>
+                <div class="spec-label">Early Career Compensation Context</div>
                 <div class="spec-val">${this.esc(salary.entry)}</div>
               </div>
               <div class="spec-item">
-                <div class="spec-label">Mid-Career Indicative Range</div>
+                <div class="spec-label">Mid-Career Progression Drivers</div>
                 <div class="spec-val">${this.esc(salary.mid)}</div>
               </div>
               <div class="spec-item">
-                <div class="spec-label">Experienced / Senior Level</div>
+                <div class="spec-label">Senior / Independent Trajectory</div>
                 <div class="spec-val">${this.esc(salary.experienced)}</div>
               </div>
               <div class="spec-item">
@@ -602,12 +634,11 @@ window.UnlostCareers = {
                 <div class="spec-val">${this.esc(salary.international)}</div>
               </div>
             </div>
-            <div style="margin-top:1rem; padding:0.9rem 1rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; font-size:0.86rem; color:var(--text-primary); line-height:1.6;">
-              <div><strong style="color: var(--navy-deep);">Context Note:</strong> ${this.esc(career.salaryContext)}</div>
-              ${career.salarySource ? `<div style="margin-top:0.45rem; font-size:0.8rem; color:var(--text-muted);"><strong style="color: var(--text-muted);">Benchmark Source:</strong> ${this.esc(career.salarySource)}</div>` : ''}
+            <div style="margin-top:1rem; padding:0.9rem 1rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px; font-size:0.86rem; color:var(--text-primary); line-height:1.6;">
+              <div><strong style="color: var(--navy-deep);">Honest Market Note:</strong> ${this.esc(career.salaryContext || 'Pay depends heavily on city, institution, portfolio depth, and public pay commissions.')}</div>
             </div>
             <div class="disclaimer-box" style="margin-top:0.9rem;">
-              Indicative compensation benchmarks only — actual pay varies significantly by city, employer tier, specialization, economic cycle, and portfolio proof. UNLOST never guarantees salaries or placements.
+              General orientation only — UNLOST never guarantees salaries, cutoffs, or placements. Always confirm official pay bands and institutional outcomes directly.
             </div>
           </section>
 
@@ -635,7 +666,7 @@ window.UnlostCareers = {
           </section>
 
           <!-- SECTION G: Career Action Plan -->
-          <section id="sec-g" class="charcoal-card" style="border-color: rgba(71, 120, 245, 0.28);">
+          <section id="sec-g" class="charcoal-card" style="border-color: rgba(226, 230, 238, 0.28);">
             <h2 class="card-title">G. Practical Career Action Plan (How to Start Now)</h2>
             <div style="display:flex; flex-direction:column; gap:0.85rem; margin-top:1rem;">
               <div class="spec-item">
@@ -670,7 +701,7 @@ window.UnlostCareers = {
             <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">Open complete 31-section guides with syllabus &amp; eligibility:</p>
             <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
               ${linkedExams.map(ex => `
-                <a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="padding:0.75rem 0.9rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                <a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="padding:0.75rem 0.9rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
                   <div style="font-size:0.9rem; color: var(--navy-deep); font-weight:600;">${this.esc(ex.name)} →</div>
                   <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(ex.level || ex.category || 'Complete Exam Profile')}</div>
                 </a>
@@ -684,7 +715,7 @@ window.UnlostCareers = {
             <h3 class="card-title">H2. Relevant Colleges &amp; Institutes</h3>
             <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
               ${linkedColleges.map(col => `
-                <a href="./college-details.html?id=${encodeURIComponent(col.id)}" style="padding:0.75rem 0.9rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                <a href="./college-details.html?id=${encodeURIComponent(col.id)}" style="padding:0.75rem 0.9rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
                   <div style="font-size:0.88rem; color: var(--navy-deep); font-weight:600;">${this.esc(col.name)}</div>
                   <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(col.location || col.type || '')}</div>
                 </a>
@@ -698,7 +729,7 @@ window.UnlostCareers = {
             <h3 class="card-title">H3. Scholarships &amp; Financial Aid</h3>
             <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
               ${linkedScholarships.map(sc => `
-                <a href="./scholarship-details.html?id=${encodeURIComponent(sc.id)}" style="padding:0.75rem 0.9rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; display:block;">
+                <a href="./scholarship-details.html?id=${encodeURIComponent(sc.id)}" style="padding:0.75rem 0.9rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px; display:block;">
                   <div style="font-size:0.88rem; color: var(--navy-deep); font-weight:600;">${this.esc(sc.name)}</div>
                   <div style="font-size:0.75rem; color: var(--navy-deep); margin-top:0.15rem;">${this.esc(sc.amount || sc.category || 'Verified Scheme')}</div>
                 </a>
@@ -724,9 +755,9 @@ window.UnlostCareers = {
               <h3 class="card-title">H5. Related Career Paths</h3>
               <div style="display:flex; flex-direction:column; gap:0.55rem; margin-top:0.9rem;">
                 ${related.map(rc => `
-                  <a href="./career-details.html?id=${encodeURIComponent(rc.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background: #fff9f0; display:block;">
+                  <a href="./career-details.html?id=${encodeURIComponent(rc.id)}" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-subtle); background: var(--bg-tint); display:block;">
                     <div style="font-size:0.9rem; color: var(--navy-deep); font-weight:600;">${this.esc(rc.title)}</div>
-                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(this.normalizeCategory(rc.category))}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.15rem;">${this.esc(this.normalizeCategory(rc.category, rc))}</div>
                   </a>
                 `).join('')}
               </div>

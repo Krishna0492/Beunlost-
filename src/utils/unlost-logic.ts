@@ -200,12 +200,15 @@ export interface StudentSurveyData {
   favouriteSubjects: string[];
   difficultSubjects?: string[];
   interests: string[];
+  dislikes?: string[];
   hobbies?: string[];
   strengths: string[];
   skills?: string[];
   workingStyle: string;
   careerAmbition?: string;
   studyHoursPerDay?: number;
+  budgetRange?: string;
+  needsScholarship?: string;
   class10Percentage?: number | string;
   class11Percentage?: number | string;
   latestScore?: number | string;
@@ -215,220 +218,511 @@ export interface StudentSurveyData {
 export interface CareerRecommendation {
   id: string;
   name: string;
+  roadmapId: string;
   matchPercentage: number;
   description: string;
   whyMatch: string;
+  whereNotFit: string;
+  financialNote?: string;
   requiredEducation: string;
   entranceExams: string[];
   skills: string[];
   institutes: string[];
   officialSource: string;
+  officialUrl?: string;
 }
 
 export interface SurveyAnalysisResult {
   dominantProfile: string;
   strengths: string[];
   growthAreas: string[];
+  avoidedFactors: string[];
   recommendedCareers: CareerRecommendation[];
   disclaimer: string;
 }
 
+interface CareerArchetype extends CareerRecommendation {
+  tags: string[];
+  avoidTags: string[];
+  streams: string[];
+  styles: string[];
+}
+
+const CAREER_ARCHETYPES: CareerArchetype[] = [
+  {
+    id: 'software-engineer',
+    roadmapId: 'roadmap-software-engineer',
+    name: 'Software Engineer & Systems Architect',
+    matchPercentage: 90,
+    description: 'Designs, builds, and scales web platforms, cloud infrastructure, and software products.',
+    whyMatch: 'Aligns with quantitative reasoning, structured logic, and building functional digital systems.',
+    whereNotFit: 'May feel draining if you dislike extended daily screen time, debugging edge cases, or rapid continuous re-learning.',
+    requiredEducation: 'B.Tech / B.E. or B.Sc / BCA in Computer Science + practical engineering portfolio',
+    entranceExams: ['JEE Main', 'JEE Advanced', 'BITSAT', 'CUET UG', 'State CETs'],
+    skills: ['Python / TypeScript / Java', 'Data Structures & Algorithms', 'System Design', 'Git & Testing'],
+    institutes: ['IIT Bombay', 'IIT Delhi', 'IIT Madras', 'IIIT Hyderabad', 'NIT Trichy', 'State Public Engineering Colleges'],
+    officialSource: 'JoSAA & NTA — josaa.nic.in',
+    officialUrl: 'https://josaa.nic.in',
+    tags: ['technology', 'software', 'coding', 'computer science', 'math', 'physics', 'engineering', 'building'],
+    avoidTags: ['continuous screen coding', 'desk-bound analytical work'],
+    streams: ['pcm', 'science', 'computer'],
+    styles: ['analytical', 'systematic', 'structured'],
+  },
+  {
+    id: 'ai-ml-specialist',
+    roadmapId: 'roadmap-ai-ml',
+    name: 'Artificial Intelligence & Applied ML Specialist',
+    matchPercentage: 87,
+    description: 'Develops statistical models, computer vision systems, and evaluated machine learning workflows.',
+    whyMatch: 'Combines strong mathematical curiosity (linear algebra & probability) with algorithmic experimentation.',
+    whereNotFit: 'Not ideal if you dislike abstract math, statistical uncertainty, or long model-evaluation cycles.',
+    requiredEducation: 'B.Tech / B.Sc (Hons) in AI, Data Science, Mathematics & Computing, or CS',
+    entranceExams: ['JEE Main', 'JEE Advanced', 'ISI / CMI', 'BITSAT', 'IITM BS Qualifier'],
+    skills: ['Python', 'Linear Algebra & Probability', 'PyTorch / Scikit-Learn', 'Evaluation Rigor'],
+    institutes: ['IIT Hyderabad', 'IISc Bangalore', 'IIT Madras', 'IIIT Hyderabad', 'ISI Kolkata'],
+    officialSource: 'National Testing Agency (NTA) — nta.ac.in',
+    officialUrl: 'https://nta.ac.in',
+    tags: ['ai', 'machine learning', 'mathematics', 'statistics', 'research', 'technology', 'data'],
+    avoidTags: ['heavy math & formulas', 'continuous screen coding', 'academic research'],
+    streams: ['pcm', 'science'],
+    styles: ['analytical', 'research', 'scientific'],
+  },
+  {
+    id: 'data-scientist',
+    roadmapId: 'roadmap-data-scientist',
+    name: 'Data Science & Quantitative Analyst',
+    matchPercentage: 84,
+    description: 'Transforms messy operational and scientific datasets into reliable forecasts and evidence-based decisions.',
+    whyMatch: 'Pairs structured numerical analysis with communicating real-world insights clearly.',
+    whereNotFit: 'May not suit you if you dislike cleaning imperfect spreadsheets/data or prefer physical hands-on creation.',
+    requiredEducation: 'B.Tech / B.Sc / B.Stat in Data Science, Economics, Statistics, or Mathematics',
+    entranceExams: ['CUET UG', 'ISI Admission Test', 'IITM BS Qualifier', 'JEE Main'],
+    skills: ['SQL & Python', 'Probability & Statistics', 'Data Cleaning', 'Evidence Communication'],
+    institutes: ['ISI Kolkata / Delhi', 'IIT Madras (BS Data Science)', 'Delhi University', 'IIT Kanpur'],
+    officialSource: 'ISI & NTA — isical.ac.in',
+    officialUrl: 'https://www.isical.ac.in',
+    tags: ['data', 'economics', 'statistics', 'analytics', 'commerce', 'math', 'finance', 'business'],
+    avoidTags: ['heavy math & formulas', 'desk-bound analytical work'],
+    streams: ['pcm', 'commerce', 'science'],
+    styles: ['analytical', 'systematic'],
+  },
+  {
+    id: 'product-designer',
+    roadmapId: 'roadmap-product-designer',
+    name: 'Product Design & Human-Computer Interaction',
+    matchPercentage: 86,
+    description: 'Shapes intuitive user flows, interfaces, and accessible digital/physical systems rooted in human behavior.',
+    whyMatch: 'Unites visual composition, user empathy, and practical product problem-solving.',
+    whereNotFit: 'Not ideal if you want purely deterministic right/wrong answers or dislike iterative critique cycles.',
+    requiredEducation: 'B.Des (Bachelor of Design) or Interdisciplinary UX Portfolio Track',
+    entranceExams: ['UCEED', 'NID DAT', 'NIFT', 'CEED'],
+    skills: ['Information Architecture', 'Figma & Prototyping', 'User Research', 'Accessibility Standards'],
+    institutes: ['IDC School of Design (IIT Bombay)', 'NID Ahmedabad', 'IIT Delhi', 'IIITDM Jabalpur'],
+    officialSource: 'UCEED Office, IIT Bombay — uceed.iitb.ac.in',
+    officialUrl: 'https://uceed.iitb.ac.in',
+    tags: ['design', 'art', 'creative', 'psychology', 'media', 'ui', 'ux', 'visual'],
+    avoidTags: ['open-ended subjective critique', 'continuous screen coding'],
+    streams: ['arts', 'humanities', 'pcm', 'commerce', 'any'],
+    styles: ['creative', 'visual', 'people'],
+  },
+  {
+    id: 'neurosurgeon',
+    roadmapId: 'roadmap-medicine',
+    name: 'Clinical Medicine & Healthcare Specialist',
+    matchPercentage: 90,
+    description: 'Diagnoses and treats human illnesses through evidence-based clinical practice and hospital care.',
+    whyMatch: 'Directly fulfills strong biology aptitude, disciplined long-term study, and hands-on service.',
+    whereNotFit: 'Demands 8–11+ years of intense academic commitment, irregular emergency shifts, and comfort with clinical pressure.',
+    requiredEducation: 'MBBS (5.5 years) followed by MD/MS residency; allied healthcare alternatives include BPT/B.Pharm/B.Sc Nursing',
+    entranceExams: ['NEET UG', 'NEET PG', 'INI-CET'],
+    skills: ['Clinical Anatomy & Physiology', 'Diagnostic Reasoning', 'Empathy Under Pressure', 'Stamina'],
+    institutes: ['AIIMS New Delhi', 'CMC Vellore', 'JIPMER Puducherry', 'Government Medical Colleges'],
+    officialSource: 'National Medical Commission (NMC) — nmc.org.in',
+    officialUrl: 'https://www.nmc.org.in',
+    tags: ['biology', 'medicine', 'healthcare', 'clinical', 'pcb', 'chemistry', 'helping people'],
+    avoidTags: ['long study & clinical years', 'high-pressure emergencies', 'heavy memorization'],
+    streams: ['pcb', 'biology', 'science'],
+    styles: ['scientific', 'people', 'systematic'],
+  },
+  {
+    id: 'bioinformatician',
+    roadmapId: 'roadmap-biotech',
+    name: 'Biotechnology & Computational Biology Researcher',
+    matchPercentage: 85,
+    description: 'Bridges genetics, wet-lab biology, and computation to analyze molecular systems and therapeutics.',
+    whyMatch: 'Ideal if you love biological discovery and research without wanting exclusively hospital bedside practice.',
+    whereNotFit: 'Research fellowships take patience and postgraduate study (M.Sc/Ph.D.); entry industry roles can start modestly.',
+    requiredEducation: 'B.Sc / B.Tech in Biotechnology, Life Sciences, or Bioinformatics + M.Sc / Ph.D.',
+    entranceExams: ['IAT (IISER)', 'NEST', 'CUET UG', 'GAT-B', 'GATE'],
+    skills: ['Molecular Biology', 'Biostatistics', 'Python / R', 'Scientific Literature Synthesis'],
+    institutes: ['IISc Bangalore', 'IISER Pune / Kolkata', 'JNU New Delhi', 'ICT Mumbai'],
+    officialSource: 'IISER Admissions & DBT — iiseradmission.in',
+    officialUrl: 'https://iiseradmission.in',
+    tags: ['biology', 'chemistry', 'research', 'genetics', 'biotech', 'science'],
+    avoidTags: ['academic research', 'heavy memorization'],
+    streams: ['pcb', 'pcm', 'science'],
+    styles: ['scientific', 'analytical', 'research'],
+  },
+  {
+    id: 'investment-banker',
+    roadmapId: 'roadmap-finance',
+    name: 'Corporate Finance, Valuation & Chartered Accountancy',
+    matchPercentage: 88,
+    description: 'Analyzes balance sheets, capital allocation, public markets, and financial compliance for organizations.',
+    whyMatch: 'Matches comfort with accounting, economics, structured risk analysis, and commercial decisions.',
+    whereNotFit: 'Involves demanding deadline periods, audit/spreadsheet repetition, and strict professional exam bottlenecks.',
+    requiredEducation: 'B.Com (Hons) / BBA / Economics (Hons) + CA / CFA / MBA Finance',
+    entranceExams: ['CUET UG', 'CA Foundation', 'IPMAT', 'CAT'],
+    skills: ['Financial Accounting', 'Valuation Modeling', 'Excel & Economics', 'Regulatory Integrity'],
+    institutes: ['SRCC Delhi', 'St. Xavier’s Mumbai', 'IIM Indore (IPM)', 'IIM Ahmedabad / Bangalore'],
+    officialSource: 'ICAI & SEBI Financial Education — icai.org',
+    officialUrl: 'https://www.icai.org',
+    tags: ['finance', 'commerce', 'accounting', 'economics', 'business', 'math', 'management'],
+    avoidTags: ['heavy math & formulas', 'high-pressure deadlines', 'desk-bound analytical work'],
+    streams: ['commerce', 'pcm', 'humanities'],
+    styles: ['systematic', 'analytical', 'leadership'],
+  },
+  {
+    id: 'corporate-lawyer',
+    roadmapId: 'roadmap-law',
+    name: 'Law, Constitutional Advocacy & Regulatory Policy',
+    matchPercentage: 87,
+    description: 'Interprets statutes, drafts contracts or legal briefs, and defends rights across courts and institutions.',
+    whyMatch: 'Fits strengths in critical reading, structured debate, ethics, and persuasive writing.',
+    whereNotFit: 'Requires extensive reading of dense legal text and builds slowly in litigation before steady independence.',
+    requiredEducation: '5-Year Integrated BA LLB / BBA LLB (Hons) or 3-Year LLB after graduation',
+    entranceExams: ['CLAT UG', 'AILET', 'MH CET Law', 'CUET PG Law'],
+    skills: ['Legal Reasoning', 'Statutory Reading', 'Structured Writing', 'Argumentation'],
+    institutes: ['NLSIU Bengaluru', 'NALSAR Hyderabad', 'NLU Delhi', 'Faculty of Law DU'],
+    officialSource: 'Consortium of NLUs — consortiumofnlus.ac.in',
+    officialUrl: 'https://consortiumofnlus.ac.in',
+    tags: ['law', 'humanities', 'writing', 'debate', 'policy', 'governance', 'commerce', 'reading'],
+    avoidTags: ['heavy reading & writing', 'high-pressure arguments'],
+    streams: ['arts', 'humanities', 'commerce', 'any'],
+    styles: ['social', 'analytical', 'leadership'],
+  },
+  {
+    id: 'civil-servant-ias',
+    roadmapId: 'roadmap-civil-services',
+    name: 'Public Policy, Governance & Civil Services (UPSC / State PSC)',
+    matchPercentage: 85,
+    description: 'Administers district programs, economic welfare, and public institutions for civic development.',
+    whyMatch: 'Resonates with broad curiosity across society, economics, ethics, and public-service impact.',
+    whereNotFit: 'Extremely low selection ratio (<0.2% in UPSC CSE); always pair with a solid parallel degree or career plan.',
+    requiredEducation: 'Bachelor’s degree in any discipline + structured parallel skill/PG backup',
+    entranceExams: ['CUET UG (for strong UG foundation)', 'UPSC CSE', 'State PSC', 'RBI Grade B'],
+    skills: ['Policy Analysis', 'Balanced Essay Writing', 'Economics & Polity', 'Ethical Execution'],
+    institutes: ['Delhi University', 'JNU New Delhi', 'Presidency University', 'State Central Universities'],
+    officialSource: 'Union Public Service Commission — upsc.gov.in',
+    officialUrl: 'https://upsc.gov.in',
+    tags: ['government', 'policy', 'humanities', 'history', 'political science', 'economics', 'leadership'],
+    avoidTags: ['heavy reading & writing', 'long uncertain exam prep'],
+    streams: ['arts', 'humanities', 'commerce', 'pcm', 'pcb'],
+    styles: ['social', 'leadership', 'systematic'],
+  },
+  {
+    id: 'clinical-psychologist',
+    roadmapId: 'roadmap-psychology',
+    name: 'Psychology, Counseling & Behavioral Research',
+    matchPercentage: 83,
+    description: 'Studies human cognition, adolescent/workplace well-being, and user behavior through research and care.',
+    whyMatch: 'Aligns with deep empathy, active listening, and curiosity about why people think and act as they do.',
+    whereNotFit: 'Clinical licensing in India (RCI) requires M.A./M.Sc + M.Phil/PsyD; early pay requires patience.',
+    requiredEducation: 'B.A. / B.Sc (Hons) Psychology + M.A./M.Sc Clinical or Organizational Psychology',
+    entranceExams: ['CUET UG', 'CUET PG', 'NIMHANS / TISS Entrance'],
+    skills: ['Empathic Listening', 'Research Methods', 'Psychometric Assessment', 'Ethical Boundaries'],
+    institutes: ['Lady Shri Ram College (DU)', 'TISS Mumbai', 'Christ University', 'NIMHANS Bengaluru'],
+    officialSource: 'Rehabilitation Council of India & NCERT — rehabcouncil.nic.in',
+    officialUrl: 'https://rehabcouncil.nic.in',
+    tags: ['psychology', 'humanities', 'biology', 'people', 'counseling', 'research'],
+    avoidTags: ['emotional care load', 'academic research'],
+    streams: ['arts', 'humanities', 'pcb'],
+    styles: ['social', 'people', 'scientific'],
+  },
+  {
+    id: 'entrepreneurship-product',
+    roadmapId: 'roadmap-entrepreneurship',
+    name: 'Product Management & Entrepreneurship',
+    matchPercentage: 82,
+    description: 'Identifies unmet user problems, coordinates engineering/design/business trade-offs, and ships solutions.',
+    whyMatch: 'Suits curious generalists who enjoy ownership, persuasion, business logic, and cross-team building.',
+    whereNotFit: 'Ambiguity and income risk are high when starting out; success depends on real execution over credentials.',
+    requiredEducation: 'Any rigorous UG degree (Engineering, Economics, Design, Business) + launched projects',
+    entranceExams: ['CUET UG', 'IPMAT', 'JEE Main', 'CAT'],
+    skills: ['User Discovery', 'Unit Economics', 'Prioritization', 'Clear Communication'],
+    institutes: ['IIM Indore / Rohtak', 'BITS Pilani', 'IITs / NITs', 'Plaksha / Ashoka (with financial aid)'],
+    officialSource: 'Startup India Learning Hub — startupindia.gov.in',
+    officialUrl: 'https://www.startupindia.gov.in',
+    tags: ['entrepreneurship', 'business', 'product', 'design', 'technology', 'leadership', 'media'],
+    avoidTags: ['sales & persuasion', 'income uncertainty'],
+    streams: ['commerce', 'pcm', 'arts', 'humanities', 'any'],
+    styles: ['leadership', 'creative', 'people'],
+  },
+];
+
+function computeArchetypeScore(archetype: CareerArchetype, data: Partial<StudentSurveyData>): number {
+  const stream = (data.academicStream || '').toLowerCase();
+  const subjects = (data.favouriteSubjects || []).map((s) => s.toLowerCase());
+  const interests = (data.interests || []).map((i) => i.toLowerCase());
+  const dislikes = (data.dislikes || []).map((d) => d.toLowerCase());
+  const style = (data.workingStyle || '').toLowerCase();
+  const hardSubjects = (data.difficultSubjects || []).map((s) => s.toLowerCase());
+
+  let score = 62;
+
+  // Stream alignment
+  if (stream) {
+    if (archetype.streams.some((st) => st === 'any' || stream.includes(st))) {
+      score += 18;
+    } else if (stream.includes('pcb') && archetype.id === 'software-engineer') {
+      score -= 12;
+    } else if ((stream.includes('commerce') || stream.includes('arts')) && (archetype.id === 'neurosurgeon' || archetype.id === 'bioinformatician')) {
+      score -= 18;
+    }
+  }
+
+  // Subject and interest overlap
+  const combinedSignals = [...subjects, ...interests];
+  combinedSignals.forEach((sig) => {
+    if (archetype.tags.some((t) => sig.includes(t) || t.includes(sig))) {
+      score += 6;
+    }
+  });
+
+  // Working style alignment
+  if (style && archetype.styles.some((st) => style.includes(st))) {
+    score += 7;
+  }
+
+  // Penalize areas flagged under dislikes / what to avoid
+  dislikes.forEach((dislike) => {
+    if (archetype.avoidTags.some((a) => dislike.includes(a) || a.includes(dislike) || dislike.split(/\s+/).some((w) => w.length > 3 && a.includes(w)))) {
+      score -= 18;
+    }
+  });
+
+  // Soft penalty if core subject for this path is marked difficult
+  if (hardSubjects.some((h) => h.includes('math')) && ['ai-ml-specialist', 'data-scientist', 'investment-banker'].includes(archetype.id)) {
+    score -= 9;
+  }
+  if (hardSubjects.some((h) => h.includes('bio')) && ['neurosurgeon', 'bioinformatician'].includes(archetype.id)) {
+    score -= 14;
+  }
+
+  return Math.max(42, Math.min(97, score));
+}
+
 /**
  * Analyzes multi-step student survey and generates 3 tailored career recommendations
+ * respecting explicit dislikes/avoidances and presenting honest trade-offs.
  */
 export function analyzeSurveyAndRecommend(data: Partial<StudentSurveyData>): SurveyAnalysisResult {
   const stream = (data.academicStream || '').toLowerCase();
   const subjects = (data.favouriteSubjects || []).map((s) => s.toLowerCase());
   const interests = (data.interests || []).map((i) => i.toLowerCase());
+  const dislikes = (data.dislikes || []).filter(Boolean);
   const style = (data.workingStyle || '').toLowerCase();
   const strengths = data.strengths && data.strengths.length > 0
     ? data.strengths
     : ['Logical reasoning', 'Analytical thinking', 'Problem-solving persistence'];
 
   const growthAreas = [
-    'Deep revision of foundational subjects before advanced topics',
-    'Balancing entrance exam preparation with regular school coursework',
-    'Developing hands-on project work and portfolio beyond theoretical syllabus',
+    'Verify subject and entrance eligibility rules early on official exam portals',
+    'Build 1–2 tangible small projects beyond textbook theory before college applications',
+    'Keep a balanced backup pathway alongside highly competitive entrance exams',
   ];
 
-  let dominantProfile = 'Analytical & Systems Thinking';
-  let recommended: CareerRecommendation[] = [];
-
+  let dominantProfile = 'Analytical & Systems Problem-Solving';
   if (stream.includes('pcb') || subjects.some((s) => s.includes('bio'))) {
-    dominantProfile = 'Life Sciences & Clinical Medicine';
-    recommended = [
-      {
-        id: 'neurosurgeon',
-        name: 'Clinical Medicine & Neurosciences',
-        matchPercentage: 94,
-        description: 'Diagnoses and treats conditions affecting the nervous system, brain, and spinal column through clinical medicine.',
-        whyMatch: 'Matches your interest in biology, patient healthcare impact, and deep scientific inquiry.',
-        requiredEducation: 'MBBS (5.5 years) + MS/DNB General Surgery + MCh/DrNB Neurosurgery',
-        entranceExams: ['NEET UG', 'NEET PG / INI-CET', 'NEET SS'],
-        skills: ['Clinical Diagnosis', 'Surgical Dexterity', 'Emergency Decision Making', 'Patient Empathy'],
-        institutes: ['AIIMS New Delhi', 'CMC Vellore', 'JIPMER Puducherry', 'KGMU Lucknow'],
-        officialSource: 'National Medical Commission (NMC) — nmc.org.in',
-      },
-      {
-        id: 'bioinformatician',
-        name: 'Biotechnology & Computational Biology',
-        matchPercentage: 88,
-        description: 'Applies computation, machine learning, and statistical genetics to unravel genomic architectures and design novel therapeutics.',
-        whyMatch: 'Combines biological curiosity with systematic research and cutting-edge biotechnology.',
-        requiredEducation: 'B.Tech / B.Sc in Biotechnology / Bioinformatics followed by M.Tech / M.Sc / Ph.D.',
-        entranceExams: ['JEE Main / Advanced', 'CUET UG', 'GATE', 'GAT-B'],
-        skills: ['Python / R', 'Genomic Sequence Alignment', 'Molecular Modeling', 'Biostatistics'],
-        institutes: ['IISc Bangalore', 'IIT Delhi', 'JNU New Delhi', 'Institute of Chemical Technology (ICT) Mumbai'],
-        officialSource: 'Department of Biotechnology (DBT), Govt of India — dbtindia.gov.in',
-      },
-      {
-        id: 'data-scientist',
-        name: 'Healthcare Analytics & Data Science',
-        matchPercentage: 82,
-        description: 'Extracts predictive signals and epidemiology trends from medical imaging, clinical trials, and healthcare datasets.',
-        whyMatch: 'Bridges life sciences with analytical methodologies and predictive modeling.',
-        requiredEducation: 'B.Sc / B.Tech in Data Science, Statistics, or Computational Biology',
-        entranceExams: ['CUET UG', 'JEE Main', 'State CETs'],
-        skills: ['Python', 'SQL', 'Biostatistics', 'Epidemiology Modeling'],
-        institutes: ['Indian Statistical Institute (ISI)', 'IIT Madras', 'IISc Bangalore'],
-        officialSource: 'Indian Council of Medical Research (ICMR) — icmr.nic.in',
-      },
-    ];
-  } else if (stream.includes('commerce') || subjects.some((s) => s.includes('account') || s.includes('econ') || s.includes('business'))) {
-    dominantProfile = 'Commerce, Quantitative Finance & Strategy';
-    recommended = [
-      {
-        id: 'investment-banker',
-        name: 'Investment Banking & Corporate Finance',
-        matchPercentage: 93,
-        description: 'Advises corporations and institutions on mergers and acquisitions (M&A), equity underwriting, and valuation modeling.',
-        whyMatch: 'Aligns with your numerical aptitude, commerce fundamentals, and strategic market interest.',
-        requiredEducation: 'B.Com / BBA / Economics (Hons) followed by MBA in Finance or CFA charter',
-        entranceExams: ['CUET UG', 'IPMAT', 'CAT', 'GMAT'],
-        skills: ['Financial Modeling (DCF, Multiples)', 'Corporate Valuation', 'Excel Mastery', 'M&A Due Diligence'],
-        institutes: ['SRCC Delhi', 'IIM Ahmedabad', 'IIM Bangalore', 'St. Xavier’s College Mumbai'],
-        officialSource: 'Securities and Exchange Board of India (SEBI) — sebi.gov.in',
-      },
-      {
-        id: 'corporate-lawyer',
-        name: 'Corporate Law & Commercial Governance',
-        matchPercentage: 87,
-        description: 'Structures commercial agreements, resolves contractual disputes, and ensures regulatory compliance for enterprises.',
-        whyMatch: 'Combines commerce acumen with critical statutory interpretation and high-stakes negotiation.',
-        requiredEducation: '5-Year Integrated BBA LLB / BA LLB (Hons)',
-        entranceExams: ['CLAT UG', 'AILET', 'SLAT'],
-        skills: ['Contract Drafting', 'Statutory Interpretation', 'Regulatory Compliance', 'Commercial Negotiation'],
-        institutes: ['NLSIU Bengaluru', 'NALSAR Hyderabad', 'WBNUJS Kolkata', 'NLU Delhi'],
-        officialSource: 'Consortium of National Law Universities — consortiumofnlus.ac.in',
-      },
-      {
-        id: 'data-scientist',
-        name: 'FinTech Analytics & Quantitative Modeling',
-        matchPercentage: 81,
-        description: 'Applies statistical mathematics and algorithmic trading models to capital markets and risk management.',
-        whyMatch: 'Leverages mathematics, commerce principles, and statistical decision-making.',
-        requiredEducation: 'B.Sc / B.Com in Financial Technology, Economics or Statistics',
-        entranceExams: ['CUET UG', 'State CETs', 'IPMAT'],
-        skills: ['Quantitative Modeling', 'Python / R', 'Econometrics', 'Risk Analytics'],
-        institutes: ['Delhi School of Economics', 'St. Stephen’s College', 'Loyola College Chennai'],
-        officialSource: 'Reserve Bank of India (RBI) Academy — rbi.org.in',
-      },
-    ];
-  } else if (
-    stream.includes('arts') ||
-    stream.includes('humanities') ||
-    style.includes('creative') ||
-    interests.some((i) => i === 'art' || i.includes('fine art') || i.includes('visual art') || i.includes('design'))
-  ) {
-    dominantProfile = 'Creative Innovation, Design & Governance';
-    recommended = [
-      {
-        id: 'product-designer',
-        name: 'Product Design & UI/UX Specialist',
-        matchPercentage: 95,
-        description: 'Shapes user journeys, visual design systems, and frictionless interactions for consumer and enterprise software.',
-        whyMatch: 'Integrates creative taste, empathy for users, and visual problem-solving.',
-        requiredEducation: 'Bachelor of Design (B.Des) or equivalent degree',
-        entranceExams: ['UCEED', 'NID DAT', 'NIFT', 'CEED'],
-        skills: ['Figma / Prototyping', 'Design Thinking', 'Visual Hierarchy', 'User Research'],
-        institutes: ['National Institute of Design (NID) Ahmedabad', 'IDC School of Design, IIT Bombay', 'IIT Delhi', 'Srishti Institute'],
-        officialSource: 'UCEED Office, IIT Bombay — uceed.iitb.ac.in',
-      },
-      {
-        id: 'civil-servant-ias',
-        name: 'Public Policy & Civil Services (IAS / IPS / IFS)',
-        matchPercentage: 89,
-        description: 'Formulates public welfare policies, oversees district administration, and drives socioeconomic governance.',
-        whyMatch: 'Resonates with your appreciation for humanities, governance, ethics, and national impact.',
-        requiredEducation: 'Bachelor’s degree in any discipline from a recognised university',
-        entranceExams: ['UPSC Civil Services Examination (Prelims + Mains + Interview)'],
-        skills: ['Public Administration', 'Analytical Writing', 'Ethics & Integrity', 'Crisis Leadership'],
-        institutes: ['JNU New Delhi', 'Delhi University (Hindu, Miranda, St. Stephen’s)', 'Presidency University'],
-        officialSource: 'Union Public Service Commission (UPSC) — upsc.gov.in',
-      },
-      {
-        id: 'corporate-lawyer',
-        name: 'Constitutional & International Law',
-        matchPercentage: 84,
-        description: 'Champions legal rights, intellectual property, constitutional liberties, and arbitration.',
-        whyMatch: 'Builds upon critical essay writing, argumentative logic, and societal awareness.',
-        requiredEducation: '5-Year Integrated BA LLB (Hons)',
-        entranceExams: ['CLAT UG', 'AILET'],
-        skills: ['Constitutional Law', 'Legal Research', 'Moot Court Advocacy', 'Drafting'],
-        institutes: ['NLSIU Bengaluru', 'NALSAR Hyderabad', 'NLU Delhi', 'NUJS Kolkata'],
-        officialSource: 'Consortium of NLUs — consortiumofnlus.ac.in',
-      },
-    ];
-  } else {
-    // Default: Science PCM / Technology / Engineering
-    dominantProfile = 'Engineering, Computer Science & Emerging Tech';
-    recommended = [
-      {
-        id: 'software-engineer',
-        name: 'Software Engineer & Systems Architect',
-        matchPercentage: 96,
-        description: 'Designs, builds, and scales cloud systems, web platforms, and software engines powering modern digital infrastructure.',
-        whyMatch: 'Directly aligns with your PCM stream, quantitative reasoning, and passion for building functional systems.',
-        requiredEducation: 'B.Tech / B.E. in Computer Science, Software Engineering, or related fields',
-        entranceExams: ['JEE Main', 'JEE Advanced', 'BITSAT', 'WBJEE', 'MHT CET'],
-        skills: ['TypeScript / Python / Java', 'Data Structures & Algorithms', 'System Architecture', 'Git & Cloud Infrastructure'],
-        institutes: ['IIT Bombay', 'IIT Delhi', 'IIT Madras', 'BITS Pilani', 'IIIT Hyderabad', 'NIT Trichy'],
-        officialSource: 'Joint Seat Allocation Authority (JoSAA) — josaa.nic.in',
-      },
-      {
-        id: 'ai-ml-specialist',
-        name: 'Artificial Intelligence & Machine Learning Specialist',
-        matchPercentage: 91,
-        description: 'Constructs neural networks, multimodal generative algorithms, and statistical models enabling computers to learn and predict.',
-        whyMatch: 'Leverages strong mathematical fundamentals, calculus, and programming curiosity.',
-        requiredEducation: 'B.Tech in AI / Computer Science / Mathematics & Computing',
-        entranceExams: ['JEE Advanced', 'JEE Main', 'BITSAT'],
-        skills: ['Python', 'PyTorch / TensorFlow', 'Linear Algebra & Calculus', 'Model Fine-Tuning'],
-        institutes: ['IIT Hyderabad', 'IIT Bombay', 'IISc Bangalore', 'IIIT Hyderabad'],
-        officialSource: 'National Testing Agency (NTA) — nta.ac.in',
-      },
-      {
-        id: 'product-designer',
-        name: 'Product Design & Human-Computer Interaction',
-        matchPercentage: 85,
-        description: 'Merges technical software architecture with user psychology, wireframes, and design aesthetics.',
-        whyMatch: 'Balances technical understanding with creative UI/UX instincts.',
-        requiredEducation: 'B.Des / B.Tech with HCI specialization',
-        entranceExams: ['UCEED', 'JEE Main Paper 2', 'NID DAT'],
-        skills: ['Figma', 'UI/UX Prototyping', 'Component Architecture', 'Usability Testing'],
-        institutes: ['IIT Bombay (IDC)', 'IIT Delhi', 'NID Ahmedabad', 'IIITDM Jabalpur'],
-        officialSource: 'UCEED — uceed.iitb.ac.in',
-      },
-    ];
+    dominantProfile = 'Life Sciences, Healthcare & Applied Research';
+  } else if (stream.includes('commerce') || subjects.some((s) => s.includes('account') || s.includes('econ'))) {
+    dominantProfile = 'Commerce, Finance & Strategic Decision-Making';
+  } else if (stream.includes('arts') || stream.includes('humanities') || style.includes('creative') || interests.some((i) => i.includes('design') || i.includes('law') || i.includes('psych'))) {
+    dominantProfile = 'Design, Law, Policy & Human Behavior';
   }
+
+  const budgetText = (data.budgetRange || '').toLowerCase();
+  const needsAidNote = Boolean(data.needsScholarship && String(data.needsScholarship).toLowerCase() !== 'no') ||
+    budgetText.includes('under') ||
+    budgetText.includes('scholarship');
+
+  const ranked = CAREER_ARCHETYPES
+    .map((arch) => {
+      const matchPercentage = computeArchetypeScore(arch, data);
+      const financialNote = needsAidNote
+        ? 'Public central/state universities and need-based schemes (NSP, state scholarships, foundation aid) can lower tuition dramatically — confirm exact fees on college portals.'
+        : undefined;
+      return {
+        id: arch.id,
+        name: arch.name,
+        roadmapId: arch.roadmapId,
+        matchPercentage,
+        description: arch.description,
+        whyMatch: arch.whyMatch,
+        whereNotFit: arch.whereNotFit,
+        ...(financialNote ? { financialNote } : {}),
+        requiredEducation: arch.requiredEducation,
+        entranceExams: arch.entranceExams,
+        skills: arch.skills,
+        institutes: arch.institutes,
+        officialSource: arch.officialSource,
+        officialUrl: arch.officialUrl,
+      } satisfies CareerRecommendation;
+    })
+    .sort((a, b) => b.matchPercentage - a.matchPercentage)
+    .slice(0, 3);
 
   return {
     dominantProfile,
     strengths,
     growthAreas,
-    recommendedCareers: recommended,
-    disclaimer: 'These recommendations are based on your self-reported academic stream, performance, and personal interests. They are intended as structured directional guidance, not as a rigid limitation of your potential.',
+    avoidedFactors: dislikes,
+    recommendedCareers: ranked,
+    disclaimer:
+      'Exploratory educational guidance only: recommendations reflect your self-reported subjects, interests, and dislikes. UNLOST makes no guarantee of admissions, exam rank, job placement, or salary outcome — always verify official eligibility and fees directly.',
   };
+}
+
+const DOMAIN_CATEGORY_ALIASES: Record<string, string> = {
+  'software': 'Computer Science',
+  'computer science': 'Computer Science',
+  'artificial intelligence': 'Computer Science',
+  'ai': 'Computer Science',
+  'data': 'Computer Science',
+  'cyber': 'Computer Science',
+  'technology': 'Engineering',
+  'engineering': 'Engineering',
+  'robotics': 'Engineering',
+  'aerospace': 'Engineering',
+  'mechanical': 'Engineering',
+  'civil engineering': 'Engineering',
+  'electronics': 'Engineering',
+  'medicine': 'Healthcare',
+  'medical': 'Healthcare',
+  'health': 'Healthcare',
+  'clinical': 'Healthcare',
+  'neuro': 'Healthcare',
+  'pharma': 'Healthcare',
+  'finance': 'Finance',
+  'banking': 'Finance',
+  'chartered': 'Finance',
+  'actuar': 'Finance',
+  'business': 'Business',
+  'management': 'Business',
+  'economics': 'Business',
+  'law': 'Law',
+  'legal': 'Law',
+  'design': 'Design',
+  'architecture': 'Design',
+  'ux': 'Design',
+  'psych': 'Psychology',
+  'research': 'Research',
+  'science': 'Research',
+  'biotech': 'Research',
+  'physics': 'Research',
+  'government': 'Government',
+  'civil service': 'Government',
+  'policy': 'Government',
+  'media': 'Media',
+  'journal': 'Media',
+  'film': 'Media',
+  'humanities': 'Humanities',
+  'history': 'Humanities',
+  'social': 'Humanities',
+  'education': 'Humanities',
+  'entrepreneur': 'Entrepreneurship',
+  'founder': 'Entrepreneurship',
+  'startup': 'Entrepreneurship',
+};
+
+/**
+ * Normalizes a career record into crisp student-recognizable domain filters
+ * across Engineering, Computer Science, Healthcare, Business, Finance, Law,
+ * Design, Psychology, Research, Government, Media, Humanities, and Entrepreneurship.
+ */
+export function normalizeCareerDomainCategory(item: {
+  title?: string;
+  category?: string;
+  industry?: string;
+}): string {
+  const title = (item.title || '').toLowerCase();
+  const cat = (item.category || '').toLowerCase();
+  const ind = (item.industry || '').toLowerCase();
+  const text = `${title} ${cat} ${ind}`;
+
+  if (/(software|data scientist|\bai\b|\bml\b|cybersecurity|cloud|web dev|computer)/.test(text)) return 'Computer Science';
+  if (/(entrepreneur|founder|startup)/.test(text)) return 'Entrepreneurship';
+  if (/(psycholog|counsel|therap)/.test(text)) return 'Psychology';
+  if (/(surgeon|doctor|mbbs|medical|healthcare|clinical|pharmac)/.test(text)) return 'Healthcare';
+  if (/(bank|finance|accountant|actuar|quant|\bca\b)/.test(text)) return 'Finance';
+  if (/(lawyer|legal|advocate|judic)/.test(text)) return 'Law';
+  if (/(design|architect|\bux\b|\bui\b)/.test(text)) return 'Design';
+  if (/(civil servant|\bias\b|\bips\b|government|public policy|diplomat)/.test(text)) return 'Government';
+  if (/(journal|media|film|content|communicat)/.test(text)) return 'Media';
+  if (/(research|scientist|bioinform|biotech|astrophys|chemist)/.test(text)) return 'Research';
+  if (/(business|product manager|management|consult|econom)/.test(text)) return 'Business';
+  if (/(humanit|sociolog|histor|teacher|professor)/.test(text)) return 'Humanities';
+  if (/(engineer|robotics|aerospace|vlsi|semiconductor)/.test(text)) return 'Engineering';
+
+  for (const [needle, mapped] of Object.entries(DOMAIN_CATEGORY_ALIASES)) {
+    if (text.includes(needle)) return mapped;
+  }
+  return 'Research';
+}
+
+/**
+ * Enforces that PDF Career Dossier downloads unlock ONLY after a student
+ * selects a career and reviews its detailed roadmap first.
+ */
+export function canGenerateCareerPdfReport(input: {
+  hasSurveyResult: boolean;
+  selectedRoadmapId?: string | null;
+  reviewedRoadmapIds?: string[];
+}): { unlocked: boolean; reason: string; targetHref: string } {
+  if (!input.hasSurveyResult) {
+    return {
+      unlocked: false,
+      reason: 'Complete the guided assessment first to unlock your personalized roadmap and PDF dossier.',
+      targetHref: './survey.html',
+    };
+  }
+  const targetId = (input.selectedRoadmapId || '').trim();
+  if (!targetId) {
+    return {
+      unlocked: false,
+      reason: 'Select a recommended career path and review its full roadmap before generating your PDF report.',
+      targetHref: './roadmaps.html',
+    };
+  }
+  const reviewed = Array.isArray(input.reviewedRoadmapIds) ? input.reviewedRoadmapIds : [];
+  if (!reviewed.includes(targetId)) {
+    return {
+      unlocked: false,
+      reason: 'Open and confirm your selected roadmap details first — PDF downloads unlock immediately after roadmap review.',
+      targetHref: `./roadmap-details.html?id=${encodeURIComponent(targetId)}`,
+    };
+  }
+  return {
+    unlocked: true,
+    reason: 'Roadmap reviewed. Your complete PDF dossier is ready to download.',
+    targetHref: `./roadmap-details.html?id=${encodeURIComponent(targetId)}`,
+  };
+}
+
+/**
+ * Determines Student Dashboard access strictly without faking cloud sync.
+ */
+export function resolveDashboardAccessState(input: {
+  supabaseConfigured: boolean;
+  isAuthenticated: boolean;
+}): { mode: 'auth-gate' | 'authenticated' | 'setup-required'; showWorkspace: boolean; showGate: boolean } {
+  if (!input.supabaseConfigured) {
+    return { mode: 'setup-required', showWorkspace: false, showGate: true };
+  }
+  if (!input.isAuthenticated) {
+    return { mode: 'auth-gate', showWorkspace: false, showGate: true };
+  }
+  return { mode: 'authenticated', showWorkspace: true, showGate: false };
 }
 
 /**
@@ -563,7 +857,7 @@ export interface AskUnlostResponse {
 }
 
 /**
- * Builds structured, honest student guidance for Ask UNLOST AI queries
+ * Builds structured, honest student guidance for UNLOST Guidance Desk queries
  */
 export function generateAskUnlostGuidance(
   query: string,
@@ -1054,6 +1348,66 @@ export function getSubjectExplorerSummary(subjectKey: string): SubjectExplorerSu
   return SUBJECT_SUMMARIES[clean] || null;
 }
 
+export interface ScholarshipReadinessInput {
+  marksheets: boolean | null;
+  bank: boolean | null;
+  incomeProof: boolean | null;
+  schemeType?: string;
+}
 
+export interface ScholarshipReadinessResult {
+  status: 'incomplete' | 'all-set' | 'missing-docs';
+  showNonItrGuidance: boolean;
+  missingSolutions: ('marksheets' | 'bank' | 'incomeProof')[];
+  autoFilterNonItr: boolean;
+}
 
+/**
+ * Evaluates the Smart Interactive Scholarship Readiness Questionnaire.
+ * Never shows non-ITR clutter unless the student explicitly answers No to incomeProof.
+ */
+export function evaluateScholarshipReadiness(
+  input: ScholarshipReadinessInput
+): ScholarshipReadinessResult {
+  const { marksheets, bank, incomeProof } = input;
+  const anyAnswered = marksheets !== null || bank !== null || incomeProof !== null;
+  const missingSolutions: ('marksheets' | 'bank' | 'incomeProof')[] = [];
 
+  if (marksheets === false) missingSolutions.push('marksheets');
+  if (bank === false) missingSolutions.push('bank');
+  if (incomeProof === false) missingSolutions.push('incomeProof');
+
+  if (!anyAnswered) {
+    return {
+      status: 'incomplete',
+      showNonItrGuidance: false,
+      missingSolutions: [],
+      autoFilterNonItr: false,
+    };
+  }
+
+  if (missingSolutions.length > 0) {
+    return {
+      status: 'missing-docs',
+      showNonItrGuidance: incomeProof === false,
+      missingSolutions,
+      autoFilterNonItr: incomeProof === false,
+    };
+  }
+
+  if (marksheets === true && bank === true && incomeProof === true) {
+    return {
+      status: 'all-set',
+      showNonItrGuidance: false,
+      missingSolutions: [],
+      autoFilterNonItr: false,
+    };
+  }
+
+  return {
+    status: 'incomplete',
+    showNonItrGuidance: false,
+    missingSolutions: [],
+    autoFilterNonItr: false,
+  };
+}

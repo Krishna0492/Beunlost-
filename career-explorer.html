@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Career Explorer — UNLOST</title>
   <meta name="description" content="Explore 30 complete A-H career profiles across Technology, Science & Research, Business & Finance, Medicine, Design, Law, and Civil Services with side-by-side comparison.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -18,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -69,11 +70,20 @@
           </div>
 
           <select id="category-filter" class="filter-select" aria-label="Filter by career field">
-            <option value="all">All Career Fields</option>
-            <option value="Technology & Engineering">Technology &amp; Engineering</option>
-            <option value="Science & Research">Science &amp; Research</option>
-            <option value="Business & Finance">Business &amp; Finance</option>
-            <option value="Other Fields">Other Fields (Design, Law, Policy, Psychology, Civil Services)</option>
+            <option value="all">All 13 Career Domains</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Business">Business</option>
+            <option value="Finance">Finance</option>
+            <option value="Law">Law</option>
+            <option value="Design">Design</option>
+            <option value="Psychology">Psychology</option>
+            <option value="Research">Research</option>
+            <option value="Government">Government</option>
+            <option value="Media">Media</option>
+            <option value="Humanities">Humanities</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
           </select>
 
           <select id="education-filter" class="filter-select" aria-label="Filter by pathway type">
@@ -101,7 +111,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>

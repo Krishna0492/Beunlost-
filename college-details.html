@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>College Profile — UNLOST</title>
   <meta name="description" content="Verified college overview, degrees, clickable entrance exams, fee estimates, hostel details, and financial aid pathways.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -18,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -53,7 +54,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -175,7 +176,7 @@
             </div>
             <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
               <button type="button" onclick="toggleSaveCollege('${esc(college.id)}', this)" class="btn btn-outline btn-sm" id="save-college-detail-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                 <span>${isSaved ? 'Shortlisted' : 'Save to Shortlist'}</span>
               </button>
               ${college.officialWebsite ? `<a href="${esc(college.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Official Website ↗</a>` : ''}
@@ -262,7 +263,7 @@
               <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.35rem;">Open complete 31-section exam guides:</p>
               <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.8rem;">
                 ${(college.entranceExams || []).map(ex => `
-                  <a href="${resolveExamLink(ex)}" style="padding:0.65rem 0.85rem; background: #fff9f0; border:1px solid var(--border-subtle); border-radius:8px; font-size:0.88rem; color: var(--navy-deep); font-weight:600; display:block;">
+                  <a href="${resolveExamLink(ex)}" style="padding:0.65rem 0.85rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:8px; font-size:0.88rem; color: var(--navy-deep); font-weight:600; display:block;">
                     ${esc(ex)} →
                   </a>
                 `).join('')}
@@ -277,7 +278,7 @@
         const isNowSaved = window.UnlostApp.toggleBookmark('colleges', cid);
         const svg = btn.querySelector('svg');
         const span = btn.querySelector('span');
-        if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+        if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
         if (span) span.textContent = isNowSaved ? 'Shortlisted' : 'Save to Shortlist';
       };
     }

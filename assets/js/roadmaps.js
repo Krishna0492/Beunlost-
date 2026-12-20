@@ -136,7 +136,15 @@ window.UnlostRoadmaps = {
     const params = new URLSearchParams(window.location.search);
     const careerFilter = params.get('career');
     if (careerFilter) {
-      const match = this.roadmaps.find(r => !r.isStageRoadmap && r.careerId === careerFilter);
+      let match = this.roadmaps.find(r => !r.isStageRoadmap && r.careerId === careerFilter);
+      if (!match) {
+        const key = careerFilter.toLowerCase();
+        if (key.includes('doctor') || key.includes('medical')) match = this.roadmaps.find(r => r.id === 'roadmap-physician');
+        else if (key.includes('software') || key.includes('ai') || key.includes('data') || key.includes('cyber')) match = this.roadmaps.find(r => r.id === 'roadmap-software');
+        else if (key.includes('design') || key.includes('archit')) match = this.roadmaps.find(r => r.id === 'roadmap-product-design');
+        else if (key.includes('law')) match = this.roadmaps.find(r => r.id === 'roadmap-law');
+        else if (key.includes('civil') || key.includes('ias')) match = this.roadmaps.find(r => r.id === 'roadmap-civil-services');
+      }
       if (match) {
         window.location.href = `./roadmap-details.html?id=${encodeURIComponent(match.id)}`;
         return;
@@ -164,7 +172,7 @@ window.UnlostRoadmaps = {
       if (matchedStageRm) {
         banner.style.display = 'block';
         banner.innerHTML = `
-          <div class="charcoal-card" style="border-color: rgba(71, 120, 245, 0.35); background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div class="charcoal-card" style="border-color: rgba(226, 230, 238, 0.35); background: rgba(16, 18, 24, 0.94); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
             <div>
               <div class="card-meta-line" style="margin-bottom:0.4rem;">MATCHED TO YOUR PROFILE &middot; ${this.esc(studentStage)}</div>
               <h2 style="font-size:1.18rem; color:var(--navy-deep); margin-bottom:0.25rem;">${this.esc(matchedStageRm.title)}</h2>
@@ -183,7 +191,7 @@ window.UnlostRoadmaps = {
     if (this.activeFilter === 'careers') items = this.roadmaps.filter(r => !r.isStageRoadmap);
 
     const completedMilestones = this.getCompletedMilestones();
-    const accentColors = ['#4778f5', '#6d44d9', '#0f766e', '#c24127'];
+    const accentColors = ['#ffffff', '#c8cfd9', '#9aa2b1', '#e2e6ee'];
 
     grid.innerHTML = items.map((rm, idx) => {
       const total = rm.milestones ? rm.milestones.length : 1;
@@ -196,7 +204,7 @@ window.UnlostRoadmaps = {
       const accent = accentColors[idx % accentColors.length];
 
       return `
-        <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 4px solid ${accent};">
+        <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; border-top: 3px solid ${accent};">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.75rem;">
               <div class="card-meta-line" style="color:${accent};">
@@ -206,7 +214,7 @@ window.UnlostRoadmaps = {
                 ${isCurrentStage ? `<span aria-hidden="true">&middot;</span><span>Your Stage</span>` : ''}
               </div>
               <button type="button" onclick="window.UnlostRoadmaps.toggleSave('${this.esc(rm.id)}', this)" class="btn btn-ghost btn-icon" aria-label="Save roadmap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               </button>
             </div>
             <h3 class="card-title" style="font-size:1.18rem;">${this.esc(rm.title)}</h3>
@@ -237,7 +245,7 @@ window.UnlostRoadmaps = {
       ? window.UnlostApp.toggleBookmark('roadmaps', id)
       : false;
     const svg = btn ? btn.querySelector('svg') : null;
-    if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+    if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
   },
 
   initDetails() {
@@ -275,21 +283,21 @@ window.UnlostRoadmaps = {
 
   renderVisualJourneyStrip() {
     const stages = [
-      { step: '01', label: 'Class 10', bg: '#eef4ff', ink: '#2553c9', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
-      { step: '02', label: 'Class 11–12', bg: '#f5f2ff', ink: '#6d44d9', icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>' },
-      { step: '03', label: 'Entrance Exam', bg: '#fff2ee', ink: '#c24127', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
-      { step: '04', label: 'College', bg: '#ecfdf6', ink: '#0f766e', icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/>' },
-      { step: '05', label: 'Degree', bg: '#eef4ff', ink: '#2553c9', icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>' },
-      { step: '06', label: 'Skills', bg: '#f5f2ff', ink: '#6d44d9', icon: '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/>' },
-      { step: '07', label: 'Internship', bg: '#fff2ee', ink: '#c24127', icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
-      { step: '08', label: 'Career', bg: '#ecfdf6', ink: '#0f766e', icon: '<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>' }
+      { step: '01', label: 'Class 10', bg: 'rgba(255,255,255,0.06)', ink: '#e2e6ee', icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+      { step: '02', label: 'Class 11–12', bg: 'rgba(255,255,255,0.06)', ink: '#ffffff', icon: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>' },
+      { step: '03', label: 'Entrance Exam', bg: 'rgba(255,255,255,0.06)', ink: '#c8cfd9', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
+      { step: '04', label: 'College', bg: 'rgba(255,255,255,0.06)', ink: '#e2e6ee', icon: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/>' },
+      { step: '05', label: 'Degree', bg: 'rgba(255,255,255,0.06)', ink: '#ffffff', icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>' },
+      { step: '06', label: 'Skills', bg: 'rgba(255,255,255,0.06)', ink: '#c8cfd9', icon: '<polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/>' },
+      { step: '07', label: 'Internship', bg: 'rgba(255,255,255,0.06)', ink: '#e2e6ee', icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
+      { step: '08', label: 'Career', bg: 'rgba(255,255,255,0.1)', ink: '#ffffff', icon: '<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>' }
     ];
 
     return `
       <div class="roadmap-flow-strip" aria-label="Visual Career Pathway Progression">
         ${stages.map(s => `
           <div class="roadmap-flow-node">
-            <span class="roadmap-flow-icon" style="background:${s.bg}; color:${s.ink};" aria-hidden="true">
+            <span class="roadmap-flow-icon" style="background:${s.bg}; color:${s.ink}; border:1px solid var(--border-subtle);" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${s.icon}</svg>
             </span>
             <span>STAGE ${s.step}</span>
@@ -305,6 +313,10 @@ window.UnlostRoadmaps = {
     const rm = this.currentRoadmap;
     if (!container || !rm) return;
 
+    if (window.UnlostApp && typeof window.UnlostApp.setSelectedRoadmapId === 'function') {
+      window.UnlostApp.setSelectedRoadmapId(rm.id);
+    }
+
     const completed = this.getCompletedMilestones();
     const total = rm.milestones.length;
     const doneCount = rm.milestones.filter(m => completed.includes(m.id)).length;
@@ -312,6 +324,17 @@ window.UnlostRoadmaps = {
     const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function')
       ? window.UnlostApp.isSaved('roadmaps', rm.id)
       : false;
+    const isReviewed = (window.UnlostApp && typeof window.UnlostApp.isRoadmapReviewed === 'function')
+      ? window.UnlostApp.isRoadmapReviewed(rm.id)
+      : false;
+    const surveyResult = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('unlost_survey_result') || 'null');
+      } catch {
+        return null;
+      }
+    })();
+    const hasSurvey = Boolean(surveyResult && (surveyResult.unlocked || (Array.isArray(surveyResult.recommendedCareers) && surveyResult.recommendedCareers.length > 0)));
     const bp = this.buildBlueprintSummary(rm);
 
     container.innerHTML = `
@@ -336,7 +359,7 @@ window.UnlostRoadmaps = {
           </div>
           <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
             <button type="button" onclick="window.UnlostRoadmaps.toggleSave('${this.esc(rm.id)}', this)" class="btn btn-outline btn-sm">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               ${isSaved ? 'Saved' : 'Save Roadmap'}
             </button>
             <a href="./survey.html" class="btn btn-primary btn-sm">Personalise via Career DNA &rarr;</a>
@@ -347,13 +370,39 @@ window.UnlostRoadmaps = {
         ${this.renderVisualJourneyStrip()}
 
         <!-- Live Completion Progress Bar -->
-        <div class="charcoal-card" style="padding:1.25rem 1.45rem; background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);">
+        <div class="charcoal-card" style="padding:1.25rem 1.45rem; background: rgba(255,255,255,0.03); border-color: var(--border-subtle); margin-bottom:1rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.55rem;">
             <span style="font-weight:700; color:var(--navy-deep);">Milestones Completed: ${doneCount} of ${total}</span>
-            <span class="mono" id="roadmap-progress-pct" style="font-size:0.88rem; color:var(--brand-blue-dark); font-weight:700;">${percent}%</span>
+            <span class="mono" id="roadmap-progress-pct" style="font-size:0.88rem; color:#ffffff; font-weight:700;">${percent}%</span>
           </div>
           <div class="progress-track" style="height:10px;">
             <div class="progress-fill" style="width: ${percent}%;"></div>
+          </div>
+        </div>
+
+        <!-- Roadmap Review & PDF Unlock Card -->
+        <div id="roadmap-pdf-unlock-card" class="charcoal-card" style="padding:1.25rem 1.45rem; border-color:${isReviewed ? 'rgba(255,255,255,0.45)' : 'var(--border-subtle)'}; background:rgba(16,18,24,0.92); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+          <div style="max-width:650px;">
+            <div class="card-meta-line" style="margin-bottom:0.35rem; color:var(--silver-light);">
+              ${isReviewed ? 'ROADMAP REVIEWED · PDF EXPORT UNLOCKED' : 'ROADMAP REVIEW & PDF UNLOCK'}
+            </div>
+            <h2 style="font-size:1.12rem; color:#ffffff; margin-bottom:0.25rem;">
+              ${isReviewed ? 'Roadmap Verified — Complete Career DNA PDF Ready' : 'Confirm Roadmap Review to Unlock Your Personalised PDF Report'}
+            </h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">
+              ${isReviewed
+                ? 'You have reviewed the milestone steps and backup pathways for this direction. You can export your 6-page PDF dossier now.'
+                : 'Inspect the step-by-step phases and trade-offs below, then mark this roadmap reviewed to unlock PDF dossier downloads.'}
+            </p>
+          </div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <button type="button" id="mark-roadmap-reviewed-btn" class="btn ${isReviewed ? 'btn-outline' : 'btn-primary'} btn-sm">
+              ${isReviewed ? 'Reviewed ✓' : 'Mark Roadmap Reviewed'}
+            </button>
+            ${hasSurvey
+              ? `<button type="button" id="roadmap-download-pdf-btn" class="btn ${isReviewed ? 'btn-primary' : 'btn-outline'} btn-sm">${isReviewed ? 'Download Complete Career PDF Dossier' : 'PDF Locked Until Reviewed'}</button>`
+              : `<a href="./survey.html" class="btn btn-outline btn-sm">Take 12-Step Career DNA &rarr;</a>`
+            }
           </div>
         </div>
       </div>
@@ -387,9 +436,9 @@ window.UnlostRoadmaps = {
                     </div>
                   </div>
                   <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-                    <label style="display:flex; align-items:center; gap:0.45rem; cursor:pointer; background:${isDone ? '#ecfdf6' : '#fff9f0'}; padding:0.4rem 0.78rem; border-radius:10px; border:1px solid ${isDone ? 'rgba(15,118,110,0.35)' : 'var(--border-subtle)'};">
-                      <input type="checkbox" class="milestone-toggle" data-id="${this.esc(m.id)}" ${isDone ? 'checked' : ''} style="accent-color:#4778f5; width:15px; height:15px;">
-                      <span style="font-size:0.8rem; font-weight:700; color:${isDone ? '#0f766e' : 'var(--navy-deep)'};">${isDone ? 'Completed' : 'Mark Done'}</span>
+                    <label style="display:flex; align-items:center; gap:0.45rem; cursor:pointer; background:${isDone ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.04)'}; padding:0.4rem 0.78rem; border-radius:10px; border:1px solid ${isDone ? 'rgba(255,255,255,0.38)' : 'var(--border-subtle)'};">
+                      <input type="checkbox" class="milestone-toggle" data-id="${this.esc(m.id)}" ${isDone ? 'checked' : ''} style="accent-color:#ffffff; width:15px; height:15px;">
+                      <span style="font-size:0.8rem; font-weight:700; color:${isDone ? '#ffffff' : 'var(--silver-light)'};">${isDone ? 'Completed' : 'Mark Done'}</span>
                     </label>
                     <button type="button" class="roadmap-accordion-toggle" aria-expanded="${isOpen ? 'true' : 'false'}">
                       ${isOpen ? 'Hide Steps' : 'Expand Steps'}
@@ -424,7 +473,7 @@ window.UnlostRoadmaps = {
           <div class="spec-item">
             <div class="spec-label">Target Entrance Exams</div>
             <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.25rem;">
-              ${bp.linkedExams.map(ex => `<a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="color:var(--brand-blue-dark); font-size:0.88rem; font-weight:700;">${this.esc(ex.name)} Guide &rarr;</a>`).join('')}
+              ${bp.linkedExams.map(ex => `<a href="./exam-details.html?id=${encodeURIComponent(ex.id)}" style="color:#e2e6ee; font-size:0.88rem; font-weight:700;">${this.esc(ex.name)} Guide &rarr;</a>`).join('')}
             </div>
           </div>
           <div class="spec-item">
@@ -450,6 +499,34 @@ window.UnlostRoadmaps = {
         </div>
       </section>
     `;
+
+    const reviewBtn = document.getElementById('mark-roadmap-reviewed-btn');
+    if (reviewBtn) {
+      reviewBtn.addEventListener('click', () => {
+        if (window.UnlostApp && typeof window.UnlostApp.markRoadmapReviewed === 'function') {
+          window.UnlostApp.markRoadmapReviewed(rm.id);
+          window.UnlostApp.showToast('Roadmap marked reviewed — Career DNA PDF export is now unlocked!');
+        }
+        this.renderRoadmapDetailsView();
+      });
+    }
+
+    const pdfBtn = document.getElementById('roadmap-download-pdf-btn');
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', () => {
+        const reviewedNow = window.UnlostApp && typeof window.UnlostApp.isRoadmapReviewed === 'function'
+          ? window.UnlostApp.isRoadmapReviewed(rm.id)
+          : false;
+        if (!reviewedNow) {
+          if (window.UnlostApp) window.UnlostApp.showToast('Please click "Mark Roadmap Reviewed" first to unlock PDF download.');
+          return;
+        }
+        if (surveyResult && window.UnlostReportGenerator && typeof window.UnlostReportGenerator.generate6PageReport === 'function') {
+          window.UnlostApp.showToast('Generating your personalised Career DNA PDF report...');
+          window.UnlostReportGenerator.generate6PageReport(surveyResult);
+        }
+      });
+    }
 
     container.querySelectorAll('.milestone-toggle').forEach(chk => {
       chk.addEventListener('change', (e) => {

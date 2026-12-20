@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Login — UNLOST</title>
   <meta name="description" content="Log in to UNLOST to access your personal student dashboard, synced career recommendations, shortlisted colleges, scholarships, and saved reports.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -17,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -41,27 +42,15 @@
     </div>
   </header>
 
-  <main class="auth-shell">
-    <div class="auth-split-container">
-      <!-- Interactive Character Visual Panel -->
-      <aside class="auth-mascot-stage" aria-label="Interactive student companion">
-        <div class="auth-stage-top">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="auth-stage-badge">STUDENT PORTAL</span>
-        </div>
+  <main class="auth-polar-shell">
+    <div class="auth-polar-stack">
+      <!-- Sleek Geometric Focus Emblem -->
+      <div id="auth-mascot-mount" class="polar-bear-perch" data-mood="idle" aria-hidden="true"></div>
 
-        <div id="auth-mascot-mount" class="auth-mascot-mount" data-mood="idle"></div>
-
-        <div class="auth-mascot-caption">
-          <span id="auth-mascot-status" class="auth-mascot-status">Ready when you are</span>
-          <p id="auth-mascot-hint" class="auth-mascot-hint">Sign in to sync your Career DNA reports, college shortlists, and roadmap milestones.</p>
-        </div>
-      </aside>
-
-      <!-- Crisp Login Form Panel -->
-      <div class="auth-glass-card">
-        <div class="auth-card-header">
-          <div class="auth-brand-eyebrow">STUDENT ACCOUNT</div>
+      <!-- Crisp Login Form Card -->
+      <div class="auth-polar-card">
+        <div class="auth-card-header" style="text-align:center;">
+          <span id="auth-mascot-status" class="polar-mood-pill">Ready to sign in</span>
           <h1 class="auth-title">Welcome Back to UNLOST</h1>
           <p class="auth-quote">&ldquo;Your journey towards finding your direction continues here.&rdquo;</p>
         </div>

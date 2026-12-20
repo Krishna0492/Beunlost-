@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
-  <title>Ask UNLOST AI — Student Career Guidance Assistant</title>
-  <meta name="description" content="Ask practical questions about careers, degrees, marks, colleges, non-ITR scholarships, and roadmaps — immediately accessible without login.">
-  <meta property="og:title" content="Ask UNLOST AI — Student Career Guidance Assistant">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
+  <title>UNLOST Guidance Desk — Open Student Career Q&amp;A</title>
+  <meta name="description" content="Ask practical questions about careers, degrees, marks, colleges, scholarships, and roadmaps — immediately accessible without login.">
+  <meta property="og:title" content="UNLOST Guidance Desk — Open Student Career Q&amp;A">
   <meta property="og:description" content="Calm, honest student career guidance powered by UNLOST's verified career, college, exam, and scholarship library.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -29,7 +30,7 @@
       width: 100%;
       padding: 0.85rem 1rem;
       border-radius: 10px;
-      background: rgba(6, 10, 22, 0.72);
+      background: rgba(16, 18, 24, 0.88);
       border: 1px solid rgba(199, 208, 223, 0.16);
       color: var(--text-main);
       font-size: 0.85rem;
@@ -38,18 +39,15 @@
       transition: all 0.2s ease;
     }
     .ask-prompt-btn:hover {
-      border-color: rgba(71, 120, 245, 0.28);
-      background: #fff9f0;
+      border-color: rgba(226, 230, 238, 0.32);
+      background: var(--bg-tint);
       color: var(--navy-deep);
     }
     .ask-thread {
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
-      min-height: 360px;
-      max-height: 620px;
-      overflow-y: auto;
-      padding-right: 0.35rem;
+      min-height: 320px;
       margin-bottom: 1.25rem;
     }
     .ask-msg {
@@ -60,14 +58,14 @@
     .ask-msg-user {
       align-self: flex-end;
       max-width: 82%;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(18, 28, 54, 0.9));
-      border: 1px solid var(--border-subtle);
-      color: var(--navy-deep);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(24, 27, 35, 0.94));
+      border: 1px solid var(--border-light);
+      color: #ffffff;
     }
     .ask-msg-ai {
       align-self: flex-start;
       width: 100%;
-      background: rgba(8, 14, 29, 0.9);
+      background: rgba(14, 16, 22, 0.92);
       border: 1px solid rgba(199, 208, 223, 0.16);
       color: var(--text-main);
     }
@@ -114,7 +112,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -141,10 +139,10 @@
   <main style="padding: 3.75rem 0 5.5rem;">
     <div class="container">
       <div class="section-header" style="margin-bottom: 2.25rem;">
-        <span class="section-eyebrow">ASK UNLOST AI · OPEN GUIDANCE DESK</span>
+        <span class="section-eyebrow">UNLOST GUIDANCE DESK · VERIFIED LIBRARY</span>
         <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.6rem;">Calm, Practical Answers for Your 2027 Direction.</h1>
         <p class="section-subtitle" style="max-width: 720px;">
-          Ask about degrees, board marks, career transitions, entrance exams, or non-ITR scholarships. Answers draw from UNLOST's verified library and optionally adapt to your local profile—no login required.
+          Ask about degrees, board marks, career transitions, entrance exams, or scholarship eligibility. Answers draw directly from UNLOST's curated library and optionally adapt to your local profile—no login required.
         </p>
       </div>
 
@@ -216,7 +214,7 @@
           </form>
 
           <p id="ask-mode-note" style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--text-dim); line-height: 1.55;">
-            Running in transparent Curated Guidance Mode using UNLOST's verified career, college, exam, scholarship, and skills database (no external LLM backend configured on this static deployment). Guidance is indicative only—always confirm admissions cutoffs and deadlines on official portals.
+            Powered by UNLOST's verified local career, college, exam, scholarship, and skills library (no external AI API configuration required). Guidance is general orientation only—always confirm admissions cutoffs and deadlines on official portals.
           </p>
         </section>
       </div>
@@ -229,7 +227,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -305,15 +303,13 @@
 
       const syncModeNotice = () => {
         const bridge = window.UnlostAiBridge;
-        if (bridge && typeof bridge.isConfigured === 'function' && bridge.isConfigured()) {
-          if (modeBadge) modeBadge.textContent = 'Live AI Backend Connected';
-          if (modeNote) {
-            modeNote.textContent = 'Connected to your configured secure Ask UNLOST server endpoint with automatic fallback to UNLOST\'s verified library. Never rely on automated replies alone—confirm admissions cutoffs and deadlines on official portals.';
-          }
+        if (bridge && typeof bridge.getModeSummary === 'function') {
+          const summary = bridge.getModeSummary();
+          if (modeBadge && summary.badge) modeBadge.textContent = summary.badge;
+          if (modeNote && summary.note) modeNote.textContent = summary.note;
         }
       };
       syncModeNotice();
-      setTimeout(syncModeNotice, 400);
 
       function buildGuidanceAnswer(rawQuestion) {
         const q = rawQuestion.toLowerCase();
@@ -539,52 +535,14 @@
         thread.appendChild(userMsg);
         thread.scrollTop = thread.scrollHeight;
 
-        const activeProfile = (profileCheckbox && profileCheckbox.checked && window.UnlostApp)
-          ? window.UnlostApp.getStudentProfile()
-          : {};
-
-        let ans = null;
-        let usedBackend = false;
-
-        if (window.UnlostAiBridge && typeof window.UnlostAiBridge.isConfigured === 'function' && window.UnlostAiBridge.isConfigured()) {
-          if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Thinking...';
-          }
-          try {
-            const liveReply = await window.UnlostAiBridge.queryBackend(cleanQ, activeProfile);
-            if (liveReply && (liveReply.summary || liveReply.answer)) {
-              usedBackend = true;
-              ans = {
-                topic: liveReply.topic || 'Live AI Guidance',
-                badge: 'Live AI Backend',
-                headline: liveReply.headline || 'Personalized Guidance Response',
-                summary: liveReply.summary || liveReply.answer || '',
-                steps: Array.isArray(liveReply.steps) ? liveReply.steps : [],
-                links: Array.isArray(liveReply.links) ? liveReply.links : [
-                  { label: 'Explore Careers', href: './career-explorer.html' },
-                  { label: 'Browse Colleges', href: './colleges.html' }
-                ]
-              };
-            }
-          } finally {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.textContent = 'Ask UNLOST';
-            }
-          }
-        }
-
-        if (!ans) {
-          ans = buildGuidanceAnswer(cleanQ);
-        }
+        const ans = buildGuidanceAnswer(cleanQ);
 
         const aiMsg = document.createElement('div');
         aiMsg.className = 'ask-msg ask-msg-ai';
         aiMsg.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem; flex-wrap:wrap;">
             <span class="mono" style="font-size:0.7rem; letter-spacing:0.14em; color:var(--silver-light);">${esc(ans.topic.toUpperCase())}</span>
-            <span class="tag" style="font-size:0.68rem;">${esc(usedBackend ? 'Live AI Backend' : (ans.badge || 'Curated UNLOST Guide'))}</span>
+            <span class="tag" style="font-size:0.68rem;">${esc(ans.badge || 'Curated UNLOST Guide')}</span>
           </div>
           <h3 style="font-family:var(--font-display); font-size:1.25rem; color: var(--navy-deep); margin-bottom:0.55rem;">${esc(ans.headline)}</h3>
           <p style="font-size:0.92rem; color:var(--text-main);">${esc(ans.summary)}</p>

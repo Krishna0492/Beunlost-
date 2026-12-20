@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Scholarship Details — UNLOST</title>
   <meta name="description" content="Verified scholarship details, eligibility, required documents checklist, step-by-step application guide, Non-ITR vs ITR income documentation guidance, and official portal.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -18,7 +19,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -53,7 +54,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -176,7 +177,7 @@
             </div>
             <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
               <button type="button" onclick="toggleSaveDetail('${esc(sc.id)}', this)" class="btn btn-outline btn-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                 <span>${isSaved ? 'Saved' : 'Save Scholarship'}</span>
               </button>
               <a href="${esc(sc.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -196,28 +197,30 @@
               </p>
             </section>
 
-            <section class="charcoal-card" style="border-color: rgba(71, 120, 245, 0.28);">
-              <h2 class="card-title">ITR vs Non-ITR &amp; Alternative Income Proof Guidance</h2>
-              <div class="spec-grid" style="margin-top:0.95rem;">
-                <div class="spec-item">
-                  <div class="spec-label">Income Documentation Mode</div>
-                  <div class="spec-val">${acceptsNonItr ? 'Non-ITR Friendly (State Tehsildar / Revenue Income Certificate widely accepted)' : 'Verify provider ITR / salaried income requirement'}</div>
-                </div>
-                <div class="spec-item">
-                  <div class="spec-label">Alternative Document Guidance</div>
-                  <div class="spec-val">${esc(sc.nonItrNote || 'Families without Income Tax Returns (ITR) should obtain a valid State Revenue / Tehsildar / SDM Income Certificate from their local e-District or MeeSeva/MahaOnline portal.')}</div>
-                </div>
-              </div>
-              <div class="disclaimer-box" style="margin-top:1rem;">
-                Document formats and validity windows (usually 1 financial year) vary by state and academic cycle. Always confirm exact acceptable proofs on the official portal before submission.
-              </div>
-            </section>
-
             <section class="charcoal-card">
-              <h2 class="card-title">Required Documents Checklist</h2>
+              <h2 class="card-title">Mandatory Documents Checklist</h2>
               <ul class="clean-list" style="margin-top:0.95rem;">
                 ${requiredDocs.map(d => `<li>${esc(d)}</li>`).join('')}
               </ul>
+              <div style="margin-top:1.15rem; padding-top:0.9rem; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+                <span style="font-size:0.84rem; color:var(--text-muted);">Missing an income document or ITR?</span>
+                <button type="button" id="toggle-missing-doc-help" class="btn btn-outline btn-sm" aria-expanded="false">See Alternative Proof Steps</button>
+              </div>
+              <div id="missing-doc-help-panel" style="margin-top:1rem;" hidden>
+                <div class="spec-grid">
+                  <div class="spec-item">
+                    <div class="spec-label">Alternative Income Proof Mode</div>
+                    <div class="spec-val">${acceptsNonItr ? 'State Tehsildar / Revenue Income Certificate widely accepted' : 'Verify provider salaried / income requirement directly'}</div>
+                  </div>
+                  <div class="spec-item">
+                    <div class="spec-label">Action Steps</div>
+                    <div class="spec-val">${esc(sc.nonItrNote || 'Apply online for a State Revenue / Tehsildar / SDM Income Certificate via your e-District or MahaOnline portal before submitting.')}</div>
+                  </div>
+                </div>
+                <div class="disclaimer-box" style="margin-top:0.85rem;">
+                  Document formats and validity windows (usually 1 financial year) vary by state and academic cycle. Always confirm exact acceptable proofs on the official portal.
+                </div>
+              </div>
             </section>
 
             <section class="charcoal-card">
@@ -265,11 +268,22 @@
         </div>
       `;
 
+      const toggleMissingBtn = document.getElementById('toggle-missing-doc-help');
+      const missingPanel = document.getElementById('missing-doc-help-panel');
+      if (toggleMissingBtn && missingPanel) {
+        toggleMissingBtn.addEventListener('click', () => {
+          const willShow = missingPanel.hidden;
+          missingPanel.hidden = !willShow;
+          toggleMissingBtn.setAttribute('aria-expanded', String(willShow));
+          toggleMissingBtn.textContent = willShow ? 'Hide Alternative Proof Steps' : 'See Alternative Proof Steps';
+        });
+      }
+
       window.toggleSaveDetail = (sid, btn) => {
         const isNowSaved = window.UnlostApp.toggleBookmark('scholarships', sid);
         const svg = btn.querySelector('svg');
         const span = btn.querySelector('span');
-        if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+        if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
         if (span) span.textContent = isNowSaved ? 'Saved' : 'Save Scholarship';
       };
 

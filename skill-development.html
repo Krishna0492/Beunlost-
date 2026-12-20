@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Skills Development Hub — UNLOST</title>
   <meta name="description" content="10-category student skills hub with beginner roadmaps, free reputable resources, practical project ideas, and estimated learning durations.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -17,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -96,7 +97,7 @@
       <div class="ny-footer-grid">
         <div>
           <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-            <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+            <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
@@ -213,7 +214,7 @@
             : false;
 
           return `
-            <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${isDone ? 'border-color: rgba(71, 120, 245, 0.28);' : ''}">
+            <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; ${isDone ? 'border-color: rgba(255, 255, 255, 0.35);' : ''}">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.8rem;">
                   <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
@@ -221,7 +222,7 @@
                     <span class="tag mono">${esc(s.duration || s.level)}</span>
                   </div>
                   <button onclick="toggleSaveSkill('${esc(s.id)}', this)" class="btn btn-ghost btn-icon" title="Save skill" aria-label="Save skill">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#4778F5' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
                   </button>
                 </div>
 
@@ -306,7 +307,7 @@
       window.toggleSaveSkill = (id, btn) => {
         const isNowSaved = window.UnlostApp.toggleBookmark('skills', id);
         const svg = btn ? btn.querySelector('svg') : null;
-        if (svg) svg.setAttribute('fill', isNowSaved ? '#4778F5' : 'none');
+        if (svg) svg.setAttribute('fill', isNowSaved ? '#ffffff' : 'none');
       };
 
       window.toggleCompleteSkill = (id, isChecked) => {

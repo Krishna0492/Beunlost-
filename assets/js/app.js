@@ -6,11 +6,66 @@
 const BOOKMARKS_STORAGE_KEY = 'unlost_student_bookmarks';
 const ONBOARDING_STORAGE_KEY = 'unlost_student_profile';
 const SCHOLARSHIP_STATUS_KEY = 'unlost_scholarship_status';
+const REVIEWED_ROADMAPS_KEY = 'unlost_reviewed_roadmaps';
+const SELECTED_ROADMAP_KEY = 'unlost_selected_roadmap';
 
 window.UnlostApp = {
   init() {
+    this.normalizeBrandMarks();
     this.initMobileNav();
     this.initScrollAnimations();
+  },
+
+  normalizeBrandMarks() {
+    // Render crisp "Un" (metallic silver) + "lost" (white) wordmark everywhere without white image boxes
+    document.querySelectorAll('.unlost-logo').forEach((anchor) => {
+      if (anchor.querySelector('.unlost-wordmark')) return;
+      anchor.innerHTML =
+        '<span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>';
+    });
+  },
+
+  getReviewedRoadmaps() {
+    try {
+      const raw = localStorage.getItem(REVIEWED_ROADMAPS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  },
+
+  markRoadmapReviewed(roadmapId) {
+    if (!roadmapId) return [];
+    const list = this.getReviewedRoadmaps();
+    if (!list.includes(roadmapId)) {
+      list.push(roadmapId);
+      try {
+        localStorage.setItem(REVIEWED_ROADMAPS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+    this.setSelectedRoadmapId(roadmapId);
+    return list;
+  },
+
+  isRoadmapReviewed(roadmapId) {
+    if (!roadmapId) return false;
+    return this.getReviewedRoadmaps().includes(roadmapId);
+  },
+
+  getSelectedRoadmapId() {
+    try {
+      return localStorage.getItem(SELECTED_ROADMAP_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  },
+
+  setSelectedRoadmapId(roadmapId) {
+    if (!roadmapId) return;
+    try {
+      localStorage.setItem(SELECTED_ROADMAP_KEY, roadmapId);
+    } catch (e) {}
   },
 
   escapeHtml(str) {
@@ -313,15 +368,15 @@ window.UnlostApp = {
       toast.style.position = 'fixed';
       toast.style.bottom = '24px';
       toast.style.right = '24px';
-      toast.style.background = '#172554';
+      toast.style.background = '#111318';
       toast.style.color = '#ffffff';
-      toast.style.border = '1px solid rgba(255, 255, 255, 0.16)';
+      toast.style.border = '1px solid rgba(212, 218, 227, 0.24)';
       toast.style.borderRadius = '12px';
       toast.style.padding = '12px 18px';
       toast.style.fontSize = '0.88rem';
       toast.style.fontWeight = '600';
       toast.style.zIndex = '9999';
-      toast.style.boxShadow = '0 14px 36px rgba(23, 37, 84, 0.28)';
+      toast.style.boxShadow = '0 18px 42px rgba(0, 0, 0, 0.65)';
       toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
       toast.style.transform = 'translateY(10px)';
       toast.style.opacity = '0';

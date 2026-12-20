@@ -100,6 +100,9 @@ window.UnlostReportGenerator = {
         ? rec.roadmapStages.map(r => this.cleanPdfText(r))
         : (catalogMatch?.careerPathways || ['Foundation & Degree Selection', 'Core Skill Mastery', 'Projects & Internships', 'Entry Role & Growth']).slice(0, 4).map(r => this.cleanPdfText(r));
       const futureDemand = this.cleanPdfText(rec.futureDemand || catalogMatch?.futureDemand || '');
+      const whereNotFit = this.cleanPdfText(
+        rec.whereNotFit || (Array.isArray(rec.challenges) && rec.challenges[0]) || ''
+      );
       const industry = this.cleanPdfText(rec.industry || rec.category || catalogMatch?.industry || 'General');
 
       return {
@@ -108,6 +111,7 @@ window.UnlostReportGenerator = {
         title,
         fitScore,
         matchReason,
+        whereNotFit,
         overview,
         degrees,
         exams,
@@ -492,19 +496,19 @@ window.UnlostReportGenerator = {
       doc.text(rec.title, margin + 5, cardTop + 14.5);
 
       let cy = cardTop + 20.5;
-      cy = writeWrapped(`Why it fits: ${rec.matchReason}`, margin + 5, cy, contentW - 10, 8.6, C.charcoal, 4.2);
-      cy += 1.8;
-      cy = writeWrapped(`Required Qualifications: ${rec.degrees.slice(0, 2).join(' | ')}`, margin + 5, cy, contentW - 10, 8.3, C.ink, 4.1);
-      cy += 1.5;
-      cy = writeWrapped(`Entrance Exams: ${rec.exams.slice(0, 4).join(', ')}`, margin + 5, cy, contentW - 10, 8.3, C.charcoal, 4.1);
-      cy += 1.5;
-      cy = writeWrapped(`Core Skills: ${rec.skills.slice(0, 5).join(', ')}`, margin + 5, cy, contentW - 10, 8.3, C.charcoal, 4.1);
-      if (rec.futureDemand && cy < cardTop + cardH - 8) {
-        cy += 1.5;
-        writeWrapped(`Opportunities & Outlook: ${rec.futureDemand.slice(0, 185)}`, margin + 5, cy, contentW - 10, 8.0, C.muted, 3.9);
+      cy = writeWrapped(`Why it fits: ${rec.matchReason}`, margin + 5, cy, contentW - 10, 8.5, C.charcoal, 4.1);
+      if (rec.whereNotFit) {
+        cy += 1.4;
+        cy = writeWrapped(`Trade-offs / Where it may not fit: ${rec.whereNotFit}`, margin + 5, cy, contentW - 10, 8.1, C.muted, 3.9);
       }
+      cy += 1.5;
+      cy = writeWrapped(`Required Qualifications: ${rec.degrees.slice(0, 2).join(' | ')}`, margin + 5, cy, contentW - 10, 8.2, C.ink, 4.0);
+      cy += 1.3;
+      cy = writeWrapped(`Entrance Exams: ${rec.exams.slice(0, 4).join(', ')}`, margin + 5, cy, contentW - 10, 8.1, C.charcoal, 4.0);
+      cy += 1.3;
+      cy = writeWrapped(`Core Skills: ${rec.skills.slice(0, 5).join(', ')}`, margin + 5, cy, contentW - 10, 8.1, C.charcoal, 4.0);
 
-      y += cardH + 6;
+      y += cardH + 5;
     });
 
     // =========================================================================
@@ -726,7 +730,7 @@ window.UnlostReportGenerator = {
 
     // Ethical Disclaimer Box
     y = Math.max(y + 8, 224);
-    doc.setFillColor(248, 245, 238);
+    doc.setFillColor(244, 245, 247);
     doc.setDrawColor(...C.gold);
     doc.setLineWidth(0.5);
     doc.roundedRect(margin, y, contentW, 38, 2.5, 2.5, 'FD');
@@ -778,6 +782,7 @@ window.UnlostReportGenerator = {
       ...report.recommendedCareers.flatMap((r, i) => [
         `${i + 1}. ${r.title} (${r.slot} - ${r.fitScore}% Indicative Fit)`,
         `   Why it fits: ${r.matchReason}`,
+        `   Trade-offs / Where it may not fit: ${r.whereNotFit || 'Verify time, exam odds, and work style fit.'}`,
         `   Qualifications: ${r.degrees.join(' | ')}`,
         `   Entrance Exams: ${r.exams.join(', ')}`,
         `   Core Skills: ${r.skills.join(', ')}`,

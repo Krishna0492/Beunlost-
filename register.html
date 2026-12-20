@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="./assets/unlost-logo.png">
-  <link rel="apple-touch-icon" href="./assets/unlost-logo.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Create Account — UNLOST</title>
   <meta name="description" content="Create your free UNLOST student account to save career assessments, shortlisted colleges, scholarships, and sync progress across devices.">
+  <script src="./assets/js/theme-init.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
@@ -17,7 +18,7 @@
     <div class="nav-container">
       <div class="nav-left">
         <a href="./index.html" class="unlost-logo" aria-label="UNLOST Home">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
+          <span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>
         </a>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -41,25 +42,15 @@
     </div>
   </header>
 
-  <main class="auth-shell">
-    <div class="auth-split-container">
-      <aside class="auth-mascot-stage" aria-label="Interactive student companion">
-        <div class="auth-stage-top">
-          <img src="./assets/unlost-logo.png" alt="Unlost" class="unlost-logo-img">
-          <span class="auth-stage-badge">JOIN UNLOST</span>
-        </div>
+  <main class="auth-polar-shell">
+    <div class="auth-polar-stack">
+      <!-- Sleek Geometric Focus Emblem -->
+      <div id="auth-mascot-mount" class="polar-bear-perch" data-mood="idle" aria-hidden="true"></div>
 
-        <div id="auth-mascot-mount" class="auth-mascot-mount" data-mood="idle"></div>
-
-        <div class="auth-mascot-caption">
-          <span id="auth-mascot-status" class="auth-mascot-status">Ready when you are</span>
-          <p id="auth-mascot-hint" class="auth-mascot-hint">Create a free account to save your Career DNA report and personal roadmap across devices.</p>
-        </div>
-      </aside>
-
-      <div class="auth-glass-card">
-        <div class="auth-card-header">
-          <div class="auth-brand-eyebrow">NEW STUDENT ACCOUNT</div>
+      <!-- Crisp Registration Form Card -->
+      <div class="auth-polar-card">
+        <div class="auth-card-header" style="text-align:center;">
+          <span id="auth-mascot-status" class="polar-mood-pill">Ready to join</span>
           <h1 class="auth-title">Create Your Account</h1>
           <p class="auth-quote">Save your career assessments, college shortlists, and roadmap milestones securely across devices.</p>
         </div>

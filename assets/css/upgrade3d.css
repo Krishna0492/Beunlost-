@@ -1,13 +1,13 @@
 /* =====================================================================
    UNLOST — Detail Architecture, Comparison Tools, Interactive Tabs
-   & 12-Step Career DNA Assessment Wizard Styles (Light Editorial)
+   & Guided Career DNA Assessment Wizard Styles (Obsidian Carbon Glass)
    ===================================================================== */
 
 :root {
-  --glass-surface: #ffffff;
-  --glass-rim: rgba(23, 37, 84, 0.12);
-  --glass-rim-strong: rgba(71, 120, 245, 0.35);
-  --glass-shadow: 0 12px 30px rgba(23, 37, 84, 0.08);
+  --glass-surface: rgba(16, 18, 24, 0.88);
+  --glass-rim: rgba(226, 230, 238, 0.12);
+  --glass-rim-strong: rgba(255, 255, 255, 0.34);
+  --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
 }
 
 /* Breadcrumb Navigation */
@@ -22,17 +22,18 @@
 }
 
 .unlost-breadcrumb a {
-  color: var(--brand-blue-dark);
+  color: var(--silver-metallic);
   text-decoration: none;
   font-weight: 600;
 }
 
 .unlost-breadcrumb a:hover {
+  color: #ffffff;
   text-decoration: underline;
 }
 
 .unlost-breadcrumb .crumb-current {
-  color: var(--navy-deep);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -42,19 +43,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-blue-dark);
-  font-weight: 700;
+  color: var(--silver-metallic);
+  font-weight: 600;
 }
 
 .detail-subhead {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: var(--brand-blue-dark);
+  color: var(--silver-metallic);
   font-weight: 700;
   margin-bottom: 0.65rem;
 }
@@ -65,7 +67,7 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: #ffffff;
+  background: rgba(16, 18, 24, 0.88);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   margin-bottom: 1.85rem;
@@ -75,19 +77,19 @@
 .exam-jump-bar a {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--navy-deep);
+  color: var(--text-main);
   padding: 0.45rem 0.82rem;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: var(--bg-tint);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
   text-decoration: none;
 }
 
 .exam-jump-bar a:hover {
-  color: #ffffff;
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
+  color: #060608;
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 /* Structured Spec Grid & Lists */
@@ -99,7 +101,7 @@
 
 .spec-item {
   padding: 1rem 1.1rem;
-  background: #fff9f0;
+  background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   min-width: 0;
@@ -110,14 +112,14 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--brand-blue-dark);
+  color: var(--silver-metallic);
   font-weight: 700;
   margin-bottom: 0.35rem;
 }
 
 .spec-val {
   font-size: 0.9rem;
-  color: var(--navy-deep);
+  color: #ffffff;
   line-height: 1.58;
   word-break: break-word;
 }
@@ -136,7 +138,7 @@
   padding-left: 1.2rem;
   font-size: 0.92rem;
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
 .clean-list li::before {
@@ -144,10 +146,10 @@
   position: absolute;
   left: 0;
   top: 0.62rem;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--brand-blue);
+  background: var(--silver-metallic);
 }
 
 .clean-ol {
@@ -161,12 +163,12 @@
 .clean-ol li {
   font-size: 0.92rem;
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.62;
   padding-left: 0.25rem;
 }
 
 .clean-ol li::marker {
-  color: var(--brand-blue-dark);
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -182,27 +184,27 @@
 
 .syllabus-tab {
   appearance: none;
-  border: 1.5px solid var(--border-subtle);
-  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-muted);
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   padding: 0.52rem 1rem;
-  border-radius: 10px;
+  border-radius: 9px;
   cursor: pointer;
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
 .syllabus-tab:hover {
-  color: var(--navy-deep);
-  border-color: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--border-light);
 }
 
 .syllabus-tab.active {
-  background: var(--brand-blue);
-  color: #ffffff;
-  border-color: var(--brand-blue);
+  background: #ffffff;
+  color: #060608;
+  border-color: #ffffff;
 }
 
 .syllabus-panel {
@@ -221,30 +223,30 @@
 }
 
 .card-3d-tilt:hover {
-  border-color: rgba(71, 120, 245, 0.35);
+  border-color: rgba(255, 255, 255, 0.28);
   box-shadow: var(--shadow-md);
 }
 
 /* Icon Badges */
 .glass-icon-badge {
   position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--brand-blue-soft);
-  border: 1px solid rgba(71, 120, 245, 0.22);
-  color: var(--brand-blue-dark);
-  transition: transform 0.24s ease, background-color 0.22s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--silver-light);
+  transition: transform 0.24s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 .card-3d-tilt:hover .glass-icon-badge {
   transform: translateY(-2px);
-  background: var(--brand-blue);
-  color: #ffffff;
+  background: #ffffff;
+  color: #060608;
 }
 
 /* Comparison Dock & Modal */
@@ -255,11 +257,12 @@
   transform: translateX(-50%) translateY(150%);
   z-index: 110;
   width: min(94vw, 780px);
-  background: var(--navy-deep);
+  background: rgba(12, 14, 18, 0.96);
+  backdrop-filter: blur(18px);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(23, 37, 84, 0.35);
+  border: 1px solid rgba(226, 230, 238, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   padding: 0.95rem 1.25rem;
   display: flex;
   align-items: center;
@@ -284,10 +287,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.32rem 0.65rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 600;
@@ -296,7 +299,7 @@
 .compare-chip button {
   background: none;
   border: none;
-  color: #cbd5e1;
+  color: var(--silver-metallic);
   cursor: pointer;
   font-size: 0.95rem;
   line-height: 1;
@@ -307,9 +310,9 @@
   position: fixed;
   inset: 0;
   z-index: 160;
-  background: rgba(23, 37, 84, 0.56);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -324,12 +327,12 @@
   width: min(100%, 1080px);
   max-height: 88vh;
   overflow: auto;
-  background: #ffffff;
-  color: var(--navy-deep);
-  border: 1px solid var(--border-subtle);
-  border-radius: 22px;
+  background: #0e1015;
+  color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
   padding: 1.75rem;
-  box-shadow: 0 32px 80px rgba(23, 37, 84, 0.26);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.88);
 }
 
 .comparison-table-wrap {
@@ -357,19 +360,19 @@
 }
 
 .comparison-table th {
-  background: var(--brand-blue-soft);
-  color: var(--navy-deep);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
   font-weight: 700;
 }
 
 .comparison-table td:first-child {
   width: 175px;
-  color: var(--navy-deep);
+  color: var(--silver-light);
   font-weight: 700;
   text-transform: uppercase;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  background: #fff9f0;
+  background: rgba(255, 255, 255, 0.03);
 }
 
 /* 12-Step Guided Career DNA Assessment Wizard */
@@ -388,25 +391,29 @@
   gap: 0.85rem;
   padding: 1rem 1.2rem;
   margin-bottom: 1.35rem;
-  background: var(--brand-blue-soft);
-  border: 1px solid rgba(71, 120, 245, 0.25);
-  border-radius: 14px;
-  color: var(--navy-deep);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  color: #ffffff;
 }
 
 .wizard-step-btn {
   appearance: none;
-  border: 1.5px solid var(--border-subtle);
-  background: #ffffff;
-  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
   padding: 0.6rem 0.58rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s ease;
   display: flex;
   flex-direction: column;
   gap: 0.16rem;
   min-width: 0;
+}
+
+.wizard-step-btn:hover {
+  border-color: var(--border-light);
 }
 
 .wizard-step-btn .ws-num {
@@ -426,39 +433,39 @@
 }
 
 .wizard-step-btn.is-active {
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 .wizard-step-btn.is-active .ws-num,
 .wizard-step-btn.is-active .ws-label {
-  color: #ffffff;
+  color: #060608;
 }
 
 .wizard-step-btn.is-complete {
-  border-color: rgba(15, 118, 110, 0.35);
-  background: var(--brand-mint-soft);
+  border-color: rgba(226, 230, 238, 0.36);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .wizard-step-btn.is-complete .ws-num,
 .wizard-step-btn.is-complete .ws-label {
-  color: var(--brand-mint-dark);
+  color: #e2e6ee;
 }
 
 .wizard-progress-track {
   width: 100%;
-  height: 7px;
+  height: 6px;
   border-radius: 999px;
-  background: rgba(23, 37, 84, 0.09);
+  background: rgba(255, 255, 255, 0.09);
   overflow: hidden;
   margin-bottom: 1.5rem;
 }
 
 .wizard-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #4778f5 0%, #8b7bf6 100%);
+  background: linear-gradient(90deg, #98a1b1 0%, #ffffff 100%);
   border-radius: 999px;
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .comfort-scale {
@@ -470,10 +477,10 @@
 
 .comfort-btn {
   appearance: none;
-  border: 1.5px solid var(--border-subtle);
-  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-muted);
-  border-radius: 10px;
+  border-radius: 9px;
   padding: 0.58rem 0.38rem;
   font-size: 0.8rem;
   font-weight: 700;
@@ -483,14 +490,14 @@
 }
 
 .comfort-btn:hover {
-  border-color: var(--brand-blue);
-  color: var(--navy-deep);
+  border-color: var(--border-light);
+  color: #ffffff;
 }
 
 .comfort-btn.is-selected {
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #060608;
 }
 
 .scenario-option {
@@ -500,33 +507,33 @@
   width: 100%;
   text-align: left;
   padding: 0.95rem 1.05rem;
-  background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
-  color: var(--navy-deep);
+  color: var(--text-main);
   font-family: var(--font-sans);
   font-size: 0.92rem;
   line-height: 1.55;
   cursor: pointer;
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 
 .scenario-option:hover {
-  border-color: var(--brand-blue);
-  background: var(--brand-blue-soft);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .scenario-option.is-selected {
-  border-color: var(--brand-blue);
-  background: var(--brand-blue-soft);
-  box-shadow: 0 4px 14px rgba(71, 120, 245, 0.14);
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
 }
 
 .scenario-letter {
   width: 26px;
   height: 26px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(23, 37, 84, 0.22);
+  border-radius: 7px;
+  border: 1px solid rgba(226, 230, 238, 0.25);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -534,14 +541,14 @@
   font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
-  color: var(--navy-deep);
-  background: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .scenario-option.is-selected .scenario-letter {
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #060608;
 }
 
 .subject-check-grid {
@@ -552,10 +559,10 @@
 
 .subject-toggle {
   appearance: none;
-  border: 1.5px solid var(--border-subtle);
-  background: #ffffff;
-  color: var(--navy-deep);
-  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-main);
+  border-radius: 9px;
   padding: 0.5rem 0.88rem;
   font-size: 0.84rem;
   font-weight: 600;
@@ -564,18 +571,19 @@
 }
 
 .subject-toggle:hover {
-  border-color: var(--brand-blue);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
 }
 
 .subject-toggle.is-selected {
-  background: var(--brand-blue);
-  border-color: var(--brand-blue);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #060608;
 }
 
 .trait-row {
   padding: 1rem 1.1rem;
-  background: #fff9f0;
+  background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
 }
@@ -584,14 +592,14 @@
 .pdf-unlock-card {
   padding: 1.75rem;
   border-radius: var(--radius-lg);
-  background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
+  background: rgba(16, 18, 24, 0.9);
+  border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
 }
 
 .pdf-unlock-card {
-  border-color: rgba(71, 120, 245, 0.45);
-  background: linear-gradient(155deg, #ffffff 0%, #eef4ff 100%);
+  border-color: rgba(255, 255, 255, 0.38);
+  background: linear-gradient(155deg, rgba(22, 25, 33, 0.96) 0%, rgba(12, 14, 19, 0.94) 100%);
 }
 
 .dna-radar-wrap {
@@ -599,7 +607,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.9rem;
-  background: #fff9f0;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
