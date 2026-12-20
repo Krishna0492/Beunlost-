@@ -19,9 +19,9 @@ window.UnlostApp = {
   normalizeBrandMarks() {
     // Render crisp "Un" (metallic silver) + "lost" (white) wordmark everywhere without white image boxes
     document.querySelectorAll('.unlost-logo').forEach((anchor) => {
-      if (anchor.querySelector('.unlost-wordmark')) return;
+      if (anchor.querySelector('.unlost-logo-img')) return;
       anchor.innerHTML =
-        '<span class="unlost-wordmark" aria-label="Unlost"><span class="wordmark-un">Un</span><span class="wordmark-lost">lost</span></span>';
+        '<img class="unlost-logo-img" src="./assets/unlost-logo-white.svg" alt="Unlost" width="1100" height="315">';
     });
   },
 

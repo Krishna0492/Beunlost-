@@ -119,6 +119,21 @@ body::after {
   background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet), var(--accent-pink));
   height: 3px;
 }
+/* Krishna's Unlost logo (white vector wordmark) */
+.unlost-logo { flex-shrink: 0; }
+.unlost-logo-img {
+  height: 28px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(120, 170, 255, 0.35)) !important;
+  mix-blend-mode: normal !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+.unlost-logo:hover .unlost-logo-img {
+  transform: translateY(-1px) scale(1.03);
+  filter: drop-shadow(0 4px 16px rgba(160, 190, 255, 0.55)) !important;
+}
+.site-footer .unlost-logo-img { height: 36px; }
 .menu-toggle {
   border-radius: 50% !important;
   width: 44px; height: 44px;
@@ -527,6 +542,8 @@ html.auth-checking::before {
 @media (max-width: 640px) {
   .site-nav { width: calc(100% - 16px); top: 8px; margin-top: 8px; }
   .nav-container { height: 58px; padding: 0 0.5rem 0 1.1rem; }
+  .unlost-logo-img { height: 24px; }
+  .site-footer .unlost-logo-img { height: 30px; }
   .nav-links { top: 80px; }
   .landing-stats .hero-trust-metric { min-width: 0; flex: 1 1 100%; justify-content: flex-start; }
   .iit-card img { height: 168px; }
