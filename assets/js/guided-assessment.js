@@ -144,6 +144,94 @@
     { key: 'desk-bound analytical work', label: 'Purely desk-bound solitary work' }
   ];
 
+
+  // One question = one card. Cards only change presentation order;
+  // every answer still writes to the same draft fields as the old
+  // 12 steps, so scoring/results/PDF are identical for identical answers.
+  const F = (id, label, path, options) => ({ id, label, path, options });
+  const CARD_DEFS = [
+    { id: 'basics-who', step: 1, kind: 'fields', section: 'About You', title: 'Who is finding their direction?', subtitle: 'Your name and current stage personalise your Career DNA report.', fields: [
+      { id: 'ga-name', label: 'Full Name *', path: 'basics.fullName', input: 'text', placeholder: 'e.g., Aarav Sharma' },
+      F('ga-level', 'Current Education Stage *', 'basics.educationLevel', ['Class 9–10 Student', 'Class 11 Student', 'Class 12 / Appearing', 'Drop Year / Exam Aspirant', 'Undergraduate Student', 'Graduate / Working'])
+    ]},
+    { id: 'basics-details', step: 1, kind: 'fields', section: 'About You', title: 'A little more about your stage', subtitle: 'This helps match entrance timelines and regional options to you.', fields: [
+      { id: 'ga-class', label: 'Current Class / Year', path: 'basics.currentClass', input: 'text', placeholder: 'e.g., Class 12 / B.Tech Year 1' },
+      F('ga-board', 'Board / University', 'basics.board', ['CBSE', 'ICSE / ISC', 'State Board', 'IB / Cambridge (IGCSE/A-Levels)', 'NIOS / Open Schooling', 'Central / State / Private University']),
+      F('ga-year', 'Target Admission / Milestone Year', 'basics.academicYear', ['2026', '2027', '2028', '2029', '2030+']),
+      { id: 'ga-location', label: 'Home State / Preferred Region', path: 'basics.preferredLocation', input: 'text', placeholder: 'e.g., Maharashtra, Delhi NCR, Tamil Nadu' }
+    ]},
+    { id: 'academics-stream', step: 2, kind: 'fields', section: 'Academics', title: 'What is your academic stream?', subtitle: 'Your subject combination affects entrance eligibility (NEET, JEE, UCEED, CUET).', fields: [
+      F('ga-stream', 'Academic Stream *', 'academics.stream', ['Science (PCM)', 'Science (PCB)', 'Science (PCMB)', 'Commerce with Maths', 'Commerce without Maths', 'Humanities / Arts', 'Engineering / Tech UG', 'Pure Science / General UG', 'Exploring / Undecided']),
+      { id: 'ga-marks10', label: 'Class 10 Percentage / CGPA (Optional)', path: 'academics.class10Marks', input: 'text', placeholder: 'e.g., 88% or 9.2 CGPA' },
+      { id: 'ga-marks12', label: 'Class 12 / Latest Academic Score (Optional)', path: 'academics.class12Marks', input: 'text', placeholder: 'e.g., 84% / Appearing' }
+    ]},
+    { id: 'academics-subjects', step: 2, kind: 'subjects', section: 'Academics', title: 'Which subjects do you study?', subtitle: 'Tap every subject you currently study or plan to study.' },
+    { id: 'strengths-subjects', step: 3, kind: 'fields', section: 'Subject Strengths', title: 'What energises you, what drains you?', subtitle: 'Be honest — there are strong careers for every combination.', fields: [
+      F('ga-enjoyed', 'Subject You Enjoy Most *', 'strengths.enjoyedSubject', SUBJECT_OPTIONS),
+      F('ga-difficult', 'Subject You Find Most Challenging *', 'strengths.difficultSubject', SUBJECT_OPTIONS)
+    ]},
+    { id: 'strength-math', step: 3, kind: 'strength', key: 'mathComfort', section: 'Subject Strengths', title: 'Comfort with Mathematics?', subtitle: 'Mathematics & quantitative reasoning — rate yourself honestly.' },
+    { id: 'strength-physics', step: 3, kind: 'strength', key: 'physicsComfort', section: 'Subject Strengths', title: 'Comfort with Physics?', subtitle: 'Physics and systems logic — how natural does it feel?' },
+    { id: 'strength-chemistry', step: 3, kind: 'strength', key: 'chemistryComfort', section: 'Subject Strengths', title: 'Comfort with Chemistry?', subtitle: 'Chemistry and life sciences — how comfortable are you?' },
+    { id: 'strength-writing', step: 3, kind: 'strength', key: 'writingComfort', section: 'Subject Strengths', title: 'Comfort with writing & communication?', subtitle: 'Analytical writing, reading and expressing ideas clearly.' },
+    { id: 'learning-style', step: 4, kind: 'fields', section: 'Study Style', title: 'How do you learn best?', subtitle: 'Your preferred way of learning new things.', fields: [
+      F('ga-learning-style', 'Preferred Learning Style *', 'learning.learningStyle', ['Balanced (Concept + Real Projects)', 'Hands-On Building, Coding & Prototyping', 'Deep Conceptual Reading & First Principles', 'Visual Thinking, Sketching & Case Studies', 'Group Discussion, Teaching & Debate'])
+    ]},
+    { id: 'learning-complex', step: 4, kind: 'fields', section: 'Study Style', title: 'Do complex problems excite you?', subtitle: 'Multi-step puzzles with no obvious answer.', fields: [
+      F('ga-complex', 'Enjoyment of Complex Multi-Step Problems *', 'learning.complexProblemEnjoyment', ['High — I enjoy multi-step puzzles', 'Moderate — I like clear problems with real-world application', 'Practical — I prefer visual, human, or applied tasks over abstract puzzles'])
+    ]},
+    { id: 'learning-pressure', step: 4, kind: 'fields', section: 'Study Style', title: 'How do you handle timed exams?', subtitle: 'This balances exam-heavy paths against portfolio and holistic tracks.', fields: [
+      F('ga-pressure', 'Handling Timed Competitive Exams *', 'learning.examPressureHandling', ['Strong — I stay focused under timed conditions', 'Moderate — I perform well with mock practice', 'Anxious — High-stakes timed tests cause stress; I prefer continuous/portfolio evaluation'])
+    ]},
+    { id: 'learning-hours', step: 4, kind: 'fields', section: 'Study Style', title: 'How much do you study daily?', subtitle: 'Realistic self-study time on a normal day.', fields: [
+      F('ga-hours', 'Realistic Daily Self-Study Time *', 'learning.dailyStudyHours', ['1–2 Hours / day', '2–3 Hours / day', '3–4 Hours / day', '5–6 Hours / day', '6+ Hours / day (Focused Exam Prep)'])
+    ]},
+    ...ALL_SCENARIOS.map((sc, i) => ({
+      id: 'scenario-' + sc.id, step: i < 3 ? 5 : 6, kind: 'scenario', scenario: sc,
+      section: 'Real-World Scenarios',
+      title: sc.prompt.replace(/^\d+\.\s*/, ''),
+      subtitle: 'Choose the option that feels most genuinely like you — not what sounds most prestigious.'
+    })),
+    ...TRAITS_ANALYTICAL.map(tr => ({
+      id: 'trait-' + tr.key, step: 7, kind: 'trait', trait: tr,
+      section: 'Analytical & Execution', title: tr.label, subtitle: tr.desc
+    })),
+    ...TRAITS_CREATIVE.map(tr => ({
+      id: 'trait-' + tr.key, step: 8, kind: 'trait', trait: tr,
+      section: 'Creative & People', title: tr.label, subtitle: tr.desc
+    })),
+    { id: 'values-field', step: 9, kind: 'fields', section: 'Career Field & Values', title: 'Which field pulls you most?', subtitle: 'Your primary field of interest right now.', fields: [
+      F('ga-pref-field', 'Primary Field of Interest *', 'values.preferredField', ['Technology & Engineering', 'Science & Research', 'Medicine & Healthcare', 'Business, Finance & Economics', 'Design, Architecture & Media', 'Law, Public Policy & Civil Services', 'Open / Interdisciplinary'])
+    ]},
+    { id: 'values-environment', step: 9, kind: 'fields', section: 'Career Field & Values', title: 'Where do you see yourself working?', subtitle: 'Your preferred work environment and sector.', fields: [
+      F('ga-work-env', 'Preferred Work Environment', 'values.workEnvironment', ['Hybrid Product / R&D Studio', 'Laboratory / Research Institute', 'Clinical / Hospital / Direct People Care', 'Corporate / Finance / Strategy Office', 'Design Studio / Independent Creative Practice', 'Public Sector / Field Governance / Courts']),
+      F('ga-sector', 'Sector Preference', 'values.sectorPreference', ['Open to both Private & Government', 'Private Product / Tech / Corporate', 'Government Services / PSUs / National Labs', 'Academic Research & Teaching', 'Entrepreneurship / Independent Practice'])
+    ]},
+    { id: 'values-core', step: 9, kind: 'coreValues', section: 'Career Field & Values', title: 'What matters most in your career?', subtitle: 'Choose your top 1–3 career values.' },
+    { id: 'values-dislikes', step: 9, kind: 'dislikes', section: 'Career Field & Values', title: 'What do you want to avoid?', subtitle: 'Optional — UNLOST lowers conflicting options instead of forcing generic matches.' },
+    { id: 'mobility-degree', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Which degree do you want?', subtitle: 'Your preferred undergraduate track and postgraduate openness.', fields: [
+      F('ga-degree', 'Preferred Undergraduate Degree *', 'mobility.preferredDegree', ['B.Tech / B.E. (4 Years)', 'B.Sc / B.S. / Integrated BS-MS (3–5 Years)', 'MBBS / BDS / Allied Healthcare (4–5.5 Years)', 'B.Com / BBA / B.A. Economics (3–4 Years)', 'B.Des / B.Arch (4–5 Years)', 'B.A. LL.B / Integrated Law (5 Years)', 'B.A. Humanities / Psychology / Liberal Arts', 'Open / Flexible']),
+      F('ga-pg', 'Postgraduate Study Willingness', 'mobility.pgWillingness', ['Yes — Open to M.Tech / MS / MBA / PhD if needed', 'Prefer to start working directly after UG degree', 'Definitely planning PG / Specialization (MD, MS, PhD, MBA)'])
+    ]},
+    { id: 'mobility-place', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Government or private? Near or far?', subtitle: 'Where and what kind of university fits you.', fields: [
+      F('ga-ownership', 'Government or Private University?', 'mobility.ownershipPref', ['Open to both Government & Private', 'Government universities preferred', 'Private universities preferred']),
+      F('ga-relocate', 'Relocation Comfort in India', 'mobility.relocationOpenness', ['Open anywhere in India', 'Prefer major education hubs / nearby states', 'Prefer staying in my home state / city'])
+    ]},
+    { id: 'mobility-future', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Abroad dreams? Money priority?', subtitle: 'International study and your long-term financial priority.', fields: [
+      F('ga-abroad', 'International Study Consideration', 'mobility.studyAbroad', ['Focused on Indian universities', 'Maybe later for Postgraduate / Research', 'Actively considering international UG / PG with scholarships']),
+      F('ga-salary', 'Long-Term Financial Priority', 'mobility.salaryExpectation', ['Balanced Early Stability & Long-Term Growth', 'High Early Compensation (competitive tech / finance / consulting focus)', 'Stability & Purpose First (public service, research, medicine, teaching)'])
+    ]},
+    { id: 'budget-main', step: 11, kind: 'fields', section: 'Budget (Optional)', title: 'What budget feels comfortable?', subtitle: 'Optional — helps highlight affordable public colleges and scholarships.', fields: [
+      F('ga-budget', 'Comfortable Annual Education Budget', 'budget.annualBudget', ['Under INR 50,000 / year (Public / Govt Subsidized)', 'INR 50,000 – 1 Lakh / year', 'INR 1–3 Lakhs / year', 'INR 3–6 Lakhs / year', 'INR 6–12 Lakhs / year', 'Flexible / Above INR 12 Lakhs / year']),
+      F('ga-hostel', 'Hostel Requirement', 'budget.hostelRequirement', ['Yes — Campus Hostel Preferred', 'Day Scholar / Local Commute Preferred', 'Flexible (Hostel or PG)'])
+    ]},
+    { id: 'budget-aid', step: 11, kind: 'fields', section: 'Budget (Optional)', title: 'Scholarship & aid planning', subtitle: 'Optional, private, and never affects career fit scores.', fields: [
+      F('ga-scholarship', 'Scholarship / Need-Based Aid Relevance', 'budget.scholarshipNeeded', ['Essential — Actively need scholarship / fee waiver', 'Yes — Active Scholarship Support Helps', 'Merit Scholarships Only / Not Essential']),
+      F('ga-nonitr', 'Family Income Tax Return (ITR) Status', 'budget.nonItrNeeded', ['No / Family files ITR', 'Yes — Need Non-ITR / State Income Certificate guidance', 'Not Sure Yet'])
+    ]}
+  ];
+  const TOTAL_CARDS = CARD_DEFS.length;
+
   function esc(str) {
     if (window.UnlostApp && typeof window.UnlostApp.escapeHtml === 'function') {
       return window.UnlostApp.escapeHtml(str);
@@ -165,6 +253,7 @@
 
     return {
       currentStep: 1,
+      currentCard: 0,
       savedAt: null,
       basics: {
         fullName: profile.fullName || (window.UnlostAuth && window.UnlostAuth.getDisplayName ? window.UnlostAuth.getDisplayName() : ''),
@@ -245,6 +334,10 @@
     draft: null,
     latestResult: null,
     showResumeBanner: false,
+    _lastRenderedStep: null,
+    _lastRenderedCard: null,
+    _autoAdvanceTimer: null,
+    _suppressClickUntil: 0,
 
     init() {
       this.draft = this.loadDraft();
@@ -290,7 +383,12 @@
           budget: { ...base.budget, ...(parsed.budget || {}) },
           completedSteps: Array.isArray(parsed.completedSteps) ? parsed.completedSteps : []
         };
-        if (merged.savedAt && (merged.currentStep > 1 || merged.completedSteps.length > 0)) {
+        if (typeof merged.currentCard !== 'number' || merged.currentCard < 0 || merged.currentCard > TOTAL_CARDS) {
+          const first = CARD_DEFS.findIndex(c => c.step === merged.currentStep);
+          merged.currentCard = merged.currentStep >= 12 ? TOTAL_CARDS : Math.max(0, first);
+        }
+        merged.currentStep = merged.currentCard >= TOTAL_CARDS ? 12 : CARD_DEFS[merged.currentCard].step;
+        if (merged.savedAt && (merged.currentCard > 0 || merged.completedSteps.length > 0)) {
           this.showResumeBanner = true;
         }
         return merged;
@@ -308,8 +406,8 @@
         const isAuthed = Boolean(window.UnlostAuth && window.UnlostAuth.isAuthenticated());
         window.UnlostApp.showToast(
           isAuthed
-            ? `Progress saved at Step ${this.draft.currentStep} of 12`
-            : `Progress saved locally at Step ${this.draft.currentStep} of 12 — resume anytime`
+            ? `Progress saved at Card ${Math.min(this.draft.currentCard + 1, TOTAL_CARDS)} of ${TOTAL_CARDS}`
+            : `Progress saved locally at Card ${Math.min(this.draft.currentCard + 1, TOTAL_CARDS)} of ${TOTAL_CARDS} — resume anytime`
         );
       }
     },
@@ -320,10 +418,11 @@
       } catch {}
       this.showResumeBanner = false;
       this.latestResult = null;
+      this._lastRenderedCard = null;
       this.draft = defaultDraft();
       this.render();
       if (window.UnlostApp && typeof window.UnlostApp.showToast === 'function') {
-        window.UnlostApp.showToast('Started a fresh 12-Step Career DNA Assessment');
+        window.UnlostApp.showToast('Started a fresh Career DNA Assessment');
       }
     },
 
@@ -761,39 +860,122 @@
       }
     },
 
-    goToStep(targetStep) {
-      if (targetStep < 1 || targetStep > 12) return;
+    // ---- Card navigation (one question per card) ----
+    currentCardDef() {
+      return CARD_DEFS[Math.min(this.draft.currentCard, TOTAL_CARDS - 1)];
+    },
 
-      // Validate current step before moving forward
-      if (targetStep > this.draft.currentStep && this.draft.currentStep <= 10) {
-        const err = this.validateStep(this.draft.currentStep);
-        if (err) {
-          this.showStepError(err);
-          return;
+    validateCard(card) {
+      const d = this.draft;
+      if (!card) return null;
+      if (card.id === 'basics-who') {
+        if (String(d.basics.fullName || '').trim().length < 2) return 'Please enter your full name (at least 2 characters) to personalise your report.';
+        if (!d.basics.educationLevel) return 'Please select your current educational stage.';
+      }
+      if (card.id === 'academics-stream' && !d.academics.stream) return 'Please choose your academic stream.';
+      if (card.id === 'academics-subjects' && (!Array.isArray(d.academics.subjects) || d.academics.subjects.length === 0)) {
+        return 'Please select at least one subject you study or plan to study.';
+      }
+      if (card.kind === 'scenario' && !d.scenarios[card.scenario.id]) {
+        return 'Pick the option that feels most like you, then swipe or tap Next.';
+      }
+      if (card.id === 'values-field' && !d.values.preferredField) return 'Please select your preferred career field.';
+      if (card.id === 'values-core' && (!Array.isArray(d.values.coreValues) || d.values.coreValues.length === 0)) {
+        return 'Please choose at least one core value that matters to your career.';
+      }
+      if (card.id === 'mobility-degree' && !d.mobility.preferredDegree) return 'Please select your preferred undergraduate degree track.';
+      return null;
+    },
+
+    firstMissingCardIndex() {
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        if (this.validateCard(CARD_DEFS[i])) return i;
+      }
+      // Step-level meaning preserved: any step validation failure
+      // maps back to that step's first card.
+      const status = this.getCompletionStatus();
+      if (!status.allValid && status.firstMissing) {
+        const idx = CARD_DEFS.findIndex(c => c.step === status.firstMissing);
+        if (idx > -1) return idx;
+      }
+      return -1;
+    },
+
+    goToCard(index) {
+      if (this._autoAdvanceTimer) { clearTimeout(this._autoAdvanceTimer); this._autoAdvanceTimer = null; }
+      const target = Math.max(0, Math.min(index, TOTAL_CARDS));
+      const current = this.draft.currentCard;
+
+      if (target > current && current < TOTAL_CARDS) {
+        // Validate every card being skipped over, in order.
+        for (let i = current; i < target; i++) {
+          const err = this.validateCard(CARD_DEFS[i]);
+          if (err) {
+            if (i !== current) { this.draft.currentCard = i; this.draft.currentStep = CARD_DEFS[i].step; this.saveDraft(false); this.render(); }
+            this.showStepError(err);
+            return;
+          }
         }
-        this.markStepCompleted(this.draft.currentStep);
+        // Crossing a step boundary keeps the old step validation meaning.
+        const fromStep = CARD_DEFS[current].step;
+        const toStep = target >= TOTAL_CARDS ? 12 : CARD_DEFS[target].step;
+        for (let st = fromStep; st < toStep; st++) {
+          const err = this.validateStep(st);
+          if (err) { this.showStepError(err); return; }
+          this.markStepCompleted(st);
+        }
       }
 
-      if (targetStep === 12) {
-        const status = this.getCompletionStatus();
-        if (!status.allValid && status.firstMissing) {
-          this.draft.currentStep = status.firstMissing;
-          this.saveDraft(false);
-          this.render();
-          this.showStepError(`Please complete Step ${status.firstMissing} first: ${this.validateStep(status.firstMissing)}`);
-          return;
-        }
-        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(n => this.markStepCompleted(n));
-        if (!this.draft.budget.skipped) this.markStepCompleted(11);
-        const res = this.computeAssessmentResult();
-        this.persistCompletedResult(res);
-      }
+      if (target >= TOTAL_CARDS) { this.finishAssessment(); return; }
 
       this.showResumeBanner = false;
-      this.draft.currentStep = targetStep;
+      this.draft.currentCard = target;
+      this.draft.currentStep = CARD_DEFS[target].step;
+      this.saveDraft(false);
+      this.render();
+    },
+
+    nextCard() { this.goToCard(this.draft.currentCard + 1); },
+    prevCard() { this.goToCard(this.draft.currentCard - 1); },
+
+    finishAssessment() {
+      const missing = this.firstMissingCardIndex();
+      if (missing > -1) {
+        this.draft.currentCard = missing;
+        this.draft.currentStep = CARD_DEFS[missing].step;
+        this.saveDraft(false);
+        this.render();
+        this.showStepError(this.validateCard(CARD_DEFS[missing]) || this.validateStep(CARD_DEFS[missing].step) || 'Please complete this card first.');
+        return;
+      }
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(n => this.markStepCompleted(n));
+      if (!this.draft.budget.skipped) this.markStepCompleted(11);
+      const res = this.computeAssessmentResult();
+      this.persistCompletedResult(res);
+      this.showResumeBanner = false;
+      this.draft.currentCard = TOTAL_CARDS;
+      this.draft.currentStep = 12;
       this.saveDraft(false);
       this.render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    // Legacy entry point (results "Edit Responses", external links).
+    goToStep(targetStep) {
+      if (targetStep < 1 || targetStep > 12) return;
+      if (targetStep === 12) { this.goToCard(TOTAL_CARDS); return; }
+      const idx = CARD_DEFS.findIndex(c => c.step === targetStep);
+      if (idx > -1) this.goToCard(idx);
+    },
+
+    scheduleAutoAdvance() {
+      if (this._autoAdvanceTimer) clearTimeout(this._autoAdvanceTimer);
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const fromCard = this.draft.currentCard;
+      this._autoAdvanceTimer = setTimeout(() => {
+        this._autoAdvanceTimer = null;
+        if (this.draft.currentCard === fromCard) this.nextCard();
+      }, reduced ? 180 : 520);
     },
 
     showStepError(msg) {
@@ -801,7 +983,14 @@
       if (box) {
         box.textContent = msg;
         box.style.display = 'block';
-        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      // Gentle nudge so a blocked swipe/next is felt, not just read.
+      const card = document.getElementById('survey-card');
+      if (card) {
+        card.classList.remove('is-shaking');
+        void card.offsetWidth;
+        card.classList.add('is-shaking');
+        setTimeout(() => card.classList.remove('is-shaking'), 500);
       }
     },
 
@@ -847,76 +1036,172 @@
       `;
     },
 
+    getPath(path) {
+      return path.split('.').reduce((obj, k) => (obj ? obj[k] : undefined), this.draft);
+    },
+
+    renderField(field) {
+      const value = this.getPath(field.path) ?? '';
+      if (field.input) {
+        return `
+          <div class="form-group survey-field">
+            <label class="form-label" for="${field.id}">${esc(field.label)}</label>
+            <input type="${field.input}" id="${field.id}" class="form-input survey-input" placeholder="${esc(field.placeholder || '')}" value="${esc(value)}" autocomplete="off">
+          </div>`;
+      }
+      return `
+        <div class="form-group survey-field">
+          <label class="form-label" for="${field.id}">${esc(field.label)}</label>
+          <select id="${field.id}" class="form-select">
+            ${field.options.map(v => `<option value="${esc(v)}" ${value === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+          </select>
+        </div>`;
+    },
+
+    renderRatingCircles(attrKey, key, val) {
+      return `
+        <div class="survey-rating" role="group" aria-label="Rate 1 to 5">
+          ${[1, 2, 3, 4, 5].map(n => `
+            <button type="button" class="comfort-btn survey-rating-btn ${Number(val) === n ? 'is-selected' : ''}" ${attrKey}="${esc(key)}" data-${attrKey === 'data-trait-key' ? 'trait' : 'strength'}-val="${n}" aria-pressed="${Number(val) === n ? 'true' : 'false'}" aria-label="${n} of 5">${n}</button>
+          `).join('')}
+        </div>
+        <div class="survey-rating-scale"><span>1 · Developing</span><span>5 · Strong</span></div>`;
+    },
+
+    renderCardBody(card) {
+      const d = this.draft;
+      if (card.kind === 'fields') {
+        return `<div class="survey-fields">${card.fields.map(f => this.renderField(f)).join('')}</div>`;
+      }
+      if (card.kind === 'subjects') {
+        const a = d.academics;
+        return `
+          <div class="survey-chip-count">${a.subjects.length} selected</div>
+          <div class="subject-check-grid survey-chip-grid">
+            ${SUBJECT_OPTIONS.map(sub => {
+              const selected = (a.subjects || []).includes(sub);
+              return `<button type="button" class="subject-toggle ${selected ? 'is-selected' : ''}" data-subject="${esc(sub)}" aria-pressed="${selected ? 'true' : 'false'}">${esc(sub)}</button>`;
+            }).join('')}
+          </div>`;
+      }
+      if (card.kind === 'strength') {
+        return this.renderRatingCircles('data-strength-key', card.key, d.strengths[card.key]);
+      }
+      if (card.kind === 'trait') {
+        return this.renderRatingCircles('data-trait-key', card.trait.key, d.traits[card.trait.key] || 3);
+      }
+      if (card.kind === 'scenario') {
+        const sc = card.scenario;
+        const chosen = d.scenarios[sc.id];
+        return `
+          <div class="survey-options">
+            ${sc.options.map((opt, optIdx) => {
+              const isSel = chosen === opt.key;
+              return `
+                <button type="button" class="scenario-option ${isSel ? 'is-selected' : ''}" data-accent="${optIdx % 5}" data-sc-id="${esc(sc.id)}" data-sc-key="${esc(opt.key)}" aria-pressed="${isSel ? 'true' : 'false'}">
+                  <span class="scenario-letter" aria-hidden="true">${esc(opt.key)}</span>
+                  <span class="scenario-label">${esc(opt.label)}</span>
+                  <span class="scenario-check" aria-hidden="true">&#10003;</span>
+                </button>`;
+            }).join('')}
+          </div>`;
+      }
+      if (card.kind === 'coreValues') {
+        const v = d.values;
+        return `
+          <div class="survey-chip-count">${(v.coreValues || []).length} of 3 selected</div>
+          <div class="subject-check-grid survey-chip-grid survey-chip-grid-wide">
+            ${CORE_VALUES.map(val => {
+              const sel = (v.coreValues || []).includes(val);
+              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-value-chip="${esc(val)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(val)}</button>`;
+            }).join('')}
+          </div>`;
+      }
+      if (card.kind === 'dislikes') {
+        const v = d.values;
+        return `
+          <div class="subject-check-grid survey-chip-grid survey-chip-grid-wide">
+            ${DISLIKE_OPTIONS.map(opt => {
+              const sel = (v.dislikes || []).includes(opt.key);
+              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-dislike-chip="${esc(opt.key)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(opt.label)}</button>`;
+            }).join('')}
+          </div>`;
+      }
+      return '';
+    },
+
     render() {
       const root = document.getElementById('guided-assessment-root');
       if (!root) return;
 
-      const step = this.draft.currentStep;
-      const pct = Math.round((step / 12) * 100);
+      const cardIndex = Math.min(this.draft.currentCard, TOTAL_CARDS);
+      const isResults = cardIndex >= TOTAL_CARDS;
+      document.body.classList.toggle('survey-card-mode', !isResults);
+      document.body.classList.toggle('survey-results-mode', isResults);
+
+      const enterClass = this._lastRenderedCard === null || cardIndex === this._lastRenderedCard
+        ? ''
+        : (cardIndex > this._lastRenderedCard ? 'survey-card-enter-next' : 'survey-card-enter-prev');
+      this._lastRenderedCard = cardIndex;
+      this._lastRenderedStep = this.draft.currentStep;
+
+      if (isResults) {
+        root.innerHTML = `
+          <div id="wizard-error-box" role="alert" style="display:none;"></div>
+          <div class="charcoal-card survey-results-card ${enterClass}" id="survey-card">
+            ${this.renderStep12()}
+          </div>`;
+        this.bindStepInputs();
+        return;
+      }
+
+      const card = CARD_DEFS[cardIndex];
+      const pct = Math.round(((cardIndex + 1) / TOTAL_CARDS) * 100);
+      const isLast = cardIndex === TOTAL_CARDS - 1;
 
       const resumeHtml = this.showResumeBanner ? `
-        <div class="wizard-resume-banner" role="region" aria-label="Saved assessment draft">
-          <div>
-            <div style="font-size:0.74rem; font-family:var(--font-mono); letter-spacing:0.08em; color:var(--silver-light);">SAVED DRAFT RESTORED</div>
-            <div style="font-size:0.9rem; color: var(--navy-deep); margin-top:0.15rem;">
-              Resumed your 12-Step Career DNA Assessment at <strong>Step ${step} of 12</strong>.
-            </div>
-          </div>
+        <div class="wizard-resume-banner survey-resume" role="region" aria-label="Saved assessment draft">
+          <div style="font-size:0.88rem;">Welcome back — resumed at <strong>Card ${cardIndex + 1} of ${TOTAL_CARDS}</strong>.</div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" onclick="window.UnlostGuidedAssessment.dismissResumeBanner()">Continue Here</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.UnlostGuidedAssessment.dismissResumeBanner()">Continue</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.UnlostGuidedAssessment.resetAssessment()">Start Fresh</button>
           </div>
-        </div>
-      ` : '';
-
-      const stepperHtml = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
-          <span class="mono" style="font-size:0.76rem; color:var(--silver-light);">STEP ${String(step).padStart(2, '0')} OF 12 &middot; ${pct}% COMPLETE</span>
-          ${step < 12 ? `
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.UnlostGuidedAssessment.saveDraft(true)" style="font-size:0.78rem; padding:0.35rem 0.7rem;">
-              Save &amp; Resume Later
-            </button>
-          ` : ''}
-        </div>
-        <div class="wizard-progress-track" aria-hidden="true">
-          <div class="wizard-progress-fill" style="width:${pct}%;"></div>
-        </div>
-        <div class="wizard-stepper" role="tablist" aria-label="12-Step Career DNA Progress">
-          ${STEPS_META.map(m => {
-            const isActive = m.num === step;
-            const isDone = this.draft.completedSteps.includes(m.num);
-            return `
-              <button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" class="wizard-step-btn ${isActive ? 'is-active' : ''} ${isDone && !isActive ? 'is-complete' : ''}" onclick="window.UnlostGuidedAssessment.goToStep(${m.num})">
-                <span class="ws-num">${String(m.num).padStart(2, '0')} ${isDone && !isActive ? '✓' : ''}</span>
-                <span class="ws-label">${esc(m.short)}</span>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      let bodyHtml = '';
-      if (step === 1) bodyHtml = this.renderStep1();
-      else if (step === 2) bodyHtml = this.renderStep2();
-      else if (step === 3) bodyHtml = this.renderStep3();
-      else if (step === 4) bodyHtml = this.renderStep4();
-      else if (step === 5) bodyHtml = this.renderScenarioStep(5, SCENARIOS_PART_1, 'Real-World Problem Scenarios — Part I');
-      else if (step === 6) bodyHtml = this.renderScenarioStep(6, SCENARIOS_PART_2, 'Real-World Problem Scenarios — Part II');
-      else if (step === 7) bodyHtml = this.renderTraitsStep(7, TRAITS_ANALYTICAL, 'Analytical & Execution Style');
-      else if (step === 8) bodyHtml = this.renderTraitsStep(8, TRAITS_CREATIVE, 'Creative, Curiosity & People Style');
-      else if (step === 9) bodyHtml = this.renderStep9();
-      else if (step === 10) bodyHtml = this.renderStep10();
-      else if (step === 11) bodyHtml = this.renderStep11();
-      else if (step === 12) bodyHtml = this.renderStep12();
+        </div>` : '';
 
       root.innerHTML = `
         ${resumeHtml}
-        ${stepperHtml}
-        <div id="wizard-error-box" role="alert" style="display:none; padding:0.85rem 1rem; margin-bottom:1.25rem; border-radius:10px; border: 1px solid var(--border-subtle); background: var(--bg-tint); color: var(--navy-deep); font-size:0.88rem; font-weight:500;"></div>
-        <div class="charcoal-card" style="padding: 1.75rem;">
-          ${bodyHtml}
-        </div>
-      `;
+        <div class="survey-deck">
+          <div class="survey-ghost survey-ghost-back" aria-hidden="true"></div>
+          <div class="survey-ghost survey-ghost-mid" aria-hidden="true"></div>
+          <article class="charcoal-card survey-card survey-question-card ${enterClass}" id="survey-card" aria-label="Question card ${cardIndex + 1} of ${TOTAL_CARDS}">
+            <header class="survey-card-head">
+              <div class="survey-card-meta">
+                <span class="survey-card-section">${esc(card.section)}</span>
+                <span class="survey-card-count">Card ${cardIndex + 1} of ${TOTAL_CARDS}</span>
+              </div>
+              <div class="survey-progress-track" aria-hidden="true">
+                <div class="survey-progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </header>
+            <div class="survey-card-main">
+              <h2 class="survey-question">${esc(card.title)}</h2>
+              ${card.subtitle ? `<p class="survey-subtitle">${esc(card.subtitle)}</p>` : ''}
+              <div class="survey-card-body">
+                ${this.renderCardBody(card)}
+              </div>
+            </div>
+            <div id="wizard-error-box" class="survey-error" role="alert" style="display:none;"></div>
+            <footer class="survey-card-nav">
+              ${cardIndex > 0
+                ? `<button type="button" class="btn btn-outline btn-sm survey-nav-btn" onclick="window.UnlostGuidedAssessment.prevCard()">&larr; Back</button>`
+                : '<span class="survey-nav-spacer"></span>'}
+              <button type="button" class="survey-save-btn" onclick="window.UnlostGuidedAssessment.saveDraft(true)" aria-label="Save progress">Save</button>
+              ${card.step === 11 ? `<button type="button" class="survey-skip-btn" onclick="window.UnlostGuidedAssessment.skipBudgetAndFinish()">Skip</button>` : ''}
+              <button type="button" class="btn btn-primary survey-nav-btn survey-next-btn" onclick="window.UnlostGuidedAssessment.nextCard()">${isLast ? 'See My Results &rarr;' : 'Next Card &rarr;'}</button>
+            </footer>
+            <div class="survey-swipe-hint" aria-hidden="true"><span>&larr;</span> Swipe card &middot; left for next, right to go back <span>&rarr;</span></div>
+          </article>
+        </div>`;
 
       this.bindStepInputs();
     },
@@ -926,496 +1211,9 @@
       this.render();
     },
 
-    renderNavFooter(stepNum, nextLabel, extraHtml) {
-      return `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-subtle);">
-          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
-            ${stepNum > 1 ? `<button type="button" class="btn btn-outline btn-sm" onclick="window.UnlostGuidedAssessment.goToStep(${stepNum - 1})">&larr; Previous</button>` : '<span></span>'}
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.UnlostGuidedAssessment.saveDraft(true)">Save Progress</button>
-          </div>
-          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-            ${extraHtml || ''}
-            <button type="button" class="btn btn-primary" onclick="window.UnlostGuidedAssessment.goToStep(${stepNum + 1})">${esc(nextLabel || 'Next Step →')}</button>
-          </div>
-        </div>
-      `;
-    },
-
-    renderStep1() {
-      const b = this.draft.basics;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 01 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Student Basics &amp; Current Stage</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Helps UNLOST tailor entrance exam timelines, degree options, and regional context accurately to your stage.</p>
-
-        <div class="two-col-form" style="gap:1.1rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-name">Full Name *</label>
-            <input type="text" id="ga-name" class="form-input" placeholder="e.g., Aarav Sharma" value="${esc(b.fullName)}">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-level">Current Education Stage *</label>
-            <select id="ga-level" class="form-select">
-              ${['Class 9–10 Student', 'Class 11 Student', 'Class 12 / Appearing', 'Drop Year / Exam Aspirant', 'Undergraduate Student', 'Graduate / Working'].map(v => `<option value="${esc(v)}" ${b.educationLevel === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-class">Current Class / Year</label>
-            <input type="text" id="ga-class" class="form-input" placeholder="e.g., Class 12 / B.Tech Year 1" value="${esc(b.currentClass)}">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-board">Board / University</label>
-            <select id="ga-board" class="form-select">
-              ${['CBSE', 'ICSE / ISC', 'State Board', 'IB / Cambridge (IGCSE/A-Levels)', 'NIOS / Open Schooling', 'Central / State / Private University'].map(v => `<option value="${esc(v)}" ${b.board === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-year">Target Admission / Milestone Year</label>
-            <select id="ga-year" class="form-select">
-              ${['2026', '2027', '2028', '2029', '2030+'].map(v => `<option value="${esc(v)}" ${b.academicYear === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-location">Home State / Preferred Region</label>
-            <input type="text" id="ga-location" class="form-input" placeholder="e.g., Maharashtra, Delhi NCR, Tamil Nadu" value="${esc(b.preferredLocation)}">
-          </div>
-        </div>
-        ${this.renderNavFooter(1, 'Next: Academic Stream →')}
-      `;
-    },
-
-    renderStep2() {
-      const a = this.draft.academics;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 02 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Academic Stream, Subjects &amp; Performance</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Your subject combination directly affects Indian entrance eligibility (such as NEET, JEE, UCEED, and CUET).</p>
-
-        <div class="two-col-form" style="gap:1.1rem; margin-bottom:1.25rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-stream">Academic Stream *</label>
-            <select id="ga-stream" class="form-select">
-              ${['Science (PCM)', 'Science (PCB)', 'Science (PCMB)', 'Commerce with Maths', 'Commerce without Maths', 'Humanities / Arts', 'Engineering / Tech UG', 'Pure Science / General UG', 'Exploring / Undecided'].map(v => `<option value="${esc(v)}" ${a.stream === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-marks10">Class 10 Percentage / CGPA (Optional)</label>
-            <input type="text" id="ga-marks10" class="form-input" placeholder="e.g., 88% or 9.2 CGPA" value="${esc(a.class10Marks)}">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-marks12">Class 12 / Latest Academic Score (Optional)</label>
-            <input type="text" id="ga-marks12" class="form-input" placeholder="e.g., 84% / Appearing" value="${esc(a.class12Marks)}">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Select Your Current or Planned Subjects * (${a.subjects.length} selected)</label>
-          <div class="subject-check-grid" style="margin-top:0.5rem;">
-            ${SUBJECT_OPTIONS.map(sub => {
-              const selected = (a.subjects || []).includes(sub);
-              return `<button type="button" class="subject-toggle ${selected ? 'is-selected' : ''}" data-subject="${esc(sub)}" aria-pressed="${selected ? 'true' : 'false'}">${esc(sub)}</button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        ${this.renderNavFooter(2, 'Next: Subject Strengths →')}
-      `;
-    },
-
-    renderStep3() {
-      const s = this.draft.strengths;
-      const scaleRow = (key, label, val) => `
-        <div class="trait-row">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <span style="font-size:0.9rem; font-weight:600; color: var(--navy-deep);">${esc(label)}</span>
-            <span class="mono" style="font-size:0.78rem; color:var(--silver-light);">${val} / 5</span>
-          </div>
-          <div class="comfort-scale">
-            ${[1, 2, 3, 4, 5].map(n => `
-              <button type="button" class="comfort-btn ${Number(val) === n ? 'is-selected' : ''}" data-strength-key="${esc(key)}" data-strength-val="${n}">
-                ${n} ${n === 1 ? '· Low' : n === 5 ? '· High' : ''}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `;
-
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 03 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Subject Strengths &amp; Comfort</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Be honest about what energizes you versus what drains you—there are strong careers for every combination.</p>
-
-        <div class="two-col-form" style="gap:1.1rem; margin-bottom:1.35rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-enjoyed">Subject You Enjoy Most *</label>
-            <select id="ga-enjoyed" class="form-select">
-              ${SUBJECT_OPTIONS.map(v => `<option value="${esc(v)}" ${s.enjoyedSubject === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-difficult">Subject You Find Most Challenging *</label>
-            <select id="ga-difficult" class="form-select">
-              ${SUBJECT_OPTIONS.map(v => `<option value="${esc(v)}" ${s.difficultSubject === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:0.85rem;">
-          ${scaleRow('mathComfort', 'Comfort with Mathematics & Quantitative Reasoning', s.mathComfort)}
-          ${scaleRow('physicsComfort', 'Comfort with Physics / Systems Logic', s.physicsComfort)}
-          ${scaleRow('chemistryComfort', 'Comfort with Chemistry / Life Sciences', s.chemistryComfort)}
-          ${scaleRow('writingComfort', 'Comfort with Analytical Writing, Reading & Communication', s.writingComfort)}
-        </div>
-
-        ${this.renderNavFooter(3, 'Next: Study Style →')}
-      `;
-    },
-
-    renderStep4() {
-      const l = this.draft.learning;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 04 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Learning Style &amp; Exam Readiness</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Helps balance exam-heavy pathways (JEE/NEET/UPSC) against portfolio, interview, and holistic admission tracks.</p>
-
-        <div class="two-col-form" style="gap:1.15rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-learning-style">Preferred Learning Style *</label>
-            <select id="ga-learning-style" class="form-select">
-              ${[
-                'Balanced (Concept + Real Projects)',
-                'Hands-On Building, Coding & Prototyping',
-                'Deep Conceptual Reading & First Principles',
-                'Visual Thinking, Sketching & Case Studies',
-                'Group Discussion, Teaching & Debate'
-              ].map(v => `<option value="${esc(v)}" ${l.learningStyle === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-complex">Enjoyment of Complex Multi-Step Problems *</label>
-            <select id="ga-complex" class="form-select">
-              ${[
-                'High — I enjoy multi-step puzzles',
-                'Moderate — I like clear problems with real-world application',
-                'Practical — I prefer visual, human, or applied tasks over abstract puzzles'
-              ].map(v => `<option value="${esc(v)}" ${l.complexProblemEnjoyment === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-pressure">Handling Timed Competitive Exams *</label>
-            <select id="ga-pressure" class="form-select">
-              ${[
-                'Strong — I stay focused under timed conditions',
-                'Moderate — I perform well with mock practice',
-                'Anxious — High-stakes timed tests cause stress; I prefer continuous/portfolio evaluation'
-              ].map(v => `<option value="${esc(v)}" ${l.examPressureHandling === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-hours">Realistic Daily Self-Study Time *</label>
-            <select id="ga-hours" class="form-select">
-              ${[
-                '1–2 Hours / day',
-                '2–3 Hours / day',
-                '3–4 Hours / day',
-                '5–6 Hours / day',
-                '6+ Hours / day (Focused Exam Prep)'
-              ].map(v => `<option value="${esc(v)}" ${l.dailyStudyHours === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        ${this.renderNavFooter(4, 'Next: Real-World Scenarios I →')}
-      `;
-    },
-
-    renderScenarioStep(stepNum, scenarios, heading) {
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP ${String(stepNum).padStart(2, '0')} OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">${esc(heading)}</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">Choose the option that feels most genuinely like you—not what sounds most prestigious.</p>
-
-        <div style="display:flex; flex-direction:column; gap:1.5rem;">
-          ${scenarios.map(sc => {
-            const chosen = this.draft.scenarios[sc.id];
-            return `
-              <div>
-                <div style="font-size:0.95rem; font-weight:600; color: var(--navy-deep); margin-bottom:0.7rem; line-height:1.5;">${esc(sc.prompt)}</div>
-                <div style="display:flex; flex-direction:column; gap:0.55rem;">
-                  ${sc.options.map(opt => {
-                    const isSel = chosen === opt.key;
-                    return `
-                      <button type="button" class="scenario-option ${isSel ? 'is-selected' : ''}" data-sc-id="${esc(sc.id)}" data-sc-key="${esc(opt.key)}" aria-pressed="${isSel ? 'true' : 'false'}">
-                        <span class="scenario-letter">${esc(opt.key)}</span>
-                        <span>${esc(opt.label)}</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        ${this.renderNavFooter(stepNum, stepNum === 5 ? 'Next: Scenarios Part II →' : 'Next: Analytical Traits →')}
-      `;
-    },
-
-    renderTraitsStep(stepNum, traitsList, heading) {
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP ${String(stepNum).padStart(2, '0')} OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">${esc(heading)}</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Rate how naturally each statement reflects how you currently work (1 = Developing, 5 = Strong Natural Habit).</p>
-
-        <div style="display:flex; flex-direction:column; gap:0.85rem;">
-          ${traitsList.map(tr => {
-            const val = this.draft.traits[tr.key] || 3;
-            return `
-              <div class="trait-row">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
-                  <div>
-                    <div style="font-size:0.92rem; font-weight:600; color: var(--navy-deep);">${esc(tr.label)}</div>
-                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.15rem;">${esc(tr.desc)}</div>
-                  </div>
-                  <span class="mono" style="font-size:0.8rem; color:var(--silver-light); white-space:nowrap;">${val} / 5</span>
-                </div>
-                <div class="comfort-scale">
-                  ${[1, 2, 3, 4, 5].map(n => `
-                    <button type="button" class="comfort-btn ${Number(val) === n ? 'is-selected' : ''}" data-trait-key="${esc(tr.key)}" data-trait-val="${n}">
-                      ${n}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-
-        ${this.renderNavFooter(stepNum, stepNum === 7 ? 'Next: Creative & People Traits →' : 'Next: Career Field & Values →')}
-      `;
-    },
-
-    renderStep9() {
-      const v = this.draft.values;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 09 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Career Field, Values &amp; Work Environment</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Clarify the kind of domain, environment, and personal priorities you want your career to support.</p>
-
-        <div class="two-col-form" style="gap:1.1rem; margin-bottom:1.35rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-pref-field">Primary Field of Interest *</label>
-            <select id="ga-pref-field" class="form-select">
-              ${[
-                'Technology & Engineering',
-                'Science & Research',
-                'Medicine & Healthcare',
-                'Business, Finance & Economics',
-                'Design, Architecture & Media',
-                'Law, Public Policy & Civil Services',
-                'Open / Interdisciplinary'
-              ].map(opt => `<option value="${esc(opt)}" ${v.preferredField === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-work-env">Preferred Work Environment</label>
-            <select id="ga-work-env" class="form-select">
-              ${[
-                'Hybrid Product / R&D Studio',
-                'Laboratory / Research Institute',
-                'Clinical / Hospital / Direct People Care',
-                'Corporate / Finance / Strategy Office',
-                'Design Studio / Independent Creative Practice',
-                'Public Sector / Field Governance / Courts'
-              ].map(opt => `<option value="${esc(opt)}" ${v.workEnvironment === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-sector">Sector Preference</label>
-            <select id="ga-sector" class="form-select">
-              ${[
-                'Open to both Private & Government',
-                'Private Product / Tech / Corporate',
-                'Government Services / PSUs / National Labs',
-                'Academic Research & Teaching',
-                'Entrepreneurship / Independent Practice'
-              ].map(opt => `<option value="${esc(opt)}" ${v.sectorPreference === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom:1.35rem;">
-          <label class="form-label">Select Your Top Career Values * (choose 1–3)</label>
-          <div class="subject-check-grid" style="margin-top:0.5rem;">
-            ${CORE_VALUES.map(val => {
-              const sel = (v.coreValues || []).includes(val);
-              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-value-chip="${esc(val)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(val)}</button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">What Do You Want to Avoid? (Optional — Dislikes &amp; Dealbreakers)</label>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin:0.2rem 0 0.55rem;">Select work styles you dislike so UNLOST lowers conflicting options instead of forcing generic matches.</p>
-          <div class="subject-check-grid">
-            ${DISLIKE_OPTIONS.map(opt => {
-              const sel = (v.dislikes || []).includes(opt.key);
-              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-dislike-chip="${esc(opt.key)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(opt.label)}</button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        ${this.renderNavFooter(9, 'Next: Education & Mobility →')}
-      `;
-    },
-
-    renderStep10() {
-      const m = this.draft.mobility;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 10 OF 12 &middot; REQUIRED</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Degree Goals, Postgraduate &amp; Mobility</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Aligns recommended pathways with how many years you want to study and where you are willing to relocate.</p>
-
-        <div class="two-col-form" style="gap:1.1rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-degree">Preferred Undergraduate Degree *</label>
-            <select id="ga-degree" class="form-select">
-              ${[
-                'B.Tech / B.E. (4 Years)',
-                'B.Sc / B.S. / Integrated BS-MS (3–5 Years)',
-                'MBBS / BDS / Allied Healthcare (4–5.5 Years)',
-                'B.Com / BBA / B.A. Economics (3–4 Years)',
-                'B.Des / B.Arch (4–5 Years)',
-                'B.A. LL.B / Integrated Law (5 Years)',
-                'B.A. Humanities / Psychology / Liberal Arts',
-                'Open / Flexible'
-              ].map(opt => `<option value="${esc(opt)}" ${m.preferredDegree === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-pg">Postgraduate Study Willingness</label>
-            <select id="ga-pg" class="form-select">
-              ${[
-                'Yes — Open to M.Tech / MS / MBA / PhD if needed',
-                'Prefer to start working directly after UG degree',
-                'Definitely planning PG / Specialization (MD, MS, PhD, MBA)'
-              ].map(opt => `<option value="${esc(opt)}" ${m.pgWillingness === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-relocate">Relocation Comfort in India</label>
-            <select id="ga-relocate" class="form-select">
-              ${[
-                'Open anywhere in India',
-                'Prefer major education hubs / nearby states',
-                'Prefer staying in my home state / city'
-              ].map(opt => `<option value="${esc(opt)}" ${m.relocationOpenness === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-ownership">Government or Private University?</label>
-            <select id="ga-ownership" class="form-select">
-              ${[
-                'Open to both Government & Private',
-                'Government universities preferred',
-                'Private universities preferred'
-              ].map(opt => `<option value="${esc(opt)}" ${(m.ownershipPref || 'Open to both Government & Private') === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-abroad">International Study Consideration</label>
-            <select id="ga-abroad" class="form-select">
-              ${[
-                'Focused on Indian universities',
-                'Maybe later for Postgraduate / Research',
-                'Actively considering international UG / PG with scholarships'
-              ].map(opt => `<option value="${esc(opt)}" ${m.studyAbroad === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group" style="grid-column: 1 / -1;">
-            <label class="form-label" for="ga-salary">Long-Term Financial Priority</label>
-            <select id="ga-salary" class="form-select">
-              ${[
-                'Balanced Early Stability & Long-Term Growth',
-                'High Early Compensation (competitive tech / finance / consulting focus)',
-                'Stability & Purpose First (public service, research, medicine, teaching)'
-              ].map(opt => `<option value="${esc(opt)}" ${m.salaryExpectation === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        ${this.renderNavFooter(10, 'Next: Budget & Financial Aid (Optional) →')}
-      `;
-    },
-
-    renderStep11() {
-      const f = this.draft.budget;
-      return `
-        <div class="card-meta-line" style="margin-bottom:0.45rem;">STEP 11 OF 12 &middot; OPTIONAL</div>
-        <h2 class="card-title" style="font-size:1.38rem; margin-bottom:0.35rem;">Budget, Hostel &amp; Scholarship Planning</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.45rem;">Optional — sharing your realistic budget lets UNLOST highlight affordable public colleges and Non-ITR-friendly scholarships in your results and PDF report.</p>
-
-        <div class="two-col-form" style="gap:1.1rem;">
-          <div class="form-group">
-            <label class="form-label" for="ga-budget">Comfortable Annual Education Budget</label>
-            <select id="ga-budget" class="form-select">
-              ${[
-                'Under INR 50,000 / year (Public / Govt Subsidized)',
-                'INR 50,000 – 1 Lakh / year',
-                'INR 1–3 Lakhs / year',
-                'INR 3–6 Lakhs / year',
-                'INR 6–12 Lakhs / year',
-                'Flexible / Above INR 12 Lakhs / year'
-              ].map(opt => `<option value="${esc(opt)}" ${f.annualBudget === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-hostel">Hostel Requirement</label>
-            <select id="ga-hostel" class="form-select">
-              ${[
-                'Yes — Campus Hostel Preferred',
-                'Day Scholar / Local Commute Preferred',
-                'Flexible (Hostel or PG)'
-              ].map(opt => `<option value="${esc(opt)}" ${f.hostelRequirement === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-scholarship">Scholarship / Need-Based Aid Relevance</label>
-            <select id="ga-scholarship" class="form-select">
-              ${[
-                'Essential — Actively need scholarship / fee waiver',
-                'Yes — Active Scholarship Support Helps',
-                'Merit Scholarships Only / Not Essential'
-              ].map(opt => `<option value="${esc(opt)}" ${f.scholarshipNeeded === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="ga-nonitr">Family Income Tax Return (ITR) Status</label>
-            <select id="ga-nonitr" class="form-select">
-              ${[
-                'No / Family files ITR',
-                'Yes — Need Non-ITR / State Income Certificate guidance',
-                'Not Sure Yet'
-              ].map(opt => `<option value="${esc(opt)}" ${f.nonItrNeeded === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-
-        <div class="disclaimer-box" style="margin-top:1.35rem; background:rgba(255,255,255,0.03); border-color:var(--border-subtle);">
-          <strong>Why We Ask &amp; Privacy Note:</strong> Budget and ITR answers are 100% optional, never affect career fit scores, and stay locally in your browser unless you sign in. We ask only to highlight affordable public universities and verified scholarship pathways.
-        </div>
-
-        ${this.renderNavFooter(
-          11,
-          'Generate My Career DNA Results →',
-          `<button type="button" class="btn btn-outline btn-sm" onclick="window.UnlostGuidedAssessment.skipBudgetAndFinish()">Skip Optional Step &amp; View Results</button>`
-        )}
-      `;
-    },
-
     skipBudgetAndFinish() {
       this.draft.budget.skipped = true;
-      this.goToStep(12);
+      this.finishAssessment();
     },
 
     isPdfUnlocked(res) {
@@ -1662,6 +1460,7 @@
           this.draft.strengths[key] = val;
           this.saveDraft(false);
           this.render();
+          this.scheduleAutoAdvance();
         });
       });
 
@@ -1679,6 +1478,7 @@
           this.draft.scenarios[scId] = scKey;
           this.saveDraft(false);
           this.render();
+          this.scheduleAutoAdvance();
         });
       });
 
@@ -1690,6 +1490,7 @@
           this.draft.traits[key] = val;
           this.saveDraft(false);
           this.render();
+          this.scheduleAutoAdvance();
         });
       });
 
@@ -1738,6 +1539,105 @@
       bindVal('ga-hostel', v => { this.draft.budget.skipped = false; this.draft.budget.hostelRequirement = v; });
       bindVal('ga-scholarship', v => { this.draft.budget.skipped = false; this.draft.budget.scholarshipNeeded = v; });
       bindVal('ga-nonitr', v => { this.draft.budget.skipped = false; this.draft.budget.nonItrNeeded = v; });
+
+      this.bindCardGestures();
+    },
+
+    // Swipeable card deck + press-and-hold option glow.
+    // Buttons remain the primary navigation; swipe is an addition.
+    bindCardGestures() {
+      const card = document.getElementById('survey-card');
+      if (!card) return;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // --- Press-and-hold: glow while thinking, pulse if held ---
+      let holdTimer = null;
+      let heldEl = null;
+      const clearHold = () => {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        if (heldEl) { heldEl.classList.remove('is-holding', 'is-thinking'); heldEl = null; }
+      };
+      card.querySelectorAll('.scenario-option, .subject-toggle, .comfort-btn').forEach(el => {
+        el.addEventListener('pointerdown', () => {
+          clearHold();
+          heldEl = el;
+          el.classList.add('is-holding');
+          holdTimer = setTimeout(() => {
+            if (heldEl === el) el.classList.add('is-thinking');
+          }, 600);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt =>
+          el.addEventListener(evt, clearHold));
+      });
+
+      // --- Horizontal swipe with drag-follow ---
+      let startX = 0, startY = 0, dx = 0, dy = 0;
+      let tracking = false, locked = false, pointerId = null;
+
+      const resetCard = (animate) => {
+        card.classList.remove('is-dragging');
+        if (animate && !reduced) card.classList.add('is-snapping');
+        card.style.transform = '';
+        if (animate) setTimeout(() => card.classList.remove('is-snapping'), 380);
+      };
+
+      card.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('select, input, textarea')) return;
+        startX = e.clientX; startY = e.clientY; dx = 0; dy = 0;
+        tracking = true; locked = false; pointerId = e.pointerId;
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!tracking || e.pointerId !== pointerId) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+        if (!locked) {
+          // Only capture clearly-horizontal drags; vertical = page scroll.
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            locked = true;
+            clearHold();
+            card.classList.add('is-dragging');
+            try { card.setPointerCapture(pointerId); } catch {}
+          } else if (Math.abs(dy) > 12) {
+            tracking = false;
+            return;
+          } else {
+            return;
+          }
+        }
+        if (!reduced) {
+          const move = Math.max(-140, Math.min(140, dx * 0.55));
+          const tilt = Math.max(-2.4, Math.min(2.4, dx * 0.018));
+          card.style.transform = `translateX(${move}px) rotate(${tilt}deg)`;
+        }
+      });
+
+      const endSwipe = (e) => {
+        if (!tracking || (e && e.pointerId !== pointerId)) return;
+        tracking = false;
+        if (!locked) return;
+        locked = false;
+        // A real swipe must not also click the option under the finger.
+        this._suppressClickUntil = Date.now() + 350;
+        resetCard(true);
+        if (dx <= -70) {
+          this.nextCard(); // validation + shake handled inside
+        } else if (dx >= 70) {
+          this.prevCard();
+        }
+        dx = 0; dy = 0;
+      };
+      card.addEventListener('pointerup', endSwipe);
+      card.addEventListener('pointercancel', endSwipe);
+
+      // Swallow the click that follows a swipe so options don't toggle.
+      card.addEventListener('click', (e) => {
+        if (Date.now() < this._suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
     }
   };
 
