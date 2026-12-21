@@ -708,6 +708,30 @@ img { max-width: 100%; }
 }
 .uni-own-badge--govt { background: rgba(8,90,70,0.66); }
 .uni-own-badge--private { background: rgba(90,40,140,0.66); }
+.uni-own-badge--funded { top: 2.65rem; background: rgba(146,96,8,0.72); text-transform: none; letter-spacing: 0.02em; }
+
+/* Category chips: Government / Private / Fully Funded — equal, no promotion */
+.uni-category-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.5rem; }
+.uni-chip {
+  display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;
+  padding: 0.6rem 1.1rem; border-radius: 999px; font: inherit; font-size: 0.88rem; font-weight: 700;
+  color: var(--text-main, #eef2ff); background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.28);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.uni-chip:hover { background: rgba(255,255,255,0.14); }
+.uni-chip.is-active {
+  background: linear-gradient(120deg, rgba(56,150,255,0.85), rgba(150,90,255,0.85));
+  border-color: rgba(255,255,255,0.55); color: #fff;
+}
+.uni-chip-count {
+  font-size: 0.74rem; font-weight: 800; padding: 0.12rem 0.5rem; border-radius: 999px;
+  background: rgba(10,16,40,0.45); border: 1px solid rgba(255,255,255,0.3); color: #fff;
+}
+@media (max-width: 768px) {
+  .uni-chip { padding: 0.55rem 0.9rem; font-size: 0.82rem; }
+  .uni-chip:hover { transform: none; }
+}
 
 /* Equal-height cards in grids */
 #colleges-grid, .teaser-grid, .iit-grid { align-items: stretch; }

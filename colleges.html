@@ -6,7 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
   <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>College Discovery &amp; Comparison — UNLOST</title>
-  <meta name="description" content="Discover and compare verified Indian and international-branch universities including IITs, NITs, IIITs, Ashoka, FLAME, Plaksha, UOW India, VIT Pune, PCCOE, DU, and Christ University.">
+  <meta name="description" content="Compare all 75 UNLOST universities equally — 40 Government and 35 Private, including IITs, NITs, AIIMS, DU and private universities — with fully-funded and scholarship options. No sponsored rankings.">
   <script src="./assets/js/theme-init.js"></script>
   <script src="./assets/js/auth-guard.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
@@ -66,6 +66,21 @@
       <div class="disclaimer-box" style="margin-bottom: 2rem;">
         <strong>Verification Notice (2025–2026):</strong> Tuition estimates, entrance exams, hostel availability, and aid policies are compiled from public institutional disclosures for planning purposes. Always verify final cutoffs, fee schedules, and deadlines directly on the official university admission portal linked on each card.
       </div>
+
+      <!-- Full directory: every category equal, no college promoted -->
+      <section aria-label="All universities directory">
+        <div class="section-header">
+          <span class="section-eyebrow">FULL DIRECTORY</span>
+          <h2 class="section-title" style="font-size:1.6rem;">All 75 Universities</h2>
+          <p class="section-subtitle">40 Government + 35 Private — no sponsored rankings, every college equal. Government colleges are listed first, then private; use the categories below to explore. “Fully Funded &amp; Scholarships” means our data shows a full/need-based scholarship route or very low government fees — always verify eligibility on the official portal.</p>
+        </div>
+        <div class="uni-category-chips" role="group" aria-label="Filter universities by category">
+          <button type="button" class="uni-chip is-active" data-category="all" aria-pressed="true">All <span class="uni-chip-count" data-count-for="all"></span></button>
+          <button type="button" class="uni-chip" data-category="government" aria-pressed="false">Government <span class="uni-chip-count" data-count-for="government"></span></button>
+          <button type="button" class="uni-chip" data-category="private" aria-pressed="false">Private <span class="uni-chip-count" data-count-for="private"></span></button>
+          <button type="button" class="uni-chip" data-category="funded" aria-pressed="false">Fully Funded &amp; Scholarships <span class="uni-chip-count" data-count-for="funded"></span></button>
+        </div>
+      </section>
 
       <!-- Multi-Filter Controls -->
       <div class="charcoal-card" style="padding:1.25rem; margin-bottom:1.75rem;">
@@ -275,9 +290,65 @@
         if (selectedType === 'all') return true;
         if (selectedType === 'public') return c.ownership === 'Government';
         if (selectedType === 'private') return c.ownership === 'Private';
-        if (selectedType === 'international') return /international|foreign|global|australia|gift/.test(t) || /international/.test(String(c.name || '').toLowerCase());
+        if (selectedType === 'international') return /international|foreign|global|australia|gift/.test(String(c.institutionType || '').toLowerCase()) || /international/.test(String(c.name || '').toLowerCase());
         return true;
       };
+
+      // Fully Funded & Scholarships: derived only from data we actually hold —
+      // an explicit full/100% scholarship route, need-based aid, or very low
+      // government fees (under ₹1L/yr). Never a guarantee; verify on portal.
+      const fundingLabel = (c) => {
+        const text = `${c.scholarshipsInfo || ''} ${c.feeInfo || ''}`;
+        if (/100%|full tuition|full fee|fully funded|up to 100|free studentship|fellowship\/stipend|subsidized government/i.test(text)) return 'Full scholarship possible';
+        if (/need-based|need based/i.test(`${text} ${c.overview || ''}`)) return 'Need-based aid';
+        if (c.ownership === 'Government' && c.tuitionBand === 'under-1l') return 'Low govt fees';
+        return '';
+      };
+      const isFunded = (c) => Boolean(fundingLabel(c));
+
+      // Balanced default order: Government first (IITs, NITs, AIIMS/IISc,
+      // IIITs, central/state universities), then Private A–Z. No single
+      // private college leads the directory.
+      const govtRank = (c) => {
+        const n = String(c.name || '');
+        if (/Indian Institute of Technology/.test(n)) return 0;
+        if (/National Institute of Technology/.test(n)) return 1;
+        if (/All India Institute of Medical|Indian Institute of Science(?! Education)|Jawaharlal Institute of Postgraduate/.test(n)) return 2;
+        if (/Institute of Information Technology|Indian Institute of Science Education/.test(n)) return 3;
+        return 4;
+      };
+      const orderedColleges = [...colleges].sort((a, b) => {
+        const own = (a.ownership === 'Government' ? 0 : 1) - (b.ownership === 'Government' ? 0 : 1);
+        if (own) return own;
+        if (a.ownership === 'Government' && govtRank(a) !== govtRank(b)) return govtRank(a) - govtRank(b);
+        return String(a.name).localeCompare(String(b.name));
+      });
+
+      // Category chips with live counts that match the filtered results.
+      let activeCategory = 'all';
+      const chipEls = Array.from(document.querySelectorAll('.uni-chip[data-category]'));
+      const categoryCounts = {
+        all: colleges.length,
+        government: colleges.filter(c => c.ownership === 'Government').length,
+        private: colleges.filter(c => c.ownership === 'Private').length,
+        funded: colleges.filter(isFunded).length
+      };
+      chipEls.forEach(chip => {
+        const countEl2 = chip.querySelector('[data-count-for]');
+        if (countEl2) countEl2.textContent = String(categoryCounts[chip.dataset.category] ?? '');
+      });
+      const setCategory = (category, syncSelect = true) => {
+        activeCategory = category;
+        chipEls.forEach(chip => {
+          const on = chip.dataset.category === category;
+          chip.classList.toggle('is-active', on);
+          chip.setAttribute('aria-pressed', String(on));
+        });
+        if (syncSelect && instTypeSelect) {
+          instTypeSelect.value = category === 'government' ? 'public' : category === 'private' ? 'private' : 'all';
+        }
+      };
+      chipEls.forEach(chip => chip.addEventListener('click', () => { setCategory(chip.dataset.category); render(); }));
 
       const matchesEntranceExam = (c, selectedExam) => {
         if (selectedExam === 'all') return true;
@@ -375,7 +446,12 @@
         const onlyHostel = hostelChk.checked;
         const onlyAid = aidChk.checked;
 
-        const filtered = colleges.filter(c => {
+        const filtered = orderedColleges.filter(c => {
+          const matchCategory = activeCategory === 'all' ||
+            (activeCategory === 'government' && c.ownership === 'Government') ||
+            (activeCategory === 'private' && c.ownership === 'Private') ||
+            (activeCategory === 'funded' && isFunded(c));
+          if (!matchCategory) return false;
           const allText = [
             c.name, c.location, c.state, c.city, c.institutionType, c.ownership, c.overview, ...(c.streams || []),
             ...(c.degrees || []), ...(c.courses || []), ...(c.engineeringBranches || []), ...(c.entranceExams || [])
@@ -412,7 +488,9 @@
         const buildMediaHtml = (college) => {
           const photo = college.photo || (window.UNLOST_IIT_PHOTOS || {})[college.id];
           const own = college.ownership || '';
-          const badge = own ? `<span class="uni-own-badge ${own === 'Government' ? 'uni-own-badge--govt' : 'uni-own-badge--private'}">${esc(own)}</span>` : '';
+          const funded = fundingLabel(college);
+          const badge = (own ? `<span class="uni-own-badge ${own === 'Government' ? 'uni-own-badge--govt' : 'uni-own-badge--private'}">${esc(own)}</span>` : '') +
+            (funded ? `<span class="uni-own-badge uni-own-badge--funded" title="Based on scholarship/fee data shown on this card — verify eligibility on the official portal">${esc(funded)}</span>` : '');
           if (photo && photo.src) {
             const credit = photo.credit ? `Photo: ${esc(photo.credit)}${photo.licence ? ' (' + esc(photo.licence) + ')' : ''} · Wikimedia Commons` : esc(photo.caption || 'Real campus photo');
             return `<div class="uni-media">${badge}<img src="${esc(photo.src)}" alt="${esc(photo.alt || college.name + ' campus')}" loading="lazy" decoding="async" width="500" height="281" referrerpolicy="no-referrer" onerror="this.closest('.uni-media').classList.add('uni-media--failed');this.remove()"><span class="uni-photo-credit">${credit}</span></div>`;
@@ -515,7 +593,14 @@
         tuitionSelect.value = 'all';
         hostelChk.checked = false;
         aidChk.checked = false;
+        setCategory('all');
         render();
+      });
+
+      if (instTypeSelect) instTypeSelect.addEventListener('change', () => {
+        const v = instTypeSelect.value;
+        setCategory(v === 'public' ? 'government' : v === 'private' ? 'private' : v === 'all' && activeCategory !== 'funded' ? 'all' : activeCategory, false);
+        if (v === 'international') { activeCategory = 'all'; chipEls.forEach(chip => { chip.classList.remove('is-active'); chip.setAttribute('aria-pressed', 'false'); }); }
       });
 
       [searchInput, stateSelect, instTypeSelect, degreeSelect, examSelect, tuitionSelect, hostelChk, aidChk].filter(Boolean).forEach(el => {
