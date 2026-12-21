@@ -342,7 +342,7 @@ window.UnlostDashboard = {
 
     container.innerHTML = `
       <div class="dash-thumb-banner">
-        <img src="./assets/images/career-ai-engineer.jpg" alt="Career direction studio visual" class="dash-thumb-img" referrerpolicy="no-referrer">
+        <img src="./assets/images/career-ai-engineer.jpg" alt="Career direction studio visual" class="dash-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div style="min-width:0;">
           <span class="tag tag-silver" style="font-size:0.68rem;">Active Focus</span>
           <h4 style="color: var(--navy-deep); font-size:1.05rem; margin-top:0.3rem; font-weight:700; line-height:1.25;">${careers.map(c => this.esc(c)).join(' &middot; ')}</h4>
@@ -364,7 +364,7 @@ window.UnlostDashboard = {
           <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:0.55rem;">
             ${savedCareerItems.map(c => `
               <a href="./career-details.html?id=${encodeURIComponent(c.id)}" style="display:flex; align-items:center; gap:0.6rem; padding:0.45rem 0.6rem; border-radius:11px; background:var(--bg-tint); border:1px solid var(--border-subtle); text-decoration:none;">
-                <img src="${this.getCareerThumb(c.title + ' ' + (c.category || ''))}" alt="" style="width:36px; height:36px; border-radius:8px; object-fit:cover; flex-shrink:0;" referrerpolicy="no-referrer">
+                <img src="${this.getCareerThumb(c.title + ' ' + (c.category || ''))}" alt="" style="width:36px; height:36px; border-radius:8px; object-fit:cover; flex-shrink:0;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 <div style="min-width:0;">
                   <div style="font-size:0.8rem; font-weight:700; color:var(--navy-deep); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${this.esc(c.title)}</div>
                   <div style="font-size:0.68rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${this.esc(c.category || 'Career Path')}</div>
@@ -399,7 +399,7 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div class="dash-thumb-banner" style="justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:0.85rem; min-width:0;">
-          <img src="./assets/images/career-tech.jpg" alt="Active career roadmap" class="dash-thumb-img" referrerpolicy="no-referrer">
+          <img src="./assets/images/career-tech.jpg" alt="Active career roadmap" class="dash-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div style="min-width:0;">
             <h4 style="color: var(--navy-deep); font-size:0.98rem; font-weight:700;">${this.esc(activeRoadmap.title)}</h4>
             <span style="color:var(--text-muted); font-size:0.78rem; display:block;">Next: ${this.esc(activeRoadmap.milestones[completed < total ? completed : total - 1].title)}</span>
@@ -447,7 +447,7 @@ window.UnlostDashboard = {
     container.innerHTML = `
       <div class="dash-thumb-banner" style="justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:0.85rem; min-width:0;">
-          <img src="./assets/images/career-data-science.jpg" alt="Skills hub progress visual" class="dash-thumb-img" referrerpolicy="no-referrer">
+          <img src="./assets/images/career-data-science.jpg" alt="Skills hub progress visual" class="dash-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div style="min-width:0;">
             <div style="color:var(--navy-deep); font-weight:700; font-size:0.95rem;">Core Competencies</div>
             <div style="color:var(--text-muted); font-size:0.78rem;">${masteredCount} of ${skills.length} skills mastered</div>
@@ -494,7 +494,7 @@ window.UnlostDashboard = {
     if (colleges.length === 0) {
       container.innerHTML = `
         <div class="dash-thumb-banner">
-          <img src="./assets/images/campus-student-quad.jpg" alt="Indian university campuses" class="dash-mini-thumb" referrerpolicy="no-referrer">
+          <img src="./assets/images/campus-student-quad.jpg" alt="Indian university campuses" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div style="font-size:0.83rem; color:var(--text-muted); line-height:1.45;">Shortlist IITs, IISc, NITs, BITS &amp; top private campuses to compare side by side.</div>
         </div>
         <a href="./colleges.html" class="btn btn-outline btn-sm">Discover Colleges &rarr;</a>
@@ -507,7 +507,7 @@ window.UnlostDashboard = {
         ${colleges.map((c, idx) => `
           <li class="interactive-item">
             <div style="display:flex; align-items:center; gap:0.65rem; min-width:0;">
-              <img src="${this.getCampusThumb(idx)}" alt="" class="dash-mini-thumb" style="width:40px; height:40px;" referrerpolicy="no-referrer">
+              <img src="${this.getCampusThumb(idx)}" alt="" class="dash-mini-thumb" style="width:40px; height:40px;" loading="lazy" decoding="async" referrerpolicy="no-referrer">
               <div style="min-width:0;">
                 <div style="color: var(--navy-deep); font-weight:600;">${this.esc(c.name)}</div>
                 <div style="color:var(--text-muted); font-size:0.75rem;">${this.esc(c.location)}</div>
@@ -534,7 +534,7 @@ window.UnlostDashboard = {
     if (exams.length === 0) {
       container.innerHTML = `
         <div class="dash-thumb-banner">
-          <img src="./assets/images/career-science.jpg" alt="Entrance exam syllabus prep" class="dash-mini-thumb" referrerpolicy="no-referrer">
+          <img src="./assets/images/career-science.jpg" alt="Entrance exam syllabus prep" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div style="font-size:0.83rem; color:var(--text-muted); line-height:1.45;">Track JEE, NEET, CUET, CLAT, UCEED &amp; GATE dates and syllabus milestones.</div>
         </div>
         <a href="./entrance-exams.html" class="btn btn-outline btn-sm">Browse Exams &rarr;</a>
@@ -571,7 +571,7 @@ window.UnlostDashboard = {
     if (scholarships.length === 0) {
       container.innerHTML = `
         <div class="dash-thumb-banner">
-          <img src="./assets/images/career-entrepreneur.jpg" alt="Scholarships and financial aid" class="dash-mini-thumb" referrerpolicy="no-referrer">
+          <img src="./assets/images/career-entrepreneur.jpg" alt="Scholarships and financial aid" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
           <div style="font-size:0.83rem; color:var(--text-muted); line-height:1.45;">Run the smart document readiness check and track government &amp; merit scholarships.</div>
         </div>
         <a href="./scholarships.html" class="btn btn-outline btn-sm">Check Readiness &rarr;</a>
@@ -610,7 +610,7 @@ window.UnlostDashboard = {
 
     container.innerHTML = `
       <div class="dash-thumb-banner">
-        <img src="./assets/images/career-product-designer.jpg" alt="Weekly study planning desk" class="dash-thumb-img" referrerpolicy="no-referrer">
+        <img src="./assets/images/career-product-designer.jpg" alt="Weekly study planning desk" class="dash-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div style="min-width:0;">
           <div style="color:var(--navy-deep); font-weight:700; font-size:0.95rem;">Weekly Momentum</div>
           <div style="color:var(--text-muted); font-size:0.78rem;">Small completed tasks compound into real admissions readiness.</div>
@@ -654,7 +654,7 @@ window.UnlostDashboard = {
       container.innerHTML = `
         <div class="dash-thumb-banner" style="justify-content:space-between; flex-wrap:wrap; margin-bottom:0;">
           <div style="display:flex; align-items:center; gap:0.9rem; flex:1 1 320px; min-width:0;">
-            <img src="./assets/images/career-dna-report-art.jpg" alt="Career DNA PDF report preview" class="dash-thumb-img" referrerpolicy="no-referrer">
+            <img src="./assets/images/career-dna-report-art.jpg" alt="Career DNA PDF report preview" class="dash-thumb-img" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <div style="min-width:0;">
               <div style="color:var(--navy-deep); font-weight:700; font-size:0.95rem; margin-bottom:0.2rem;">Your Personalised Career DNA Dossier</div>
               <p style="color:var(--text-muted); font-size:0.84rem; margin:0; line-height:1.5;">
@@ -685,7 +685,7 @@ window.UnlostDashboard = {
           return `
             <li class="interactive-item" style="flex-wrap:wrap; gap:0.75rem;">
               <div style="display:flex; align-items:center; gap:0.75rem; min-width:0; flex:1;">
-                <img src="./assets/images/career-dna-report-art.jpg" alt="" class="dash-mini-thumb" referrerpolicy="no-referrer">
+                <img src="./assets/images/career-dna-report-art.jpg" alt="" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                 <div style="min-width:0;">
                   <div style="color: var(--navy-deep); font-weight:600;">${this.esc(r.title)}</div>
                   <div style="color:var(--text-muted); font-size:0.8rem;">${this.esc(r.summary || 'Saved career report')} &bull; ${this.esc(dateLabel)}</div>
@@ -763,7 +763,7 @@ window.UnlostDashboard = {
 
     container.innerHTML = `
       <div class="dash-thumb-banner" style="align-items:flex-start; margin-bottom:0.75rem;">
-        <img src="./assets/images/campus-library-modern.jpg" alt="Student academic planning" class="dash-mini-thumb" referrerpolicy="no-referrer">
+        <img src="./assets/images/campus-library-modern.jpg" alt="Student academic planning" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div style="min-width:0; flex:1;">
           <div style="font-weight:700; color: var(--navy-deep); font-size:0.9rem;">01. Complete Your Career DNA Assessment</div>
           <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.55rem;">Generate personalised career matches and save your 6-page PDF dossier directly to your workspace.</div>
@@ -771,7 +771,7 @@ window.UnlostDashboard = {
         </div>
       </div>
       <div class="dash-thumb-banner" style="align-items:flex-start; margin-bottom:0;">
-        <img src="./assets/images/campus-innovation-lab.jpg" alt="Personalised student onboarding" class="dash-mini-thumb" referrerpolicy="no-referrer">
+        <img src="./assets/images/campus-innovation-lab.jpg" alt="Personalised student onboarding" class="dash-mini-thumb" loading="lazy" decoding="async" referrerpolicy="no-referrer">
         <div style="min-width:0; flex:1;">
           <div style="font-weight:700; color: var(--navy-deep); font-size:0.9rem;">02. Optional Student Onboarding</div>
           <div style="color:var(--text-muted); font-size:0.8rem; margin:0.25rem 0 0.55rem;">Add your stream, state, or scholarship preferences whenever you want tailored guidance.</div>

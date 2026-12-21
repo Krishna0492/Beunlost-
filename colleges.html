@@ -273,9 +273,8 @@
 
       const matchesInstitutionType = (c, selectedType) => {
         if (selectedType === 'all') return true;
-        const t = String(c.institutionType || '').toLowerCase();
-        if (selectedType === 'public') return /public|government|central|institute of national|state university|iit|nit|iiit/.test(t) && !/private/.test(t);
-        if (selectedType === 'private') return /private|deemed|autonomous/.test(t) && !/international/.test(t);
+        if (selectedType === 'public') return c.ownership === 'Government';
+        if (selectedType === 'private') return c.ownership === 'Private';
         if (selectedType === 'international') return /international|foreign|global|australia|gift/.test(t) || /international/.test(String(c.name || '').toLowerCase());
         return true;
       };
@@ -378,7 +377,7 @@
 
         const filtered = colleges.filter(c => {
           const allText = [
-            c.name, c.location, c.state, c.city, c.institutionType, c.overview,
+            c.name, c.location, c.state, c.city, c.institutionType, c.ownership, c.overview, ...(c.streams || []),
             ...(c.degrees || []), ...(c.courses || []), ...(c.engineeringBranches || []), ...(c.entranceExams || [])
           ].join(' ').toLowerCase();
 
@@ -408,75 +407,17 @@
           return;
         }
 
-        const SLIDE_POOLS = [
-          [
-            { src: './assets/images/campus-indian.jpg', caption: 'Campus Courtyard' },
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Central Library Atrium' },
-            { src: './assets/images/campus-innovation-lab.jpg', caption: 'Engineering &amp; Innovation Lab' },
-            { src: './assets/images/campus-lecture-auditorium.jpg', caption: 'Lecture Commons' }
-          ],
-          [
-            { src: './assets/images/campus-student-quad.jpg', caption: 'Heritage Campus Quad' },
-            { src: './assets/images/campus-innovation-lab.jpg', caption: 'Research &amp; Robotics Lab' },
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Academic Reading Atrium' },
-            { src: './assets/images/campus-lecture-auditorium.jpg', caption: 'Seminar Amphitheater' }
-          ],
-          [
-            { src: './assets/images/campus-innovation-lab.jpg', caption: 'Tech &amp; Prototyping Lab' },
-            { src: './assets/images/campus-student-quad.jpg', caption: 'Student Life Quad' },
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Central Study Commons' },
-            { src: './assets/images/campus-indian.jpg', caption: 'Main Academic Block' }
-          ],
-          [
-            { src: './assets/images/campus-lecture-auditorium.jpg', caption: 'Studio &amp; Seminar Hall' },
-            { src: './assets/images/campus-indian.jpg', caption: 'Campus Courtyard' },
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Design &amp; Reference Library' },
-            { src: './assets/images/campus-student-quad.jpg', caption: 'Student Commons' }
-          ],
-          [
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Central Library Atrium' },
-            { src: './assets/images/campus-student-quad.jpg', caption: 'Campus Greens &amp; Quad' },
-            { src: './assets/images/campus-lecture-auditorium.jpg', caption: 'Case Study Amphitheater' },
-            { src: './assets/images/campus-innovation-lab.jpg', caption: 'Venture &amp; Tech Lab' }
-          ],
-          [
-            { src: './assets/images/campus-student-quad.jpg', caption: 'Institute Campus Quad' },
-            { src: './assets/images/career-doctor.jpg', caption: 'Clinical &amp; Life Sciences' },
-            { src: './assets/images/campus-library-modern.jpg', caption: 'Medical Library Atrium' },
-            { src: './assets/images/campus-lecture-auditorium.jpg', caption: 'Academic Auditorium' }
-          ]
-        ];
-
-        const buildCarouselHtml = (college, idx) => {
-          const allText = `${college.name || ''} ${(college.degrees || []).join(' ')} ${(college.courses || []).join(' ')}`.toLowerCase();
-          let poolIdx = idx % SLIDE_POOLS.length;
-          if (/aiims|medical|mbbs|cmc/.test(allText)) poolIdx = 5;
-          else if (/iisc|iiser|research|science/.test(allText)) poolIdx = 1;
-          else if (/nid|design|spa|architecture/.test(allText)) poolIdx = 3;
-          else if (/ashoka|iim|srcc|management|entrepreneur/.test(allText)) poolIdx = 4;
-
-          const realPhoto = (window.UNLOST_IIT_PHOTOS || {})[college.id];
-          const slides = realPhoto
-            ? [realPhoto].concat(SLIDE_POOLS[poolIdx].slice(0, 3))
-            : SLIDE_POOLS[poolIdx];
-          return `
-            <div class="college-carousel" data-college-carousel style="margin: -1.5rem -1.5rem 1.15rem -1.5rem; width: calc(100% + 3rem); height: 174px; border-bottom: 1px solid var(--border-subtle);" aria-label="${esc(college.name)} campus photos">
-              ${slides.map((s, si) => `
-                <div class="college-carousel-slide ${si === 0 ? 'is-active' : ''}" data-caption="${s.caption}" aria-hidden="${si !== 0}">
-                  <img src="${s.src}" alt="${esc(s.alt || s.caption)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-                </div>
-              `).join('')}
-              <div class="college-carousel-scrim" aria-hidden="true"></div>
-              <button type="button" class="college-carousel-btn college-carousel-prev" aria-label="Previous photo">&#8249;</button>
-              <button type="button" class="college-carousel-btn college-carousel-next" aria-label="Next photo">&#8250;</button>
-              <div class="college-carousel-footer">
-                <span class="college-carousel-caption">${slides[0].caption}</span>
-                <div class="college-carousel-dots" role="tablist">
-                  ${slides.map((_, si) => `<button type="button" class="college-carousel-dot ${si === 0 ? 'is-active' : ''}" aria-label="Slide ${si + 1}" aria-selected="${si === 0}"></button>`).join('')}
-                </div>
-              </div>
-            </div>
-          `;
+        const initialsOf = (name) => String(name || 'U').replace(/\(.*?\)/g, '').split(/\s+/)
+          .filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'U';
+        const buildMediaHtml = (college) => {
+          const photo = college.photo || (window.UNLOST_IIT_PHOTOS || {})[college.id];
+          const own = college.ownership || '';
+          const badge = own ? `<span class="uni-own-badge ${own === 'Government' ? 'uni-own-badge--govt' : 'uni-own-badge--private'}">${esc(own)}</span>` : '';
+          if (photo && photo.src) {
+            const credit = photo.credit ? `Photo: ${esc(photo.credit)}${photo.licence ? ' (' + esc(photo.licence) + ')' : ''} · Wikimedia Commons` : esc(photo.caption || 'Real campus photo');
+            return `<div class="uni-media">${badge}<img src="${esc(photo.src)}" alt="${esc(photo.alt || college.name + ' campus')}" loading="lazy" decoding="async" width="500" height="281" referrerpolicy="no-referrer" onerror="this.closest('.uni-media').classList.add('uni-media--failed');this.remove()"><span class="uni-photo-credit">${credit}</span></div>`;
+          }
+          return `<div class="uni-media">${badge}<div class="uni-media-placeholder" role="img" aria-label="${esc(college.name)}"><span class="uni-media-initials">${esc(initialsOf(college.name))}</span></div></div>`;
         };
 
         grid.innerHTML = filtered.map((c, idx) => {
@@ -489,7 +430,7 @@
           return `
             <article class="charcoal-card" style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; ${isCompared ? 'border-color: rgba(226, 230, 238, 0.28);' : ''}">
               <div>
-                ${buildCarouselHtml(c, idx)}
+                ${buildMediaHtml(c)}
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.75rem;">
                   <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
                     <span class="tag tag-silver">${esc(c.state || c.location)}</span>
@@ -535,9 +476,6 @@
           `;
         }).join('');
 
-        if (window.UnlostCarousels && typeof window.UnlostCarousels.init === 'function') {
-          window.UnlostCarousels.init(grid);
-        }
       };
 
       window.toggleSaveCollege = (id, btn) => {
@@ -595,5 +533,6 @@
   </script>
   <script src="./assets/js/newyear2027.js"></script>
   <script src="./assets/js/iit-showcase.js"></script>
+  <script src="./assets/js/motion.js"></script>
 </body>
 </html>

@@ -181,43 +181,42 @@ window.UnlostReportGenerator = {
       actionableNextSteps,
       meta,
       disclaimer,
+      recommendedUniversities: Array.isArray(analysisSrc.recommendedUniversities) ? analysisSrc.recommendedUniversities : [],
+      profileForMatching: {
+        stream, subjects: prof.subjects || [],
+        preferredField: (analysisSrc.values || {}).preferredField || '',
+        preferredDegree: prof.preferredDegree || (analysisSrc.mobility || {}).preferredDegree || '',
+        budget, ownershipPref: (analysisSrc.mobility || {}).ownershipPref || '',
+        sectorPreference: (analysisSrc.values || {}).sectorPreference || '',
+        preferredLocation: prof.preferredLocation || prof.state || '',
+        relocationOpenness: (analysisSrc.mobility || {}).relocationOpenness || ''
+      },
     };
   },
 
   /**
    * Matches 4-5 verified colleges from UNLOST_DATA based on top recommendation exams/degrees
    */
-  getMatchingColleges(topRec) {
+  getMatchingColleges(topRec, report) {
     const colleges = (window.UNLOST_DATA && Array.isArray(window.UNLOST_DATA.colleges))
       ? window.UNLOST_DATA.colleges
       : [];
     if (!colleges.length) return [];
-
-    const examKeywords = (topRec?.exams || []).join(' ').toLowerCase();
-    const titleLower = (topRec?.title || '').toLowerCase();
-
-    const scored = colleges.map(col => {
-      const blob = [
-        col.name,
-        col.institutionType,
-        ...(col.degrees || []),
-        ...(col.courses || []),
-        ...(col.entranceExams || []),
-      ].join(' ').toLowerCase();
-
-      let score = 0;
-      if (examKeywords.includes('neet') && blob.includes('neet')) score += 5;
-      if (examKeywords.includes('clat') && blob.includes('clat')) score += 5;
-      if ((examKeywords.includes('uceed') || examKeywords.includes('nid')) && (blob.includes('uceed') || blob.includes('nid') || blob.includes('design'))) score += 5;
-      if (examKeywords.includes('jee') && blob.includes('jee')) score += 4;
-      if (examKeywords.includes('cuet') && blob.includes('cuet')) score += 3;
-      if ((titleLower.includes('finance') || titleLower.includes('econ') || titleLower.includes('business')) && (blob.includes('economics') || blob.includes('commerce') || blob.includes('management'))) score += 4;
-      if ((titleLower.includes('software') || titleLower.includes('ai') || titleLower.includes('data')) && (blob.includes('computer science') || blob.includes('b.tech'))) score += 3;
-      if (col.financialAidAvailable) score += 1;
-      return { col, score };
-    }).sort((a, b) => b.score - a.score);
-
-    return scored.slice(0, 5).map(s => s.col);
+    // 1) Universities already matched by the survey engine
+    const stored = (report && report.recommendedUniversities) || [];
+    if (stored.length) {
+      return stored.slice(0, 5).map(u => {
+        const full = colleges.find(c => c.id === u.id) || {};
+        return { ...full, ...u, matchReasons: u.reasons || [] };
+      });
+    }
+    // 2) Score live from profile answers
+    if (window.UnlostRecommend && report && report.profileForMatching) {
+      return window.UnlostRecommend
+        .scoreUniversities(report.profileForMatching, report.recommendedCareers || [topRec], 5)
+        .map(u => ({ ...u.college, matchReasons: u.reasons }));
+    }
+    return colleges.slice(0, 5);
   },
 
   /**
@@ -537,8 +536,8 @@ window.UnlostReportGenerator = {
     });
 
     y += 5;
-    y = drawSectionHeading(y, 'Section 05', 'Verified Institutions to Research');
-    const colleges = this.getMatchingColleges(primaryRec);
+    y = drawSectionHeading(y, 'Section 05', 'Universities Matched To You (Govt + Private)');
+    const colleges = this.getMatchingColleges(primaryRec, report);
     if (colleges.length > 0) {
       colleges.forEach(col => {
         if (y > pageH - 38) return;
@@ -554,10 +553,10 @@ window.UnlostReportGenerator = {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(...C.muted);
-        doc.text(this.cleanPdfText(`${col.location} | ${col.institutionType}`).slice(0, 92), margin + 4.5, y + 11.5);
+        doc.text(this.cleanPdfText(`${col.location} | ${col.ownership || ''} | ${col.institutionType || ''}`).slice(0, 92), margin + 4.5, y + 11.5);
 
         writeWrapped(
-          `Exams: ${(col.entranceExams || []).slice(0, 2).join(', ')} | Fees: ${col.feeInfo || 'Verify on official portal'}`,
+          `Why: ${(col.matchReasons || []).slice(0, 2).join('; ') || 'Matches your profile'} | Exams: ${(col.entranceExams || []).slice(0, 2).join(', ')}`,
           margin + 4.5,
           y + 16.5,
           contentW - 9,
@@ -568,7 +567,7 @@ window.UnlostReportGenerator = {
         y += 28;
       });
     } else {
-      writeWrapped('Explore 30+ verified colleges with fee bands, hostel info, and official portals in the UNLOST Colleges directory.', margin, y, contentW);
+      writeWrapped('Explore 75 verified universities (40 government + 35 private) with fee bands, hostel info, and official portals in the UNLOST Colleges directory.', margin, y, contentW);
     }
 
     // =========================================================================
@@ -722,7 +721,7 @@ window.UnlostReportGenerator = {
       'National Scholarship Portal (Govt. of India): https://scholarships.gov.in',
       'JoSAA / CSAB Engineering Counseling: https://josaa.nic.in',
       'NPTEL Free IIT/IISc University Courses: https://nptel.ac.in',
-      'UNLOST Student Platform: https://krishna0492.github.io/Beunlost-/',
+      'UNLOST Student Platform: https://unlostapp.vercel.app',
     ];
     portals.forEach(p => {
       y = writeWrapped(`- ${p}`, margin, y, contentW, 8.6, C.charcoal, 4.5) + 1;

@@ -225,6 +225,7 @@
         preferredDegree: 'B.Tech / B.E. (4 Years)',
         pgWillingness: 'Yes — Open to M.Tech / MS / MBA / PhD if needed',
         relocationOpenness: 'Open anywhere in India',
+        ownershipPref: 'Open to both Government & Private',
         studyAbroad: 'Maybe later for Postgraduate / Research',
         salaryExpectation: 'Balanced Early Stability & Long-Term Growth'
       },
@@ -706,6 +707,16 @@
         avoidedFactors: dislikesList,
         recommendedRoadmapId: top3[0]?.bestRoadmapId || 'stage-after-12',
         recommendedCareers: top3,
+        recommendedUniversities: (window.UnlostRecommend ? window.UnlostRecommend.scoreUniversities({
+          stream: d.academics.stream, subjects: d.academics.subjects,
+          preferredField: d.values.preferredField, preferredDegree: d.mobility.preferredDegree,
+          budget: d.budget.skipped ? '' : d.budget.annualBudget,
+          ownershipPref: d.mobility.ownershipPref, sectorPreference: d.values.sectorPreference,
+          preferredLocation: d.basics.preferredLocation, relocationOpenness: d.mobility.relocationOpenness
+        }, top3, 6) : []).map(u => ({ id: u.college.id, name: u.college.name, ownership: u.college.ownership,
+          location: u.college.location, tuitionBand: u.college.tuitionBand,
+          entranceExams: u.college.entranceExams, photo: u.college.photo || null,
+          score: u.score, reasons: u.reasons })),
         personalisedPathway: primaryPathway,
         actionableNextSteps: [
           `Days 1–14: Open the full UNLOST career profiles for ${top3.map(c => c.title).join(', ')} and compare their day-to-day realities.`,
@@ -1302,6 +1313,16 @@
             </select>
           </div>
           <div class="form-group">
+            <label class="form-label" for="ga-ownership">Government or Private University?</label>
+            <select id="ga-ownership" class="form-select">
+              ${[
+                'Open to both Government & Private',
+                'Government universities preferred',
+                'Private universities preferred'
+              ].map(opt => `<option value="${esc(opt)}" ${(m.ownershipPref || 'Open to both Government & Private') === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
             <label class="form-label" for="ga-abroad">International Study Consideration</label>
             <select id="ga-abroad" class="form-select">
               ${[
@@ -1516,6 +1537,33 @@
           </div>
         </div>
 
+
+        <!-- Matched Universities -->
+        <div style="margin-bottom:1.75rem;">
+          <div class="detail-subhead">Universities Matched To You (from 75 govt + private)</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem;">Matched from your stream, budget, location and government/private preference. Guidance based on your answers — verify fees and cutoffs on official portals.</p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:1.15rem;">
+            ${(res.recommendedUniversities || []).map(u => `
+              <article style="border:1px solid var(--border-subtle); border-radius:16px; overflow:hidden; background: var(--bg-tint); display:flex; flex-direction:column;">
+                ${u.photo && u.photo.src
+                  ? `<div style="aspect-ratio:16/9; overflow:hidden;"><img src="${esc(u.photo.src)}" alt="${esc(u.photo.alt || u.name + ' campus')}" loading="lazy" decoding="async" width="500" height="281" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;"></div>`
+                  : `<div class="uni-media-placeholder" style="aspect-ratio:16/9;"><span class="uni-media-initials">${esc(u.name.replace(/\(.*?\)/g,'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join(''))}</span></div>`}
+                <div style="padding:1.1rem; display:flex; flex-direction:column; gap:0.45rem; flex:1;">
+                  <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                    <span class="tag tag-silver">${esc(u.ownership || '')}</span>
+                    <span class="tag">${esc(u.location || '')}</span>
+                  </div>
+                  <h3 style="font-size:1.02rem; color: var(--navy-deep); margin:0;">${esc(u.name)}</h3>
+                  <ul class="clean-list" style="font-size:0.82rem; color:var(--text-muted);">
+                    ${(u.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}
+                  </ul>
+                  <div style="font-size:0.8rem; color:var(--text-muted);"><strong style="color:var(--silver-light);">Entrance:</strong> ${esc((u.entranceExams || []).slice(0,2).join(' · '))}</div>
+                  <a href="./college-details.html?id=${encodeURIComponent(u.id)}" class="btn btn-outline btn-sm" style="margin-top:auto; justify-content:center;">View University</a>
+                </div>
+              </article>`).join('') || '<p style="color:var(--text-muted);">Complete the survey to see matched universities.</p>'}
+          </div>
+        </div>
+
         <!-- Personalised Educational Pathway -->
         <div style="padding:1.35rem; background: var(--bg-tint); border:1px solid var(--border-subtle); border-radius:12px; margin-bottom:1.75rem;">
           <div class="detail-subhead">Your Personalised Educational Pathway (${esc(top3[0]?.title || 'Primary Direction')})</div>
@@ -1681,6 +1729,7 @@
       bindVal('ga-degree', v => { this.draft.mobility.preferredDegree = v; });
       bindVal('ga-pg', v => { this.draft.mobility.pgWillingness = v; });
       bindVal('ga-relocate', v => { this.draft.mobility.relocationOpenness = v; });
+      bindVal('ga-ownership', v => { this.draft.mobility.ownershipPref = v; });
       bindVal('ga-abroad', v => { this.draft.mobility.studyAbroad = v; });
       bindVal('ga-salary', v => { this.draft.mobility.salaryExpectation = v; });
 

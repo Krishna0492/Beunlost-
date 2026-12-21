@@ -189,6 +189,13 @@
           </div>
         </div>
 
+        ${college.photo && college.photo.src ? `
+        <figure style="margin:0 0 1.85rem; border-radius:28px; overflow:hidden; position:relative; aspect-ratio:21/9; background:#0d1430;">
+          <img src="${esc(college.photo.src)}" alt="${esc(college.photo.alt || college.name + ' campus')}" decoding="async" width="500" height="281" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <figcaption class="uni-photo-credit">Real campus photo${college.photo.credit ? ': ' + esc(college.photo.credit) : ''}${college.photo.licence ? ' (' + esc(college.photo.licence) + ')' : ''} · Wikimedia Commons</figcaption>
+          ${college.ownership ? `<span class="uni-own-badge ${college.ownership === 'Government' ? 'uni-own-badge--govt' : 'uni-own-badge--private'}">${esc(college.ownership)}</span>` : ''}
+        </figure>` : ''}
+
         <div class="disclaimer-box" style="margin-bottom:1.85rem;">
           <strong>Official Verification Reminder:</strong> Fee estimates, seat matrices, hostel charges, and opening/closing cutoffs change every admission cycle. Confirm exact current-year terms directly on the institution's official admission portal before applying.
         </div>

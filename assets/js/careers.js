@@ -279,7 +279,7 @@ window.UnlostCareers = {
         <article class="charcoal-card card-3d-tilt" data-tilt-card style="display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; ${isCompared ? 'border-color: #ffffff;' : ''}">
           <div>
             <div style="position:relative; margin: -1.5rem -1.5rem 1.05rem -1.5rem; width: calc(100% + 3rem); height: 158px; overflow:hidden; background:var(--bg-tint); border-bottom:1px solid var(--border-subtle);">
-              <img src="${thumbUrl}" alt="${this.esc(c.title)} visual preview" loading="lazy" referrerpolicy="no-referrer" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);">
+              <img src="${thumbUrl}" alt="${this.esc(c.title)} visual preview" loading="lazy" decoding="async" width="640" height="400" referrerpolicy="no-referrer" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);">
               <button type="button" onclick="window.UnlostCareers.toggleSave('${this.esc(c.id)}', this)" class="btn btn-icon" style="position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:999px; background:rgba(16,22,41,0.72); border:1px solid rgba(255,255,255,0.22); color:#ffffff; backdrop-filter:blur(6px);" title="${isSaved ? 'Remove bookmark' : 'Save career'}" aria-label="Save ${this.esc(c.title)}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? '#ffffff' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
               </button>
