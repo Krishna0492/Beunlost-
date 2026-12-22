@@ -567,7 +567,7 @@ window.UnlostReportGenerator = {
         y += 28;
       });
     } else {
-      writeWrapped('Explore 75 verified universities (40 government + 35 private) with fee bands, hostel info, and official portals in the UNLOST Colleges directory.', margin, y, contentW);
+      writeWrapped('Explore 125 verified universities (67 government + 58 private) with fee bands, hostel info, and official portals in the UNLOST Colleges directory.', margin, y, contentW);
     }
 
     // =========================================================================

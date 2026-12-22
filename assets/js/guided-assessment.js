@@ -1338,7 +1338,7 @@
 
         <!-- Matched Universities -->
         <div style="margin-bottom:1.75rem;">
-          <div class="detail-subhead">Universities Matched To You (from 75 govt + private)</div>
+          <div class="detail-subhead">Universities Matched To You (from 125 govt + private)</div>
           <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem;">Matched from your stream, budget, location and government/private preference. Guidance based on your answers — verify fees and cutoffs on official portals.</p>
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:1.15rem;">
             ${(res.recommendedUniversities || []).map(u => `
