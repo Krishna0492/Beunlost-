@@ -1441,16 +1441,6 @@ const UNLOST_DATA_STORE = {
       applicationPeriod: "Upon admission at partner campuses"
     },
     {
-      id: "central-sector-nsp",
-      name: "Central Sector Scheme of Scholarships for College and University Students",
-      provider: "Department of Higher Education, Ministry of Education, Govt. of India",
-      educationLevel: "Undergraduate & Postgraduate",
-      amount: "₹12,000 per annum for undergraduate; ₹20,000 per annum for postgraduate",
-      eligibility: "Students above 80th percentile in Class 12 board exams pursuing regular degree courses with family income below ₹4.5 Lakh.",
-      officialUrl: "https://scholarships.gov.in",
-      applicationPeriod: "July - November annually on National Scholarship Portal (NSP)"
-    },
-    {
       id: "pmsss-jk",
       name: "Prime Minister's Special Scholarship Scheme (PMSSS)",
       provider: "AICTE / Ministry of Education",

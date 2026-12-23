@@ -1,5 +1,5 @@
 /**
- * UNLOST — Comprehensive Indian Entrance Examination Database (18 Verified Profiles)
+ * UNLOST — Comprehensive Indian Entrance Examination Database (19 Verified Profiles)
  * Replaces shallow exam records with 31-section structured profiles grounded in official
  * information brochures. Explicitly separates Confirmed structure, Previous-Year reference,
  * and Tentative upcoming-cycle details. Never fabricates 2027 dates or unverified cutoffs.
@@ -1198,10 +1198,66 @@
       recommendedResources: ['NCERT Class 6–12 Social Science & Geography Textbooks', 'Official UPSC CSE Syllabus & Past 10-Year Papers (upsc.gov.in)', 'The Hindu / Indian Express + PIB + Economic Survey'],
       officialUrl: 'https://upsc.gov.in/',
       secondaryLinks: [{ label: 'UPSC Online OTR & Application', url: 'https://upsconline.nic.in/' }]
+    },
+    {
+      id: 'sat',
+      name: 'SAT (College Board)',
+      shortName: 'SAT',
+      category: 'International Undergraduate Admissions',
+      level: 'International (Undergraduate)',
+      lastVerified: LAST_VERIFIED,
+      verificationStatus: {
+        confirmed: 'Digital SAT: two sections (Reading and Writing; Math), adaptive modules, scored 400-1600 total. Administered by the College Board at test centres worldwide, including India.',
+        previousYear: 'Recent international test dates ran across the year (typically March, May, June, August, October, November, December); registration fee and centre availability vary by country and year.',
+        tentative: 'Exact upcoming test dates, fees in INR/USD and centre list for the next cycle — verify on the official College Board SAT portal before registering. Do not rely on third-party date lists.'
+      },
+      overview: 'The SAT is a standardised digital test by the College Board used by many universities abroad (and some Indian universities with international/liberal-arts admissions) as one part of undergraduate admission. It tests reading, writing and maths skills learned in school — it is not an Indian government entrance exam and does not replace JEE/NEET/CUET for Indian public institutions.',
+      governingBody: 'College Board (USA)',
+      purpose: 'Provide universities a common measure of college readiness in reading, writing and mathematics for undergraduate admission and some merit scholarships.',
+      targetPrograms: 'Undergraduate programmes at SAT-accepting universities abroad and select Indian private/liberal-arts universities (confirm per university — policies change and many are test-optional).',
+      coursesOffered: ['Undergraduate degrees at accepting institutions (admission also needs school transcripts, essays and other requirements)'],
+      participatingColleges: ['Universities that accept SAT scores — check each university official admissions page; test-optional policies differ by institution and year.'],
+      eligibility: 'No strict age limit set by the College Board; typically taken by Class 11-12 students planning undergraduate admission. You need a College Board account and valid photo ID accepted at your test centre.',
+      eligibilityDetailed: {
+        jeeMainQualification: 'Not applicable.',
+        ageRestrictions: 'No fixed age limit; most test-takers are in Class 11 or 12.',
+        class12Subjects: 'No prescribed subject combination; Reading/Writing and Maths up to early high-school level.',
+        minPercentage: 'No minimum board percentage to take the SAT; universities set their own academic requirements.',
+        categoryEligibility: 'Open to all; fee waivers are limited and eligibility-based — check official portal (Indian students should confirm current waiver rules).',
+        attemptsLimit: 'You may retake the SAT on later test dates; universities differ on superscoring vs single-sitting — check each university policy.',
+        previousAdmissionRestriction: 'None.'
+      },
+      subjectWiseSyllabus: [
+        { subject: 'Reading and Writing', summary: 'Two adaptive modules; passages with one question each.', chapters: [{ unit: 'Craft, Information & Ideas', topics: 'Vocabulary in context, main idea, evidence, inferences, data from tables/graphs.' }, { unit: 'Standard English Conventions & Expression', topics: 'Grammar, punctuation, sentence structure, transitions, rhetorical synthesis.' }] },
+        { subject: 'Math', summary: 'Two adaptive modules; calculator allowed throughout (built-in Desmos).', chapters: [{ unit: 'Algebra & Advanced Math', topics: 'Linear equations, systems, quadratics, functions, polynomials, exponentials.' }, { unit: 'Problem Solving, Data & Geometry', topics: 'Ratios, percentages, probability, statistics, geometry and trigonometry basics.' }] }
+      ],
+      syllabus: 'Reading and Writing (grammar, comprehension, evidence-based reasoning) and Math (algebra, advanced math, data analysis, geometry/trigonometry basics). Official practice is free on Khan Academy / College Board Bluebook app.',
+      examPattern: 'Digital, adaptive: Reading and Writing 64 minutes (54 questions) + Math 70 minutes (44 questions), total about 2 hours 14 minutes plus break. Taken on the Bluebook app at a test centre.',
+      patternDetails: {
+        papers: '2 sections, each with 2 adaptive modules.',
+        totalQuestions: '98 questions (54 Reading/Writing + 44 Math).',
+        totalMarks: '400-1600 (200-800 per section).',
+        duration: 'About 2 hours 14 minutes + 10-minute break.',
+        questionTypes: ['Multiple choice', 'Student-produced responses (Math grid-ins)'],
+        markingScheme: 'No negative marking for wrong answers; scores are scaled (equated) per test form.',
+        negativeMarking: 'No.'
+      },
+      applicationProcess: ['Create a College Board account and register for an international test date/centre on the official SAT portal.', 'Download the Bluebook app, complete exam setup, and carry your admission ticket + accepted photo ID on test day.', 'Send scores to universities from your College Board account (some universities allow self-reporting — check each policy).'],
+      requiredDocuments: ['Admission ticket', 'Valid photo ID accepted by College Board for India (check official ID list)', 'Device meeting Bluebook requirements if not provided by centre (confirm with centre)'],
+      applicationFees: 'Fee varies by year/country and optional services (score sends, late registration). Verify the current international registration fee on the official College Board portal — do not pay third-party agents.',
+      datesNote: 'Tentative pattern only: international SAT dates are spread through the year. Confirm exact dates, deadlines and centre availability on satsuite.collegeboard.org before planning.',
+      admitCardInfo: 'Admission ticket is generated in your College Board account / Bluebook after registration and exam setup.',
+      resultProcess: 'Scores are released online in your College Board account, typically a few weeks after the test (exact release date shown at registration).',
+      counsellingProcedure: 'No central counselling. Apply separately to each university; SAT is only one part of the application.',
+      seatAllocationProcess: 'Each university decides admission holistically (grades, essays, activities, SAT if required/considered).',
+      preparationStrategy: ['Use free official practice (Bluebook full-length tests + Khan Academy) before buying any course.', 'Check whether your target universities are test-required, test-optional or test-blind this year.', 'Plan budget honestly: test fee + score sends + application fees add up; look for fee waivers you genuinely qualify for.'],
+      recommendedResources: ['College Board SAT Suite official site and Bluebook app', 'Khan Academy free Official SAT Practice'],
+      officialUrl: 'https://satsuite.collegeboard.org/sat',
+      secondaryLinks: [{ label: 'SAT Registration (College Board)', url: 'https://satsuite.collegeboard.org/sat/registration' }]
     }
   ];
 
-  // Attach cleanly onto window.UNLOST_DATA so ALL existing pages (dashboard, survey, colleges, careers, exams) share these 18 rich records!
+  // Attach cleanly onto window.UNLOST_DATA so ALL existing pages (dashboard, survey, colleges, careers, exams) share these 19 rich records!
   window.UNLOST_EXAMS_31 = EXAMS_31;
   if (window.UNLOST_DATA && typeof window.UNLOST_DATA === 'object') {
     window.UNLOST_DATA.entranceExams = EXAMS_31;

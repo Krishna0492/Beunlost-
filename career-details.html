@@ -6,6 +6,16 @@
   <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
   <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>Career Profile — UNLOST</title>
+  <link rel="canonical" href="https://unlostapp.vercel.app/career-details.html">
+  <meta property="og:title" content="Career Profile — UNLOST">
+  <meta property="og:description" content="Complete Sections A-H career profile covering daily work, Class 10-to-PG roadmap, categorized skills, realistic salaries, honest challenges, action plan, exams, colleges, and scholarships.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unlostapp.vercel.app/career-details.html">
+  <meta property="og:image" content="https://unlostapp.vercel.app/assets/images/campus-student-quad.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Career Profile — UNLOST">
+  <meta name="twitter:description" content="Complete Sections A-H career profile covering daily work, Class 10-to-PG roadmap, categorized skills, realistic salaries, honest challenges, action plan, exams, colleges, and scholarships.">
+  <meta name="twitter:image" content="https://unlostapp.vercel.app/assets/images/campus-student-quad.jpg">
   <meta name="description" content="Complete Sections A-H career profile covering daily work, Class 10-to-PG roadmap, categorized skills, realistic salaries, honest challenges, action plan, exams, colleges, and scholarships.">
   <script src="./assets/js/theme-init.js"></script>
   <script src="./assets/js/auth-guard.js"></script>
@@ -47,6 +57,13 @@
 
   <main style="padding: 3.25rem 0 6rem;">
     <div class="container" id="career-details-content">
+      <h1 class="section-title" data-detail-h1>Career Profile</h1>
+      <div class="detail-loading glass-panel" role="status" aria-live="polite">
+        <div class="skeleton-line" aria-hidden="true"></div>
+        <div class="skeleton-line skeleton-line--short" aria-hidden="true"></div>
+        <p>Loading career profile… If this does not load in a few seconds, check your connection and <a href="./career-explorer.html">go back to the list</a>.</p>
+      </div>
+      <noscript><p class="glass-panel" style="padding:1rem;">This page needs JavaScript to show the full career profile. Please enable JavaScript, or <a href="./career-explorer.html">browse the list</a>.</p></noscript>
       <!-- Rendered dynamically by careers.js -->
     </div>
   </main>

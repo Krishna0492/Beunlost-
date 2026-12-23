@@ -6,6 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="./assets/unlost-favicon.svg">
   <link rel="apple-touch-icon" href="./assets/unlost-favicon.svg">
   <title>UNLOST - Student Career Discovery &amp; Guidance Platform</title>
+  <link rel="canonical" href="https://unlostapp.vercel.app/">
   <meta name="description" content="Student career discovery and guidance platform: explore careers, subjects, Indian universities, entrance exams, visual roadmaps, and scholarships.">
   <meta property="og:title" content="UNLOST - Student Career Discovery &amp; Guidance Platform">
   <meta property="og:description" content="125 universities — 67 government + 58 private. Tell us about yourself, get matched careers and universities with a PDF report. Free.">
@@ -22,6 +23,17 @@
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/glass.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+   {"@type":"Organization","name":"UNLOST","url":"https://unlostapp.vercel.app/","logo":"https://unlostapp.vercel.app/assets/unlost-logo-white.svg","email":"beunlost.in@gmail.com","slogan":"NOT LOST. JUST FINDING MY WAY."},
+   {"@type":"WebSite","name":"UNLOST","url":"https://unlostapp.vercel.app/","description":"Student career discovery and guidance platform for Indian students: careers, 125 universities, entrance exams, scholarships and a Career DNA assessment with PDF report."},
+   {"@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Is UNLOST free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Creating an account, the Career DNA survey, college and scholarship exploration, and the PDF report are free."}},
+    {"@type":"Question","name":"Does UNLOST promote specific private colleges?","acceptedAnswer":{"@type":"Answer","text":"No. Colleges are listed neutrally, government institutions first, with no sponsored rankings. Always verify fees and deadlines on the official college portal."}},
+    {"@type":"Question","name":"What is the Career DNA assessment?","acceptedAnswer":{"@type":"Answer","text":"A swipe-card survey about your subjects, interests, strengths, budget and preferences. It suggests careers and universities with reasons, plus a downloadable PDF report. It is guidance, not a prediction of your future."}},
+    {"@type":"Question","name":"Are fees and placements on UNLOST exact?","acceptedAnswer":{"@type":"Answer","text":"Fees are shown as approximate bands and placement information points to official disclosures. Verify current fees, deadlines and eligibility on the official institution or scholarship portal before applying."}}
+   ]}]}
+  </script>
 </head>
 <body class="unlost-home-page">
 
@@ -124,6 +136,24 @@
             <p>Find aid and fee waivers you may qualify for, before you rule a college out.</p>
             <span class="teaser-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Login for scholarships</span>
           </a>
+          <a class="teaser-card glass-panel" href="./entrance-exams.html">
+            <span class="icon-chip icon-chip--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M9 12h6M9 16h6"/></svg></span>
+            <h3>Entrance Exams</h3>
+            <p>JEE, NEET, CUET, CLAT, SAT and more — eligibility, syllabus, pattern and official portals in one place.</p>
+            <span class="teaser-lock">Login for exam guides</span>
+          </a>
+          <a class="teaser-card glass-panel" href="./survey.html">
+            <span class="icon-chip icon-chip--violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <h3>Career DNA Survey</h3>
+            <p>Swipe through simple cards about your subjects, interests and budget — get matched careers and universities with reasons.</p>
+            <span class="teaser-lock">Login to take the survey</span>
+          </a>
+          <a class="teaser-card glass-panel" href="./register.html">
+            <span class="icon-chip icon-chip--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>
+            <h3>Your PDF Report</h3>
+            <p>Sample inside: top-3 careers, matched colleges, exams, scholarships and a 90-day plan — personalised, downloadable, free.</p>
+            <span class="teaser-lock">Create free account</span>
+          </a>
         </div>
       </div>
     </section>
@@ -133,10 +163,16 @@
       <div class="container">
         <div class="section-header" style="text-align:center;">
           <span class="section-eyebrow">125 UNIVERSITIES · GOVT + PRIVATE</span>
-          <h2 class="section-title">From IITs to Ashoka — one honest directory.</h2>
+          <h2 class="section-title">125 colleges — one honest directory.</h2>
           <p class="section-subtitle" style="margin-inline:auto;">Tell us about yourself in the Career DNA survey and we match careers <em>and</em> universities to your stream, budget and preference — with a downloadable PDF report.</p>
         </div>
-        <div class="uni-marquee"><div class="uni-marquee-track"><span class="uni-marquee-chip">IIT Bombay</span><span class="uni-marquee-chip">AIIMS Delhi</span><span class="uni-marquee-chip">BITS Pilani</span><span class="uni-marquee-chip">IISc Bengaluru</span><span class="uni-marquee-chip">NIT Trichy</span><span class="uni-marquee-chip">Delhi University</span><span class="uni-marquee-chip">Ashoka University</span><span class="uni-marquee-chip">VIT Vellore</span><span class="uni-marquee-chip">JNU</span><span class="uni-marquee-chip">BHU</span><span class="uni-marquee-chip">Manipal</span><span class="uni-marquee-chip">SRM Chennai</span><span class="uni-marquee-chip">IIIT Hyderabad</span><span class="uni-marquee-chip">Christ University</span><span class="uni-marquee-chip">Amity Noida</span><span class="uni-marquee-chip">Jadavpur University</span><span class="uni-marquee-chip">NID Ahmedabad</span><span class="uni-marquee-chip">Symbiosis Pune</span><span class="uni-marquee-chip">Anna University</span><span class="uni-marquee-chip">LPU</span><span class="uni-marquee-chip" aria-hidden="true">IIT Bombay</span><span class="uni-marquee-chip" aria-hidden="true">AIIMS Delhi</span><span class="uni-marquee-chip" aria-hidden="true">BITS Pilani</span><span class="uni-marquee-chip" aria-hidden="true">IISc Bengaluru</span><span class="uni-marquee-chip" aria-hidden="true">NIT Trichy</span><span class="uni-marquee-chip" aria-hidden="true">Delhi University</span><span class="uni-marquee-chip" aria-hidden="true">Ashoka University</span><span class="uni-marquee-chip" aria-hidden="true">VIT Vellore</span><span class="uni-marquee-chip" aria-hidden="true">JNU</span><span class="uni-marquee-chip" aria-hidden="true">BHU</span><span class="uni-marquee-chip" aria-hidden="true">Manipal</span><span class="uni-marquee-chip" aria-hidden="true">SRM Chennai</span><span class="uni-marquee-chip" aria-hidden="true">IIIT Hyderabad</span><span class="uni-marquee-chip" aria-hidden="true">Christ University</span><span class="uni-marquee-chip" aria-hidden="true">Amity Noida</span><span class="uni-marquee-chip" aria-hidden="true">Jadavpur University</span><span class="uni-marquee-chip" aria-hidden="true">NID Ahmedabad</span><span class="uni-marquee-chip" aria-hidden="true">Symbiosis Pune</span><span class="uni-marquee-chip" aria-hidden="true">Anna University</span><span class="uni-marquee-chip" aria-hidden="true">LPU</span></div></div>
+        <div class="uni-showcase">
+          <a class="uni-showcase-chip" href="./colleges/government-colleges.html">67 Government Colleges</a>
+          <a class="uni-showcase-chip" href="./colleges/private-colleges.html">58 Private Colleges</a>
+          <a class="uni-showcase-chip" href="./colleges/fully-funded-colleges.html">Fully Funded &amp; Scholarships</a>
+          <a class="uni-showcase-chip" href="./colleges/index.html">Browse All 125 Colleges</a>
+        </div>
+        <p class="section-subtitle" style="margin-inline:auto;text-align:center;">No sponsored rankings — government colleges listed first, then private. Real campus photos where available.</p>
       </div>
     </section>
 
@@ -150,6 +186,37 @@
           </p>
         </div>
         <div class="iit-grid" data-iit-showcase></div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-label="What UNLOST does" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header" style="text-align:center;">
+          <span class="section-eyebrow">WHAT UNLOST DOES</span>
+          <h2 class="section-title">Confused after Class 10 or 12? Start here.</h2>
+          <p class="section-subtitle" style="margin-inline:auto;">UNLOST helps Indian students and parents compare careers, government and private colleges, entrance exams and scholarships honestly — no sponsored colleges, no fake numbers. Fees are approximate bands; always verify on the official portal.</p>
+        </div>
+        <div class="how-grid">
+          <div class="how-step glass-panel"><span class="how-num">1</span><h3>Tell us about yourself</h3><p>Subjects, interests, strengths, budget, government or private — one simple card at a time.</p></div>
+          <div class="how-step glass-panel"><span class="how-num">2</span><h3>See matches with reasons</h3><p>Top careers and universities matched to you, with clear reasons — not a random list.</p></div>
+          <div class="how-step glass-panel"><span class="how-num">3</span><h3>Compare and check costs</h3><p>Compare colleges side by side, find scholarships and entrance exams for your path.</p></div>
+          <div class="how-step glass-panel"><span class="how-num">4</span><h3>Download your plan</h3><p>A personalised PDF report with next steps and a 90-day action plan. Free.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section" aria-label="Frequently asked questions" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header" style="text-align:center;">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">Common questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item glass-panel"><summary>Is UNLOST free?</summary><p>Yes — account, Career DNA survey, college and scholarship exploration, and the PDF report are free.</p></details>
+          <details class="faq-item glass-panel"><summary>Does UNLOST promote specific private colleges?</summary><p>No. Colleges are listed neutrally, government institutions first, with no sponsored rankings.</p></details>
+          <details class="faq-item glass-panel"><summary>Are the fees and placements exact?</summary><p>Fees are approximate bands and placement info points to official disclosures. Verify current fees, deadlines and eligibility on the official portal before applying.</p></details>
+          <details class="faq-item glass-panel"><summary>Will the survey decide my future?</summary><p>No tool can predict your future. Career DNA gives honest, reasoned suggestions based on your answers — the final choice is always yours.</p></details>
+        </div>
       </div>
     </section>
 
@@ -178,6 +245,7 @@
           </a>
           <p class="ny-footer-motto">Not lost. Just finding my way.</p>
           <p class="ny-footer-wish">Visual, honest career discovery, college exploration, entrance exam guides, and scholarship pathways built for Indian students.</p>
+          <p class="ny-footer-local">No sponsored colleges. Fee bands are approximate — verify on official portals. Last data check: December 2026.</p>
           <p class="ny-footer-local">Create a free UNLOST account to explore careers and colleges, and to save your Career DNA report, shortlists, and roadmap progress across devices.</p>
         </div>
 
