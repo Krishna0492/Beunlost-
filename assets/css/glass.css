@@ -1432,3 +1432,110 @@ label:has(> input[type="checkbox"]) { min-height: 44px; display: inline-flex; al
   .section-header > div:has(> a.btn) { display: none !important; }
   .unlost-breadcrumb { margin-bottom: .6rem !important; }
 }
+
+/* ===== Liquid-glass scroll progress 2026-12-28 =====
+   Glass tube on right edge; aurora liquid fills as you scroll down,
+   full at page end, drains as you scroll up. Pointer-events none. */
+.unlost-scroll-liquid {
+  position: fixed; top: 50%; right: 10px; transform: translateY(-50%);
+  width: 10px; height: min(46vh, 380px); border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), inset 2px 0 6px rgba(255,255,255,.18), 0 8px 24px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px) saturate(160%); -webkit-backdrop-filter: blur(8px) saturate(160%);
+  overflow: hidden; z-index: 9990; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+}
+.unlost-scroll-liquid.is-visible { opacity: 1; }
+.unlost-scroll-liquid-fill {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+  transform: scaleY(0); transform-origin: 50% 100%; will-change: transform;
+  background: linear-gradient(180deg,#7dd3fc 0%,#a78bfa 38%,#f472b6 72%,#fb923c 100%);
+  border-radius: 999px;
+}
+/* glossy liquid surface + shine */
+.unlost-scroll-liquid-fill::before {
+  content: ""; position: absolute; top: -3px; left: 0; right: 0; height: 7px;
+  border-radius: 50%; background: rgba(255,255,255,.75);
+  filter: blur(1px);
+}
+.unlost-scroll-liquid-fill::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 2px; width: 3px;
+  border-radius: 999px; background: linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08));
+}
+.unlost-scroll-liquid-bubbles {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 88%, rgba(255,255,255,.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 35% 62%, rgba(255,255,255,.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 62% 34%, rgba(255,255,255,.8) 0 1.2px, transparent 2px);
+  animation: unlost-liquid-rise 3.2s ease-in-out infinite alternate;
+}
+@keyframes unlost-liquid-rise { from { transform: translateY(6px); opacity:.55; } to { transform: translateY(-6px); opacity:1; } }
+@media (max-width: 768px) {
+  .unlost-scroll-liquid { right: 5px; width: 7px; height: min(38vh, 300px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .unlost-scroll-liquid { transition: none; }
+  .unlost-scroll-liquid-bubbles { animation: none; }
+}
+
+/* ===== Career Explorer multi-select filters 2026-12-28 =====
+   Toggle chips, OR within group / AND across groups. Appended after
+   liquid-scroll styles; both features coexist. */
+.career-filters-toggle { border-radius: 999px; min-height: 44px; }
+.career-filters-badge {
+  display: inline-block; margin-left: .35rem; padding: .12rem .55rem; border-radius: 999px;
+  background: linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6); color: #0b1020;
+  font-size: .72rem; font-weight: 800;
+}
+.career-sort-label { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--text-muted); flex: 1 1 220px; }
+.career-sort-label .filter-select { flex: 1; min-height: 44px; border-radius: 999px; }
+.career-filter-panel { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border-subtle); }
+.career-filter-note { font-size: .8rem; color: var(--text-muted); margin: 0 0 .8rem; line-height: 1.5; }
+.career-filter-group {
+  border: 1px solid var(--border-subtle); border-radius: 18px; margin-bottom: .6rem;
+  background: rgba(255,255,255,.045); overflow: hidden;
+}
+.career-filter-group > summary {
+  cursor: pointer; padding: .8rem 1rem; font-weight: 700; font-size: .92rem;
+  list-style: none; display: flex; justify-content: space-between; gap: .75rem; align-items: center;
+  min-height: 44px;
+}
+.career-filter-group > summary::-webkit-details-marker { display: none; }
+.career-filter-group > summary::after { content: "＋"; color: var(--text-muted); font-weight: 400; }
+.career-filter-group[open] > summary::after { content: "−"; }
+.career-filter-group-meta { font-size: .72rem; font-weight: 600; color: var(--text-dim); margin-left: auto; }
+.career-filter-chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0 .85rem .9rem; }
+.career-filter-chip {
+  border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06);
+  color: var(--text-primary); border-radius: 999px; padding: .5rem .8rem;
+  font-size: .82rem; font-weight: 600; cursor: pointer; min-height: 40px;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.career-filter-chip:hover { transform: translateY(-1px); }
+.career-filter-chip:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+.career-filter-chip.is-selected {
+  background: linear-gradient(90deg, rgba(56,189,248,.85), rgba(167,139,250,.85), rgba(244,114,182,.85));
+  border-color: rgba(255,255,255,.65); color: #0b1020;
+}
+.career-filter-count { opacity: .72; font-size: .72rem; font-weight: 700; margin-left: .2rem; }
+@media (max-width: 768px) {
+  .career-filters-toggle { flex: 1 1 100%; justify-content: center; }
+  .career-sort-label { flex: 1 1 100%; }
+  .career-filter-chip { font-size: .8rem; padding: .48rem .72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .career-filter-chip { transition: none; } }
+
+/* Hero stat icons are real links (Krishna: no useless icons) */
+a.hero-metric-link { text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a.hero-metric-link > span:nth-child(2) > span { display: block; color: var(--text-muted); font-size: 0.8rem; }
+a.hero-metric-link .hero-metric-arrow {
+  margin-left: auto; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28);
+  color: #fff; font-weight: 800; transition: transform .18s ease, background .18s ease;
+}
+a.hero-metric-link:hover .hero-metric-arrow, a.hero-metric-link:active .hero-metric-arrow { transform: translateX(3px); background: rgba(255,255,255,.24); }
+a.hero-metric-link:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { a.hero-metric-link .hero-metric-arrow { transition: none; } }

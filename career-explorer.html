@@ -8,15 +8,15 @@
   <title>Career Explorer — UNLOST</title>
   <link rel="canonical" href="https://unlostapp.vercel.app/career-explorer.html">
   <meta property="og:title" content="Career Explorer — UNLOST">
-  <meta property="og:description" content="Explore 100 complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
+  <meta property="og:description" content="Explore 99+ complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://unlostapp.vercel.app/career-explorer.html">
   <meta property="og:image" content="https://unlostapp.vercel.app/assets/images/campus-student-quad.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Career Explorer — UNLOST">
-  <meta name="twitter:description" content="Explore 100 complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
+  <meta name="twitter:description" content="Explore 99+ complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
   <meta name="twitter:image" content="https://unlostapp.vercel.app/assets/images/campus-student-quad.jpg">
-  <meta name="description" content="Explore 100 complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
+  <meta name="description" content="Explore 99+ complete A-H career profiles across Technology, Engineering, Healthcare, Business, Finance, Design, Law, Government, Education, Sports, Agriculture, Hospitality, Defence and Creative Arts — each with its own real photo and side-by-side comparison.">
   <script src="./assets/js/theme-init.js"></script>
   <script src="./assets/js/auth-guard.js"></script>
   <link rel="stylesheet" href="./assets/css/style.css">
@@ -70,9 +70,9 @@
         <h1 class="section-title">Explore real careers — without the brochure hype.</h1>
         <p class="section-subtitle">Every profile covers Sections A–H: real daily work, Class 10-to-PG roadmap, categorized skills, honest Indian &amp; global salary progression, challenges, action plans, and linked exams/colleges. Select up to 3 careers to compare side by side.</p>
         <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.35rem;">
-          <a href="./survey.html" class="btn btn-primary btn-sm">Start 12-Step Career DNA</a>
+          <a href="./survey.html" class="btn btn-primary btn-sm">Start 41-Card Career DNA</a>
           <a href="./roadmaps.html" class="btn btn-outline btn-sm">View Educational Roadmaps</a>
-          <a href="./entrance-exams.html" class="btn btn-ghost btn-sm">18 Complete Entrance Exam Guides →</a>
+          <a href="./entrance-exams.html" class="btn btn-ghost btn-sm">19 Complete Entrance Exam Guides →</a>
         </div>
       </div>
 
@@ -83,34 +83,30 @@
             <input type="text" id="career-search" aria-label="Search careers" class="search-input" placeholder="Search by role, skill, school subject, or exam...">
           </div>
 
-          <select id="category-filter" class="filter-select" aria-label="Filter by career field">
-            <option value="all">All Career Domains</option>
-            <option value="Engineering">Engineering</option>
-            <option value="Computer Science">Computer Science</option>
-            <option value="Healthcare">Healthcare</option>
-            <option value="Business">Business</option>
-            <option value="Finance">Finance</option>
-            <option value="Law">Law</option>
-            <option value="Design">Design</option>
-            <option value="Psychology">Psychology</option>
-            <option value="Research">Research</option>
-            <option value="Government">Government</option>
-            <option value="Media">Media</option>
-            <option value="Humanities">Humanities</option>
-            <option value="Entrepreneurship">Entrepreneurship</option>
-          </select>
-
-          <select id="education-filter" class="filter-select" aria-label="Filter by pathway type">
-            <option value="all">All Pathways</option>
-            <option value="affordable">Budget-Friendly / Multiple Entry Paths</option>
-            <option value="unconventional">Unconventional &amp; Interdisciplinary</option>
-            <option value="low-math">Low-Math Friendly</option>
-          </select>
+          <button type="button" id="career-filters-toggle" class="btn btn-outline btn-sm career-filters-toggle" aria-expanded="false" aria-controls="career-filter-panel">
+            More filters <span id="career-filters-badge" class="career-filters-badge" hidden>0 selected</span>
+          </button>
+          <label class="career-sort-label" for="career-sort">Sort
+            <select id="career-sort" class="filter-select" aria-label="Sort careers">
+              <option value="recommended">Recommended</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="salary-desc">Entry salary estimate: high to low</option>
+              <option value="salary-asc">Entry salary estimate: low to high</option>
+              <option value="duration-asc">Study length: shortest first</option>
+              <option value="duration-desc">Study length: longest first</option>
+            </select>
+          </label>
         </div>
 
         <div id="careers-meta-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:0.85rem; padding-top:0.8rem; border-top:1px solid var(--border-subtle); font-size:0.82rem; color:var(--text-muted);">
-          <span id="careers-count" class="mono">Loading careers...</span>
+          <span id="careers-count" class="mono" aria-live="polite">Loading careers...</span>
+          <button type="button" id="career-filters-clear" class="btn btn-ghost btn-sm" hidden>Clear all filters</button>
           <span style="font-size:0.78rem; color:var(--text-dim);">Click <strong>Compare</strong> on any 2–3 cards to evaluate pathways side by side.</span>
+        </div>
+        <div id="career-filter-panel" class="career-filter-panel" hidden>
+          <p class="career-filter-note">Tap many chips. Inside one group, any selected chip matches. Across groups, all groups must match. Salary is a broad estimate — verify before deciding.</p>
+          <div id="career-filter-groups"></div>
         </div>
       </div>
 

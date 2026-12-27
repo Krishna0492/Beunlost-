@@ -400,3 +400,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Footer year stays current
 (function(){var y=new Date().getFullYear();document.querySelectorAll('[data-current-year]').forEach(function(e){e.textContent=y;});})();
+
+/* Liquid-glass scroll progress: fill = scroll progress, full at end,
+   drains on scroll up. rAF + passive listener, transform only. */
+(function () {
+  function init() {
+    if (document.querySelector('.unlost-scroll-liquid')) return;
+    var tube = document.createElement('div');
+    tube.className = 'unlost-scroll-liquid';
+    tube.setAttribute('aria-hidden', 'true');
+    tube.innerHTML = '<div class="unlost-scroll-liquid-fill"><div class="unlost-scroll-liquid-bubbles"></div></div>';
+    document.body.appendChild(tube);
+    var fill = tube.querySelector('.unlost-scroll-liquid-fill');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      if (max <= 4) { tube.classList.remove('is-visible'); fill.style.transform = 'scaleY(0)'; return; }
+      var p = Math.min(1, Math.max(0, window.scrollY / max));
+      fill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      tube.classList.add('is-visible');
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request, { passive: true });
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

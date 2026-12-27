@@ -1,5 +1,5 @@
 /**
- * UNLOST — 12-Step Career DNA Assessment Wizard
+ * UNLOST — 41-Card Career DNA Assessment Wizard
  * Features:
  * - 12 structured steps with clear progress indicator, Previous/Next navigation, and inline validation
  * - Automatic Save & Resume (persisted to localStorage + synced to Supabase when signed in)
@@ -259,7 +259,7 @@
       F('ga-work-env', 'Preferred Work Environment', 'values.workEnvironment', ['Hybrid Product / R&D Studio', 'Laboratory / Research Institute', 'Clinical / Hospital / Direct People Care', 'Corporate / Finance / Strategy Office', 'Design Studio / Independent Creative Practice', 'Public Sector / Field Governance / Courts', 'School / University / Coaching & Mentoring', 'Outdoors — Farm, Forest, Ocean & Field', 'Hotel, Kitchen, Events & Guest Spaces', 'Uniformed / Flying / Sailing / Sports Arena', 'Workshop / Factory / Hands-On Technical Site']),
       F('ga-sector', 'Sector Preference', 'values.sectorPreference', ['Open to both Private & Government', 'Private Product / Tech / Corporate', 'Government Services / PSUs / National Labs', 'Academic Research & Teaching', 'Entrepreneurship / Independent Practice'])
     ]},
-    { id: 'values-activities', step: 9, kind: 'activities', section: 'Career Field & Values', title: 'Pick 3 work activities you would love', subtitle: 'This is the strongest signal across all 100 careers — choose honestly.' },
+    { id: 'values-activities', step: 9, kind: 'activities', section: 'Career Field & Values', title: 'Pick 3 work activities you would love', subtitle: 'This is the strongest signal across all 99+ careers — choose honestly.' },
     { id: 'values-core', step: 9, kind: 'coreValues', section: 'Career Field & Values', title: 'What matters most in your career?', subtitle: 'Choose your top 1–3 career values.' },
     { id: 'values-dislikes', step: 9, kind: 'dislikes', section: 'Career Field & Values', title: 'What do you want to avoid?', subtitle: 'Optional — UNLOST lowers conflicting options instead of forcing generic matches.' },
     { id: 'mobility-degree', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Which degree do you want?', subtitle: 'Your preferred undergraduate track and postgraduate openness.', fields: [
@@ -896,7 +896,7 @@
           `Days 31–60: Pick 1 beginner-to-advanced skill track in the UNLOST Skills Hub and complete its first practical project.`,
           `Days 61–90: Prepare required scholarship documents (including State Revenue Income Certificate if applicable) and review weekly dashboard milestones.`
         ],
-        disclaimer: 'Indicative guidance only — this 12-Step Career DNA Assessment is a structured self-reflection tool, not a scientific or clinical diagnosis. It does not guarantee college admission, scholarship awards, or salary outcomes. Always verify live rules and dates on official portals.'
+        disclaimer: 'Indicative guidance only — this 41-Card Career DNA Assessment is a structured self-reflection tool, not a scientific or clinical diagnosis. It does not guarantee college admission, scholarship awards, or salary outcomes. Always verify live rules and dates on official portals.'
       };
 
       this.latestResult = result;
@@ -922,7 +922,7 @@
           const topTitle = result.recommendedCareers[0]?.title || 'Career Direction';
           window.UnlostAuth.saveReportToCloud({
             reportType: 'career-dna',
-            title: `12-Step Career DNA Report — ${topTitle}`,
+            title: `41-Card Career DNA Report — ${topTitle}`,
             summary: `Top 3: ${result.recommendedCareers.map(c => c.title).join(', ')}`,
             payload: result
           }).catch(() => {});

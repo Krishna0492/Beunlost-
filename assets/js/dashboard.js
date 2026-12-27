@@ -235,7 +235,7 @@ window.UnlostDashboard = {
       if (topShort) topShort.textContent = 'PDF Report';
       if (heroBadge) heroBadge.textContent = 'CAREER DNA READY';
       if (heroTitle) heroTitle.textContent = 'Download your personalised Career DNA Guidance Report (PDF)';
-      if (heroDesc) heroDesc.textContent = 'Includes your 12-Step Career DNA breakdown, Top 3 matches with trade-offs, entrance exams, matched colleges, scholarships, and 90-day action plan.';
+      if (heroDesc) heroDesc.textContent = 'Includes your 41-Card Career DNA breakdown, Top 3 matches with trade-offs, entrance exams, matched colleges, scholarships, and 90-day action plan.';
       if (heroBtn) heroBtn.textContent = 'Download PDF Report';
     } else if (hasSurvey && !hasReviewed) {
       if (topFull) topFull.textContent = 'Review Roadmap to Unlock PDF';
@@ -245,12 +245,12 @@ window.UnlostDashboard = {
       if (heroDesc) heroDesc.textContent = 'Open your recommended career roadmap, verify the phase milestones and backup options, and click "Mark Roadmap Reviewed" to generate your PDF dossier.';
       if (heroBtn) heroBtn.textContent = 'Review Matched Roadmap →';
     } else {
-      if (topFull) topFull.textContent = 'Start 12-Step Assessment';
-      if (topShort) topShort.textContent = '12-Step DNA';
+      if (topFull) topFull.textContent = 'Start 41-Card Assessment';
+      if (topShort) topShort.textContent = '41-Card DNA';
       if (heroBadge) heroBadge.textContent = 'CAREER DNA ASSESSMENT';
-      if (heroTitle) heroTitle.textContent = 'Complete the 12-Step Career DNA Assessment to Generate Your PDF Report';
+      if (heroTitle) heroTitle.textContent = 'Complete the 41-Card Career DNA Assessment to Generate Your PDF Report';
       if (heroDesc) heroDesc.textContent = 'Share your academics, subject strengths, real-world scenarios, values, and preferences with automatic Save & Resume.';
-      if (heroBtn) heroBtn.textContent = 'Start 12-Step Assessment';
+      if (heroBtn) heroBtn.textContent = 'Start 41-Card Assessment';
     }
   },
 
@@ -656,7 +656,7 @@ window.UnlostDashboard = {
             <div style="min-width:0;">
               <div style="color:var(--navy-deep); font-weight:700; font-size:0.95rem; margin-bottom:0.2rem;">Your Personalised Career DNA Dossier</div>
               <p style="color:var(--text-muted); font-size:0.84rem; margin:0; line-height:1.5;">
-                Complete the 12-Step Career DNA Assessment to generate, preview, and archive your personalised 6-page PDF report.
+                Complete the 41-Card Career DNA Assessment to generate, preview, and archive your personalised 6-page PDF report.
               </p>
             </div>
           </div>
@@ -747,7 +747,7 @@ window.UnlostDashboard = {
           <div style="width:8px; height:8px; border-radius:50%; background:#9aa2b1; margin-top:6px;"></div>
           <div>
             <div style="color: var(--navy-deep); font-weight:600;">${this._savedReports.length || (this.getLatestSurveyData() ? 1 : 0)} Career DNA report${(this._savedReports.length || (this.getLatestSurveyData() ? 1 : 0)) === 1 ? '' : 's'} available</div>
-            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or update 12-Step Career DNA</a></div>
+            <div style="color:var(--text-dim); font-size:0.75rem;"><a href="./survey.html" style="text-decoration:underline;">Take or update 41-Card Career DNA</a></div>
           </div>
         </div>
       </div>
@@ -895,7 +895,7 @@ window.UnlostDashboard = {
       const surveyData = this.getLatestSurveyData();
       if (!surveyData) {
         if (window.UnlostApp) {
-          window.UnlostApp.showToast('Complete the 12-Step Career DNA Assessment to generate your personalised PDF report.');
+          window.UnlostApp.showToast('Complete the 41-Card Career DNA Assessment to generate your personalised PDF report.');
         }
         window.location.href = './survey.html';
         return;

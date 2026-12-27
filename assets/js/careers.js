@@ -67,6 +67,248 @@ window.UnlostCareers = {
   },
 
 
+  /* ---- Multi-select filter facets (2026-12-28) ----
+     Chips toggle on/off. OR within a group, AND across groups.
+     Every option is derived from existing career data (domain, subjects,
+     exams, tags/activities, education text, salary estimate text).
+     Salary / duration are broad guides, labelled as estimates in the UI. */
+  filterState: {},
+
+  careerText(c) {
+    return [c.title, c.domain, c.category, c.industry, c.educationLevel, c.overview,
+      (c.schoolSubjects || []).join(' '), (c.entranceExams || []).join(' '),
+      (c.importantSkills || []).join(' '), (c.tags || []).join(' '),
+      (c.activities || []).join(' '), (c.requiredEducation || []).join(' '),
+      (c.alternativePathways || []).join(' '), (c.careerPathways || []).join(' '),
+      c.workEnvironment, c.salaryContext,
+      c.salaryTiers && c.salaryTiers.sectorSplit,
+      c.salaryEstimate && c.salaryEstimate.sector].join(' ').toLowerCase();
+  },
+
+  salaryRange(c) {
+    const s = (c.salaryEstimate && c.salaryEstimate.entry) || c.salaryContext || '';
+    const m = s.match(/₹\s*([\d.]+)\s*[–—-]\s*([\d.]+)\s*LPA/i);
+    return m ? { lo: parseFloat(m[1]), hi: parseFloat(m[2]) } : null;
+  },
+
+  studyYears(c) {
+    const e = `${c.educationLevel || ''} ${(c.requiredEducation || []).join(' ')}`.toLowerCase();
+    if (/neurosurgery|m\.ch/.test(e)) return 11;
+    if (/mbbs/.test(e) && /(md|ms |dnb)/.test(e)) return 9;
+    if (/mbbs|bds|bams|bvsc/.test(e)) return 5.5;
+    if (/b\.arch|ba llb|bba llb|5-year|5 years/.test(e)) return 5;
+    if (/b\.tech|b\.e\.|b\.des|bpt|b\.pharm|pharm\.d|bhm|b\.sc nursing|b\.p\.ed/.test(e)) return 4;
+    if (/^iti|iti\/diploma|diploma.*after class/.test(e)) return 2;
+    if (/gnm/.test(e)) return 3;
+    return 3;
+  },
+
+  needsPostgrad(c) {
+    const e = `${c.educationLevel || ''}`.toLowerCase();
+    return /ph\.?d|m\.tech|m\.sc|master|mba|md |m\.ch|m\.phil|pg\b/.test(e) &&
+      !/bachelor's \/ master's|bachelor's\/master's/.test(e);
+  },
+
+  buildFilterGroups() {
+    const has = (c, re) => re.test(this.careerText(c));
+    const subj = (c, re) => (c.schoolSubjects || []).some(s => re.test(s.toLowerCase()));
+    const exam = (c, re) => (c.entranceExams || []).some(s => re.test(s.toLowerCase()));
+    const tag = (c, list) => list.some(t => (c.tags || []).includes(t) || (c.activities || []).includes(t));
+    const domains = [...new Set(this.careers.map(c => this.normalizeCategory(c.category, c)))].sort();
+    const opt = (id, label, test) => ({ id, label, test });
+    const groups = [
+      { id: 'domain', title: 'Career domain', open: true, options: domains.map(d =>
+        opt(d, d, c => this.normalizeCategory(c.category, c) === d)) },
+      { id: 'stream', title: 'Class 11–12 stream that fits (guide)', open: true, options: [
+        opt('science', 'Science', c => subj(c, /physics|chemistry|biology/) || ['Engineering','Computer Science','Healthcare','Research','Agriculture'].includes(this.normalizeCategory(c.category, c))),
+        opt('commerce', 'Commerce', c => subj(c, /accountancy|business studies/) || ['Finance','Business'].includes(this.normalizeCategory(c.category, c))),
+        opt('arts', 'Arts / Humanities', c => subj(c, /history|political|psychology|fine arts|geography|sociology|legal|literature|media studies/) || ['Humanities','Law','Media','Design','Creative Arts','Education','Psychology'].includes(this.normalizeCategory(c.category, c))),
+        opt('any', 'Any stream', c => has(c, /any bachelor|any degree|any discipline|core stream subjects|all streams/)),
+      ]},
+      { id: 'degree', title: 'Degree / training type', options: [
+        opt('btech', 'B.Tech / B.E.', c => has(c, /b\.tech|b\.e\./)),
+        opt('bsc', 'B.Sc / B.S.', c => has(c, /b\.sc|b\.s\.|b\.stat|b\.math/)),
+        opt('bcom', 'B.Com / finance degree', c => has(c, /b\.com|bachelor.*finance|accounting/)),
+        opt('ba', 'B.A. / liberal arts', c => has(c, /b\.a\.|bachelor of arts|liberal arts/)),
+        opt('medical', 'MBBS / BDS / BAMS / BVSc', c => has(c, /mbbs|bds|bams|bvsc/)),
+        opt('nursing-allied', 'Nursing / allied health', c => has(c, /nursing|bpt|physiotherapy|b\.pharm|pharm\.d|medical imaging|nutrition/)),
+        opt('design-arch', 'B.Des / B.Arch', c => has(c, /b\.des|b\.arch|design or self-taught/)),
+        opt('bba', 'BBA / management', c => has(c, /bba|bachelor.*management|hotel management|bhm/)),
+        opt('bca', 'BCA / computer applications', c => has(c, /\bbca\b|computer applications/)),
+        opt('law', 'LLB / law degree', c => has(c, /llb|law degree/)),
+        opt('diploma-iti', 'Diploma / ITI route', c => /diploma|\biti\b|gnm|polytechnic/i.test(`${c.educationLevel||''} ${(c.requiredEducation||[]).join(' ')}`)),
+        opt('professional', 'CA / CS / CMA professional', c => has(c, /icai|company secretary|\bcma\b|chartered accountant|cost accountant/)),
+        opt('any-degree', 'Any degree / portfolio entry', c => /any bachelor|any degree|any discipline|portfolio|self-taught/i.test(`${c.educationLevel||''} ${(c.requiredEducation||[]).join(' ')}`)),
+        opt('postgrad', 'Master’s / PhD usually needed', c => this.needsPostgrad(c)),
+      ]},
+      { id: 'exam', title: 'Entrance exam / route', options: [
+        opt('cuet', 'CUET-UG', c => exam(c, /cuet/)),
+        opt('jee-main', 'JEE Main', c => exam(c, /jee main/)),
+        opt('jee-adv', 'JEE Advanced', c => exam(c, /jee.*advanced|advanced/)),
+        opt('neet', 'NEET', c => exam(c, /neet/)),
+        opt('gate', 'GATE (PG)', c => exam(c, /gate/)),
+        opt('clat', 'CLAT / AILET (law)', c => exam(c, /clat|ailet/)),
+        opt('design-exams', 'UCEED / NID DAT / CEED', c => exam(c, /uceed|nid dat|ceed/)),
+        opt('nda', 'NDA / defence entry', c => exam(c, /\bnda\b|afcat|cds|agniveer|defence/)),
+        opt('upsc', 'UPSC / state PSC', c => exam(c, /upsc|state psc|civil services/)),
+        opt('cat', 'CAT / MBA entrance', c => exam(c, /\bcat\b|gmat|xat/)),
+        opt('ipmat', 'IPMAT (IIM integrated)', c => exam(c, /ipmat/)),
+        opt('icar', 'ICAR AIEEA (agriculture)', c => exam(c, /icar/)),
+        opt('nchm', 'NCHM JEE (hotel)', c => exam(c, /nchm/)),
+        opt('iiser', 'IISER IAT / NEST / ISI / CMI', c => exam(c, /iiser|iat|nest|isi admission|cmi/)),
+        opt('bitsat-state', 'BITSAT / state CETs', c => exam(c, /bitsat|state cet|mht-cet|kcet|wbjee|polytechnic cet/)),
+        opt('ca-cs', 'CA / CS / CMA exams', c => exam(c, /icai|ca foundation|ca inter|ca final|cs executive|cma/)),
+        opt('portfolio', 'Portfolio / institute tests', c => exam(c, /portfolio|institute.*test|direct university|university admissions|trials|audition/)),
+        opt('iti-polytechnic', 'ITI / polytechnic admission', c => exam(c, /iti admission|polytechnic/)),
+      ]},
+      { id: 'workstyle', title: 'Work style — what you will do', open: true, options: [
+        opt('tech', 'Tech & coding', c => tag(c, ['tech','coding','circuits-chips']) || (c.dnaProfile && c.dnaProfile.tech >= 2)),
+        opt('people', 'People & helping', c => tag(c, ['people','patients','helping-community','teaching-mentoring','guests-events']) || (c.dnaProfile && c.dnaProfile.people >= 2)),
+        opt('creative', 'Creative & design', c => tag(c, ['creative','drawing-design','film-photo-music','clothes-spaces','writing-words']) || (c.dnaProfile && c.dnaProfile.creative >= 2)),
+        opt('field', 'Field & outdoors', c => tag(c, ['nature','outdoors-earth','animals-plants','vehicles-flying','uniform-protect'])),
+        opt('office', 'Office / desk work', c => has(c, /office|corporate|desk|hybrid|remote|studio/)),
+        opt('lab', 'Lab & research', c => tag(c, ['research','lab-research','health']) || has(c, /laborator|research centre|research center/)),
+        opt('hands', 'Hands-on & machines', c => tag(c, ['craft','machines','fixing-hands','buildings','vehicles-flying'])),
+        opt('business', 'Business & money', c => tag(c, ['business','business-money','selling-brand']) || (c.dnaProfile && c.dnaProfile.business >= 2)),
+        opt('uniform', 'Uniform & defence', c => tag(c, ['defence','uniform-protect'])),
+        opt('sports', 'Sports & body', c => tag(c, ['sports','sports-body'])),
+        opt('food', 'Food & hospitality', c => tag(c, ['hospitality','cooking-food','guests-events'])),
+        opt('law', 'Law & rules', c => tag(c, ['law','law-rules']) || (c.dnaProfile && c.dnaProfile.lawPolicy >= 2)),
+        opt('teaching', 'Teaching & mentoring', c => tag(c, ['education','teaching-mentoring'])),
+      ]},
+      { id: 'environment', title: 'Work environment', options: [
+        opt('indoor', 'Office / studio / classroom', c => /office|studio|court|chamber|classroom|corporate/i.test(c.workEnvironment||'')),
+        opt('outdoor', 'Outdoor / field sites', c => tag(c, ['outdoors-earth','animals-plants','nature']) || has(c, /field site|field district|outdoor|farm|site visit/)),
+        opt('hospital', 'Hospital / clinic', c => has(c, /hospital|clinic|ward|operating theatre|patient/)),
+        opt('remote', 'Remote / hybrid possible', c => /remote|hybrid/i.test(c.workEnvironment||'')),
+        opt('travel', 'Travel-heavy', c => /pilot|merchant navy|tourism|travel|airline|diplomat|field officer/i.test(`${c.title} ${c.industry||''}`) || tag(c,['vehicles-flying','guests-events'])),
+        opt('shifts', 'Shifts / on-call', c => has(c, /shift|on-call|emergency|24x7|night duty/) || ['Healthcare','Defence','Hospitality'].includes(this.normalizeCategory(c.category, c))),
+      ]},
+      { id: 'sector', title: 'Government / private', options: [
+        opt('govt', 'Government route exists', c => /government|public sector|psu|govt|aiims|isro|drdo|judiciary/i.test(`${c.salaryTiers?.sectorSplit||''} ${c.salaryEstimate?.sector||''}`)),
+        opt('private', 'Private route exists', c => /private/i.test(`${c.salaryTiers?.sectorSplit||''} ${c.salaryEstimate?.sector||''}`)),
+        opt('both', 'Both govt & private routes', c => /government|public/i.test(`${c.salaryTiers?.sectorSplit||''}`) && /private/i.test(`${c.salaryTiers?.sectorSplit||''}`)),
+        opt('mostly-govt', 'Mostly government / public', c => ['Government','Defence'].includes(this.normalizeCategory(c.category, c)) || has(c, /civil services officer|police officer|judge|defence officer/)),
+        opt('mostly-private', 'Mostly private', c => has(c, /predominantly private|major private/)),
+        opt('own', 'Own business / freelance possible', c => has(c, /founder|startup|own practice|practice owner|freelance|independent practice|clinic founder|venture/)),
+      ]},
+      { id: 'salary', title: 'Entry salary estimate (guide only)', options: [
+        opt('under4', 'Can start under ₹4 LPA', c => { const r = this.salaryRange(c); return r && r.lo < 4; }),
+        opt('4to8', '₹4–8 LPA range mentioned', c => { const r = this.salaryRange(c); return r && r.hi >= 4 && r.lo <= 8; }),
+        opt('8plus', '₹8 LPA+ possible at entry', c => { const r = this.salaryRange(c); return r && r.hi >= 8; }),
+        opt('10plus', '₹10 LPA+ possible at entry', c => { const r = this.salaryRange(c); return r && r.hi >= 10; }),
+        opt('payscale', 'Pay scales / varies widely', c => !this.salaryRange(c)),
+      ]},
+      { id: 'duration', title: 'Study length (typical first degree, guide)', options: [
+        opt('short', 'Up to 3 years', c => this.studyYears(c) <= 3),
+        opt('four', '4 years', c => this.studyYears(c) === 4),
+        opt('five', '5 years', c => this.studyYears(c) === 5 || this.studyYears(c) === 5.5),
+        opt('long', '6+ years / long training', c => this.studyYears(c) >= 6),
+        opt('pg', 'PG / PhD usually needed', c => this.needsPostgrad(c)),
+      ]},
+      { id: 'subjects', title: 'School subjects that help', options: [
+        opt('maths', 'Mathematics', c => subj(c, /math/)),
+        opt('physics', 'Physics', c => subj(c, /physics/)),
+        opt('chemistry', 'Chemistry', c => subj(c, /chemistry/)),
+        opt('biology', 'Biology', c => subj(c, /biology/)),
+        opt('cs', 'Computer Science / IT', c => subj(c, /computer/)),
+        opt('english', 'English / communication', c => subj(c, /english|communication|literature/)),
+        opt('economics', 'Economics', c => subj(c, /economics/)),
+        opt('accounts', 'Accountancy', c => subj(c, /accountancy/)),
+        opt('business-studies', 'Business Studies', c => subj(c, /business studies/)),
+        opt('psychology', 'Psychology', c => subj(c, /psychology/)),
+        opt('arts-design', 'Fine Arts / Design / Drawing', c => subj(c, /fine arts|art \/ design|drawing/)),
+        opt('geography', 'Geography', c => subj(c, /geography/)),
+        opt('history-pol', 'History / Political Science', c => subj(c, /history|political|legal studies|sociology/)),
+        opt('physical-ed', 'Physical Education', c => subj(c, /physical education/)),
+        opt('home-science', 'Home Science', c => subj(c, /home science/)),
+        opt('statistics', 'Statistics', c => subj(c, /statistics/)),
+      ]},
+      { id: 'maths-bio', title: 'Maths & biology', options: [
+        opt('low-maths', 'Low maths', c => c.mathIntensity === 'low'),
+        opt('medium-maths', 'Medium maths', c => c.mathIntensity === 'medium'),
+        opt('high-maths', 'High maths', c => c.mathIntensity === 'high'),
+        opt('bio-required', 'Biology required', c => Boolean(c.requiresBio) || (this.normalizeCategory(c.category, c) === 'Healthcare' && subj(c, /biology/))),
+        opt('bio-helpful', 'Biology helpful', c => subj(c, /biology/)),
+        opt('no-bio', 'No biology needed', c => !c.requiresBio && !subj(c, /biology/)),
+      ]},
+      { id: 'budget', title: 'Budget & entry route', options: [
+        opt('budget-friendly', 'Budget-friendly pathway', c => c.affordablePathway === true),
+        opt('multiple-entry', 'Multiple entry paths', c => (c.alternativePathways || []).length >= 2 && c.affordablePathway === true),
+        opt('unconventional', 'Unconventional / interdisciplinary', c => Boolean(c.isUnconventional)),
+        opt('diploma-entry', 'Diploma / ITI entry possible', c => /diploma|\biti\b|polytechnic|gnm/i.test(`${c.educationLevel||''} ${(c.requiredEducation||[]).join(' ')}`)),
+        opt('portfolio-entry', 'Portfolio / self-taught entry', c => /portfolio|self-taught|open-source/i.test(`${c.educationLevel||''} ${(c.requiredEducation||[]).join(' ')}`)),
+      ]},
+      { id: 'skills', title: 'Skills you will use', options: [
+        opt('coding', 'Coding / programming', c => tag(c, ['coding']) || has(c, /python|javascript|typescript|programming|software/)),
+        opt('data', 'Data & numbers', c => tag(c, ['data-numbers','analytical']) || has(c, /data analysis|statistics|analytics/)),
+        opt('communication', 'Communication', c => has(c, /communication|counselling|counseling|presentation|negotiation/)),
+        opt('design-skill', 'Design & visual', c => tag(c, ['drawing-design']) || has(c, /figma|visual|design thinking|prototyping/)),
+        opt('research-skill', 'Research & writing', c => tag(c, ['research','lab-research','writing-words']) || has(c, /research writing|experiment/)),
+        opt('leadership', 'Leadership & teamwork', c => tag(c, ['leadership']) || has(c, /team leadership|leadership|management/)),
+        opt('patient-care', 'Patient / client care', c => tag(c, ['patients']) || has(c, /patient|clinical|bedside/)),
+        opt('finance-skill', 'Finance & accounting', c => tag(c, ['business-money']) || has(c, /financial|accounting|auditing|taxation|valuation/)),
+        opt('writing', 'Writing & storytelling', c => tag(c, ['writing-words']) || has(c, /storytelling|writing|journalism|content/)),
+        opt('physical', 'Physical fitness', c => tag(c, ['sports-body','uniform-protect']) || has(c, /physical fitness|athlete|yoga/)),
+        opt('machines-skill', 'Machines & engineering tools', c => tag(c, ['machines','fixing-hands','circuits-chips']) || has(c, /thermodynamics|solidworks|matlab|quality control/)),
+        opt('selling', 'Marketing & selling', c => tag(c, ['selling-brand']) || has(c, /digital marketing|marketing|brand|customer service/)),
+      ]},
+    ];
+    // Krishna 2026-12-28: only main filter groups in UI.
+    const mainOrder = ['domain', 'stream', 'sector', 'budget', 'workstyle', 'salary'];
+    return groups.filter(g => mainOrder.includes(g.id))
+      .sort((a, b) => mainOrder.indexOf(a.id) - mainOrder.indexOf(b.id));
+  },
+
+  selectedFilterCount() {
+    return Object.values(this.filterState).reduce((n, set) => n + set.size, 0);
+  },
+
+  renderFilterPanel() {
+    const wrap = document.getElementById('career-filter-groups');
+    if (!wrap) return;
+    this.filterGroups = this.buildFilterGroups();
+    wrap.innerHTML = this.filterGroups.map(g => {
+      const chips = g.options.map(o => {
+        const count = this.careers.filter(c => o.test(c)).length;
+        const selected = this.filterState[g.id] && this.filterState[g.id].has(o.id);
+        return `<button type="button" class="career-filter-chip${selected ? ' is-selected' : ''}"
+          data-filter-group="${this.esc(g.id)}" data-filter-option="${this.esc(o.id)}"
+          aria-pressed="${selected ? 'true' : 'false'}">${this.esc(o.label)} <span class="career-filter-count">${count}</span></button>`;
+      }).join('');
+      return `<details class="career-filter-group" ${g.open ? 'open' : ''}>
+        <summary>${this.esc(g.title)} <span class="career-filter-group-meta">${g.options.length} options</span></summary>
+        <div class="career-filter-chips">${chips}</div>
+      </details>`;
+    }).join('');
+    wrap.querySelectorAll('[data-filter-group]').forEach(btn => {
+      btn.addEventListener('click', () => this.toggleFilter(btn.dataset.filterGroup, btn.dataset.filterOption));
+    });
+    this.updateFilterChrome();
+  },
+
+  toggleFilter(groupId, optionId) {
+    if (!this.filterState[groupId]) this.filterState[groupId] = new Set();
+    const set = this.filterState[groupId];
+    if (set.has(optionId)) set.delete(optionId); else set.add(optionId);
+    const btn = document.querySelector(`[data-filter-group="${groupId}"][data-filter-option="${CSS.escape(optionId)}"]`);
+    if (btn) {
+      const on = set.has(optionId);
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    this.updateFilterChrome();
+    this.applyCurrentFilters();
+  },
+
+  updateFilterChrome() {
+    const n = this.selectedFilterCount();
+    const badge = document.getElementById('career-filters-badge');
+    if (badge) { badge.hidden = n === 0; badge.textContent = `${n} selected`; }
+    const clear = document.getElementById('career-filters-clear');
+    if (clear) clear.hidden = n === 0 && !(document.getElementById('career-search') || {}).value;
+  },
+
   initExplorer() {
     this.careers = this.getData();
     if (!this.careers.length) {
@@ -77,22 +319,11 @@ window.UnlostCareers = {
     const urlQ = new URLSearchParams(window.location.search).get('q');
     const urlCat = new URLSearchParams(window.location.search).get('cat');
     const searchInput = document.getElementById('career-search');
-    const catSelect = document.getElementById('category-filter');
     if (urlQ && searchInput) searchInput.value = urlQ;
-    if (urlCat && catSelect) {
-      const hasOpt = Array.from(catSelect.options).some(o => o.value === urlCat);
-      if (hasOpt) catSelect.value = urlCat;
-    }
-
-    if (catSelect) {
-      const domains = [...new Set(this.careers.map(c => this.normalizeCategory(c.category, c)))].sort();
-      const current = catSelect.value;
-      catSelect.innerHTML = `<option value="all">All ${domains.length} Career Domains (${this.careers.length} careers)</option>` +
-        domains.map(d => `<option value="${this.esc(d)}">${this.esc(d)}</option>`).join('');
-      if (domains.includes(current)) catSelect.value = current;
-      if (urlCat && domains.includes(urlCat)) catSelect.value = urlCat;
-    }
+    this.filterState = {};
+    if (urlCat) this.filterState.domain = new Set([urlCat]);
     this.ensureCompareUI();
+    this.renderFilterPanel();
     this.setupFilters();
     this.applyCurrentFilters();
   },
@@ -261,14 +492,14 @@ window.UnlostCareers = {
     if (!grid) return;
 
     if (countEl) {
-      countEl.textContent = `${items.length} OF ${this.careers.length} COMPLETE CAREER PROFILES`;
+      countEl.textContent = `${items.length} CAREERS FOUND`;
     }
 
     if (items.length === 0) {
       grid.innerHTML = `
         <div class="charcoal-card" style="grid-column: 1 / -1; text-align: center; padding: 3.5rem 1.5rem;">
-          <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">No career paths match those filters.</p>
-          <button type="button" onclick="window.UnlostCareers.resetFilters()" class="btn btn-outline btn-sm">Reset Filters</button>
+          <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 1rem;">No career paths match those filters. Try removing one group — filters combine across groups.</p>
+          <button type="button" onclick="window.UnlostCareers.resetFilters()" class="btn btn-outline btn-sm">Clear all filters</button>
         </div>
       `;
       return;
@@ -332,66 +563,88 @@ window.UnlostCareers = {
 
   applyCurrentFilters() {
     const searchInput = document.getElementById('career-search');
-    const categorySelect = document.getElementById('category-filter');
-    const educationSelect = document.getElementById('education-filter');
-
+    const sortSelect = document.getElementById('career-sort');
     const q = (searchInput?.value || '').toLowerCase().trim();
-    const cat = categorySelect?.value || 'all';
-    const pathType = educationSelect?.value || 'all';
+    const groups = this.filterGroups || this.buildFilterGroups();
 
-    const filtered = this.careers.filter(c => {
-      const haystack = [
-        c.title,
-        c.overview,
-        c.industry,
-        c.educationLevel,
-        ...(c.importantSkills || []),
-        ...(c.schoolSubjects || []),
-        ...(c.entranceExams || [])
+    let filtered = this.careers.filter(c => {
+      const haystack = [c.title, c.overview, c.industry, c.educationLevel,
+        this.normalizeCategory(c.category, c),
+        ...(c.importantSkills || []), ...(c.schoolSubjects || []),
+        ...(c.entranceExams || []), ...(c.tags || []), ...(c.activities || [])
       ].join(' ').toLowerCase();
-
-      const matchesQuery = !q || haystack.includes(q);
-      const matchesCat = cat === 'all' || this.normalizeCategory(c.category, c).toLowerCase() === cat.toLowerCase();
-
-      let matchesPath = true;
-      if (pathType === 'affordable') matchesPath = c.affordablePathway !== false;
-      else if (pathType === 'unconventional') matchesPath = Boolean(c.isUnconventional);
-      else if (pathType === 'low-math') matchesPath = c.mathIntensity === 'low';
-
-      return matchesQuery && matchesCat && matchesPath;
+      if (q && !haystack.includes(q)) return false;
+      // AND across groups, OR within a group (multiple select).
+      for (const g of groups) {
+        const selected = this.filterState[g.id];
+        if (!selected || !selected.size) continue;
+        const ok = g.options.some(o => selected.has(o.id) && o.test(c));
+        if (!ok) return false;
+      }
+      return true;
     });
 
+    const sort = sortSelect?.value || 'recommended';
+    if (sort === 'name-asc') filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === 'name-desc') filtered = [...filtered].sort((a, b) => b.title.localeCompare(a.title));
+    else if (sort === 'salary-desc' || sort === 'salary-asc') {
+      const dir = sort === 'salary-desc' ? -1 : 1;
+      filtered = [...filtered].sort((a, b) => {
+        const ra = this.salaryRange(a), rb = this.salaryRange(b);
+        if (!ra && !rb) return a.title.localeCompare(b.title);
+        if (!ra) return 1; if (!rb) return -1;
+        return dir * ((ra.hi - rb.hi) || (ra.lo - rb.lo));
+      });
+    } else if (sort === 'duration-asc' || sort === 'duration-desc') {
+      const dir = sort === 'duration-asc' ? 1 : -1;
+      filtered = [...filtered].sort((a, b) => dir * (this.studyYears(a) - this.studyYears(b)) || a.title.localeCompare(b.title));
+    }
+
+    this.updateFilterChrome();
     this.renderCareerGrid(filtered);
   },
 
   setupFilters() {
     const searchInput = document.getElementById('career-search');
-    const categorySelect = document.getElementById('category-filter');
-    const educationSelect = document.getElementById('education-filter');
-    const handler = () => this.applyCurrentFilters();
-
+    const sortSelect = document.getElementById('career-sort');
+    const toggle = document.getElementById('career-filters-toggle');
+    const panel = document.getElementById('career-filter-panel');
+    const clear = document.getElementById('career-filters-clear');
     if (searchInput && !searchInput.dataset.bound) {
       searchInput.dataset.bound = '1';
-      searchInput.addEventListener('input', handler);
+      searchInput.addEventListener('input', () => this.applyCurrentFilters());
     }
-    if (categorySelect && !categorySelect.dataset.bound) {
-      categorySelect.dataset.bound = '1';
-      categorySelect.addEventListener('change', handler);
+    if (sortSelect && !sortSelect.dataset.bound) {
+      sortSelect.dataset.bound = '1';
+      sortSelect.addEventListener('change', () => this.applyCurrentFilters());
     }
-    if (educationSelect && !educationSelect.dataset.bound) {
-      educationSelect.dataset.bound = '1';
-      educationSelect.addEventListener('change', handler);
+    if (toggle && panel && !toggle.dataset.bound) {
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('click', () => {
+        const open = panel.hidden;
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.classList.toggle('is-open', open);
+      });
+    }
+    if (clear && !clear.dataset.bound) {
+      clear.dataset.bound = '1';
+      clear.addEventListener('click', () => this.resetFilters());
     }
   },
 
   resetFilters() {
     const s = document.getElementById('career-search');
-    const c = document.getElementById('category-filter');
-    const e = document.getElementById('education-filter');
+    const sort = document.getElementById('career-sort');
     if (s) s.value = '';
-    if (c) c.value = 'all';
-    if (e) e.value = 'all';
-    this.renderCareerGrid(this.careers);
+    if (sort) sort.value = 'recommended';
+    this.filterState = {};
+    document.querySelectorAll('.career-filter-chip.is-selected').forEach(btn => {
+      btn.classList.remove('is-selected');
+      btn.setAttribute('aria-pressed', 'false');
+    });
+    this.updateFilterChrome();
+    this.applyCurrentFilters();
   },
 
   toggleSave(id, btn) {
@@ -481,7 +734,7 @@ window.UnlostCareers = {
             ${isSaved ? 'Saved to Dashboard' : 'Save Career'}
           </button>
           <a href="${roadmapHref}" class="btn btn-outline btn-sm">View Roadmap</a>
-          <a href="./survey.html" class="btn btn-primary btn-sm">Check Career Fit (12-Step DNA)</a>
+          <a href="./survey.html" class="btn btn-primary btn-sm">Check Career Fit (41-Card DNA)</a>
         </div>
       </div>
 
@@ -723,7 +976,7 @@ window.UnlostCareers = {
                 </a>
               `).join('')}
             </div>
-            <a href="./entrance-exams.html" class="btn btn-outline btn-sm" style="margin-top:0.95rem; width:100%; justify-content:center;">Browse All 18 Exams</a>
+            <a href="./entrance-exams.html" class="btn btn-outline btn-sm" style="margin-top:0.95rem; width:100%; justify-content:center;">Browse All 19 Exams</a>
           </section>
 
           <!-- Matched Colleges -->

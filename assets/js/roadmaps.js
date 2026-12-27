@@ -401,7 +401,7 @@ window.UnlostRoadmaps = {
             </button>
             ${hasSurvey
               ? `<button type="button" id="roadmap-download-pdf-btn" class="btn ${isReviewed ? 'btn-primary' : 'btn-outline'} btn-sm">${isReviewed ? 'Download Complete Career PDF Dossier' : 'PDF Locked Until Reviewed'}</button>`
-              : `<a href="./survey.html" class="btn btn-outline btn-sm">Take 12-Step Career DNA &rarr;</a>`
+              : `<a href="./survey.html" class="btn btn-outline btn-sm">Take 41-Card Career DNA &rarr;</a>`
             }
           </div>
         </div>
