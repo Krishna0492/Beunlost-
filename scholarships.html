@@ -62,6 +62,80 @@
         <p class="section-subtitle">Check your mandatory application documents, confirm your readiness in seconds, and filter central, state, private, and university scholarships tailored to your goals.</p>
       </div>
 
+      <!-- Multi-Filter Bar: search first, before any scholarship list -->
+      <div class="charcoal-card list-search-sticky" style="padding:1.25rem; margin-bottom:2rem;">
+        <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="scholarship-search" class="search-input" placeholder="Search scholarship, provider, state, or course...">
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem;">
+          <select id="sc-income-filter" class="filter-select" aria-label="Filter by family income">
+            <option value="all">Any Family Income</option>
+            <option value="2.5">My Family Income &le; ₹2.5L</option>
+            <option value="5">My Family Income &le; ₹5L</option>
+            <option value="8">My Family Income &le; ₹8L</option>
+            <option value="15">My Family Income &le; ₹15L</option>
+          </select>
+
+          <select id="sc-state-filter" class="filter-select" aria-label="Filter by state">
+            <option value="all">All States &amp; National</option>
+          </select>
+
+          <select id="sc-type-filter" class="filter-select" aria-label="Filter by provider type">
+            <option value="all">All Provider Types</option>
+            <option value="Government">Government</option>
+            <option value="Private">Private / CSR</option>
+            <option value="Institutional">Institutional Aid</option>
+          </select>
+
+          <select id="sc-basis-filter" class="filter-select" aria-label="Filter by selection basis">
+            <option value="all">Merit &amp; Need (All)</option>
+            <option value="Merit">Pure Merit</option>
+            <option value="Need-Based">Need-Based</option>
+            <option value="Merit-cum-Means">Merit-cum-Means</option>
+          </select>
+
+          <select id="sc-academic-filter" class="filter-select" aria-label="Filter by academic requirement">
+            <option value="all">Any Academic Score</option>
+            <option value="open">Open / Standard Passing</option>
+            <option value="60">60%+ Board / Exam Eligible</option>
+            <option value="80">80%+ / Top Percentile Merit</option>
+          </select>
+
+          <select id="sc-category-filter" class="filter-select" aria-label="Filter by student category">
+            <option value="all">All Student Categories</option>
+            <option value="open">General / EWS / Open to All</option>
+            <option value="women">Women / Girl Students</option>
+            <option value="reserved">SC / ST / OBC / Minority</option>
+          </select>
+
+          <select id="sc-degree-filter" class="filter-select" aria-label="Filter by degree or course">
+            <option value="all">All Degrees &amp; Courses</option>
+            <option value="engineering">Engineering / Tech / CS</option>
+            <option value="medicine">Medicine / Healthcare</option>
+            <option value="science">Science / Research</option>
+            <option value="ug">General UG (BA / BCom / BSc / BBA)</option>
+            <option value="pg">Postgraduate / Master's</option>
+          </select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
+          <div style="font-size:0.82rem; color:var(--text-muted);">
+            Verify final deadlines &amp; official guidelines directly on each conducting portal.
+          </div>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <span id="scholarships-count" class="mono" style="font-size:0.78rem; color:var(--silver-metallic);">Loading...</span>
+            <button id="sc-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scholarships Grid -->
+      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem;">
+        <!-- Injected via JS -->
+      </div>
+
       <!-- STEP 1 & STEP 2: MANDATORY DOCUMENTS OVERVIEW + INTERACTIVE READINESS CHECK -->
       <section class="sc-readiness-shell" aria-label="Scholarship Document Checklist and Readiness Check">
         <!-- Step 1: Mandatory Documents Overview First -->
@@ -150,79 +224,6 @@
       <!-- STEP 3: CONDITIONAL RESULT PANEL (Hidden until answered — Zero Upfront Clutter) -->
       <section id="sc-conditional-panel" aria-live="polite" hidden></section>
 
-      <!-- Multi-Filter Bar -->
-      <div class="charcoal-card" style="padding:1.25rem; margin-bottom:2rem;">
-        <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
-          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="scholarship-search" class="search-input" placeholder="Search scholarship, provider, state, or course...">
-        </div>
-
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap:0.75rem;">
-          <select id="sc-income-filter" class="filter-select" aria-label="Filter by family income">
-            <option value="all">Any Family Income</option>
-            <option value="2.5">My Family Income &le; ₹2.5L</option>
-            <option value="5">My Family Income &le; ₹5L</option>
-            <option value="8">My Family Income &le; ₹8L</option>
-            <option value="15">My Family Income &le; ₹15L</option>
-          </select>
-
-          <select id="sc-state-filter" class="filter-select" aria-label="Filter by state">
-            <option value="all">All States &amp; National</option>
-          </select>
-
-          <select id="sc-type-filter" class="filter-select" aria-label="Filter by provider type">
-            <option value="all">All Provider Types</option>
-            <option value="Government">Government</option>
-            <option value="Private">Private / CSR</option>
-            <option value="Institutional">Institutional Aid</option>
-          </select>
-
-          <select id="sc-basis-filter" class="filter-select" aria-label="Filter by selection basis">
-            <option value="all">Merit &amp; Need (All)</option>
-            <option value="Merit">Pure Merit</option>
-            <option value="Need-Based">Need-Based</option>
-            <option value="Merit-cum-Means">Merit-cum-Means</option>
-          </select>
-
-          <select id="sc-academic-filter" class="filter-select" aria-label="Filter by academic requirement">
-            <option value="all">Any Academic Score</option>
-            <option value="open">Open / Standard Passing</option>
-            <option value="60">60%+ Board / Exam Eligible</option>
-            <option value="80">80%+ / Top Percentile Merit</option>
-          </select>
-
-          <select id="sc-category-filter" class="filter-select" aria-label="Filter by student category">
-            <option value="all">All Student Categories</option>
-            <option value="open">General / EWS / Open to All</option>
-            <option value="women">Women / Girl Students</option>
-            <option value="reserved">SC / ST / OBC / Minority</option>
-          </select>
-
-          <select id="sc-degree-filter" class="filter-select" aria-label="Filter by degree or course">
-            <option value="all">All Degrees &amp; Courses</option>
-            <option value="engineering">Engineering / Tech / CS</option>
-            <option value="medicine">Medicine / Healthcare</option>
-            <option value="science">Science / Research</option>
-            <option value="ug">General UG (BA / BCom / BSc / BBA)</option>
-            <option value="pg">Postgraduate / Master's</option>
-          </select>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
-          <div style="font-size:0.82rem; color:var(--text-muted);">
-            Verify final deadlines &amp; official guidelines directly on each conducting portal.
-          </div>
-          <div style="display:flex; align-items:center; gap:0.85rem;">
-            <span id="scholarships-count" class="mono" style="font-size:0.78rem; color:var(--silver-metallic);">Loading...</span>
-            <button id="sc-reset-btn" class="btn btn-ghost btn-sm" type="button">Reset</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scholarships Grid -->
-      <div id="scholarships-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 1.5rem;">
-        <!-- Injected via JS -->
-      </div>
     </div>
   </main>
 

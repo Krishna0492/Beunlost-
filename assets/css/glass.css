@@ -1386,3 +1386,19 @@ body.survey-results-mode main { padding-top: 1.5rem !important; }
   .compare-scroll-hint { display: block; }
 }
 #compare-section { scroll-margin-top: 96px; }
+
+/* Search-first list pages (Krishna 2026-12-27): search/filters sit above
+   every list, never below showcase/checklist blocks. Sticky on desktop;
+   static-but-first on mobile so stacked filters don't cover the screen. */
+.list-search-sticky {
+  position: relative;
+  z-index: 60;
+  background: linear-gradient(155deg, rgba(18,28,64,0.94), rgba(10,16,40,0.94)) !important;
+  border: 1px solid rgba(147,197,253,0.35) !important;
+  box-shadow: 0 18px 44px rgba(2,6,24,0.45);
+}
+.list-search-sticky .search-input { border-radius: var(--radius-pill); }
+@media (min-width: 769px) {
+  .list-search-sticky { position: sticky; top: 92px; }
+}
+.list-tabs-sticky { padding: 0.75rem; border-radius: 24px; }

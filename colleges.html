@@ -63,37 +63,8 @@
       </div>
 
 
-      <!-- IIT campus showcase: real Wikimedia Commons photos, credited on each card -->
-      <section aria-label="IIT campuses" style="margin-bottom:2.5rem;">
-        <div class="section-header">
-          <span class="section-eyebrow">REAL CAMPUSES</span>
-          <h2 class="section-title" style="font-size:1.6rem;">The IITs, as they actually look.</h2>
-          <p class="section-subtitle">Real campus photographs from Wikimedia Commons — tap a college for degrees, fees and admissions.</p>
-        </div>
-        <div class="iit-grid" data-iit-showcase></div>
-      </section>
-
-      <div class="disclaimer-box" style="margin-bottom: 2rem;">
-        <strong>Verification Notice (2025–2026):</strong> Tuition estimates, entrance exams, hostel availability, and aid policies are compiled from public institutional disclosures for planning purposes. Always verify final cutoffs, fee schedules, and deadlines directly on the official university admission portal linked on each card.
-      </div>
-
-      <!-- Full directory: every category equal, no college promoted -->
-      <section aria-label="All universities directory">
-        <div class="section-header">
-          <span class="section-eyebrow">FULL DIRECTORY</span>
-          <h2 class="section-title" style="font-size:1.6rem;">All 125 Universities</h2>
-          <p class="section-subtitle">67 Government + 58 Private — no sponsored rankings, every college equal. Government colleges are listed first, then private; use the categories below to explore. “Fully Funded &amp; Scholarships” means our data shows a full/need-based scholarship route or very low government fees — always verify eligibility on the official portal.</p>
-        </div>
-        <div class="uni-category-chips" role="group" aria-label="Filter universities by category">
-          <button type="button" class="uni-chip is-active" data-category="all" aria-pressed="true">All <span class="uni-chip-count" data-count-for="all"></span></button>
-          <button type="button" class="uni-chip" data-category="government" aria-pressed="false">Government <span class="uni-chip-count" data-count-for="government"></span></button>
-          <button type="button" class="uni-chip" data-category="private" aria-pressed="false">Private <span class="uni-chip-count" data-count-for="private"></span></button>
-          <button type="button" class="uni-chip" data-category="funded" aria-pressed="false">Fully Funded &amp; Scholarships <span class="uni-chip-count" data-count-for="funded"></span></button>
-        </div>
-      </section>
-
-      <!-- Multi-Filter Controls -->
-      <div class="charcoal-card" style="padding:1.25rem; margin-bottom:1.75rem;">
+      <!-- Multi-Filter Controls: search first, before any college list -->
+      <div class="charcoal-card list-search-sticky" style="padding:1.25rem; margin-bottom:1.75rem;">
         <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input type="text" id="college-search" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
@@ -167,6 +138,22 @@
         </div>
       </div>
 
+      <!-- Full directory: every category equal, no college promoted -->
+      <section aria-label="All universities directory">
+        <div class="section-header">
+          <span class="section-eyebrow">FULL DIRECTORY</span>
+          <h2 class="section-title" style="font-size:1.6rem;">All 125 Universities</h2>
+          <p class="section-subtitle">67 Government + 58 Private — no sponsored rankings, every college equal. Government colleges are listed first, then private; use the categories below to explore. “Fully Funded &amp; Scholarships” means our data shows a full/need-based scholarship route or very low government fees — always verify eligibility on the official portal.</p>
+        </div>
+        <div class="uni-category-chips" role="group" aria-label="Filter universities by category">
+          <button type="button" class="uni-chip is-active" data-category="all" aria-pressed="true">All <span class="uni-chip-count" data-count-for="all"></span></button>
+          <button type="button" class="uni-chip" data-category="government" aria-pressed="false">Government <span class="uni-chip-count" data-count-for="government"></span></button>
+          <button type="button" class="uni-chip" data-category="private" aria-pressed="false">Private <span class="uni-chip-count" data-count-for="private"></span></button>
+          <button type="button" class="uni-chip" data-category="funded" aria-pressed="false">Fully Funded &amp; Scholarships <span class="uni-chip-count" data-count-for="funded"></span></button>
+        </div>
+      </section>
+
+
       <!-- Interactive Comparison Drawer -->
       <section id="compare-section" class="charcoal-card" style="display:none; margin-bottom:2rem; border-color: rgba(226, 230, 238, 0.28);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
@@ -185,6 +172,21 @@
       <div id="colleges-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.5rem;">
         <!-- Injected via JS -->
       </div>
+
+      <!-- IIT campus showcase: real Wikimedia Commons photos, credited on each card -->
+      <section aria-label="IIT campuses" style="margin-bottom:2.5rem;">
+        <div class="section-header">
+          <span class="section-eyebrow">REAL CAMPUSES</span>
+          <h2 class="section-title" style="font-size:1.6rem;">The IITs, as they actually look.</h2>
+          <p class="section-subtitle">Real campus photographs from Wikimedia Commons — tap a college for degrees, fees and admissions.</p>
+        </div>
+        <div class="iit-grid" data-iit-showcase></div>
+      </section>
+
+      <div class="disclaimer-box" style="margin-bottom: 2rem;">
+        <strong>Verification Notice (2025–2026):</strong> Tuition estimates, entrance exams, hostel availability, and aid policies are compiled from public institutional disclosures for planning purposes. Always verify final cutoffs, fee schedules, and deadlines directly on the official university admission portal linked on each card.
+      </div>
+
     </div>
   </main>
 
