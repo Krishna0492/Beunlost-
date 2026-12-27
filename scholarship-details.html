@@ -260,7 +260,7 @@
               <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle); font-size:0.86rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.42rem;">
                 <div><strong style="color: var(--navy-deep);">Education Level:</strong> ${esc(sc.educationLevel)}</div>
                 <div><strong style="color: var(--navy-deep);">Category / State Scope:</strong> ${esc(sc.categoryRequirements || sc.state || 'All India')}</div>
-                <div><strong style="color: var(--navy-deep);">Typical Window:</strong> ${esc(sc.applicationPeriod)}</div>
+                <div><strong style="color: var(--navy-deep);">Deadline / application window:</strong> ${esc(sc.deadline || sc.applicationPeriod || "Check official portal for current cycle dates")} <span style="color:var(--text-dim);">(exact last date — confirm on official portal)</span></div>
                 <div><strong style="color: var(--navy-deep);">Last Verified:</strong> ${esc(sc.lastVerified || 'December 2026')}</div>
               </div>
             </section>

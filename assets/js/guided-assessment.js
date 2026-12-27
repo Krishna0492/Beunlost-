@@ -1339,6 +1339,7 @@
         <!-- Matched Universities -->
         <div style="margin-bottom:1.75rem;">
           <div class="detail-subhead">Universities Matched To You (from 125 govt + private)</div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 0.6rem;">Tap “Add to compare” on any 2–3 matched colleges, then compare them side by side. <a href="./colleges.html" data-compare-open style="font-weight:700;">Open comparison →</a></p>
           <p style="font-size:0.85rem; color:var(--text-muted); margin:0 0 1rem;">Matched from your stream, budget, location and government/private preference. Guidance based on your answers — verify fees and cutoffs on official portals.</p>
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap:1.15rem;">
             ${(res.recommendedUniversities || []).map(u => `
@@ -1356,7 +1357,10 @@
                     ${(u.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}
                   </ul>
                   <div style="font-size:0.8rem; color:var(--text-muted);"><strong style="color:var(--silver-light);">Entrance:</strong> ${esc((u.entranceExams || []).slice(0,2).join(' · '))}</div>
-                  <a href="./college-details.html?id=${encodeURIComponent(u.id)}" class="btn btn-outline btn-sm" style="margin-top:auto; justify-content:center;">View University</a>
+                  <div style="margin-top:auto;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <a href="./college-details.html?id=${encodeURIComponent(u.id)}" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">View University</a>
+                    <button type="button" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" data-compare-college="${esc(u.id)}" onclick="window.UnlostGuidedAssessment.toggleCompareCollege('${esc(u.id)}', this)">Add to compare</button>
+                  </div>
                 </div>
               </article>`).join('') || '<p style="color:var(--text-muted);">Complete the survey to see matched universities.</p>'}
           </div>
@@ -1385,6 +1389,28 @@
           </div>
         </div>
       `;
+    },
+
+    toggleCompareCollege(collegeId, btn) {
+      const KEY = 'unlost_compare_colleges';
+      let ids = [];
+      try { ids = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { ids = []; }
+      if (ids.includes(collegeId)) {
+        ids = ids.filter(x => x !== collegeId);
+        if (btn) btn.textContent = 'Add to compare';
+      } else {
+        if (ids.length >= 3) {
+          if (window.UnlostApp) window.UnlostApp.showToast('You can compare up to 3 colleges at a time.');
+          return;
+        }
+        ids.push(collegeId);
+        if (btn) btn.textContent = 'Comparing ✓';
+      }
+      try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+      document.querySelectorAll('[data-compare-open]').forEach(link => {
+        link.setAttribute('href', './colleges.html' + (ids.length ? '?compare=' + ids.map(encodeURIComponent).join(',') : ''));
+        link.textContent = ids.length ? `Compare ${ids.length} selected college${ids.length > 1 ? 's' : ''} →` : 'Open comparison →';
+      });
     },
 
     saveCareer(careerId, btn) {

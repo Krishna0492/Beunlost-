@@ -1307,3 +1307,82 @@ body.survey-results-mode main { padding-top: 1.5rem !important; }
 }
 @media (max-width: 900px) { .how-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .how-grid { grid-template-columns: 1fr; } }
+
+/* ===== Compare Colleges fix 2026-12-27 (Krishna preview feedback) =====
+   Root cause of blurry/misaligned compare: table styles lived in
+   upgrade3d.css, which colleges.html never loads, and the glass wrap
+   added backdrop blur over scrolling text. Styles now live here (loaded),
+   on a solid readable surface with no backdrop blur. */
+#compare-section {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: linear-gradient(150deg, rgba(30,42,84,0.96), rgba(13,19,44,0.97)) !important;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+#compare-section h2 { color: #ffffff !important; }
+.comparison-table-wrap {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(10, 16, 40, 0.92) !important;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.comparison-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #f4f7ff;
+  overflow-wrap: break-word;
+}
+.comparison-table th:last-child,
+.comparison-table td:last-child { border-right: none; }
+.comparison-table thead th {
+  background: linear-gradient(120deg, rgba(47,155,255,0.35), rgba(124,92,255,0.35), rgba(217,70,239,0.28));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+.comparison-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.045); }
+.comparison-table td:first-child,
+.comparison-table th:first-child {
+  width: 150px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #16204a;
+  color: #c7d2fe;
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.comparison-table thead th:first-child { background: #1d2a5e; z-index: 3; }
+.comparison-table td .btn { white-space: normal; text-align: center; }
+.compare-scroll-hint { display: none; font-size: 0.8rem; color: #c7d2fe; margin: 0.6rem 0 0; }
+@media (max-width: 768px) {
+  #compare-section { padding: 1rem 0.85rem; }
+  .comparison-table { min-width: 600px; }
+  .comparison-table th, .comparison-table td { padding: 0.7rem 0.75rem; font-size: 0.85rem; }
+  .comparison-table td:first-child, .comparison-table th:first-child { width: 112px; }
+  .compare-scroll-hint { display: block; }
+}
+#compare-section { scroll-margin-top: 96px; }

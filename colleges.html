@@ -172,11 +172,13 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
           <div>
             <span class="section-eyebrow" style="margin-bottom:0.25rem;">SIDE-BY-SIDE COMPARISON</span>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin:0 0 0.35rem;">Pick any 2–3 colleges below with “Add to compare” — they stay saved here while you scroll.</p>
             <h2 style="font-size:1.15rem; color: var(--navy-deep);">Comparing <span id="compare-count" class="mono">0</span> of 3 Institutions</h2>
           </div>
           <button id="clear-compare-btn" class="btn btn-outline btn-sm" type="button">Clear Comparison</button>
         </div>
         <div class="comparison-table-wrap" id="compare-table-container"></div>
+        <p class="compare-scroll-hint">Swipe sideways to see all colleges &rarr;</p>
       </section>
 
       <!-- Colleges Grid -->
@@ -285,7 +287,19 @@
 
       if (!grid) return;
 
+      const COMPARE_KEY = 'unlost_compare_colleges';
+      const validIds = new Set(colleges.map(c => c.id));
       let compareIds = [];
+      try {
+        const fromUrl = (new URLSearchParams(window.location.search).get('compare') || '')
+          .split(',').map(x => x.trim()).filter(id => validIds.has(id));
+        const fromStore = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]')
+          .filter(id => validIds.has(id));
+        compareIds = [...new Set([...fromUrl, ...fromStore])].slice(0, 3);
+      } catch (e) { compareIds = []; }
+      const saveCompare = () => {
+        try { localStorage.setItem(COMPARE_KEY, JSON.stringify(compareIds)); } catch (e) {}
+      };
 
       // Populate State dropdown dynamically
       const states = Array.from(new Set(colleges.map(c => c.state).filter(Boolean))).sort();
@@ -387,9 +401,9 @@
                 <th>Attribute</th>
                 ${selected.map(c => `
                   <th>
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
                       <span>${esc(c.name)}</span>
-                      <button type="button" onclick="toggleCompareCollege('${esc(c.id)}')" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:0.85rem;" title="Remove">✕</button>
+                      <button type="button" onclick="toggleCompareCollege('${esc(c.id)}')" style="flex:0 0 auto; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.4); color:#fff; cursor:pointer; font-size:0.8rem; line-height:1;" title="Remove">✕</button>
                     </div>
                   </th>
                 `).join('')}
@@ -397,47 +411,47 @@
             </thead>
             <tbody>
               <tr>
-                <td style="color:var(--text-dim);">Location &amp; Type</td>
-                ${selected.map(c => `<td>${esc(c.location)}<br><span style="color:var(--text-muted); font-size:0.8rem;">${esc(c.institutionType || 'University')}</span></td>`).join('')}
+                <td>Location &amp; Type</td>
+                ${selected.map(c => `<td>${esc(c.location)}<br><span style="color:#c7d2fe; font-size:0.8rem;">${esc(c.institutionType || 'University')}</span></td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Academic Year</td>
+                <td>Academic Year</td>
                 ${selected.map(c => `<td class="mono">${esc(c.academicYear || '2025–2026')}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Degrees Offered</td>
+                <td>Degrees Offered</td>
                 ${selected.map(c => `<td>${esc((c.degrees || []).join(', '))}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Entrance Exams</td>
+                <td>Entrance Exams</td>
                 ${selected.map(c => `<td>${esc((c.entranceExams || []).join(' · '))}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Est. Annual Tuition</td>
+                <td>Est. Annual Tuition</td>
                 ${selected.map(c => `<td>${esc(c.feeInfo || TUITION_LABELS[c.tuitionBand] || 'Verify on official portal')}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Hostel</td>
+                <td>Hostel</td>
                 ${selected.map(c => `<td>${c.hostelAvailable ? 'Available — ' + esc(c.hostelInfo || 'On-campus / partner hostels') : 'Limited / Day Scholar'}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Financial Aid</td>
+                <td>Financial Aid</td>
                 ${selected.map(c => `<td>${esc(c.scholarshipsInfo || 'Verify state/institutional schemes')}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Placement Context</td>
-                ${selected.map(c => `<td>${esc(c.placementStats?.highlight || 'Refer to official institutional disclosures')}<br><span class="mono" style="color:var(--text-muted); font-size:0.75rem;">Reporting cycle: ${esc(c.placementStats?.year || c.academicYear || '2025–2026')}</span></td>`).join('')}
+                <td>Placement Context</td>
+                ${selected.map(c => `<td>${esc(c.placementStats?.highlight || 'Refer to official institutional disclosures')}<br><span class="mono" style="color:#c7d2fe; font-size:0.75rem;">Reporting cycle: ${esc(c.placementStats?.year || c.academicYear || '2025–2026')}</span></td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Last Verified</td>
+                <td>Last Verified</td>
                 ${selected.map(c => `<td class="mono">${esc(c.lastVerified || 'December 2026')}</td>`).join('')}
               </tr>
               <tr>
-                <td style="color:var(--text-dim);">Official Links</td>
+                <td>Official Links</td>
                 ${selected.map(c => `
-                  <td style="display:flex; flex-direction:column; gap:0.4rem;">
+                  <td><div style="display:flex; flex-direction:column; gap:0.4rem; align-items:flex-start;">
                     <a href="${esc(c.admissionPortal || c.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Admission Portal ↗</a>
-                    ${c.officialWebsite ? `<a href="${esc(c.officialWebsite)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; color:var(--silver-light); text-decoration:underline;">Official Website ↗</a>` : ''}
+                    ${c.officialWebsite ? `<a href="${esc(c.officialWebsite)}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem; color:var(--silver-light); text-decoration:underline;">Official Website ↗</a>` : ''}</div>
                   </td>
                 `).join('')}
               </tr>
@@ -556,7 +570,7 @@
               <div style="border-top:1px solid var(--border-subtle); padding-top:0.9rem; display:flex; gap:0.45rem; flex-wrap:wrap;">
                 <a href="./college-details.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-sm" style="flex:1;">Overview</a>
                 <button type="button" onclick="toggleCompareCollege('${esc(c.id)}')" class="btn ${isCompared ? 'btn-primary' : 'btn-outline'} btn-sm">
-                  ${isCompared ? 'Comparing ✓' : 'Compare'}
+                  ${isCompared ? 'Comparing ✓' : 'Add to compare'}
                 </button>
                 <a href="${esc(c.admissionPortal || c.officialWebsite)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Portal ↗</a>
               </div>
@@ -584,12 +598,15 @@
           }
           compareIds.push(id);
         }
+        saveCompare();
         renderCompare();
         render();
+        if (compareIds.length) compareSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       };
 
       clearCompareBtn.addEventListener('click', () => {
         compareIds = [];
+        saveCompare();
         renderCompare();
         render();
       });
@@ -618,6 +635,10 @@
       });
 
       render();
+      renderCompare();
+      if (compareIds.length && new URLSearchParams(window.location.search).has('compare')) {
+        setTimeout(() => compareSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+      }
     }
 
     if (document.readyState === 'loading') {

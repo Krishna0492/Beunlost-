@@ -551,6 +551,14 @@
                   <strong style="color:var(--navy-deep);">Eligibility:</strong> ${esc(s.eligibility)}
                 </p>
 
+                <div style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.65rem 0.8rem;background:rgba(59,130,246,0.10);border:1px solid rgba(96,165,250,0.35);border-radius:10px;margin-bottom:0.75rem;">
+                  <span aria-hidden="true" style="flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:0.8rem;">◷</span>
+                  <div style="font-size:0.82rem;line-height:1.45;color:var(--text-main);">
+                    <strong>Deadline / application window:</strong> ${esc(s.deadline || s.applicationPeriod || 'Check official portal for current cycle dates')}
+                    <div style="font-size:0.74rem;color:var(--text-dim);">Exact last date changes every cycle — confirm on the official portal before applying.</div>
+                  </div>
+                </div>
+
                 ${showAltIncomeBadge && s.nonItrNote ? `
                   <div style="font-size:0.8rem; color:var(--text-main); padding:0.65rem 0.8rem; background:rgba(255, 255, 255, 0.05); border:1px solid var(--border-light); border-radius:10px; margin-bottom:0.75rem; line-height:1.45;">
                     <strong style="color:var(--silver-light);">Alternative Income Proof:</strong> ${esc(s.nonItrNote)}
