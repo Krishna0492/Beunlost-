@@ -17,7 +17,7 @@
     { num: 3, key: 'strengths', short: 'Subjects', title: 'Subject Strengths & Comfort', required: true },
     { num: 4, key: 'learning', short: 'Study Style', title: 'Learning & Exam Readiness', required: true },
     { num: 5, key: 'scenarios1', short: 'Scenarios I', title: 'Real-World Scenarios (1–3)', required: true },
-    { num: 6, key: 'scenarios2', short: 'Scenarios II', title: 'Real-World Scenarios (4–6)', required: true },
+    { num: 6, key: 'scenarios2', short: 'Scenarios II', title: 'Real-World Scenarios (4–8)', required: true },
     { num: 7, key: 'traits1', short: 'Analytical', title: 'Analytical & Execution Traits', required: true },
     { num: 8, key: 'traits2', short: 'Creative', title: 'Creative & People Traits', required: true },
     { num: 9, key: 'values', short: 'Values', title: 'Career Field & Work Values', required: true },
@@ -29,7 +29,7 @@
   const SUBJECT_OPTIONS = [
     'Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science / IP',
     'Economics', 'Accountancy', 'Business Studies', 'English', 'History / Political Science',
-    'Psychology', 'Fine Arts / Design', 'Statistics', 'Legal Studies'
+    'Psychology', 'Fine Arts / Design', 'Statistics', 'Legal Studies', 'Geography', 'Physical Education', 'Home Science', 'Hindi / Regional Language'
   ];
 
   const SCENARIOS_PART_1 = [
@@ -104,6 +104,31 @@
     }
   ];
 
+  SCENARIOS_PART_2.push(
+    {
+      id: 'sc7',
+      prompt: '7. Which of these real workdays sounds most like a life you would enjoy?',
+      options: [
+        { key: 'A', label: 'Caring for patients, animals, or people recovering from injury — your work directly heals.', weights: { health: 5, people: 4, science: 2 } },
+        { key: 'B', label: 'Teaching, coaching, or mentoring students and watching them grow confident.', weights: { education: 5, people: 5, leadership: 2 } },
+        { key: 'C', label: 'Working outdoors with farms, forests, oceans, weather, or wildlife.', weights: { nature: 5, science: 3, craft: 2 } },
+        { key: 'D', label: 'Running a hotel, kitchen, event, trip, or guest experience people remember.', weights: { hospitality: 5, people: 4, business: 2 } },
+        { key: 'E', label: 'Training hard in uniform, flying, sailing, or protecting people and the nation.', weights: { defence: 5, sports: 3, leadership: 3 } }
+      ]
+    },
+    {
+      id: 'sc8',
+      prompt: '8. Pick the hands-on skill you would most love to master over years.',
+      options: [
+        { key: 'A', label: 'Fixing and building real things — engines, circuits, solar systems, drones, or structures.', weights: { craft: 5, systems: 4, tech: 2 } },
+        { key: 'B', label: 'A creative craft — drawing, fashion, film, music, photography, writing, or cooking.', weights: { creative: 5, craft: 3, people: 2 } },
+        { key: 'C', label: 'Sport and body mastery — competing, coaching, fitness, or yoga at a high level.', weights: { sports: 5, health: 3, leadership: 2 } },
+        { key: 'D', label: 'Arguing, judging, investigating, or drafting rules that keep society fair.', weights: { law: 5, analytical: 3, leadership: 3 } },
+        { key: 'E', label: 'Growing a business, brand, channel, or team and seeing numbers rise.', weights: { business: 5, leadership: 4, creative: 2 } }
+      ]
+    }
+  );
+
   const ALL_SCENARIOS = [...SCENARIOS_PART_1, ...SCENARIOS_PART_2];
 
   const TRAITS_ANALYTICAL = [
@@ -144,6 +169,33 @@
     { key: 'desk-bound analytical work', label: 'Purely desk-bound solitary work' }
   ];
 
+
+  const WORK_ACTIVITIES = [
+    { key: 'coding', label: 'Coding & building software' },
+    { key: 'data-numbers', label: 'Data, numbers & patterns' },
+    { key: 'machines', label: 'Machines & how things work' },
+    { key: 'circuits-chips', label: 'Circuits, chips & electronics' },
+    { key: 'buildings', label: 'Buildings, bridges & cities' },
+    { key: 'vehicles-flying', label: 'Vehicles, flying & sailing' },
+    { key: 'lab-research', label: 'Lab experiments & research' },
+    { key: 'patients', label: 'Caring for patients & health' },
+    { key: 'animals-plants', label: 'Animals, plants & farming' },
+    { key: 'outdoors-earth', label: 'Outdoors, earth, ocean & weather' },
+    { key: 'teaching-mentoring', label: 'Teaching & mentoring people' },
+    { key: 'helping-community', label: 'Helping community & society' },
+    { key: 'law-rules', label: 'Law, rules & justice' },
+    { key: 'business-money', label: 'Business, money & markets' },
+    { key: 'selling-brand', label: 'Brands, selling & persuasion' },
+    { key: 'drawing-design', label: 'Drawing & visual design' },
+    { key: 'film-photo-music', label: 'Film, photo, music & video' },
+    { key: 'writing-words', label: 'Writing, words & languages' },
+    { key: 'cooking-food', label: 'Cooking & food' },
+    { key: 'sports-body', label: 'Sport, fitness & the body' },
+    { key: 'uniform-protect', label: 'Uniform, discipline & protection' },
+    { key: 'guests-events', label: 'Guests, events & hospitality' },
+    { key: 'clothes-spaces', label: 'Clothes, spaces & interiors' },
+    { key: 'fixing-hands', label: 'Fixing & making with my hands' }
+  ];
 
   // One question = one card. Cards only change presentation order;
   // every answer still writes to the same draft fields as the old
@@ -201,16 +253,17 @@
       section: 'Creative & People', title: tr.label, subtitle: tr.desc
     })),
     { id: 'values-field', step: 9, kind: 'fields', section: 'Career Field & Values', title: 'Which field pulls you most?', subtitle: 'Your primary field of interest right now.', fields: [
-      F('ga-pref-field', 'Primary Field of Interest *', 'values.preferredField', ['Technology & Engineering', 'Science & Research', 'Medicine & Healthcare', 'Business, Finance & Economics', 'Design, Architecture & Media', 'Law, Public Policy & Civil Services', 'Open / Interdisciplinary'])
+      F('ga-pref-field', 'Primary Field of Interest *', 'values.preferredField', ['Technology & Engineering', 'Science & Research', 'Medicine & Healthcare', 'Business, Finance & Economics', 'Design, Architecture & Media', 'Law, Public Policy & Civil Services', 'Teaching, Education & Guidance', 'Sports, Fitness & Wellness', 'Agriculture, Environment & Animals', 'Hospitality, Tourism, Food & Events', 'Defence, Aviation & Uniformed Services', 'Creative Arts, Film, Music & Writing', 'Skilled Trades & Hands-On Technical Work', 'Open / Interdisciplinary'])
     ]},
     { id: 'values-environment', step: 9, kind: 'fields', section: 'Career Field & Values', title: 'Where do you see yourself working?', subtitle: 'Your preferred work environment and sector.', fields: [
-      F('ga-work-env', 'Preferred Work Environment', 'values.workEnvironment', ['Hybrid Product / R&D Studio', 'Laboratory / Research Institute', 'Clinical / Hospital / Direct People Care', 'Corporate / Finance / Strategy Office', 'Design Studio / Independent Creative Practice', 'Public Sector / Field Governance / Courts']),
+      F('ga-work-env', 'Preferred Work Environment', 'values.workEnvironment', ['Hybrid Product / R&D Studio', 'Laboratory / Research Institute', 'Clinical / Hospital / Direct People Care', 'Corporate / Finance / Strategy Office', 'Design Studio / Independent Creative Practice', 'Public Sector / Field Governance / Courts', 'School / University / Coaching & Mentoring', 'Outdoors — Farm, Forest, Ocean & Field', 'Hotel, Kitchen, Events & Guest Spaces', 'Uniformed / Flying / Sailing / Sports Arena', 'Workshop / Factory / Hands-On Technical Site']),
       F('ga-sector', 'Sector Preference', 'values.sectorPreference', ['Open to both Private & Government', 'Private Product / Tech / Corporate', 'Government Services / PSUs / National Labs', 'Academic Research & Teaching', 'Entrepreneurship / Independent Practice'])
     ]},
+    { id: 'values-activities', step: 9, kind: 'activities', section: 'Career Field & Values', title: 'Pick 3 work activities you would love', subtitle: 'This is the strongest signal across all 100 careers — choose honestly.' },
     { id: 'values-core', step: 9, kind: 'coreValues', section: 'Career Field & Values', title: 'What matters most in your career?', subtitle: 'Choose your top 1–3 career values.' },
     { id: 'values-dislikes', step: 9, kind: 'dislikes', section: 'Career Field & Values', title: 'What do you want to avoid?', subtitle: 'Optional — UNLOST lowers conflicting options instead of forcing generic matches.' },
     { id: 'mobility-degree', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Which degree do you want?', subtitle: 'Your preferred undergraduate track and postgraduate openness.', fields: [
-      F('ga-degree', 'Preferred Undergraduate Degree *', 'mobility.preferredDegree', ['B.Tech / B.E. (4 Years)', 'B.Sc / B.S. / Integrated BS-MS (3–5 Years)', 'MBBS / BDS / Allied Healthcare (4–5.5 Years)', 'B.Com / BBA / B.A. Economics (3–4 Years)', 'B.Des / B.Arch (4–5 Years)', 'B.A. LL.B / Integrated Law (5 Years)', 'B.A. Humanities / Psychology / Liberal Arts', 'Open / Flexible']),
+      F('ga-degree', 'Preferred Undergraduate Degree *', 'mobility.preferredDegree', ['B.Tech / B.E. (4 Years)', 'B.Sc / B.S. / Integrated BS-MS (3–5 Years)', 'MBBS / BDS / Allied Healthcare (4–5.5 Years)', 'B.Com / BBA / B.A. Economics (3–4 Years)', 'B.Des / B.Arch (4–5 Years)', 'B.A. LL.B / Integrated Law (5 Years)', 'B.A. Humanities / Psychology / Liberal Arts', 'B.Sc Agriculture / Nursing / Allied Health', 'BHM Hotel Management / B.P.Ed Sports / BFA Arts', 'ITI / Diploma / Skill Certification', 'Open / Flexible']),
       F('ga-pg', 'Postgraduate Study Willingness', 'mobility.pgWillingness', ['Yes — Open to M.Tech / MS / MBA / PhD if needed', 'Prefer to start working directly after UG degree', 'Definitely planning PG / Specialization (MD, MS, PhD, MBA)'])
     ]},
     { id: 'mobility-place', step: 10, kind: 'fields', section: 'Degree & Mobility', title: 'Government or private? Near or far?', subtitle: 'Where and what kind of university fits you.', fields: [
@@ -305,6 +358,7 @@
       },
       values: {
         preferredField: 'Technology & Engineering',
+        activities: [],
         coreValues: ['Technical Mastery & Building', 'Financial Independence & Growth'],
         dislikes: [],
         workEnvironment: 'Hybrid Product / R&D Studio',
@@ -460,7 +514,7 @@
       if (stepNum === 6) {
         const missing = SCENARIOS_PART_2.filter(sc => !d.scenarios[sc.id]);
         if (missing.length > 0) {
-          return `Please answer all 3 scenarios in Part II (${3 - missing.length}/3 answered).`;
+          return `Please answer all scenarios in Part II (${SCENARIOS_PART_2.length - missing.length}/${SCENARIOS_PART_2.length} answered).`;
         }
         return null;
       }
@@ -503,7 +557,9 @@
 
       const interestVec = {
         tech: 10, science: 10, research: 10, analytical: 10,
-        systems: 10, creative: 10, business: 10, leadership: 10, people: 10
+        systems: 10, creative: 10, business: 10, leadership: 10, people: 10,
+        health: 10, education: 10, sports: 10, nature: 10, hospitality: 10,
+        defence: 10, craft: 10, law: 10
       };
       const chosenScenarioSummaries = [];
 
@@ -608,38 +664,54 @@
         const title = String(c.title || '').toLowerCase();
         const subjectsText = (c.schoolSubjects || []).join(' ').toLowerCase();
 
-        // Preferred field match
-        if (prefFieldLower.includes('tech') && (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer'))) score += 16;
-        if (prefFieldLower.includes('science') && (cat.includes('science') || cat.includes('research'))) score += 16;
-        if (prefFieldLower.includes('medicine') && (title.includes('doctor') || title.includes('neuro') || title.includes('bio') || cat.includes('health'))) score += 18;
-        if (prefFieldLower.includes('business') && (cat.includes('business') || cat.includes('finance') || cat.includes('econ'))) score += 16;
-        if (prefFieldLower.includes('design') && (title.includes('design') || title.includes('archit') || title.includes('media') || cat.includes('design'))) score += 17;
-        if (prefFieldLower.includes('law') && (title.includes('law') || title.includes('civil') || title.includes('policy') || cat.includes('law') || cat.includes('government'))) score += 17;
+        // Preferred field match (exact field label assigned to every career)
+        if (c.fieldLabel && prefFieldLower === c.fieldLabel.toLowerCase()) score += 20;
+        else if (prefFieldLower.includes('open')) score += 2;
 
         // Values alignment
-        if (valuesText.includes('research') && (cat.includes('science') || cat.includes('research'))) score += 5;
-        if (valuesText.includes('technical') && (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer'))) score += 5;
-        if (valuesText.includes('creative') && (title.includes('design') || title.includes('archit') || title.includes('media'))) score += 6;
-        if (valuesText.includes('public') && (title.includes('civil') || title.includes('law') || title.includes('policy'))) score += 6;
-        if (valuesText.includes('healthcare') && (title.includes('doctor') || title.includes('neuro') || title.includes('psych') || cat.includes('health'))) score += 6;
+        if (valuesText.includes('research') && (c.tags || []).includes('research')) score += 5;
+        if (valuesText.includes('technical') && (c.tags || []).includes('tech')) score += 5;
+        if (valuesText.includes('creative') && (c.tags || []).includes('creative')) score += 6;
+        if (valuesText.includes('public') && ((c.tags || []).includes('law') || (c.tags || []).includes('defence'))) score += 6;
+        if (valuesText.includes('healthcare') && (c.tags || []).includes('health')) score += 6;
+        if (valuesText.includes('entrepreneurship') && (c.tags || []).includes('business')) score += 5;
+        if (valuesText.includes('stability') && ['Government','Education','Healthcare','Finance'].includes(c.domain)) score += 4;
 
         // Stream & subject realism
-        if (title.includes('doctor') || title.includes('neuro') || title.includes('physician')) {
-          score += hasBio || streamLower.includes('pcb') ? 10 : -24;
+        if (c.requiresBio) {
+          score += hasBio || streamLower.includes('pcb') || streamLower.includes('pcmb') ? 10 : -26;
         }
         if (c.mathIntensity === 'high') {
           score += hasMath ? (d.strengths.mathComfort >= 4 ? 10 : 2) : -14;
         } else if (c.mathIntensity === 'low' && d.strengths.mathComfort <= 2) {
           score += 7;
         }
-        if (subjectsText.includes(enjoyedLower) && enjoyedLower.length > 2) score += 7;
+        const careerSubjects = (c.schoolSubjects || []).map(x => x.toLowerCase());
+        if (enjoyedLower && careerSubjects.some(x => x.includes(enjoyedLower.split(' /')[0]) || enjoyedLower.includes(x.split(' /')[0]))) score += 9;
+        const studied = (d.academics.subjects || []).map(x => x.toLowerCase());
+        score += Math.min(6, careerSubjects.filter(x => studied.some(y => y.includes(x.split(' /')[0]) || x.includes(y.split(' /')[0]))).length * 2);
 
-        // Scenario vector alignment
-        if (cat.includes('tech') || cat.includes('engineering') || cat.includes('computer')) score += (interestVec.tech + interestVec.systems) * 0.13;
-        if (cat.includes('science') || cat.includes('research')) score += (interestVec.science + interestVec.research) * 0.14;
-        if (cat.includes('business') || cat.includes('finance')) score += (interestVec.business + interestVec.leadership) * 0.14;
-        if (title.includes('design') || title.includes('archit') || title.includes('media')) score += interestVec.creative * 0.18;
-        if (title.includes('law') || title.includes('civil') || title.includes('psych')) score += (interestVec.people + interestVec.leadership) * 0.13;
+        // Scenario tag alignment — every career carries 3 interest tags,
+        // so all 100 careers can genuinely win for the right student.
+        (c.tags || []).forEach((tag, i) => {
+          const v = (interestVec[tag] || 10) - 10;
+          score += v * (i === 0 ? 0.18 : i === 1 ? 0.12 : 0.07);
+        });
+
+        // Work-activity match — differentiates careers inside the same field
+        const chosenActivities = Array.isArray(d.values.activities) ? d.values.activities : [];
+        const activityHits = (c.activities || []).filter(a => chosenActivities.includes(a)).length;
+        // Rarity-weighted: matching a rare activity (e.g. cooking, uniform)
+        // is a stronger signal than matching a common one (e.g. coding).
+        (c.activities || []).forEach(a => {
+          if (chosenActivities.includes(a)) {
+            const freq = careers.filter(x => (x.activities || []).includes(a)).length;
+            score += 9 + 14 * (1 - freq / Math.max(1, careers.length));
+          }
+        });
+        if (chosenActivities.length >= 2 && activityHits === chosenActivities.length && (c.activities || []).length === chosenActivities.length) score += 16;
+        if (chosenActivities.length && activityHits === 0) score -= 6;
+        if (enjoyedLower && careerSubjects[0] && careerSubjects[0].includes(enjoyedLower.split(' /')[0])) score += 6;
 
         // Dislikes & Avoidances penalty
         const conflictNotes = [];
@@ -679,7 +751,7 @@
         score += (t.analytical + t.problemSolving + t.practicalExecution) * 0.55;
         if (!d.budget.skipped && d.budget.annualBudget && d.budget.annualBudget.includes('Under') && c.affordablePathway !== false) score += 3;
 
-        const fitScore = Math.max(45, Math.min(95, Math.round(score)));
+        const fitScore = Math.max(45, Math.min(97, Math.round(score)));
 
         const reasons = [];
         if (d.strengths.enjoyedSubject) reasons.push(`connects with your interest in ${d.strengths.enjoyedSubject}`);
@@ -690,6 +762,7 @@
 
         return {
           career: c,
+          rawScore: score,
           fitScore,
           matchReason: `Suggested because it ${reasons.slice(0, 3).join(', ')}.`,
           whereNotFit: buildWhereNotFit(c, conflictNotes),
@@ -697,9 +770,9 @@
         };
       });
 
-      scored.sort((a, b) => b.fitScore - a.fitScore);
+      scored.sort((a, b) => b.rawScore - a.rawScore);
       const topPrimary = scored[0];
-      const topAlt = scored.find(s => s.career.id !== topPrimary.career.id && s.career.category !== topPrimary.career.category) || scored[1];
+      const topAlt = scored.find(s => s.career.id !== topPrimary.career.id && (s.career.domain || s.career.category) !== (topPrimary.career.domain || topPrimary.career.category)) || scored[1];
       const topUnconv = scored.find(s => s.career.id !== topPrimary.career.id && s.career.id !== topAlt.career.id && s.career.isUnconventional)
         || scored.find(s => s.career.id !== topPrimary.career.id && s.career.id !== topAlt.career.id);
 
@@ -880,6 +953,9 @@
         return 'Pick the option that feels most like you, then swipe or tap Next.';
       }
       if (card.id === 'values-field' && !d.values.preferredField) return 'Please select your preferred career field.';
+      if (card.id === 'values-activities' && (!Array.isArray(d.values.activities) || d.values.activities.length === 0)) {
+        return 'Please pick at least one work activity you would love.';
+      }
       if (card.id === 'values-core' && (!Array.isArray(d.values.coreValues) || d.values.coreValues.length === 0)) {
         return 'Please choose at least one core value that matters to your career.';
       }
@@ -1114,6 +1190,17 @@
             ${CORE_VALUES.map(val => {
               const sel = (v.coreValues || []).includes(val);
               return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-value-chip="${esc(val)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(val)}</button>`;
+            }).join('')}
+          </div>`;
+      }
+      if (card.kind === 'activities') {
+        const v = d.values;
+        return `
+          <div class="survey-chip-count">${(v.activities || []).length} of 3 selected</div>
+          <div class="subject-check-grid survey-chip-grid survey-chip-grid-wide">
+            ${WORK_ACTIVITIES.map(opt => {
+              const sel = (v.activities || []).includes(opt.key);
+              return `<button type="button" class="subject-toggle ${sel ? 'is-selected' : ''}" data-activity-chip="${esc(opt.key)}" aria-pressed="${sel ? 'true' : 'false'}">${esc(opt.label)}</button>`;
             }).join('')}
           </div>`;
       }
@@ -1539,6 +1626,21 @@
           this.render();
         });
       });
+      document.querySelectorAll('[data-activity-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-activity-chip');
+          let list = Array.isArray(this.draft.values.activities) ? [...this.draft.values.activities] : [];
+          const idx = list.indexOf(key);
+          if (idx > -1) list.splice(idx, 1);
+          else {
+            if (list.length >= 3) list = list.slice(1);
+            list.push(key);
+          }
+          this.draft.values.activities = list;
+          this.saveDraft(false);
+          this.render();
+        });
+      });
       document.querySelectorAll('[data-dislike-chip]').forEach(btn => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-dislike-chip');
@@ -1667,6 +1769,8 @@
     }
   };
 
+  Wizard._scenarios = ALL_SCENARIOS;
+  Wizard._totalCards = TOTAL_CARDS;
   window.UnlostGuidedAssessment = Wizard;
 
   function boot() {

@@ -141,6 +141,7 @@
   </footer>
 
   <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/careers-expansion.js"></script>
   <script type="module" src="/src/supabase-auth.ts"></script>
   <script src="./assets/js/app.js"></script>
   <script>
@@ -204,13 +205,9 @@
           if (item.itemType === 'exams') return './assets/images/campus-library-modern.jpg';
           if (item.itemType === 'roadmaps') return './assets/images/career-dna-report-art.jpg';
           if (item.itemType === 'scholarships') return './assets/images/career-entrepreneur.jpg';
-          const h = `${item.title || ''} ${item.category || ''}`.toLowerCase();
-          if (/ai|ml|robot/.test(h)) return './assets/images/career-ai-engineer.jpg';
-          if (/data|stat/.test(h)) return './assets/images/career-data-science.jpg';
-          if (/doc|med|bio/.test(h)) return './assets/images/career-doctor.jpg';
-          if (/design|ux|ui/.test(h)) return './assets/images/career-product-designer.jpg';
-          if (/elec|ece|hard/.test(h)) return './assets/images/career-electronics.jpg';
-          return './assets/images/career-tech.jpg';
+          const careers = (window.UNLOST_DATA && window.UNLOST_DATA.careers) || [];
+          const match = careers.find(c => c.id === (item.id || item.itemId)) || careers.find(c => (item.title || '').toLowerCase().includes(c.title.toLowerCase().split('(')[0].trim()));
+          return (match && match.photo && match.photo.url) || './assets/images/career-tech.jpg';
         };
 
         grid.innerHTML = items.map(item => `

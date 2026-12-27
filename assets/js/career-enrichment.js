@@ -1,6 +1,6 @@
 /**
  * UNLOST — Complete A–H Career Profile Enrichment Layer
- * Enriches all 30 careers in window.UNLOST_DATA.careers with zero empty sections:
+ * Enriches all careers (100) in window.UNLOST_DATA.careers with zero empty sections:
  * A. Introduction (what, why, where used)
  * B. Daily Work (responsibilities, real-world projects, tools & tech, work environment)
  * C. Educational Roadmap (Class 10 -> 11–12 -> UG -> PG -> Exams -> Alternative Pathways)
@@ -71,19 +71,17 @@
 
   function matchColleges(c) {
     const colleges = (window.UNLOST_DATA && window.UNLOST_DATA.colleges) || [];
-    const cat = String(c.category || '').toLowerCase();
-    const title = String(c.title || '').toLowerCase();
-    const matched = colleges.filter((col) => {
-      const hay = ((col.name || '') + ' ' + (col.type || '') + ' ' + (col.popularCourses || []).join(' ') + ' ' + (col.examsAccepted || []).join(' ')).toLowerCase();
-      if (title.includes('medic') || title.includes('neuro') || title.includes('doctor')) return hay.includes('aiims') || hay.includes('mbbs') || hay.includes('neet');
-      if (title.includes('law')) return hay.includes('nlsiu') || hay.includes('law') || hay.includes('clat');
-      if (title.includes('design')) return hay.includes('nid') || hay.includes('uceed') || hay.includes('design');
-      if (title.includes('archit')) return hay.includes('spa') || hay.includes('arch');
-      if (cat.includes('business') || cat.includes('finance') || title.includes('econ')) return hay.includes('iim') || hay.includes('srcc') || hay.includes('economics') || hay.includes('commerce');
-      if (cat.includes('science') || cat.includes('research') || title.includes('physic') || title.includes('chem') || title.includes('math')) return hay.includes('iisc') || hay.includes('iiser') || hay.includes('isi') || hay.includes('cmi') || hay.includes('bs');
-      return hay.includes('iit') || hay.includes('nit') || hay.includes('iiit') || hay.includes('bits') || hay.includes('b.tech');
-    });
-    return (matched.length ? matched : colleges).slice(0, 4);
+    const keywords = (c.collegeKeywords || []).map(k => String(k).toLowerCase()).filter(k => k.length > 2);
+    const hayOf = (col) => ((col.name || '') + ' ' + (col.institutionType || '') + ' ' + (col.type || '') + ' ' + (col.popularCourses || col.courses || []).join(' ') + ' ' + (col.degrees || []).join(' ') + ' ' + (col.examsAccepted || col.entranceExams || []).join(' ')).toLowerCase();
+    let scored = colleges.map(col => {
+      const hay = hayOf(col);
+      let score = 0;
+      keywords.forEach(k => { if (hay.includes(k)) score += k.length > 6 ? 3 : 2; });
+      if (/government/i.test(col.ownership || '')) score += 0.5; // neutral govt-first tiebreak
+      return { col, score };
+    }).filter(x => x.score > 0.5).sort((a, b) => b.score - a.score || String(a.col.name).localeCompare(String(b.col.name)));
+    let matched = scored.map(x => x.col);
+    return matched.slice(0, 4);
   }
 
   function matchScholarships(c) {
@@ -105,10 +103,10 @@
     const lowerTitle = title.toLowerCase();
     const isTech = lowerCat.includes('technology') || lowerCat.includes('engineering');
     const isSci = lowerCat.includes('science') || lowerCat.includes('research') || lowerTitle.includes('bio') || lowerTitle.includes('medic') || lowerTitle.includes('neuro');
-    const isBiz = lowerCat.includes('business') || lowerCat.includes('finance') || lowerTitle.includes('econ');
-    const isMed = lowerTitle.includes('doctor') || lowerTitle.includes('physician') || lowerTitle.includes('neuro') || lowerTitle.includes('medic');
-    const isDesign = lowerTitle.includes('design') || lowerTitle.includes('archit') || lowerTitle.includes('media');
-    const isLawGov = lowerTitle.includes('law') || lowerTitle.includes('civil') || lowerTitle.includes('ias') || lowerTitle.includes('policy');
+    const isBiz = ['Business','Finance','Hospitality','Entrepreneurship'].includes(c.domain) || lowerCat.includes('business') || lowerCat.includes('finance') || lowerTitle.includes('econ');
+    const isMed = c.domain === 'Healthcare' || lowerTitle.includes('doctor') || lowerTitle.includes('physician') || lowerTitle.includes('neuro') || lowerTitle.includes('medic') || lowerCat.includes('medicine');
+    const isDesign = ['Design','Media','Creative Arts'].includes(c.domain) || lowerTitle.includes('design') || lowerTitle.includes('archit') || lowerTitle.includes('media');
+    const isLawGov = ['Law','Government','Defence'].includes(c.domain) || lowerTitle.includes('law') || lowerTitle.includes('civil') || lowerTitle.includes('ias') || lowerTitle.includes('policy');
 
     // A. Introduction
     const whyItExists = isMed
@@ -230,7 +228,7 @@
     };
 
     // E. Realistic Compensation & Market Mobility (General Guidance — no promised LPA figures)
-    const salaryTiers = isMed
+    const salaryTiers = c.salaryEstimate ? { entry: c.salaryEstimate.entry, mid: c.salaryEstimate.mid, experienced: c.salaryEstimate.experienced, indianMarket: c.salaryEstimate.note, international: 'Mobility depends on licensing/recognition in the destination country — verify before planning.', sectorSplit: c.salaryEstimate.sector } : isMed
       ? {
           entry: 'General Guidance: Resident stipend or junior medical officer pay scales per Central/State pay commissions or hospital norms; confirm official stipend schedules.',
           mid: 'General Guidance: Progression grows substantially after MD/MS specialization, clinical residency hours, and hospital tier.',

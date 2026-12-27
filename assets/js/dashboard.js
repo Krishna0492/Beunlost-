@@ -115,18 +115,16 @@ window.UnlostDashboard = {
     return window.UnlostApp.escapeHtml(value);
   },
 
-  getCareerThumb(text) {
+  getCareerThumb(text, id) {
+    const careers = (window.UNLOST_DATA && window.UNLOST_DATA.careers) || [];
+    const byId = id && careers.find(c => c.id === id);
+    if (byId && byId.photo && byId.photo.url) return byId.photo.url;
     const hay = String(text || '').toLowerCase();
-    if (/ai|ml|machine|robot/.test(hay)) return './assets/images/career-ai-engineer.jpg';
-    if (/data|quant|stat/.test(hay)) return './assets/images/career-data-science.jpg';
-    if (/elec|vlsi|ece|hardware|aero|mech/.test(hay)) return './assets/images/career-electronics.jpg';
-    if (/doc|med|mbbs|health|bio/.test(hay)) return './assets/images/career-doctor.jpg';
-    if (/design|ux|ui|creative/.test(hay)) return './assets/images/career-product-designer.jpg';
-    if (/arch|urban|civil/.test(hay)) return './assets/images/career-design.jpg';
-    if (/entre|start|fin|bus|law|ias|econ/.test(hay)) return './assets/images/career-entrepreneur.jpg';
-    if (/sci|phys|chem|res/.test(hay)) return './assets/images/career-science.jpg';
+    const byTitle = careers.find(c => hay && (c.title.toLowerCase().includes(hay) || hay.includes(c.title.toLowerCase().split('(')[0].trim())));
+    if (byTitle && byTitle.photo && byTitle.photo.url) return byTitle.photo.url;
     return './assets/images/career-tech.jpg';
   },
+
 
   getCampusThumb(idx) {
     const imgs = [

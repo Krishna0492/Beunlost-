@@ -17,6 +17,7 @@ window.UnlostCareers = {
   },
 
   normalizeCategory(rawCat, item) {
+    if (item && item.domain) return item.domain;
     const title = (item && item.title ? item.title : '').toLowerCase();
     const cat = String(rawCat || (item && item.category) || '').toLowerCase();
     const ind = (item && item.industry ? item.industry : '').toLowerCase();
@@ -54,17 +55,17 @@ window.UnlostCareers = {
   },
 
   getCareerImage(career) {
-    const hay = `${career.id || ''} ${career.title || ''} ${career.category || ''} ${career.industry || ''}`.toLowerCase();
-    if (/ai|ml|machine learning|robotics|deep learning/.test(hay)) return './assets/images/career-ai-engineer.jpg';
-    if (/data|analytics|quant|statistic|actuar/.test(hay)) return './assets/images/career-data-science.jpg';
-    if (/ece|electronics|vlsi|embedded|semiconductor|hardware|electrical|aerospace|mechanical/.test(hay)) return './assets/images/career-electronics.jpg';
-    if (/doctor|physician|medicine|mbbs|surgeon|health|pharma|clinical|biotech|psycholog/.test(hay)) return './assets/images/career-doctor.jpg';
-    if (/product design|ux|ui|graphic|fashion|creative|media|film/.test(hay)) return './assets/images/career-product-designer.jpg';
-    if (/architect|urban|interior|civil/.test(hay)) return './assets/images/career-design.jpg';
-    if (/entrepreneur|startup|business|finance|ca |chartered|bank|management|consult|econom|law|ias|upsc|policy/.test(hay)) return './assets/images/career-entrepreneur.jpg';
-    if (/research|physics|chemistry|science|space|astrophysics|marine|environment/.test(hay)) return './assets/images/career-science.jpg';
+    // Every career carries its own unique, licence-clean photo (see careers-expansion.js).
+    if (career.photo && career.photo.url) return career.photo.url;
     return './assets/images/career-tech.jpg';
   },
+
+  photoCredit(career) {
+    if (!career.photo || !career.photo.url) return '';
+    const c = career.photo;
+    return `Photo: ${c.credit || 'Wikimedia Commons'} · ${c.license || ''} · Wikimedia Commons`;
+  },
+
 
   initExplorer() {
     this.careers = this.getData();
@@ -83,6 +84,14 @@ window.UnlostCareers = {
       if (hasOpt) catSelect.value = urlCat;
     }
 
+    if (catSelect) {
+      const domains = [...new Set(this.careers.map(c => this.normalizeCategory(c.category, c)))].sort();
+      const current = catSelect.value;
+      catSelect.innerHTML = `<option value="all">All ${domains.length} Career Domains (${this.careers.length} careers)</option>` +
+        domains.map(d => `<option value="${this.esc(d)}">${this.esc(d)}</option>`).join('');
+      if (domains.includes(current)) catSelect.value = current;
+      if (urlCat && domains.includes(urlCat)) catSelect.value = urlCat;
+    }
     this.ensureCompareUI();
     this.setupFilters();
     this.applyCurrentFilters();
@@ -285,6 +294,7 @@ window.UnlostCareers = {
               </button>
             </div>
 
+            ${this.photoCredit(c) ? `<div style="font-size:0.62rem;color:var(--text-dim);margin:-0.55rem 0 0.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${this.esc(this.photoCredit(c))}</div>` : ''}
             <div class="card-meta-line" style="margin-bottom:0.45rem;">
               <span>${this.esc(group)}</span>
               ${c.mathIntensity ? `<span aria-hidden="true">&middot;</span><span>Math: ${this.esc(c.mathIntensity)}</span>` : ''}
@@ -474,6 +484,12 @@ window.UnlostCareers = {
           <a href="./survey.html" class="btn btn-primary btn-sm">Check Career Fit (12-Step DNA)</a>
         </div>
       </div>
+
+      ${career.photo && career.photo.url ? `
+      <figure style="margin:0 0 1.5rem;border-radius:18px;overflow:hidden;border:1px solid var(--border-subtle);">
+        <img src="${this.esc(career.photo.url)}" alt="${this.esc(career.title)} at work" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="width:100%;height:min(340px,52vw);object-fit:cover;display:block;">
+        <figcaption style="font-size:0.7rem;color:var(--text-dim);padding:0.45rem 0.8rem;background:var(--bg-tint);">${this.esc(this.photoCredit(career))}${career.photo.source ? ` · <a href="${this.esc(career.photo.source)}" target="_blank" rel="noopener">source</a>` : ''}</figcaption>
+      </figure>` : ''}
 
       <!-- Quick Jump Navigation for Sections A-H -->
       <div class="exam-jump-bar" role="navigation" aria-label="Career Profile Sections">
