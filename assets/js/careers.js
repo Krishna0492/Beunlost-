@@ -411,9 +411,9 @@ window.UnlostCareers = {
     }
 
     const params = new URLSearchParams(window.location.search);
-    const id = params.get('id') || 'software-engineer';
-    const rawCareer = data.careers.find(c => c.id === id) || data.careers[0];
-    if (!rawCareer) return;
+    const id = params.get('id');
+    const rawCareer = id ? data.careers.find(c => c.id === id) : null;
+    if (!rawCareer) { const c=document.getElementById('career-details-content'); if(c) c.innerHTML='<div class="charcoal-card not-found-card"><h1 class="section-title">Choose a career first</h1><p class="section-subtitle">This link does not name a career, or it was not found.</p><p><a class="btn btn-primary" href="./career-explorer.html">Browse careers</a></p></div>'; return; }
     const career = window.UnlostCareerEnricher ? window.UnlostCareerEnricher.getEnriched(rawCareer) : rawCareer;
 
     document.title = `${career.title} — Complete Career Guide | UNLOST`;

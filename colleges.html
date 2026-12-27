@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="./assets/css/responsive.css">
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/glass.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -67,7 +69,7 @@
       <div class="charcoal-card list-search-sticky" style="padding:1.25rem; margin-bottom:1.75rem;">
         <div class="search-input-wrapper" style="width:100%; margin-bottom:0.75rem;">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="college-search" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
+          <input type="text" id="college-search" aria-label="Search colleges" class="search-input" placeholder="Search college, city, branch, or entrance exam...">
         </div>
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap:0.75rem;">
@@ -123,11 +125,11 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-subtle);">
           <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;">
             <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
-              <input type="checkbox" id="filter-hostel" style="accent-color: var(--navy-deep); width:15px; height:15px;">
+              <input type="checkbox" id="filter-hostel" aria-label="Filter colleges with hostel" style="accent-color: var(--navy-deep); width:15px; height:15px;">
               Hostel Available
             </label>
             <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.85rem; color:var(--text-muted); cursor:pointer;">
-              <input type="checkbox" id="filter-aid" style="accent-color: var(--navy-deep); width:15px; height:15px;">
+              <input type="checkbox" id="filter-aid" aria-label="Filter colleges with financial aid" style="accent-color: var(--navy-deep); width:15px; height:15px;">
               Financial Aid / Scholarships Listed
             </label>
           </div>
@@ -237,7 +239,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
+        <div>&copy; <span data-current-year>2026</span> UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>

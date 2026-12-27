@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/upgrade3d.css">
   <link rel="stylesheet" href="./assets/css/glass.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -108,7 +110,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
+        <div>&copy; <span data-current-year>2026</span> UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
@@ -149,8 +151,9 @@
       }
 
       const params = new URLSearchParams(window.location.search);
-      const id = params.get('id') || data.colleges[0].id;
-      const college = data.colleges.find(c => c.id === id) || data.colleges[0];
+      const id = params.get('id');
+      const college = id ? data.colleges.find(c => c.id === id) : null;
+      if (!college) { document.getElementById('college-details-content').innerHTML = '<div class="charcoal-card not-found-card"><h1 class="section-title">Choose a college first</h1><p class="section-subtitle">This link does not name a college, or that college was not found.</p><p><a class="btn btn-primary" href="./colleges.html">Browse all colleges</a></p></div>'; return; }
       const isSaved = (window.UnlostApp && typeof window.UnlostApp.isSaved === 'function')
         ? window.UnlostApp.isSaved('colleges', college.id)
         : false;

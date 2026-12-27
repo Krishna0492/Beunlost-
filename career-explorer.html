@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/upgrade3d.css">
   <link rel="stylesheet" href="./assets/css/glass.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -78,7 +80,7 @@
         <div class="search-filter-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:0;">
           <div class="search-input-wrapper" style="flex:1; min-width:240px;">
             <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="career-search" class="search-input" placeholder="Search by role, skill, school subject, or exam...">
+            <input type="text" id="career-search" aria-label="Search careers" class="search-input" placeholder="Search by role, skill, school subject, or exam...">
           </div>
 
           <select id="category-filter" class="filter-select" aria-label="Filter by career field">
@@ -165,7 +167,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
+        <div>&copy; <span data-current-year>2026</span> UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>

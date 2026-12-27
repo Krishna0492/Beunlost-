@@ -66,7 +66,7 @@ window.UnlostDashboard = {
     this.bookmarks = window.UnlostApp.getBookmarks();
 
     if (syncBanner) {
-      syncBanner.innerHTML = '<strong>Account Sync Active:</strong> Your profile, shortlists, 12-Step Career DNA reports, and progress are synced privately to your UNLOST account with Supabase Row Level Security.';
+      syncBanner.innerHTML = '<strong>Signed in:</strong> Your work is saved on this device. Account sync is being verified — keep using the same browser until cross-device sync is confirmed.';
     }
 
     if (auth && typeof auth.fetchSavedReports === 'function') {

@@ -255,9 +255,9 @@ window.UnlostRoadmaps = {
       return;
     }
     const params = new URLSearchParams(window.location.search);
-    const id = params.get('id') || 'stage-after-12';
-    const rm = data.roadmaps.find(r => r.id === id) || data.roadmaps[0];
-    if (!rm) return;
+    const id = params.get('id');
+    const rm = id ? data.roadmaps.find(r => r.id === id) : null;
+    if (!rm) { const c=document.getElementById('roadmap-details-content')||document.querySelector('main .container'); if(c) c.innerHTML='<div class="charcoal-card not-found-card"><h1 class="section-title">Choose a roadmap first</h1><p class="section-subtitle">This link does not name a roadmap, or it was not found.</p><p><a class="btn btn-primary" href="./roadmaps.html">Browse roadmaps</a></p></div>'; return; }
 
     document.title = `${rm.title} — UNLOST Roadmap`;
     this.currentRoadmap = rm;

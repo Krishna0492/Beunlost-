@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="./assets/css/newyear2027.css">
   <link rel="stylesheet" href="./assets/css/upgrade3d.css">
   <link rel="stylesheet" href="./assets/css/glass.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 
@@ -108,7 +110,7 @@
       </div>
 
       <div class="ny-footer-bottom">
-        <div>&copy; 2027 UNLOST (BeUnlost). Student career discovery platform.</div>
+        <div>&copy; <span data-current-year>2026</span> UNLOST (BeUnlost). Student career discovery platform.</div>
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
           <a href="./privacy-policy.html">Privacy Policy</a>
           <a href="./terms.html">Terms of Use</a>
@@ -136,7 +138,8 @@
       }
 
       const params = new URLSearchParams(window.location.search);
-      const id = params.get('id') || data.scholarships[0].id;
+      const id = params.get('id');
+      if (!id || !data.scholarships.find(s => s.id === id)) { var _c=document.getElementById('scholarship-details-content')||document.querySelector('main .container'); if(_c) _c.innerHTML='<div class="charcoal-card not-found-card"><h1 class="section-title">Choose a scholarship first</h1><p class="section-subtitle">This link does not name a scholarship, or it was not found.</p><p><a class="btn btn-primary" href="./scholarships.html">Browse scholarships</a></p></div>'; return; }
       const sc = data.scholarships.find(s => s.id === id) || data.scholarships[0];
       const isSaved = window.UnlostApp.isSaved('scholarships', sc.id);
       const statuses = window.UnlostApp.getScholarshipStatuses();

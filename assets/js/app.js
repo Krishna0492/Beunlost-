@@ -397,3 +397,6 @@ window.UnlostApp = {
 document.addEventListener('DOMContentLoaded', () => {
   window.UnlostApp.init();
 });
+
+// Footer year stays current
+(function(){var y=new Date().getFullYear();document.querySelectorAll('[data-current-year]').forEach(function(e){e.textContent=y;});})();
